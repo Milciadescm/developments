@@ -187,10 +187,10 @@ int FamilyOf(string n)
 }
 void AddSym(string n)
 {
-   int f = FamilyOf(n); if(f < 0 || NS >= MAXS) return;
+   int f = FamilyOf(n); if(f < 0 || NS >= MAXS) { if(SymbolsToTrade != "AUTO") Print("Prop24 V2: ", n, " no es BTC, S&P 500 ni Nasdaq 100 (nombre no reconocido)"); return; }
    for(int i = 0; i < NS; i++) if(Fam[i] == f) return;                  // one symbol per market
-   if(!SymbolSelect(n, true)) return;
-   if(SymbolInfoInteger(n, SYMBOL_TRADE_MODE) == SYMBOL_TRADE_MODE_DISABLED) return;
+   if(!SymbolSelect(n, true)) { if(SymbolsToTrade != "AUTO") Print("Prop24 V2: el simbolo ", n, " no existe en este broker"); return; }
+   if(SymbolInfoInteger(n, SYMBOL_TRADE_MODE) == SYMBOL_TRADE_MODE_DISABLED) { Print("Prop24 V2: ", n, " existe pero el broker NO permite operarlo (Trade: Disabled)"); return; }
    Sym[NS] = n; Fam[NS] = f; lastD1[NS] = 0; lastH4[NS] = 0; NS++;
 }
 void ResolveSymbols()
@@ -610,6 +610,7 @@ void Panel()
       string s = Sym[k]; int a = PosCount(s, Magic), b = PosCount(s, Magic + 1);
       t += StringFormat("%-10s %s  open A:%d B:%d  bias W %d / M %d\n", s, MarketOpen(s) ? "open  " : "closed", a, b, Bias(s, PERIOD_W1, 4), Bias(s, PERIOD_MN1, 6));
    }
+   if(NS == 0) t += "!! NINGUN MERCADO ENCONTRADO: el bot no analiza nada. Revisa SymbolsToTrade y la pestana Expertos\n";
    t += "log: MQL5\\Files\\" + LogName();
    Comment(t);
 }
