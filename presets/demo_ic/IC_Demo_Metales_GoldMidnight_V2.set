@@ -1,0 +1,15 @@
+; DEMO IC MARKETS - GoldMidnight V2: UN grafico (XAUUSD) opera ORO y PLATA. Entrada 00:00 NY, salida 14:00 NY.
+; Oro 0.9 % y plata 0.6 % de una cuenta virtual de $100,000; cada metal con su numero magico. Varias operaciones a la vez permitidas.
+StartBalance=100000
+MaxLossPct=6
+TrailOnEquity=true
+DailyLossPct=3
+MaxOpenRiskPct=0
+GuardBufferPct=1
+SymbolsToTrade=XAUUSD,XAGUSD
+RiskPcts=0.9,0.6
+Magics=7713100,7713200
+WriteLog=true
+ShowPanel=true
+StopATR=0.75
+BreakevenAt=0.5
