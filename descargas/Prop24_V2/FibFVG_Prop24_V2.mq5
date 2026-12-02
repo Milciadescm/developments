@@ -50,6 +50,7 @@ input bool   MinLotIfBelow     = false;      // small accounts: open at the brok
 input double MaxRiskPctAtMinLot = 3;         // ...but only if that minimum lot risks at most this % of the balance
 input int    EntryFromHourNY   = 8;          // entradas solo desde esta hora de Nueva York (0 y 24 = todo el día)
 input int    EntryToHourNY     = 18;         // ...hasta esta hora (sin incluir). GFT 26 nov 2026: 8 a 18 (pasó los 4 controles)
+input int    MaxOpenTrades     = 1;          // TOPE DURO: operaciones abiertas a la vez en TODOS los mercados juntos (1 = una sola)
 input bool   TesterServerNYplus7 = true;     // Probador de Estrategias: la hora del servidor = Nueva York + 7 h (la mayoria de brokers)
 input int    BrakeAfterLosses  = 0;          // cuenta real: tras esta cantidad de pérdidas seguidas, riesgo x BrakeFactor (0 = apagado; GFT: 0)
 input double BrakeFactor       = 0.5;        // ...multiplicador del riesgo durante el freno
@@ -256,6 +257,15 @@ double OpenRisk()
    }
    return tot;
 }
+// base del riesgo: saldo actual si es compuesto, si no el saldo inicial
+double RiskBase() { return CompoundOnBalance ? AccountInfoDouble(ACCOUNT_BALANCE) : startBal; }
+// operaciones abiertas del bot en todos los mercados (sin la de keep-alive)
+int OpenTrades()
+{
+   int n = 0;
+   for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong tk = PositionGetTicket(i); if(PositionSelectByTicket(tk)) { long m = PositionGetInteger(POSITION_MAGIC); if(Ours(m) && m != Magic + 9) n++; } }
+   return n;
+}
 // riesgo % efectivo (V2): freno por racha de pérdidas y por caída desde el máximo del saldo
 double EffRiskPct()
 {
@@ -394,7 +404,8 @@ void ReleaseParked(string s)
       if(pExp[i] > 0 && TimeTradeServer() >= pExp[i]) why = "expired";
       else if((px - pSl[i]) * pDir[i] <= 0) why = "price went through the stop";
       else if(PosCount(s, pMg[i]) > 0) why = "a trade of this setup is already open";
-      else if(MaxOpenRiskPct > 0 && pLots[i] * MathAbs(pEntry[i] - pSl[i]) * MoneyPerPrice(s) > (MaxOpenRiskPct - 0.1) / 100.0 * startBal - OpenRisk()) why = "floating-loss limit";
+      else if(MaxOpenRiskPct > 0 && pLots[i] * MathAbs(pEntry[i] - pSl[i]) * MoneyPerPrice(s) > (MaxOpenRiskPct - 0.1) / 100.0 * RiskBase() - OpenRisk()) why = "floating-loss limit";
+      else if(MaxOpenTrades > 0 && OpenTrades() >= MaxOpenTrades) why = "another trade is already open (MaxOpenTrades)";
       if(why != "") { Log("CANCEL", s, StringFormat("setup=%s; parked order; reason=%s", tag, why)); Unpark(i); continue; }
       trade.SetExpertMagicNumber(pMg[i]); trade.SetTypeFillingBySymbol(s);
       bool ok; string how;
@@ -435,12 +446,13 @@ void NewBar(int k, ENUM_TIMEFRAMES tf, long mg)
    if(dist < 3 * (ask - bid)) return;
    double px = dir == 1 ? ask : bid;
    if((px - sl) * dir <= 0) return;                                        // already through the stop
+   if(MaxOpenTrades > 0 && OpenTrades() >= MaxOpenTrades) { Log("SKIP", s, StringFormat("setup=%s; reason=%d trade(s) already open (MaxOpenTrades)", SetupName(mg), OpenTrades())); return; }
    double riskPct = EffRiskPct();
    double riskMoney = (CompoundOnBalance ? AccountInfoDouble(ACCOUNT_BALANCE) : startBal) * riskPct / 100.0, room = Room();
    if(riskPct < RiskPct) Log("BRAKE", s, StringFormat("setup=%s; risk %.2f%% instead of %.2f%% (losses in a row %.0f)", SetupName(mg), riskPct, RiskPct, GlobalVariableGet(GV("streak"))));
    if(MaxOpenRiskPct > 0)                                                  // floating-loss limit: all open stops together
    {
-      double left = (MaxOpenRiskPct - 0.1) / 100.0 * startBal - OpenRisk();
+      double left = (MaxOpenRiskPct - 0.1) / 100.0 * RiskBase() - OpenRisk();
       if(riskMoney > left) { Log("SKIP", s, StringFormat("setup=%s; reason=floating-loss limit (open risk %.2f)", SetupName(mg), OpenRisk())); return; }
    }
    if(riskMoney > 0.5 * room) riskMoney = MathMax(0, 0.5 * room);         // shrink near the line
@@ -546,7 +558,7 @@ int OnInit()
    if(!GlobalVariableCheck(GV("last_open"))) GlobalVariableSet(GV("last_open"), (double)TimeCurrent());
    EventSetTimer(5);
    string list = ""; for(int k = 0; k < NS; k++) list += (k ? " " : "") + Sym[k];
-   Log("START", "", StringFormat("profile=%s; risk=%.2f%%; start=%.0f; symbols=%s; server_offset_h=%.1f; entry_hours_NY=%d-%d; brake=%d losses x%.2f, dd %.0f%% -> %.2f%%; version=2", RiskProfile, RiskPct, startBal, list, ServerOffset() / 3600.0, EntryFromHourNY, EntryToHourNY, BrakeAfterLosses, BrakeFactor, DDBrakePct, DDBrakeRiskPct));
+   Log("START", "", StringFormat("profile=%s; risk=%.2f%%; start=%.0f; symbols=%s; server_offset_h=%.1f; entry_hours_NY=%d-%d; brake=%d losses x%.2f, dd %.0f%% -> %.2f%%; max_open_trades=%d; version=2", RiskProfile, RiskPct, startBal, list, ServerOffset() / 3600.0, EntryFromHourNY, EntryToHourNY, BrakeAfterLosses, BrakeFactor, DDBrakePct, DDBrakeRiskPct, MaxOpenTrades));
    if(NS < 3) Print("FibFVG Prop24: only ", NS, " of 3 markets found. Set SymbolsToTrade to your broker's names.");
    return INIT_SUCCEEDED;
 }
@@ -582,13 +594,13 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
       if(PositionSelectByTicket((ulong)pid)) { sl = PositionGetDouble(POSITION_SL); risk = MathAbs(px - sl) * MoneyPerPrice(s) * vol; }
       GlobalVariableSet(GV("risk_" + id), risk);
       GlobalVariableSet(GV("last_open"), (double)TimeCurrent());
-      if(MaxOpenRiskPct > 0 && mg != Magic + 9)                            // limite flotante (GFT 1 %): con una operacion abierta no queda espacio para otra
+      if((MaxOpenRiskPct > 0 || (MaxOpenTrades > 0 && OpenTrades() >= MaxOpenTrades)) && mg != Magic + 9)   // una operacion abierta: se cancelan las demas ordenes pendientes
       {
          for(int i = OrdersTotal() - 1; i >= 0; i--)
          {
             ulong tk = OrderGetTicket(i); if(!OrderSelect(tk) || !Ours(OrderGetInteger(ORDER_MAGIC))) continue;
             string os = OrderGetString(ORDER_SYMBOL); long om = OrderGetInteger(ORDER_MAGIC);
-            if(trade.OrderDelete(tk)) Log("CANCEL", os, StringFormat("setup=%s; order=%I64u; reason=floating-loss limit: another trade is open", SetupName(om), tk));
+            if(trade.OrderDelete(tk)) Log("CANCEL", os, StringFormat("setup=%s; order=%I64u; reason=one trade at a time: another trade is open", SetupName(om), tk));
          }
          NP = 0;
       }

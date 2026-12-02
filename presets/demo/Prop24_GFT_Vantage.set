@@ -28,3 +28,7 @@ Magic=7712400
 CompoundOnBalance=false
 MinLotIfBelow=false
 MaxRiskPctAtMinLot=3
+; Tope duro: una sola operacion abierta a la vez en todos los mercados
+MaxOpenTrades=1
+EntryFromHourNY=8
+EntryToHourNY=18

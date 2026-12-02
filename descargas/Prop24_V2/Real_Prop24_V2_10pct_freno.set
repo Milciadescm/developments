@@ -33,3 +33,5 @@ ShowPanel=true
 Magic=7712400
 EntryFromHourNY=8
 EntryToHourNY=18
+; Tope duro: una sola operacion abierta a la vez en todos los mercados
+MaxOpenTrades=1
