@@ -25,7 +25,7 @@ El probador usa los símbolos del servidor al que está conectado MT5, y el bot 
    - Modelling: **1 minute OHLC** (rápido y suficiente)
    - Deposit: **100000 USD** · Leverage: **1:100**
    - Marca **Visual mode** si quieres ver las operaciones en el gráfico
-5. Pestaña **Inputs** → clic derecho → **Load** → `Prop24_GFT_Vantage.set` (o `GFT_100K_Prop24_V2.set` en GFT). Deja `TesterServerNYplus7 = true`.
+5. Pestaña **Inputs** → clic derecho → **Load** → `Probador_Vantage_GFT.set` (o `GFT_100K_V2_Estandar.set` / `GFT_100K_V2_Conservador.set` en GFT). Deja `TesterServerNYplus7 = true`.
 6. **Start**. La primera vez baja la historia (necesita internet unos minutos).
 7. Al terminar, mira las pestañas **Backtest** (resultado, caída máxima), **Graph** y **Journal**. Manda capturas de las tres.
 

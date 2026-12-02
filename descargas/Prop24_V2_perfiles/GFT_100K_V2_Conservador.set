@@ -1,3 +1,4 @@
+; PERFIL CONSERVADOR (GFT): una sola operacion abierta a la vez en todos los mercados (tope duro).
 ; FibFVG Prop24 V2 - Goat Funded Trader INSTANT PREMIUM $100K ($760). Cartera: Cueto & Co. Prop.
 ; V2 = el mismo bot de 24 horas + entradas solo de 08:00 a 18:00 hora de Nueva York (fuera de ese horario la orden
 ; limite se estaciona y se vuelve a poner a las 08:00 si sigue vigente).
@@ -6,7 +7,7 @@
 ; Backtest con reglas GFT jul 2024 - nov 2026: V2 $14,402 cobrados (V1 $13,663), ultimos 12 meses $2,486 (V1 $1,578),
 ; peor ano $3,973 (V1 $1,431), peor caida 4.0 % (V1 5.8 %, casi en la linea del 6 %). Sin quemar la cuenta.
 ; Correr en tu propia PC con Windows: GFT prohibe VPS, VPN y proxies.
-RiskProfile=GFT-InstantPremium-V2
+RiskProfile=GFT-Conservador
 RiskPct=0.9
 StartBalance=100000
 MaxLossPct=6
@@ -33,5 +34,4 @@ ShowPanel=true
 Magic=7712400
 EntryFromHourNY=8
 EntryToHourNY=18
-; Tope duro: una sola operacion abierta a la vez en todos los mercados
 MaxOpenTrades=1

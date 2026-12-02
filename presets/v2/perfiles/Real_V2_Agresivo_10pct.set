@@ -1,12 +1,12 @@
+; PERFIL AGRESIVO (Real): 10 % con freno, varias a la vez. $100K -> ~$836K; caida p95 39 % (peor caso 51 %); cuenta en cero 0 %.
 ; FibFVG Prop24 V2 - CUENTA REAL (AGRESIVO). Cartera: Cueto & Co. Real - Live funds. Saldos $100, $200, $500, $1,000 o mas.
-; Backtest 5 anos sin aportes: $1,000 -> mediana $20,828 pero peor 10 %: $2,546; con $200/mes: mediana $189,537 (17 % llega a $1M).
 ; Riesgo 10 % del saldo ACTUAL (aportes y ganancias cuentan: interes compuesto).
-; Freno: tras 2 perdidas seguidas el riesgo baja a la mitad; si el saldo cae 20 % desde su maximo, riesgo 1 % hasta recuperarse.
+; Freno: tras 2 perdidas seguidas el riesgo baja a la mitad; si el saldo cae 20 % desde su maximo, riesgo 2 % hasta recuperarse.
 ; Lote minimo: si el % da menos de 0.01 lote, abre 0.01 solo si eso arriesga 15 % o menos; si no, salta la operacion.
 ; Linea de proteccion: el bot se detiene si la cuenta vuelve a la mitad del deposito inicial (MaxLossPct 50, nunca por encima del deposito).
 ; Mercados: BTC, S&P 500, Nasdaq 100 (por debajo de $5K nada de oro ni plata). Entradas 08:00-18:00 NY, todo cerrado en 24 h.
 ; Exness: si AUTO no encuentra los mercados, poner SymbolsToTrade=BTCUSDm,US500m,USTECm
-RiskProfile=Real-V2-10pct-freno
+RiskProfile=Real-Agresivo-10pct
 RiskPct=10
 StartBalance=0
 MaxLossPct=50
@@ -33,5 +33,4 @@ ShowPanel=true
 Magic=7712400
 EntryFromHourNY=8
 EntryToHourNY=18
-; Tope duro: una sola operacion abierta a la vez en todos los mercados
-MaxOpenTrades=1
+MaxOpenTrades=0
