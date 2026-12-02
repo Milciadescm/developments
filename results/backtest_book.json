@@ -1,0 +1,832 @@
+{
+ "prop24_v2": [
+  {
+   "entrada": "2024-07-11 08:00",
+   "salida": "2024-07-11 12:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.02,
+   "gft": true,
+   "usd_gft": -918
+  },
+  {
+   "entrada": "2024-07-11 12:00",
+   "salida": "2024-07-12 12:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 1.56,
+   "gft": true,
+   "usd_gft": 1402
+  },
+  {
+   "entrada": "2024-07-17 08:00",
+   "salida": "2024-07-18 08:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -0.1,
+   "gft": true,
+   "usd_gft": -91
+  },
+  {
+   "entrada": "2024-07-24 10:00",
+   "salida": "2024-07-25 10:00",
+   "mercado": "Nasdaq 100",
+   "senal": "A diaria",
+   "direccion": "Compra",
+   "R": -0.88,
+   "gft": true,
+   "usd_gft": -794
+  },
+  {
+   "entrada": "2024-07-24 14:00",
+   "salida": "2024-07-25 14:00",
+   "mercado": "S&P 500",
+   "senal": "A diaria",
+   "direccion": "Compra",
+   "R": 0.12,
+   "gft": false,
+   "usd_gft": 0
+  },
+  {
+   "entrada": "2024-08-22 12:00",
+   "salida": "2024-08-23 12:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 1.16,
+   "gft": true,
+   "usd_gft": 1046
+  },
+  {
+   "entrada": "2024-08-22 12:00",
+   "salida": "2024-08-23 12:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.27,
+   "gft": false,
+   "usd_gft": 0
+  },
+  {
+   "entrada": "2024-09-03 08:00",
+   "salida": "2024-09-03 16:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.02,
+   "gft": true,
+   "usd_gft": -920
+  },
+  {
+   "entrada": "2024-09-18 16:00",
+   "salida": "2024-09-19 16:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 7.88,
+   "gft": true,
+   "usd_gft": 7090
+  },
+  {
+   "entrada": "2024-09-18 16:00",
+   "salida": "2024-09-19 16:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 9.81,
+   "gft": false,
+   "usd_gft": 0
+  },
+  {
+   "entrada": "2024-10-15 08:00",
+   "salida": "2024-10-16 08:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.02,
+   "gft": true,
+   "usd_gft": 14
+  },
+  {
+   "entrada": "2024-10-23 08:00",
+   "salida": "2024-10-23 12:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.02,
+   "gft": true,
+   "usd_gft": -922
+  },
+  {
+   "entrada": "2024-10-30 16:00",
+   "salida": "2024-10-31 04:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.04,
+   "gft": true,
+   "usd_gft": -935
+  },
+  {
+   "entrada": "2024-10-31 16:00",
+   "salida": "2024-11-01 11:00",
+   "mercado": "S&P 500",
+   "senal": "A diaria",
+   "direccion": "Compra",
+   "R": 0.98,
+   "gft": true,
+   "usd_gft": 878
+  },
+  {
+   "entrada": "2024-12-05 15:00",
+   "salida": "2024-12-06 15:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 1.69,
+   "gft": true,
+   "usd_gft": 1523
+  },
+  {
+   "entrada": "2024-12-09 11:00",
+   "salida": "2024-12-10 11:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.45,
+   "gft": true,
+   "usd_gft": 409
+  },
+  {
+   "entrada": "2024-12-18 15:00",
+   "salida": "2024-12-18 17:00",
+   "mercado": "S&P 500",
+   "senal": "A diaria",
+   "direccion": "Compra",
+   "R": -1.01,
+   "gft": true,
+   "usd_gft": -909
+  },
+  {
+   "entrada": "2024-12-19 14:00",
+   "salida": "2024-12-20 14:00",
+   "mercado": "BTC",
+   "senal": "A diaria",
+   "direccion": "Compra",
+   "R": 0.05,
+   "gft": true,
+   "usd_gft": 45
+  },
+  {
+   "entrada": "2025-01-19 15:00",
+   "salida": "2025-01-20 15:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 1.46,
+   "gft": true,
+   "usd_gft": 1310
+  },
+  {
+   "entrada": "2025-01-31 15:00",
+   "salida": "2025-01-31 19:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.04,
+   "gft": true,
+   "usd_gft": 32
+  },
+  {
+   "entrada": "2025-02-03 08:00",
+   "salida": "2025-02-03 15:00",
+   "mercado": "BTC",
+   "senal": "A diaria",
+   "direccion": "Compra",
+   "R": 0.99,
+   "gft": true,
+   "usd_gft": 887
+  },
+  {
+   "entrada": "2025-04-09 15:00",
+   "salida": "2025-04-10 13:00",
+   "mercado": "Nasdaq 100",
+   "senal": "A diaria",
+   "direccion": "Venta",
+   "R": 1.0,
+   "gft": true,
+   "usd_gft": 896
+  },
+  {
+   "entrada": "2025-04-25 08:00",
+   "salida": "2025-04-25 16:00",
+   "mercado": "S&P 500",
+   "senal": "A diaria",
+   "direccion": "Venta",
+   "R": -0.16,
+   "gft": true,
+   "usd_gft": -141
+  },
+  {
+   "entrada": "2025-05-12 08:00",
+   "salida": "2025-05-12 16:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.04,
+   "gft": true,
+   "usd_gft": -937
+  },
+  {
+   "entrada": "2025-05-19 08:00",
+   "salida": "2025-05-19 12:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.13,
+   "gft": true,
+   "usd_gft": -1014
+  },
+  {
+   "entrada": "2025-05-28 08:00",
+   "salida": "2025-05-29 08:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.64,
+   "gft": true,
+   "usd_gft": 574
+  },
+  {
+   "entrada": "2025-05-29 08:00",
+   "salida": "2025-05-30 08:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.18,
+   "gft": true,
+   "usd_gft": 164
+  },
+  {
+   "entrada": "2025-05-29 08:00",
+   "salida": "2025-05-30 08:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.14,
+   "gft": false,
+   "usd_gft": 0
+  },
+  {
+   "entrada": "2025-06-04 08:00",
+   "salida": "2025-06-05 08:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.42,
+   "gft": true,
+   "usd_gft": 382
+  },
+  {
+   "entrada": "2025-06-11 12:00",
+   "salida": "2025-06-12 12:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.95,
+   "gft": true,
+   "usd_gft": 855
+  },
+  {
+   "entrada": "2025-06-12 08:00",
+   "salida": "2025-06-13 00:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.07,
+   "gft": false,
+   "usd_gft": 0
+  },
+  {
+   "entrada": "2025-06-30 08:00",
+   "salida": "2025-07-01 08:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.12,
+   "gft": true,
+   "usd_gft": -1010
+  },
+  {
+   "entrada": "2025-07-15 16:00",
+   "salida": "2025-07-16 04:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.06,
+   "gft": true,
+   "usd_gft": -957
+  },
+  {
+   "entrada": "2025-07-16 08:00",
+   "salida": "2025-07-17 08:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 1.25,
+   "gft": true,
+   "usd_gft": 1127
+  },
+  {
+   "entrada": "2025-07-31 08:00",
+   "salida": "2025-07-31 16:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.01,
+   "gft": true,
+   "usd_gft": -912
+  },
+  {
+   "entrada": "2025-07-31 12:00",
+   "salida": "2025-07-31 16:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.02,
+   "gft": false,
+   "usd_gft": 0
+  },
+  {
+   "entrada": "2025-08-01 09:00",
+   "salida": "2025-08-01 16:00",
+   "mercado": "S&P 500",
+   "senal": "A diaria",
+   "direccion": "Compra",
+   "R": -0.09,
+   "gft": true,
+   "usd_gft": -77
+  },
+  {
+   "entrada": "2025-08-01 09:00",
+   "salida": "2025-08-01 16:00",
+   "mercado": "Nasdaq 100",
+   "senal": "A diaria",
+   "direccion": "Compra",
+   "R": -0.02,
+   "gft": false,
+   "usd_gft": 0
+  },
+  {
+   "entrada": "2025-08-27 16:00",
+   "salida": "2025-08-28 16:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 3.62,
+   "gft": true,
+   "usd_gft": 3258
+  },
+  {
+   "entrada": "2025-08-29 08:00",
+   "salida": "2025-08-29 16:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.61,
+   "gft": true,
+   "usd_gft": 549
+  },
+  {
+   "entrada": "2025-09-17 12:00",
+   "salida": "2025-09-18 12:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 2.75,
+   "gft": true,
+   "usd_gft": 2475
+  },
+  {
+   "entrada": "2025-09-25 13:00",
+   "salida": "2025-09-26 13:00",
+   "mercado": "BTC",
+   "senal": "A diaria",
+   "direccion": "Compra",
+   "R": -0.32,
+   "gft": true,
+   "usd_gft": -285
+  },
+  {
+   "entrada": "2025-10-07 08:00",
+   "salida": "2025-10-08 08:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.54,
+   "gft": true,
+   "usd_gft": 489
+  },
+  {
+   "entrada": "2025-10-07 08:00",
+   "salida": "2025-10-08 08:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.65,
+   "gft": false,
+   "usd_gft": 0
+  },
+  {
+   "entrada": "2025-10-07 12:00",
+   "salida": "2025-10-08 12:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 3.9,
+   "gft": false,
+   "usd_gft": 0
+  },
+  {
+   "entrada": "2025-10-09 12:00",
+   "salida": "2025-10-10 12:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.08,
+   "gft": true,
+   "usd_gft": -976
+  },
+  {
+   "entrada": "2025-10-10 16:00",
+   "salida": "2025-10-10 17:00",
+   "mercado": "Nasdaq 100",
+   "senal": "A diaria",
+   "direccion": "Compra",
+   "R": 0.38,
+   "gft": true,
+   "usd_gft": 340
+  },
+  {
+   "entrada": "2025-10-30 12:00",
+   "salida": "2025-10-31 12:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.2,
+   "gft": true,
+   "usd_gft": 180
+  },
+  {
+   "entrada": "2025-11-07 11:00",
+   "salida": "2025-11-07 16:00",
+   "mercado": "S&P 500",
+   "senal": "A diaria",
+   "direccion": "Compra",
+   "R": 0.85,
+   "gft": true,
+   "usd_gft": 768
+  },
+  {
+   "entrada": "2025-12-11 15:00",
+   "salida": "2025-12-12 15:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Venta",
+   "R": 1.81,
+   "gft": true,
+   "usd_gft": 1625
+  },
+  {
+   "entrada": "2025-12-12 11:00",
+   "salida": "2025-12-12 15:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.05,
+   "gft": false,
+   "usd_gft": 0
+  },
+  {
+   "entrada": "2025-12-30 11:00",
+   "salida": "2025-12-31 11:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Venta",
+   "R": 1.19,
+   "gft": true,
+   "usd_gft": 1070
+  },
+  {
+   "entrada": "2026-02-13 11:00",
+   "salida": "2026-02-13 19:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Venta",
+   "R": 0.21,
+   "gft": true,
+   "usd_gft": 189
+  },
+  {
+   "entrada": "2026-02-26 11:00",
+   "salida": "2026-02-27 11:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.03,
+   "gft": true,
+   "usd_gft": 26
+  },
+  {
+   "entrada": "2026-03-30 08:00",
+   "salida": "2026-03-31 08:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Venta",
+   "R": 1.06,
+   "gft": true,
+   "usd_gft": 951
+  },
+  {
+   "entrada": "2026-04-08 09:00",
+   "salida": "2026-04-09 09:00",
+   "mercado": "BTC",
+   "senal": "A diaria",
+   "direccion": "Venta",
+   "R": 0.43,
+   "gft": true,
+   "usd_gft": 387
+  },
+  {
+   "entrada": "2026-05-12 08:00",
+   "salida": "2026-05-13 08:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 1.95,
+   "gft": true,
+   "usd_gft": 1759
+  },
+  {
+   "entrada": "2026-05-12 12:00",
+   "salida": "2026-05-13 12:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 1.77,
+   "gft": false,
+   "usd_gft": 0
+  },
+  {
+   "entrada": "2026-05-23 16:00",
+   "salida": "2026-05-24 16:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Venta",
+   "R": 0.19,
+   "gft": true,
+   "usd_gft": 173
+  },
+  {
+   "entrada": "2026-06-03 16:00",
+   "salida": "2026-06-04 08:00",
+   "mercado": "Nasdaq 100",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.04,
+   "gft": true,
+   "usd_gft": -935
+  },
+  {
+   "entrada": "2026-06-05 16:00",
+   "salida": "2026-06-05 17:00",
+   "mercado": "Nasdaq 100",
+   "senal": "A diaria",
+   "direccion": "Compra",
+   "R": 0.08,
+   "gft": true,
+   "usd_gft": 75
+  },
+  {
+   "entrada": "2026-06-09 11:00",
+   "salida": "2026-06-10 11:00",
+   "mercado": "S&P 500",
+   "senal": "A diaria",
+   "direccion": "Compra",
+   "R": -0.0,
+   "gft": true,
+   "usd_gft": -3
+  },
+  {
+   "entrada": "2026-07-01 08:00",
+   "salida": "2026-07-01 20:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Venta",
+   "R": -1.07,
+   "gft": true,
+   "usd_gft": -966
+  },
+  {
+   "entrada": "2026-07-06 17:00",
+   "salida": "2026-07-07 17:00",
+   "mercado": "BTC",
+   "senal": "A diaria",
+   "direccion": "Venta",
+   "R": 0.26,
+   "gft": true,
+   "usd_gft": 232
+  },
+  {
+   "entrada": "2026-07-16 12:00",
+   "salida": "2026-07-17 00:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.06,
+   "gft": true,
+   "usd_gft": -953
+  },
+  {
+   "entrada": "2026-07-23 08:00",
+   "salida": "2026-07-23 12:00",
+   "mercado": "S&P 500",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.03,
+   "gft": true,
+   "usd_gft": -924
+  },
+  {
+   "entrada": "2026-08-03 08:00",
+   "salida": "2026-08-04 08:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Venta",
+   "R": -0.22,
+   "gft": true,
+   "usd_gft": -199
+  },
+  {
+   "entrada": "2026-09-30 12:00",
+   "salida": "2026-10-01 12:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.67,
+   "gft": true,
+   "usd_gft": 601
+  },
+  {
+   "entrada": "2026-10-02 12:00",
+   "salida": "2026-10-02 16:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": 0.07,
+   "gft": true,
+   "usd_gft": 63
+  },
+  {
+   "entrada": "2026-10-12 08:00",
+   "salida": "2026-10-13 00:00",
+   "mercado": "BTC",
+   "senal": "B 4 horas",
+   "direccion": "Compra",
+   "R": -1.09,
+   "gft": true,
+   "usd_gft": -983
+  }
+ ],
+ "hold_oro_plata_por_año": [
+  {
+   "año": 2006,
+   "operaciones": 22,
+   "R": -9.4,
+   "aciertos": 18
+  },
+  {
+   "año": 2007,
+   "operaciones": 11,
+   "R": -8.7,
+   "aciertos": 0
+  },
+  {
+   "año": 2008,
+   "operaciones": 15,
+   "R": 1.2,
+   "aciertos": 40
+  },
+  {
+   "año": 2009,
+   "operaciones": 22,
+   "R": 37.6,
+   "aciertos": 50
+  },
+  {
+   "año": 2010,
+   "operaciones": 15,
+   "R": -13.9,
+   "aciertos": 7
+  },
+  {
+   "año": 2011,
+   "operaciones": 12,
+   "R": -6.4,
+   "aciertos": 17
+  },
+  {
+   "año": 2012,
+   "operaciones": 8,
+   "R": -8.2,
+   "aciertos": 0
+  },
+  {
+   "año": 2013,
+   "operaciones": 16,
+   "R": 32.8,
+   "aciertos": 94
+  },
+  {
+   "año": 2014,
+   "operaciones": 19,
+   "R": -5.3,
+   "aciertos": 21
+  },
+  {
+   "año": 2015,
+   "operaciones": 20,
+   "R": -1.7,
+   "aciertos": 25
+  },
+  {
+   "año": 2016,
+   "operaciones": 4,
+   "R": -0.4,
+   "aciertos": 50
+  },
+  {
+   "año": 2017,
+   "operaciones": 17,
+   "R": -15.9,
+   "aciertos": 0
+  },
+  {
+   "año": 2018,
+   "operaciones": 25,
+   "R": -17.5,
+   "aciertos": 8
+  },
+  {
+   "año": 2019,
+   "operaciones": 17,
+   "R": 2.8,
+   "aciertos": 29
+  },
+  {
+   "año": 2020,
+   "operaciones": 17,
+   "R": -5.1,
+   "aciertos": 29
+  },
+  {
+   "año": 2021,
+   "operaciones": 9,
+   "R": 8.9,
+   "aciertos": 67
+  },
+  {
+   "año": 2022,
+   "operaciones": 21,
+   "R": 4.3,
+   "aciertos": 43
+  },
+  {
+   "año": 2023,
+   "operaciones": 17,
+   "R": -8.6,
+   "aciertos": 18
+  },
+  {
+   "año": 2024,
+   "operaciones": 20,
+   "R": 12.3,
+   "aciertos": 55
+  },
+  {
+   "año": 2025,
+   "operaciones": 25,
+   "R": 67.0,
+   "aciertos": 84
+  },
+  {
+   "año": 2026,
+   "operaciones": 7,
+   "R": 11.0,
+   "aciertos": 57
+  }
+ ]
+}
