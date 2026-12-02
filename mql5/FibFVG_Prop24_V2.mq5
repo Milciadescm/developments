@@ -50,6 +50,7 @@ input bool   MinLotIfBelow     = false;      // small accounts: open at the brok
 input double MaxRiskPctAtMinLot = 3;         // ...but only if that minimum lot risks at most this % of the balance
 input int    EntryFromHourNY   = 8;          // entradas solo desde esta hora de Nueva York (0 y 24 = todo el día)
 input int    EntryToHourNY     = 18;         // ...hasta esta hora (sin incluir). GFT 26 nov 2026: 8 a 18 (pasó los 4 controles)
+input bool   TesterServerNYplus7 = true;     // Probador de Estrategias: la hora del servidor = Nueva York + 7 h (la mayoria de brokers)
 input int    BrakeAfterLosses  = 0;          // cuenta real: tras esta cantidad de pérdidas seguidas, riesgo x BrakeFactor (0 = apagado; GFT: 0)
 input double BrakeFactor       = 0.5;        // ...multiplicador del riesgo durante el freno
 input double DDBrakePct        = 0;          // cuenta real: si el saldo cae este % desde su máximo, riesgo = DDBrakeRiskPct (0 = apagado)
@@ -152,7 +153,12 @@ int NYOffset(datetime gmt)
    datetime ds = NthSunday(t.year, 3, 2) + 7 * 3600, de = NthSunday(t.year, 11, 1) + 6 * 3600;
    return (gmt >= ds && gmt < de) ? -4 : -5;
 }
-int ServerOffset() { return (int)(MathRound((double)(TimeTradeServer() - TimeGMT()) / 900.0) * 900); }
+int ServerOffset()
+{
+   if(MQLInfoInteger(MQL_TESTER) && TesterServerNYplus7)                 // en el probador TimeGMT() = hora del servidor
+   { datetime sv = TimeTradeServer(); return (7 + NYOffset(sv - 2 * 3600)) * 3600; }
+   return (int)(MathRound((double)(TimeTradeServer() - TimeGMT()) / 900.0) * 900);
+}
 // the first Friday 16:00 New York after a server time, returned as server time
 datetime FridayCloseAfter(datetime server)
 {
@@ -169,7 +175,7 @@ datetime FridayCloseAfter(datetime server)
 bool InEntryWindow()
 {
    if(EntryFromHourNY <= 0 && EntryToHourNY >= 24) return true;
-   datetime g = TimeGMT(); MqlDateTime t; TimeToStruct(g + NYOffset(g) * 3600, t);
+   datetime g = TimeTradeServer() - ServerOffset(); MqlDateTime t; TimeToStruct(g + NYOffset(g) * 3600, t);
    return t.hour >= EntryFromHourNY && t.hour < EntryToHourNY;
 }
 
@@ -576,6 +582,16 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
       if(PositionSelectByTicket((ulong)pid)) { sl = PositionGetDouble(POSITION_SL); risk = MathAbs(px - sl) * MoneyPerPrice(s) * vol; }
       GlobalVariableSet(GV("risk_" + id), risk);
       GlobalVariableSet(GV("last_open"), (double)TimeCurrent());
+      if(MaxOpenRiskPct > 0 && mg != Magic + 9)                            // limite flotante (GFT 1 %): con una operacion abierta no queda espacio para otra
+      {
+         for(int i = OrdersTotal() - 1; i >= 0; i--)
+         {
+            ulong tk = OrderGetTicket(i); if(!OrderSelect(tk) || !Ours(OrderGetInteger(ORDER_MAGIC))) continue;
+            string os = OrderGetString(ORDER_SYMBOL); long om = OrderGetInteger(ORDER_MAGIC);
+            if(trade.OrderDelete(tk)) Log("CANCEL", os, StringFormat("setup=%s; order=%I64u; reason=floating-loss limit: another trade is open", SetupName(om), tk));
+         }
+         NP = 0;
+      }
       Log("FILL", s, StringFormat("setup=%s; dir=%s; price=%s; lots=%.2f; sl=%s; risk_usd=%.2f; position=%s", SetupName(mg),
                                   HistoryDealGetInteger(tr.deal, DEAL_TYPE) == DEAL_TYPE_BUY ? "buy" : "sell", DoubleToString(px, (int)SymbolInfoInteger(s, SYMBOL_DIGITS)),
                                   vol, DoubleToString(sl, (int)SymbolInfoInteger(s, SYMBOL_DIGITS)), risk, id));
