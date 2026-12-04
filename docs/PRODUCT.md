@@ -5,6 +5,7 @@ A banking and investment platform where money is tied to **square metres of real
 farm's **monthly cycle**, the government verifies it, and the net margin is distributed.
 
 Prototype: `app/index.html` (one self-contained file, no build step; open it in a browser).
+App: `web/` (Next.js + React + Motion) on Supabase, schema in `supabase/migrations/`. See `web/README.md`.
 Interface in Spanish. Flow: welcome slides → sign-in (Inversionista / Cooperativa / Administración) →
 first-time payout setup (cheque or Remitly, beneficiary, currency) → app.
 
@@ -77,8 +78,8 @@ green ↔ pink `#F485C4`, yellow ↔ blue `#0036EB`. Both are switchable in Perf
 1. **Regulation.** The Panama issuer and any public offering of certificates likely fall under Panama's securities regulator, and investors in Costa Rica or elsewhere may trigger rules there too. Selling investment certificates to the public is usually a regulated securities
    offering, and holding/moving member money may fall under financial or cooperative supervision.
    Get legal review on the certificate structure before taking real money.
-2. **Backend**: data lives in the browser (localStorage). Needs a database (e.g. Postgres), an API,
-   and an append-only ledger with double-entry accounting.
+2. **Backend**: the `web/` app stores data in Supabase Postgres with row level security and an audit table.
+   Still missing: double-entry accounting and reconciliation.
 3. **Auth and roles**: login, KYC/AML for investors, role-based access (investor / cooperative staff /
    government auditor), audit log of every verification and approval.
 4. **Payments**: bank transfer / payment-rail integration for purchases and payouts; reconciliation.
