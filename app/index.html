@@ -1,477 +1,569 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coopropiña · Asopropimopla</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a cooperative bank statement for farmland: plain, exact, trustworthy, with the warmth of the field.
-   IDEA: every dollar is a square metre of real production; the page behaves like a passbook for a plot of land.
-   PICTURE: the investor's monthly returns, stacked by crop, as the first thing seen; furrowed field band in the header.
-   COLOUR and TYPE: brand green #0B7A3B + yellow #FFC914; "Inverse" = exact RGB complements, pink #F485C4 + blue #0036EB. Archivo 800 + Instrument Sans.
-   LAYOUT: brand band with three role tabs (Investor, Cooperative, Government); finding as title, KPIs, chart, then tables and actions. */
+/* VOICE: banca privada para el campo; calma, exacta, en millones; trato de usted a inversionistas de alto patrimonio.
+   IDEA: una libreta de rendimientos al estilo de una app de anfitriones: cada barra es un mes de pagos, sólida = pagado, clara = próximo.
+   PICTURE: tarjeta de saldo actual en verde de marca con la "M" de millones; gráfico mensual con meses en pastilla negra.
+   COLOUR and TYPE: verde #0B7A3B + amarillo #FFC914; "Inversa" = complementos RGB exactos, rosa #F485C4 + azul #0036EB. Figtree 800/500.
+   LAYOUT: bienvenida → acceso → configuración de pagos → app móvil con barra inferior; cooperativa y gobierno en vista ancha. */
 :root{color-scheme:light dark;
---bg:light-dark(#f7f6ee,#0c140f);--card:light-dark(#fff,#131f17);--ink:light-dark(#11241a,#e8f1ea);--mute:light-dark(#53675a,#a2b8a9);
---line:light-dark(#e1e4d6,#26372c);--soft:light-dark(#eef1e4,#1b2b21);
---brand:#0b7a3b;--brand2:#086130;--on-brand:#fff;--acc:#ffc914;--on-acc:#241d00;--btn:#0b7a3b;--on-btn:#fff;
+--bg:light-dark(#fff,#111312);--card:light-dark(#fff,#191c1a);--ink:light-dark(#222,#f1f3f1);--mute:light-dark(#6a6a6a,#a9aea9);
+--line:light-dark(#dddddd,#313532);--soft:light-dark(#f3f3f1,#222624);
+--p:#0b7a3b;--p2:#085c2c;--p-soft:light-dark(#e3f2e8,#173222);--on-p:#fff;--acc:#ffc914;--on-acc:#241d00;
+--cta:#0b7a3b;--on-cta:#fff;--btn:light-dark(#222,#f1f3f1);--on-btn:light-dark(#fff,#111);
 --link:light-dark(#0b6b34,#62d394);--ok:light-dark(#0b7a3b,#62d394);--warn:light-dark(#8a5d00,#ffd54a);--bad:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-brand=inv]{--brand:#f485c4;--brand2:#e468b0;--on-brand:#22071a;--acc:#0036eb;--on-acc:#fff;--btn:#0036eb;--on-btn:#fff;
---link:light-dark(#0036eb,#9db0ff);--ok:light-dark(#0036eb,#9db0ff);
---bg:light-dark(#f9f6f9,#100c14);--card:light-dark(#fff,#1a1420);--ink:light-dark(#1d1024,#f1eaf4);--mute:light-dark(#66586d,#b9abc0);
---line:light-dark(#e9e0eb,#31273b);--soft:light-dark(#f4edf6,#231b2b)}
+:root[data-brand=inv]{--p:#f485c4;--p2:#d9579f;--p-soft:light-dark(#fde8f4,#3a1a2c);--on-p:#22071a;--acc:#0036eb;--on-acc:#fff;--cta:#0036eb;--on-cta:#fff;
+--link:light-dark(#0036eb,#9db0ff);--ok:light-dark(#0036eb,#9db0ff)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,"Instrument Sans",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,4.2vw,46px);font-weight:800}
-h2{font-size:24px;font-weight:800;margin:0 0 4px}
-h3{font-size:17px;font-weight:700}
-p{margin:0}
-a{color:var(--link)}
-.top{background:var(--brand);color:var(--on-brand)}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px max(5vw,16px) 4px;max-width:1340px;margin:auto}
-.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:800 20px/1.3 Archivo,sans-serif}
-.logo small{display:block;font:500 12.5px "Instrument Sans",sans-serif;opacity:.85}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{color:inherit;text-decoration:none;padding:0 16px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-nav a:hover{background:#ffffff26}
-nav a[aria-current]{background:var(--acc);color:var(--on-acc)}
-.sw{display:flex;gap:6px;align-items:center;font-size:13px}
-.sw button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid #ffffff55;background:transparent;color:inherit;font:600 13px "Instrument Sans",sans-serif;cursor:pointer}
-.sw button[aria-pressed=true]{background:#ffffff33;border-color:currentColor}
-.dot{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px #0002}
-.field{display:block;width:100%;height:64px}
-main{max-width:1340px;margin:auto;padding:0 max(5vw,16px) 56px}
-.hero{padding:26px 0 4px}
-.eyebrow{font-size:14px;color:var(--mute);margin-bottom:6px}
-.sub{color:var(--mute);max-width:72ch;margin-top:8px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:20px 0 0}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.kpi b{display:block;font:800 clamp(22px,2.5vw,29px)/1.15 Archivo,sans-serif;white-space:nowrap}
-.kpi span{color:var(--mute);font-size:13.5px}
-.sec{margin-top:40px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(32px,5vw,46px);letter-spacing:-.02em}
+h2{font-size:26px;letter-spacing:-.01em}
+h3{font-size:18px;font-weight:700}
+p{margin:0}a{color:var(--link)}
+button{font:inherit;color:inherit}
+.muted{color:var(--mute)}.small{font-size:14px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hdr{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.hdr .in{display:flex;align-items:center;gap:10px;padding:10px max(4vw,16px);max-width:1240px;margin:auto}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;line-height:1.25;margin-right:auto}
+.logo small{display:block;font-weight:500;font-size:12.5px;color:var(--mute)}
+.seg{display:inline-flex;border-radius:999px;background:var(--soft);padding:3px;gap:2px;flex-wrap:wrap}.hdr .seg{flex-wrap:nowrap}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:14.5px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--on-btn)}
+.circ{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);display:inline-grid;place-items:center;cursor:pointer;font-weight:700;flex:none}
+.wrap{max-width:760px;margin:auto;padding:20px max(4vw,16px) 120px}
+.wide{max-width:1240px}
+.sec{margin-top:36px}
 .sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px;margin-bottom:14px}
-.sechead p{color:var(--mute);font-size:14.5px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
-.two{display:grid;gap:18px;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}
+.sechead p{color:var(--mute);font-size:15px;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.two{display:grid;gap:18px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
 @media(max-width:920px){.two{grid-template-columns:minmax(0,1fr)}}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-th{font-weight:600;color:var(--mute);font-size:13px}
+.btn{font-weight:700;font-size:16px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid transparent;background:var(--cta);color:var(--on-cta);cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.btn.dark{background:var(--btn);color:var(--on-btn)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.sm{min-height:40px;font-size:14.5px;padding:0 14px;border-radius:10px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+input,select,textarea{font:16px Figtree,sans-serif;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;margin-top:6px}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:14px;font-weight:600}
+.form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.form .full{grid-column:1/-1}
+.checks{display:flex;flex-wrap:wrap;gap:4px 18px}
+.checks label{display:flex;align-items:center;gap:8px;font-weight:500;min-height:44px}
+.checks input{width:20px;min-height:20px;margin:0;accent-color:var(--cta)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:13.5px}
 .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--soft)}
 .pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;white-space:nowrap}
 .chip i{width:10px;height:10px;border-radius:3px;display:inline-block}
-.btn{font:600 15px "Instrument Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid transparent;background:var(--btn);color:var(--on-btn);cursor:pointer;white-space:nowrap}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:transparent;color:var(--link);border-color:var(--line)}
-.btn.sm{min-height:38px;font-size:14px;padding:0 12px}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-input,select,textarea{font:16px "Instrument Sans",sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;margin-top:4px}
-textarea{min-height:80px;resize:vertical}
-label{display:block;font-size:13.5px;font-weight:600;color:var(--mute)}
-.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
-.form .wide{grid-column:1/-1}
-.checks{display:flex;flex-wrap:wrap;gap:8px 18px}
-.checks label{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:500;font-size:15px;min-height:44px}
-.checks input{width:20px;min-height:20px;margin:0}
-.meter{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--link)}
-.lotcard{display:flex;flex-direction:column;gap:10px}
-.lotcard dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0;font-size:14px}
-.lotcard dt{color:var(--mute)}.lotcard dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lotcard .btn{margin-top:auto}
-.muted{color:var(--mute)}.small{font-size:13px}
-.chart{display:flex;align-items:flex-end;gap:clamp(3px,1vw,10px);height:250px;padding-top:24px}
-.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;position:relative}
-.col i{display:block}.col i:first-of-type{border-radius:5px 5px 0 0}
-.col em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:600 11.5px "Instrument Sans",sans-serif;color:var(--mute);font-style:normal;white-space:nowrap;padding-bottom:3px}
-.axis{display:flex;gap:clamp(3px,1vw,10px);font-size:11.5px;color:var(--mute);margin-top:6px}.axis span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px}
-.fig{position:relative;min-height:250px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap;background:var(--card)}
-.seg button{min-height:38px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 14px "Instrument Sans",sans-serif;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--btn);color:var(--on-btn)}
+.meter{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--p)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-top:20px}
+.kpi{border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.kpi b{display:block;font-size:clamp(21px,2.4vw,27px);font-weight:800;line-height:1.2;white-space:nowrap}
+.kpi span{color:var(--mute);font-size:14px}
+.bal{background:var(--p);color:var(--on-p);border-radius:28px;padding:24px;position:relative;overflow:hidden}
+.bal .lab{font-weight:600;opacity:.9}
+.bal .big{font-size:clamp(40px,10vw,58px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:6px 0 2px;white-space:nowrap}
+.bal .big em{font-style:normal;color:var(--acc)}
+.bal .alt{opacity:.85;font-size:14.5px}
+.bal dl{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:18px 0 0;padding-top:14px;border-top:1px solid #ffffff40;font-size:15px}
+:root[data-brand=inv] .bal dl{border-color:#22071a30}
+.bal dd{margin:0;text-align:right;font-weight:700;white-space:nowrap}
+.bal svg{position:absolute;right:-56px;top:-60px;opacity:.12;pointer-events:none}
+.bal .acts{justify-content:flex-start;margin-top:18px}
+.bal .btn{background:var(--acc);color:var(--on-acc);display:inline-flex;align-items:center;text-decoration:none}
+.bal .btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.ptitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pgrid{display:grid;grid-template-columns:44px minmax(0,1fr) 66px;margin-top:18px}
+.pbars{grid-column:2;position:relative;height:230px;display:flex;gap:6px}
+.pbars .gl{position:absolute;left:-44px;right:-66px;border-top:1px solid var(--line);pointer-events:none}
+.paxis{grid-column:3;position:relative;height:230px}
+.paxis span{position:absolute;right:0;transform:translateY(-50%);font-size:13px;color:var(--mute);white-space:nowrap}
+.pcol{flex:1;height:100%;border:0;background:transparent;padding:26px 4px 0;display:flex;flex-direction:column;justify-content:flex-end;position:relative;cursor:pointer;border-radius:0;z-index:1}
+.pcol.on{background:color-mix(in srgb,var(--soft) 85%,transparent)}
+.pcol .yr{position:absolute;top:4px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+.bar{display:flex;flex-direction:column;border-radius:14px 14px 0 0;overflow:hidden;min-height:0}
+.bar.up{border:2px solid var(--p);border-bottom:0}
+.bar i{display:block}.bar .u{background:var(--p-soft)}.bar .d{background:var(--p)}
+.pnav{grid-column:1/-1;display:grid;grid-template-columns:44px minmax(0,1fr) 66px;align-items:center;margin-top:8px}
+.pnav .ms{display:flex;gap:6px}
+.pnav .ms button{flex:1;min-height:48px;border:0;border-radius:999px;background:transparent;font-size:16px;color:var(--mute);cursor:pointer;padding:0}
+.pnav .ms button[aria-pressed=true]{background:var(--btn);color:var(--on-btn);font-weight:700}
+.arrow{width:44px;height:44px;border:0;background:transparent;font-size:28px;cursor:pointer;display:grid;place-items:center}
+.arrow:disabled{opacity:.25;cursor:default}
+.mcard{border:1px solid var(--line);border-radius:28px;margin-top:22px;overflow:hidden}
+.mcard .top{padding:24px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;font-size:17px}
+.row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .k{display:flex;align-items:center;gap:10px;color:var(--mute)}
+.dotp{width:11px;height:11px;border-radius:50%;background:var(--p)}.dotu{width:11px;height:11px;border-radius:50%;border:2px solid var(--p)}
+.tot{border-top:1px solid var(--line);margin-top:10px;padding-top:16px}
+.tot .k{color:var(--ink);font-weight:600}
+details{border-top:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:22px 24px;font-weight:600;font-size:17px;cursor:pointer;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-6px}
+details[open] summary::after{transform:rotate(-135deg);margin-top:6px}
+details .body{padding:0 24px 20px}
+.li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.li:last-child{border-bottom:0}
+.li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.lot{display:flex;flex-direction:column;gap:12px}
+.lot dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:0;font-size:15px}
+.lot dt{color:var(--mute)}.lot dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lot .btn{margin-top:auto}
+.fig{position:relative;min-height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .filters{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin-bottom:12px}
 .empty{padding:18px;color:var(--mute);text-align:center}
-dialog{border:0;border-radius:18px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0005}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .in{display:flex;max-width:760px;margin:auto}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 10px;text-decoration:none;color:var(--mute);font-size:12.5px;font-weight:600;min-height:56px}
+.tabs a[aria-current]{color:var(--cta)}
+.tabs svg{width:24px;height:24px}
+.auth{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 22px 28px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;margin:0 -22px}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;padding:0 22px;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.slide svg{width:100%;height:auto;border-radius:28px}
+.dots{display:flex;gap:8px;justify-content:center;margin:18px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--ink);width:22px;border-radius:9px}
+.choice{display:grid;gap:12px}
+.choice label{display:flex;gap:14px;align-items:flex-start;border:1.5px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;font-weight:500}
+.choice label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.choice input[type=radio]{width:22px;min-height:22px;margin:2px 0 0;accent-color:var(--cta);flex:none}
+.choice b{display:block;font-size:17px}
+.plain label{display:block;border:0;padding:0;cursor:auto;font-weight:600}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute)}
+dialog{border:0;border-radius:24px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0005}
 dialog::backdrop{background:#0009}
-dialog form{padding:22px;display:grid;gap:14px}
-.calc{background:var(--soft);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14.5px}
+dialog form{padding:24px;display:grid;gap:14px}
+.calc{background:var(--soft);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}
 .calc b{text-align:right;font-variant-numeric:tabular-nums}
-.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;max-width:92vw;transition:transform .25s;z-index:9}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,300%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:500;max-width:92vw;transition:transform .25s;z-index:9}
+.toast:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}.toast.on{transform:translate(-50%,0)}
 .swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .swatches div{display:flex;align-items:center;gap:8px;font-size:13.5px}
-.swatches i{width:34px;height:34px;border-radius:9px;display:inline-block;box-shadow:inset 0 0 0 1px #0002}
-footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:var(--mute);font-size:14px;display:grid;gap:14px}
-pre,.scroll{overflow-x:auto}
+.swatches i{width:30px;height:30px;border-radius:9px;display:inline-block;box-shadow:inset 0 0 0 1px #0002}
+.foot{border-top:1px solid var(--line);margin-top:44px;padding-top:20px;color:var(--mute);font-size:14px;display:grid;gap:12px}
+.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
-@media(max-width:600px){nav a{padding:0 11px;font-size:15px}.logo small{display:none}.kpi{padding:12px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}.stack .acts{justify-content:flex-start}.col em{display:none}.col:last-child em{display:block;left:auto;right:0;transform:none}}
+@media(max-width:600px){.hdr .seg{display:none}.logo small{display:none}.logo>div{font-size:15px}.card{padding:18px;border-radius:20px}.pgrid,.pnav{grid-template-columns:36px minmax(0,1fr) 54px}.pbars .gl{left:-36px;right:-54px}.pnav .ms button{font-size:14.5px}
+table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}.stack .acts{justify-content:flex-start}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top">
-  <div class="bar">
-    <div class="logo">
-      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="27" cy="13" r="8" style="fill:var(--acc)"/><path d="M6 34c2-12 10-19 22-19-2 11-9 18-22 19z" fill="currentColor" opacity=".95"/><path d="M8 32c5-6 10-10 16-13" stroke="var(--brand)" style="stroke:var(--brand)" stroke-width="1.6" fill="none"/></svg>
-      <div>Coopropiña <span style="opacity:.75">/</span> Asopropimopla<small>Agro-production certificates &amp; cooperative banking</small></div>
-    </div>
-    <nav aria-label="Role">
-      <a href="#investor" data-v="investor">Investor</a>
-      <a href="#cooperative" data-v="cooperative">Cooperative</a>
-      <a href="#government" data-v="government">Government</a>
-    </nav>
-    <div class="sw" role="group" aria-label="Brand palette">
-      <button type="button" data-act="brand" data-b="gy" aria-pressed="true"><i class="dot" style="background:#0b7a3b"></i><i class="dot" style="background:#ffc914"></i>Brand</button>
-      <button type="button" data-act="brand" data-b="inv" aria-pressed="false"><i class="dot" style="background:#f485c4"></i><i class="dot" style="background:#0036eb"></i>Inverse</button>
-    </div>
-  </div>
-  <svg class="field" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 40 Q300 10 600 34 T1200 26 V64 H0Z" style="fill:var(--brand2)"/>
-    <path d="M0 52 Q320 30 640 48 T1200 42 V64 H0Z" style="fill:var(--bg)" opacity=".18"/>
-    <g style="stroke:var(--acc)" stroke-width="2" opacity=".55" fill="none">
-      <path d="M0 50 Q300 22 600 44 T1200 36"/><path d="M0 58 Q300 34 600 54 T1200 48"/>
-    </g>
-    <path d="M0 64 V60 Q600 50 1200 60 V64Z" style="fill:var(--bg)"/>
-  </svg>
-</header>
-
-<main id="app"><p class="hero">Loading…</p></main>
-
-<main style="padding-top:0">
-<footer>
-  <div>
-    <strong style="color:var(--ink)">Brand palette.</strong> Green and yellow carry the brand. The "Inverse" palette uses their exact RGB opposites: green #0B7A3B ↔ pink #F485C4, and yellow #FFC914 ↔ blue #0036EB (yellow's opposite is blue, just as green's is pink).
-    <div class="swatches">
-      <div><i style="background:#0b7a3b"></i>#0B7A3B</div><div><i style="background:#ffc914"></i>#FFC914</div>
-      <div><i style="background:#f485c4"></i>#F485C4</div><div><i style="background:#0036eb"></i>#0036EB</div>
-    </div>
-  </div>
-  <p>Prototype with sample data: farms, people, permits and figures are illustrative. Yields are estimates from verified past cycles, not guarantees. Changes you make are kept in this browser only. <button type="button" class="btn ghost sm" data-act="reset">Reset sample data</button></p>
-</footer>
-</main>
-
+<div id="app"><p style="padding:24px">Cargando…</p></div>
 <dialog id="dlg"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const usd=(n,d=0)=>(n<0?'−$':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-const num=(n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-const pct=n=>(n*100).toFixed(1)+'%';
-const INV_SHARE=0.6, WHT=0.08, ME='INV-0001';
-const PRODUCTS={pina:{label:'Pineapple',unit:'kg',color:'#d99a00'},carne:{label:'Beef',unit:'kg live weight',color:'#b0472e'},leche:{label:'Milk',unit:'L',color:'#3d84b8'}};
+const INV_SHARE=0.6,WHT=0.08,ME='INV-0001';
+const ISSUER='sociedad emisora en Panamá (S.A. en constitución)';
+const PRODUCTS={pina:{label:'Piña',unit:'kg',color:'#d99a00'},carne:{label:'Carne',unit:'kg en pie',color:'#b0472e'},leche:{label:'Leche',unit:'L',color:'#3d84b8'}};
 const COOPS={cp:'Coopropiña',ap:'Asopropimopla'};
 const LOTS=[
- {id:'L1',name:'Finca La Esperanza',coop:'cp',prod:'pina',area:120000,cert:6,yield:.65,price:.30,cost:.20,amp:.25},
- {id:'L2',name:'Finca Los Laureles',coop:'cp',prod:'pina',area:80000,cert:6,yield:.62,price:.30,cost:.205,amp:.25},
- {id:'L3',name:'Hacienda El Roble',coop:'ap',prod:'carne',area:250000,cert:.15,yield:.0015,price:2.2,cost:1.4,amp:.1},
- {id:'L4',name:'Lechería San Isidro',coop:'ap',prod:'leche',area:90000,cert:2,yield:.135,price:.55,cost:.42,amp:.15}];
-const MEMBERS={cp:[['Rosa Elena Mora','Producer',42000],['Óscar Villalobos','Producer',38000],['Marta Quesada','Producer',30000],['Luis Diego Arce','Producer',50000],['Ana Lucía Solís','Treasurer',22000],['Jorge Ramírez','President',18000]],
- ap:[['Carlos Méndez','Cattle producer',120000],['Yorleny Castro','Dairy producer',45000],['Rafael Jiménez','Cattle producer',80000],['Silvia Rojas','Dairy producer',45000],['Henry Alfaro','Treasurer',30000],['María José Vega','President',20000]]};
+ {id:'L1',name:'Finca La Esperanza',coop:'cp',prod:'pina',area:1200000,cert:6,yield:.65,price:.30,cost:.20,amp:.25},
+ {id:'L2',name:'Finca Los Laureles',coop:'cp',prod:'pina',area:800000,cert:6,yield:.62,price:.30,cost:.205,amp:.25},
+ {id:'L3',name:'Hacienda El Roble',coop:'ap',prod:'carne',area:2500000,cert:.15,yield:.0015,price:2.2,cost:1.4,amp:.1},
+ {id:'L4',name:'Lechería San Isidro',coop:'ap',prod:'leche',area:900000,cert:2,yield:.135,price:.55,cost:.42,amp:.15}];
+const MEMBERS={cp:[['Rosa Elena Mora','Productora',420000],['Óscar Villalobos','Productor',380000],['Marta Quesada','Productora',300000],['Luis Diego Arce','Productor',500000],['Ana Lucía Solís','Tesorera',220000],['Jorge Ramírez','Presidente',180000]],
+ ap:[['Carlos Méndez','Ganadero',1200000],['Yorleny Castro','Lechera',450000],['Rafael Jiménez','Ganadero',800000],['Silvia Rojas','Lechera',450000],['Henry Alfaro','Tesorero',300000],['María José Vega','Presidenta',200000]]};
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
 const lot=id=>LOTS.find(l=>l.id===id);
-const prodChip=p=>`<span class="chip"><i style="background:${PRODUCTS[p].color}"></i>${PRODUCTS[p].label}</span>`;
-const now=new Date();
-const pad=n=>String(n).padStart(2,'0');
+const now=new Date(),pad=n=>String(n).padStart(2,'0');
 const ym=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
-const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const TODAY=iso(now);
+const iso=d=>ym(d)+'-'+pad(d.getDate());
+const TODAY=iso(now),CUR=ym(now);
 const addM=(s,k)=>{const [y,m]=s.split('-').map(Number);return ym(new Date(y,m-1+k,1))};
-const CUR=ym(now);
 const MONTHS=Array.from({length:12},(_,i)=>addM(CUR,i-12));
-const mLabel=(s,long)=>{const [y,m]=s.split('-').map(Number);return new Date(y,m-1,1).toLocaleString('en-US',long?{month:'long',year:'numeric'}:{month:'short'})};
-const dLabel=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})};
+const PM=Array.from({length:13},(_,i)=>addM(MONTHS[0],i+1));
+const mS=s=>MES[+s.slice(5)-1];
+const mL=s=>MESL[+s.slice(5)-1]+' de '+s.slice(0,4);
+const dL=s=>{const [y,m,d]=s.split('-').map(Number);return `${d} ${MES[m-1]} ${y}`};
 const daysTo=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round((new Date(y,m-1,d)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5)};
 
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function seed(){
- const r=rng(42),S={v:1,made:CUR,cycles:[],certs:[],dist:[],pledges:[],projects:[],permits:[],renew:[],coop:'cp',sel:'L1',seq:1001};
+ const r=rng(42),S={v:2,made:CUR,cycles:[],certs:[],dist:[],pledges:[],projects:[],permits:[],renew:[],methods:{},coop:'cp',sel:'L1',seq:1001};
  LOTS.forEach(l=>MONTHS.forEach((m,i)=>{
   const mo=+m.slice(5),f=1+l.amp*Math.sin((mo-3)/12*2*Math.PI)+(r()-.5)*.16,units=Math.round(l.area*l.yield*f);
   S.cycles.push({lot:l.id,m,units,price:l.price,rev:Math.round(units*l.price*(1+(r()-.5)*.08)),cost:Math.round(units*l.cost*(1+(r()-.5)*.1)),st:i===11?'reported':'verified'});
-  if(i<10)S.dist.push({l:l.id,m,d:addM(m,1)+'-15'});
- }));
- [['L1',5000,addM(MONTHS[0],-1)],['L4',8000,addM(MONTHS[0],2)],['L3',40000,addM(MONTHS[0],5)]].forEach(([l,m2,mo])=>S.certs.push({id:'C-'+S.seq++,lot:l,owner:ME,m2,price:lot(l).cert,mo}));
- const sold={L1:.7,L2:.45,L3:.6,L4:.55};
+  if(i<10||(i===10&&l.id!=='L4'))S.dist.push({l:l.id,m,d:addM(m,1)+'-15'})}));
+ [['L1',300000,addM(MONTHS[0],-1)],['L4',400000,addM(MONTHS[0],2)],['L3',1500000,addM(MONTHS[0],5)]].forEach(([l,m2,mo])=>S.certs.push({id:'C-'+S.seq++,lot:l,owner:ME,m2,price:lot(l).cert,mo}));
+ const sold={L1:.7,L2:.45,L3:.75,L4:.65};
  LOTS.forEach(l=>{let left=l.area*sold[l.id]-S.certs.filter(c=>c.lot===l.id).reduce((a,c)=>a+c.m2,0);
-  while(left>0){const m2=Math.min(left,Math.max(500,Math.round(l.area*(.05+r()*.12)/500)*500));
-   S.certs.push({id:'C-'+S.seq++,lot:l.id,owner:'INV-'+(1100+Math.floor(r()*800)),m2,price:l.cert,mo:addM(MONTHS[0],Math.floor(r()*16)-8)});left-=m2}});
+  while(left>0){const m2=Math.min(left,Math.max(5000,Math.round(l.area*(.05+r()*.12)/5000)*5000)),o='INV-'+(1100+Math.floor(r()*800));
+   S.methods[o]=r()<.55?'remitly':'cheque';
+   S.certs.push({id:'C-'+S.seq++,lot:l.id,owner:o,m2,price:l.cert,mo:addM(MONTHS[0],Math.floor(r()*16)-8)});left-=m2}});
  S.projects=[
-  {id:'P-01',coop:'cp',prod:'pina',title:'Finca Las Brisas: 60,000 m² MD-2 pineapple expansion',area:60000,goal:360000,base:214000,st:'open',permits:{env:true,land:true,water:true},desc:'New planting block next to Finca La Esperanza, sharing its packing shed. First harvest expected 16 months after planting.',d:addM(CUR,-3)+'-02'},
-  {id:'P-02',coop:'ap',prod:'leche',title:'Milking parlour and 2,000 L cold-chain tank',area:90000,goal:85000,base:85000,st:'funded',permits:{env:true,land:true,water:true},desc:'Raises milk quality grade at Lechería San Isidro and cuts spoilage losses.',d:addM(CUR,-6)+'-11'},
-  {id:'P-03',coop:'ap',prod:'carne',title:'Silvopastoral rotational grazing on 150,000 m²',area:150000,goal:22500,base:0,st:'review',permits:{env:true,land:true,water:false},desc:'Live fencing, shade trees and paddock rotation at Hacienda El Roble.',d:addM(CUR,-1)+'-20'},
-  {id:'P-04',coop:'cp',prod:'pina',title:'Drip fertigation pilot on 20,000 m²',area:20000,goal:48000,base:0,st:'submitted',permits:{env:false,land:true,water:false},desc:'Pilot to reduce fertiliser and water use per kilogram of fruit at Finca Los Laureles.',d:TODAY}];
- S.pledges=[{proj:'P-01',owner:ME,amt:2500,d:addM(CUR,-2)+'-08'}];
+  {id:'P-01',coop:'cp',prod:'pina',title:'Finca Las Brisas: ampliación de 600.000 m² de piña MD-2',area:600000,goal:3600000,base:2140000,st:'open',permits:{env:true,land:true,water:true},desc:'Nuevo bloque de siembra junto a Finca La Esperanza, compartiendo su planta empacadora. Primera cosecha estimada 16 meses después de la siembra.',d:addM(CUR,-3)+'-02'},
+  {id:'P-02',coop:'ap',prod:'leche',title:'Sala de ordeño y tanque de frío de 20.000 L',area:900000,goal:850000,base:850000,st:'funded',permits:{env:true,land:true,water:true},desc:'Mejora la calidad de la leche de Lechería San Isidro y reduce pérdidas por descomposición.',d:addM(CUR,-6)+'-11'},
+  {id:'P-03',coop:'ap',prod:'carne',title:'Pastoreo rotativo silvopastoril en 1.500.000 m²',area:1500000,goal:225000,base:0,st:'review',permits:{env:true,land:true,water:false},desc:'Cercas vivas, árboles de sombra y rotación de apartos en Hacienda El Roble.',d:addM(CUR,-1)+'-20'},
+  {id:'P-04',coop:'cp',prod:'pina',title:'Piloto de fertirriego por goteo en 200.000 m²',area:200000,goal:480000,base:0,st:'submitted',permits:{env:false,land:true,water:false},desc:'Piloto para reducir fertilizante y agua por kilo de fruta en Finca Los Laureles.',d:TODAY}];
+ S.pledges=[{proj:'P-01',owner:ME,amt:250000,d:addM(CUR,-2)+'-08'}];
  const dd=k=>{const x=new Date(now);x.setDate(x.getDate()+k);return iso(x)};
  S.permits=[
-  ['cp','L1','Environmental viability','Environmental authority','EV-2291',410],['cp','L1','Agrochemical application registry','Ministry of Agriculture','AG-0874',38],
-  ['cp','L2','Environmental viability','Environmental authority','EV-2410',-12],['cp','L2','Water concession','Water authority','WC-1130',220],
-  ['cp',null,'Cooperative registration','Cooperative registry','CR-0042',900],['ap','L3','Animal health operating certificate','Animal health service','AH-5521',25],
-  ['ap','L3','Livestock movement registry','Animal health service','LM-7810',160],['ap','L4','Sanitary operating permit (dairy)','Ministry of Health','SP-3307',75],
-  ['ap','L4','Water concession','Water authority','WC-1388',300],['ap',null,'Cooperative registration','Cooperative registry','CR-0057',640]
+  ['cp','L1','Viabilidad ambiental','Autoridad ambiental','VA-2291',410],['cp','L1','Registro de aplicación de agroquímicos','Ministerio de Agricultura','AG-0874',38],
+  ['cp','L2','Viabilidad ambiental','Autoridad ambiental','VA-2410',-12],['cp','L2','Concesión de agua','Autoridad de aguas','CA-1130',220],
+  ['cp',null,'Inscripción de la cooperativa','Registro de cooperativas','RC-0042',900],['ap','L3','Certificado veterinario de operación','Servicio de salud animal','SA-5521',25],
+  ['ap','L3','Registro de movilización de ganado','Servicio de salud animal','MG-7810',160],['ap','L4','Permiso sanitario de funcionamiento','Ministerio de Salud','PS-3307',75],
+  ['ap','L4','Concesión de agua','Autoridad de aguas','CA-1388',300],['ap',null,'Inscripción de la cooperativa','Registro de cooperativas','RC-0057',640]
  ].map(([coop,l,type,auth,no,k],i)=>({id:'PM-'+(i+1),coop,lot:l,type,auth,no,exp:dd(k)}));
  return S;
 }
-const KEY='coopropina-v1';
-let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||S.v!==1||S.made!==CUR)S=seed();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let BRAND='gy';try{BRAND=localStorage.getItem(KEY+'-brand')||'gy'}catch(e){}
+const KEY='coopropina-v2',PKEY=KEY+'-prefs';
+let S=null,P=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||S.v!==2||S.made!==CUR)S=seed();
+try{P=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
+P=Object.assign({seen:false,session:null,setup:false,method:'remitly',dest:'',curr:'CRC',rate:505,brand:'gy'},P||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
 
-/* ---------- derived data ---------- */
+/* moneda: colones o dólares; saldos en millones (M) */
+const nf=(n,d)=>Number(n).toLocaleString('es-CR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sym=c=>(c||P.curr)==='CRC'?'₡':'US$';
+const conv=(usd,c)=>(c||P.curr)==='CRC'?usd*P.rate:usd;
+const toUSD=v=>P.curr==='CRC'?v/P.rate:v;
+const M=(usd,c)=>{const v=conv(usd,c),a=Math.abs(v),s=v<0?'−':'';return a>=1e5?`${s}${sym(c)}${nf(a/1e6,2)} M`:`${s}${sym(c)}${nf(a,a<100?2:0)}`};
+const UNIT=usd=>{const v=conv(usd);return sym()+nf(v,Math.abs(v)<1?3:2)};
+const pct=n=>nf(n*100,1)+' %';
+const num=n=>nf(n,0);
+
+/* derivados */
 const cyc=(l,m)=>S.cycles.find(c=>c.lot===l&&c.m===m);
-const net=c=>c.rev-c.cost;
-const npm=c=>net(c)/lot(c.lot).area;
+const net=c=>c.rev-c.cost,npm=c=>net(c)/lot(c.lot).area;
 const soldM2=l=>S.certs.filter(c=>c.lot===l).reduce((a,c)=>a+c.m2,0);
 const verified=l=>S.cycles.filter(c=>c.lot===l&&c.st==='verified').sort((a,b)=>a.m<b.m?-1:1);
 const avgNpm=l=>{const v=verified(l).slice(-3);return v.length?v.reduce((a,c)=>a+npm(c),0)/v.length:0};
 const estYield=l=>avgNpm(l.id)*12/l.cert*INV_SHARE*(1-WHT);
 const isDist=(l,m)=>S.dist.some(d=>d.l===l&&d.m===m);
 const eligible=(l,m)=>S.certs.filter(x=>x.lot===l&&x.mo<m);
+const METHOD={remitly:'Remitly',cheque:'cheque'};
+const method=o=>o===ME?P.method:(S.methods[o]||'cheque');
 function payouts(){const out=[];S.dist.forEach(d=>{const c=cyc(d.l,d.m);if(!c)return;const p=Math.max(0,npm(c));
- eligible(d.l,d.m).forEach(x=>{const g=p*x.m2*INV_SHARE;out.push({cert:x,m:d.m,lot:d.l,d:d.d,gross:g,wht:g*WHT,net:g*(1-WHT)})})});return out}
+ eligible(d.l,d.m).forEach(x=>{const g=p*x.m2*INV_SHARE;out.push({cert:x,m:d.m,lot:d.l,d:d.d,gross:g,wht:g*WHT,net:g*(1-WHT),method:method(x.owner)})})});return out}
+function upItems(){const out=[],mine=S.certs.filter(c=>c.owner===ME);
+ S.cycles.filter(c=>c.st!=='returned'&&!isDist(c.lot,c.m)).forEach(c=>{const p=Math.max(0,npm(c));
+  mine.filter(x=>x.lot===c.lot&&x.mo<c.m).forEach(x=>{const g=p*x.m2*INV_SHARE;let due=addM(c.m,1);if(due<CUR)due=CUR;out.push({cert:x,lot:c.lot,m:c.m,due,net:g*(1-WHT),wht:g*WHT,kind:c.st==='verified'?'verificado, por pagar':'en verificación'})})});
+ LOTS.forEach(l=>{if(cyc(l.id,CUR))return;const p=Math.max(0,avgNpm(l.id));
+  mine.filter(x=>x.lot===l.id&&x.mo<CUR).forEach(x=>{const g=p*x.m2*INV_SHARE;out.push({cert:x,lot:l.id,m:CUR,due:addM(CUR,1),net:g*(1-WHT),wht:g*WHT,kind:'estimado'})})});
+ return out}
 const raised=p=>p.base+S.pledges.filter(x=>x.proj===p.id).reduce((a,x)=>a+x.amt,0);
-function permitStatus(p){if(S.renew.includes(p.id))return['Renewal filed','warn'];const k=daysTo(p.exp);return k<0?['Expired','bad']:k<=60?['Expires in '+k+' d','warn']:['Valid','ok']}
-const cyStatus={verified:['Verified','ok'],reported:['Awaiting verification','warn'],returned:['Returned for correction','bad']};
-const prStatus={submitted:['Submitted','warn'],review:['Under review','warn'],changes:['Changes requested','bad'],open:['Open for support','ok'],funded:['Funded','ok']};
+function permitStatus(p){if(S.renew.includes(p.id))return['Renovación presentada','warn'];const k=daysTo(p.exp);return k<0?['Vencido','bad']:k<=60?['Vence en '+k+' d','warn']:['Vigente','ok']}
+const cyStatus={verified:['Verificado','ok'],reported:['En verificación','warn'],returned:['Devuelto para corrección','bad']};
+const prStatus={submitted:['Enviado','warn'],review:['En revisión','warn'],changes:['Cambios solicitados','bad'],open:['Abierto a apoyo','ok'],funded:['Financiado','ok']};
 const pill=([t,k])=>`<span class="pill ${k}">${t}</span>`;
+const prodChip=p=>`<span class="chip"><i style="background:${PRODUCTS[p].color}"></i>${PRODUCTS[p].label}</span>`;
+const PERMIT_KEYS={env:'ambiental',land:'uso de suelo',water:'agua'};
+const permitList=p=>Object.entries(PERMIT_KEYS).map(([k,t])=>p.permits[k]?`${t} ✓`:`<span style="color:var(--bad)">falta ${t}</span>`).join(' · ');
+const payStatus=x=>x.method==='remitly'?'Enviado por Remitly':daysTo(x.d)<-30?'Cheque cobrado':'Cheque emitido';
 function ledger(){const L=[];
- S.certs.forEach(c=>{const l=lot(c.lot);L.push({d:c.mo+'-05',type:'Certificate purchase',from:c.owner,to:COOPS[l.coop],coop:l.coop,amt:c.m2*c.price,ref:`${c.id} · ${num(c.m2)} m² · ${l.name}`})});
+ S.certs.forEach(c=>{const l=lot(c.lot);L.push({d:c.mo+'-05',type:'Compra de certificado',from:c.owner,to:COOPS[l.coop],coop:l.coop,amt:c.m2*c.price,via:'Transferencia',ref:`${c.id} · ${num(c.m2)} m² · ${l.name}`})});
  payouts().forEach(p=>{const co=lot(p.lot).coop;
-  L.push({d:p.d,type:'Investor payout',from:COOPS[co],to:p.cert.owner,coop:co,amt:p.net,ref:`${p.cert.id} · ${mLabel(p.m,1)} cycle`});
-  L.push({d:p.d,type:'Tax withholding',from:COOPS[co],to:'Tax authority',coop:co,amt:p.wht,ref:`${p.cert.id} · ${mLabel(p.m,1)} cycle`})});
- S.pledges.forEach(p=>{const pr=S.projects.find(x=>x.id===p.proj);L.push({d:p.d,type:'Project support',from:p.owner,to:COOPS[pr.coop],coop:pr.coop,amt:p.amt,ref:`${pr.id} · ${pr.title}`})});
+  L.push({d:p.d,type:'Pago a inversionista',from:COOPS[co],to:p.cert.owner,coop:co,amt:p.net,via:payStatus(p),ref:`${p.cert.id} · ciclo ${mL(p.m)}`});
+  L.push({d:p.d,type:'Retención de impuesto',from:COOPS[co],to:'Autoridad tributaria',coop:co,amt:p.wht,via:'Declaración',ref:`${p.cert.id} · ciclo ${mL(p.m)}`})});
+ S.pledges.forEach(p=>{const pr=S.projects.find(x=>x.id===p.proj);L.push({d:p.d,type:'Apoyo a proyecto',from:p.owner,to:COOPS[pr.coop],coop:pr.coop,amt:p.amt,via:'Transferencia',ref:`${pr.id} · ${pr.title}`})});
  return L.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0)}
 
-/* ---------- views ---------- */
-const kpi=(v,l)=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
-function vInvestor(){
- const mine=S.certs.filter(c=>c.owner===ME),pays=payouts().filter(p=>p.cert.owner===ME);
- const invested=mine.reduce((a,c)=>a+c.m2*c.price,0),received=pays.reduce((a,p)=>a+p.net,0),area=mine.reduce((a,c)=>a+c.m2,0);
- const wht=pays.reduce((a,p)=>a+p.wht,0),support=S.pledges.filter(p=>p.owner===ME).reduce((a,p)=>a+p.amt,0);
- const byM=MONTHS.map(m=>{const o={m,t:0};Object.keys(PRODUCTS).forEach(k=>o[k]=0);pays.filter(p=>p.m===m).forEach(p=>{o[lot(p.lot).prod]+=p.net;o.t+=p.net});return o});
- const max=Math.max(...byM.map(o=>o.t),1),lastPaid=[...byM].reverse().find(o=>o.t>0);
- const cols=byM.map(o=>`<div class="col" title="${mLabel(o.m,1)}: ${usd(o.t,2)} net">${o.t?`<em>${usd(o.t)}</em>`:''}${['leche','carne','pina'].map(k=>o[k]?`<i style="height:${o[k]/max*100}%;background:${PRODUCTS[k].color}"></i>`:'').join('')}</div>`).join('');
- const sel=lot(S.sel)||LOTS[0];
- const cys=MONTHS.map(m=>cyc(sel.id,m)).filter(Boolean).reverse();
- return `<section class="hero">
-  <p class="eyebrow">Investor account ${ME} · certificates on ${num(area)} m² of production</p>
-  <h1>Your land returned ${usd(received)} net over the last 12 months</h1>
-  <p class="sub">Each certificate is a share of real square metres. Every month the cooperative reports what those metres produced, the government verifies it, and ${pct(INV_SHARE)} of the net margin is paid to certificate holders.</p>
-  <div class="kpis">${kpi(usd(invested),'Capital in certificates')}${kpi(usd(received),'Net paid to you, 12 months')}${kpi(pct(received/invested),'Net return on capital')}${kpi(usd(wht),'Tax withheld on your behalf')}${kpi(usd(support),'Projects you support')}</div>
- </section>
- <section class="sec two">
-  <div class="card"><div class="sechead"><div><h2>Monthly payouts by product</h2><p>${lastPaid?`Latest: ${usd(lastPaid.t,2)} for the ${mLabel(lastPaid.m,1)} cycle`:'No payouts yet'}</p></div></div>
-   <div class="chart" role="img" aria-label="Monthly net payouts, stacked by product">${cols}</div>
-   <div class="axis">${byM.map((o,i)=>`<span>${innerWidth<520&&i%3?'':mLabel(o.m)}</span>`).join('')}</div>
-   <div class="legend">${['pina','carne','leche'].map(prodChip).join('')}</div></div>
-  <div class="card"><h2>Your certificates</h2><p class="muted small" style="margin-bottom:8px">Estimated yield uses the last 3 verified cycles, after withholding.</p>
-   <table class="stack"><thead><tr><th>Farm</th><th class="n">m²</th><th class="n">Invested</th><th class="n">Received</th><th class="n">Est. yield</th></tr></thead><tbody>
-   ${mine.map(c=>{const l=lot(c.lot),r=pays.filter(p=>p.cert.id===c.id).reduce((a,p)=>a+p.net,0);return `<tr><td><strong>${l.name}</strong><br><span class="muted small">${c.id} · ${PRODUCTS[l.prod].label} · since ${mLabel(c.mo)} ${c.mo.slice(0,4)}</span></td><td class="n">${num(c.m2)}</td><td class="n">${usd(c.m2*c.price)}</td><td class="n">${usd(r)}</td><td class="n">${pct(estYield(l))}</td></tr>`}).join('')}
-   </tbody></table></div>
- </section>
- <section class="sec"><div class="sechead"><div><h2>Buy production certificates</h2><p>Priced per square metre. Returns follow each farm's verified monthly margin, so they rise and fall with harvests and prices.</p></div></div>
-  <div class="grid">${LOTS.map(l=>{const s=soldM2(l.id),av=l.area-s,last=verified(l.id).slice(-1)[0];return `<article class="card lotcard">
-   <div>${prodChip(l.prod)}<h3 style="margin-top:6px">${l.name}</h3><p class="muted small">${COOPS[l.coop]} · ${num(l.area)} m² in production</p></div>
-   <div><div class="meter" aria-hidden="true"><i style="width:${s/l.area*100}%"></i></div><p class="small muted" style="margin-top:4px">${pct(s/l.area)} certified · ${num(av)} m² available</p></div>
-   <dl><dt>Price per m²</dt><dd>${usd(l.cert,2)}</dd><dt>Net margin per m², ${last?mLabel(last.m):'n/a'}</dt><dd>${last?usd(npm(last),4):'n/a'}</dd><dt>Est. net yield to you</dt><dd><strong>${pct(estYield(l))}</strong> / yr</dd></dl>
-   <button class="btn" data-act="buy" data-lot="${l.id}" ${av<100?'disabled':''}>${av<100?'Fully certified':'Buy certificates'}</button></article>`}).join('')}</div>
- </section>
- <section class="sec"><div class="sechead"><div><h2>Monthly cycle screening</h2><p>What each farm produced, earned and spent, month by month. Net margin per m² is what certificates are paid from.</p></div>
-  <div class="seg" role="group" aria-label="Farm">${LOTS.map(l=>`<button type="button" data-act="sel" data-lot="${l.id}" aria-pressed="${l.id===sel.id}">${l.name.replace(/^(Finca|Hacienda|Lechería) /,'')}</button>`).join('')}</div></div>
-  <div class="two"><div class="card"><h3>${sel.name}: net margin per m²</h3><p class="muted small">${PRODUCTS[sel.prod].label} · ${num(sel.area)} m² · open dot = not yet verified</p><div class="fig"><svg id="cysvg" role="img" aria-label="Net margin per square metre by month"></svg></div></div>
-  <div class="card scroll"><table class="stack"><thead><tr><th>Month</th><th class="n">Output</th><th class="n">Revenue</th><th class="n">Cost</th><th class="n">Net / m²</th><th>Status</th></tr></thead><tbody>
-  ${cys.map(c=>`<tr><td>${mLabel(c.m)} ${c.m.slice(0,4)}</td><td class="n">${num(c.units)} ${PRODUCTS[sel.prod].unit.split(' ')[0]}</td><td class="n">${usd(c.rev)}</td><td class="n">${usd(c.cost)}</td><td class="n">${usd(npm(c),4)}</td><td>${pill(cyStatus[c.st])}</td></tr>`).join('')}
-  </tbody></table></div></div>
- </section>
- <section class="sec"><div class="sechead"><div><h2>Projects seeking support</h2><p>Submitted by cooperative members, reviewed for permits by the government before they open.</p></div></div>
-  <div class="grid">${S.projects.filter(p=>['open','funded'].includes(p.st)).map(projCard).join('')||'<p class="empty">No open projects right now.</p>'}</div>
- </section>`;
-}
-function projCard(p,opts={}){const r=raised(p),mine=S.pledges.filter(x=>x.proj===p.id&&x.owner===ME).reduce((a,x)=>a+x.amt,0);
- return `<article class="card lotcard"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">${prodChip(p.prod)}${pill(prStatus[p.st])}</div>
- <h3>${esc(p.title)}</h3><p class="small muted">${COOPS[p.coop]} · ${p.id} · submitted ${dLabel(p.d)}</p><p class="small">${esc(p.desc)}</p>
- <div><div class="meter"><i style="width:${Math.min(100,r/p.goal*100)}%"></i></div><p class="small" style="margin-top:4px"><strong>${usd(r)}</strong> of ${usd(p.goal)}${mine?` · you: ${usd(mine)}`:''}</p></div>
- <p class="small muted">Permits: ${permitList(p)}</p>
- ${opts.noact?'':p.st==='open'?`<button class="btn" data-act="support" data-p="${p.id}">Support this project</button>`:''}</article>`}
-const PERMIT_KEYS={env:'environmental',land:'land use',water:'water'};
-const permitList=p=>Object.entries(PERMIT_KEYS).map(([k,t])=>p.permits[k]?`${t} ✓`:`<span style="color:var(--bad)">${t} missing</span>`).join(' · ');
+/* ilustraciones */
+function art(i){const hills=`<rect width="320" height="200" style="fill:var(--p)"/><circle cx="${[236,90,250][i]}" cy="62" r="34" style="fill:var(--acc)"/>
+ <path d="M0 140 Q90 100 170 128 T320 112 V200 H0Z" style="fill:var(--p2)"/><g stroke="#ffffff55" stroke-width="2" fill="none"><path d="M0 160 Q90 124 170 150 T320 136"/><path d="M0 178 Q90 146 170 170 T320 158"/><path d="M0 194 Q90 166 170 188 T320 178"/></g>`;
+ const over=[`<g>${[40,70,100,130].map(x=>`<path d="M${x} 138 l8 -22 l8 22z" fill="#ffffffd0"/><path d="M${x+4} 120 l4 -12 l4 12z" style="fill:var(--acc)"/>`).join('')}</g>`,
+  `<g>${[22,34,30,52,64].map((h,k)=>`<rect x="${150+k*28}" y="${120-h}" width="20" height="${h}" rx="5" fill="#fff" opacity="${k===4?.45:.95}"/>`).join('')}</g>`,
+  `<g><rect x="40" y="70" width="150" height="80" rx="12" fill="#fff"/><rect x="56" y="88" width="70" height="8" rx="4" style="fill:var(--p)"/><rect x="56" y="104" width="110" height="6" rx="3" fill="#0002"/><rect x="56" y="118" width="90" height="6" rx="3" fill="#0002"/><text x="176" y="140" text-anchor="end" font-size="16" font-weight="800" style="fill:var(--p)">M</text></g>`][i];
+ return `<svg viewBox="0 0 320 200" aria-hidden="true">${hills}${over}</svg>`}
+const LEAF=`<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="27" cy="13" r="8" style="fill:var(--acc)"/><path d="M6 34c2-12 10-19 22-19-2 11-9 18-22 19z" style="fill:var(--p)"/></svg>`;
+const currSeg=long=>`<div class="seg" role="group" aria-label="Moneda">${[['CRC',long?'Colones ₡':'₡'],['USD',long?'Dólares US$':'US$']].map(([k,t])=>`<button type="button" data-act="curr" data-c="${k}" aria-pressed="${P.curr===k}">${t}</button>`).join('')}</div>`;
 
+/* acceso y primera vez */
+const SLIDES=[['Invierta en metros cuadrados de producción','Cada certificado representa metros cuadrados reales de piña, ganado de carne o lechería de Coopropiña y Asopropimopla.'],
+ ['Siga cada ciclo mensual','Producción, ingresos y costos de cada finca, verificados por la autoridad antes de cada pago.'],
+ ['Cobre en cheque o por Remitly','Sus rendimientos se pagan cada mes. Vea su saldo en millones de colones o de dólares.']];
+let slide=0,authStep=null;
+function vWelcome(){return `<div class="auth"><div class="logo" style="margin:0 0 10px">${LEAF}<div>Coopropiña / Asopropimopla</div></div>
+ <div class="slides" id="slides">${SLIDES.map(([t,d],i)=>`<section class="slide" aria-label="Paso ${i+1} de 3">${art(i)}<h1>${t}</h1><p class="muted" style="font-size:17px">${d}</p></section>`).join('')}</div>
+ <div class="dots" aria-hidden="true">${SLIDES.map((_,i)=>`<i class="${i===slide?'on':''}"></i>`).join('')}</div>
+ <button class="btn block" data-act="next">${slide<2?'Siguiente':'Comenzar'}</button>
+ <button class="btn ghost block" style="margin-top:10px;border-color:transparent" data-act="skip">Ya tengo cuenta</button></div>`}
+function vLogin(){const role=authStep.role||'inv';return `<div class="auth"><div class="logo" style="margin:0 0 28px">${LEAF}<div>Coopropiña / Asopropimopla</div></div>
+ <h1>Inicie sesión o regístrese</h1><p class="muted" style="margin:8px 0 22px">Elija cómo usará la plataforma.</p>
+ <div class="seg" role="group" aria-label="Tipo de cuenta" style="margin-bottom:18px">${[['inv','Inversionista'],['coop','Cooperativa'],['gov','Gobierno']].map(([k,t])=>`<button type="button" data-act="role" data-r="${k}" aria-pressed="${k===role}">${t}</button>`).join('')}</div>
+ <form data-form="login" style="display:grid;gap:14px">
+  <label>Correo electrónico<input name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com"></label>
+  <label>Contraseña<input name="pw" type="password" autocomplete="current-password" required minlength="4"></label>
+  <button class="btn block">Continuar</button></form>
+ <p class="note" style="margin-top:16px">Prototipo: cualquier correo funciona. La contraseña no se valida ni se guarda.</p></div>`}
+const methodChoice=()=>`<div class="choice">
+  <label><input type="radio" name="method" value="remitly" ${P.method==='remitly'?'checked':''}><span><b>Remitly</b><span class="muted small">Transferencia a su cuenta bancaria o billetera en el país que elija.</span></span></label>
+  <label><input type="radio" name="method" value="cheque" ${P.method==='cheque'?'checked':''}><span><b>Cheque</b><span class="muted small">Emitido a su nombre; retiro en oficina o envío por mensajería.</span></span></label></div>
+  <label>Beneficiario o cuenta de destino<input name="dest" required maxlength="80" placeholder="Nombre del beneficiario" value="${esc(P.dest)}"></label>`;
+function vSetup(){return `<div class="auth"><p class="muted" style="margin-bottom:8px">Último paso</p><h1>¿Cómo desea recibir sus pagos?</h1>
+ <p class="muted" style="margin:8px 0 22px">Los rendimientos se pagan cada mes, después de que la autoridad verifica el ciclo.</p>
+ <form data-form="setup" style="display:grid;gap:18px">${methodChoice()}
+  <div><p style="font-weight:600;font-size:14px;margin-bottom:6px">Moneda para ver su saldo</p>${currSeg(1)}</div>
+  <button class="btn block">Ver mi saldo</button></form></div>`}
+
+/* inversionista */
+let SELM=CUR;
+function vInicio(){
+ const mine=S.certs.filter(c=>c.owner===ME),pays=payouts().filter(p=>p.cert.owner===ME),ups=upItems();
+ const capital=mine.reduce((a,c)=>a+c.m2*c.price,0),upT=ups.reduce((a,u)=>a+u.net,0),yr=pays.filter(p=>p.d.slice(0,4)===CUR.slice(0,4)).reduce((a,p)=>a+p.net,0);
+ const bal=capital+upT,other=P.curr==='CRC'?'USD':'CRC';
+ return `<section class="bal"><svg width="200" height="200" viewBox="0 0 40 40" aria-hidden="true"><circle cx="27" cy="13" r="8" fill="currentColor"/><path d="M6 34c2-12 10-19 22-19-2 11-9 18-22 19z" fill="currentColor"/></svg>
+  <p class="lab">Saldo actual</p><p class="big">${M(bal).replace(/ M$/,'')}<em> M</em></p><p class="alt">≈ ${M(bal,other)} · tipo de cambio ₡${nf(P.rate,2)} por US$</p>
+  <dl><dt>Capital en certificados</dt><dd>${M(capital)}</dd><dt>Próximos pagos</dt><dd>${M(upT)}</dd><dt>Pagado en ${CUR.slice(0,4)}</dt><dd>${M(yr)}</dd></dl>
+  <div class="acts"><a class="btn" href="#invertir">Invertir</a><a class="btn ghost" href="#perfil">Cobro: ${METHOD[P.method]}</a></div></section>
+ ${vPerf(pays,ups)}
+ <section class="sec"><div class="sechead"><div><h2>Sus certificados</h2><p>${num(mine.reduce((a,c)=>a+c.m2,0))} m² de producción a su nombre.</p></div></div>
+  <div class="grid">${mine.map(c=>{const l=lot(c.lot),r=pays.filter(p=>p.cert.id===c.id).reduce((a,p)=>a+p.net,0);return `<article class="card lot">${prodChip(l.prod)}<h3>${l.name}</h3>
+  <dl><dt>Área</dt><dd>${num(c.m2)} m²</dd><dt>Invertido</dt><dd>${M(c.m2*c.price)}</dd><dt>Recibido</dt><dd>${M(r)}</dd><dt>Rendimiento neto estimado</dt><dd><b>${pct(estYield(l))}</b> anual</dd></dl>
+  <p class="small muted">${c.id} · ${COOPS[l.coop]} · desde ${mS(c.mo)} ${c.mo.slice(0,4)}</p></article>`}).join('')}</div></section>`}
+function niceTop(x){if(x<=0)return 1;const p=10**Math.floor(Math.log10(x));for(const k of [1,1.2,1.5,2,2.5,3,4,5,6,8,10])if(k*p>=x)return k*p}
+function vPerf(pays,ups){
+ const paid=m=>pays.filter(p=>p.d.slice(0,7)===m),up=m=>ups.filter(u=>u.due===m),sum=a=>a.reduce((s,x)=>s+x.net,0);
+ if(!PM.includes(SELM))SELM=CUR;
+ const W=innerWidth<560?4:6,si=PM.indexOf(SELM),st=Math.max(0,Math.min(PM.length-W,si-W+2)),win=PM.slice(st,st+W);
+ const dv=usd=>conv(usd)/1e6,top=niceTop(Math.max(...PM.map(m=>dv(sum(paid(m))+sum(up(m)))))*1.05);
+ const tl=v=>`${sym()}${nf(v,v%1?(v<1?2:1):0)} M`;
+ const ticks=[0,.25,.5,.75,1].map(t=>`<span style="top:${(1-t)*100}%">${tl(top*t)}</span>`).join('');
+ const cols=win.map((m,i)=>{const a=dv(sum(paid(m))),b=dv(sum(up(m))),h=(a+b)/top*100,showY=i===0||m.slice(5)==='01';
+  return `<button type="button" class="pcol ${m===SELM?'on':''}" data-act="pm" data-m="${m}" aria-label="${mL(m)}: pagado ${M(sum(paid(m)))}, próximo ${M(sum(up(m)))}">${showY?`<span class="yr">${m.slice(0,4)}</span>`:''}${a+b>0?`<span class="bar ${b>0?'up':''}" style="height:${h}%">${b>0?`<i class="u" style="flex:${b}"></i>`:''}${a>0?`<i class="d" style="flex:${a}"></i>`:''}</span>`:''}</button>`}).join('');
+ const P1=paid(SELM),U1=up(SELM),pT=sum(P1),uT=sum(U1),all=[...P1,...U1];
+ const item=(x,isUp)=>`<div class="li"><span>${lot(x.lot).name}<br><span class="muted small">${x.cert.id} · ciclo de ${mL(x.m)} · ${isUp?x.kind:payStatus(x)}</span></span><b>${M(x.net)}</b></div>`;
+ return `<section class="sec"><div class="ptitle"><div><h2>Resumen</h2><p class="muted">Vista mensual · por fecha de pago</p></div>${currSeg()}</div>
+  <div class="pgrid"><div class="pbars">${[0,.25,.5,.75,1].map(t=>`<div class="gl" style="bottom:${t*100}%"></div>`).join('')}${cols}</div><div class="paxis">${ticks}</div>
+  <div class="pnav"><button type="button" class="arrow" data-act="pshift" data-d="-1" aria-label="Mes anterior" ${si===0?'disabled':''}>‹</button>
+   <div class="ms">${win.map(m=>`<button type="button" data-act="pm" data-m="${m}" aria-pressed="${m===SELM}">${cap(mS(m))}</button>`).join('')}</div>
+   <button type="button" class="arrow" data-act="pshift" data-d="1" aria-label="Mes siguiente" ${si===PM.length-1?'disabled':''}>›</button></div></div>
+  <div class="mcard"><div class="top"><h3 style="font-size:22px">${cap(mL(SELM))}</h3>
+   <div style="margin-top:14px"><div class="row"><span class="k"><i class="dotp"></i>Pagado</span><b>${M(pT)}</b></div>
+   <div class="row"><span class="k"><i class="dotu"></i>Próximo</span><b>${M(uT)}</b></div>
+   <div class="row tot"><span class="k">Total (${P.curr})</span><b>${M(pT+uT)}</b></div></div></div>
+   <details><summary>Desglose de pagos</summary><div class="body">${P1.map(x=>item(x,0)).join('')}${U1.map(x=>item(x,1)).join('')}${all.length?'':'<p class="muted">Sin pagos este mes.</p>'}</div></details>
+   <details><summary>Estadísticas</summary><div class="body">
+    <div class="li"><span>Certificados con pago</span><b>${new Set(all.map(x=>x.cert.id)).size}</b></div>
+    <div class="li"><span>Ciclos incluidos</span><b>${new Set(all.map(x=>x.lot+x.m)).size}</b></div>
+    <div class="li"><span>Retención de impuesto (${pct(WHT)})</span><b>${M(all.reduce((a,x)=>a+x.wht,0))}</b></div>
+    <div class="li"><span>Medio de cobro</span><b>${cap(METHOD[P.method])}</b></div>
+    <div class="li"><span>Su parte del margen neto de cada finca</span><b>${pct(INV_SHARE)}</b></div></div></details>
+  </div></section>`}
+function vInvertir(){return `<section><h1>Invertir</h1><p class="muted" style="margin-top:8px">Certificados por metro cuadrado. Los pagos siguen el margen neto verificado de cada finca: suben y bajan con cosechas y precios.</p></section>
+ <div class="grid" style="margin-top:22px">${LOTS.map(l=>{const s=soldM2(l.id),av=l.area-s,last=verified(l.id).slice(-1)[0];return `<article class="card lot">
+  <div>${prodChip(l.prod)}<h3 style="margin-top:6px">${l.name}</h3><p class="muted small">${COOPS[l.coop]} · ${num(l.area)} m² en producción</p></div>
+  <div><div class="meter"><i style="width:${s/l.area*100}%"></i></div><p class="small muted" style="margin-top:4px">${pct(s/l.area)} certificado · ${num(av)} m² disponibles</p></div>
+  <dl><dt>Precio por m²</dt><dd>${UNIT(l.cert)}</dd><dt>Margen neto por m², ${last?mS(last.m):'—'}</dt><dd>${last?UNIT(npm(last)):'—'}</dd><dt>Valor disponible</dt><dd>${M(av*l.cert)}</dd><dt>Rendimiento neto estimado</dt><dd><b>${pct(estYield(l))}</b> anual</dd></dl>
+  <button class="btn" data-act="buy" data-lot="${l.id}" ${av<5000?'disabled':''}>${av<5000?'Totalmente certificada':'Comprar certificados'}</button></article>`}).join('')}</div>
+ <p class="small muted" style="margin-top:14px">Estimado con los últimos 3 ciclos verificados, después de retención. No es una garantía. Emisor: ${ISSUER}.</p>`}
+let ro=null;
+function vCiclos(){const sel=lot(S.sel)||LOTS[0],cys=MONTHS.map(m=>cyc(sel.id,m)).filter(Boolean).reverse();
+ return `<section><h1>Ciclos mensuales</h1><p class="muted" style="margin-top:8px">Lo que cada finca produjo, vendió y gastó cada mes. El margen neto por m² es la base de pago de los certificados.</p>
+ <div class="seg" role="group" aria-label="Finca" style="margin-top:18px">${LOTS.map(l=>`<button type="button" data-act="sel" data-lot="${l.id}" aria-pressed="${l.id===sel.id}">${l.name.replace(/^(Finca|Hacienda|Lechería) /,'')}</button>`).join('')}</div></section>
+ <div class="card" style="margin-top:18px"><h3>${sel.name}: margen neto por m²</h3><p class="muted small">${PRODUCTS[sel.prod].label} · ${num(sel.area)} m² · punto vacío = en verificación</p><div class="fig"><svg id="cysvg" role="img" aria-label="Margen neto por metro cuadrado por mes"></svg></div></div>
+ <div class="card scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Mes</th><th class="n">Producción</th><th class="n">Ingresos</th><th class="n">Costos</th><th class="n">Neto / m²</th><th>Estado</th></tr></thead><tbody>
+ ${cys.map(c=>`<tr><td>${cap(mS(c.m))} ${c.m.slice(0,4)}</td><td class="n">${num(c.units)} ${PRODUCTS[sel.prod].unit}</td><td class="n">${M(c.rev)}</td><td class="n">${M(c.cost)}</td><td class="n">${UNIT(npm(c))}</td><td>${pill(cyStatus[c.st])}</td></tr>`).join('')}</tbody></table></div>`}
+function projCard(p,noact){const r=raised(p),mine=S.pledges.filter(x=>x.proj===p.id&&x.owner===ME).reduce((a,x)=>a+x.amt,0);
+ return `<article class="card lot"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">${prodChip(p.prod)}${pill(prStatus[p.st])}</div>
+ <h3>${esc(p.title)}</h3><p class="small muted">${COOPS[p.coop]} · ${p.id} · enviado ${dL(p.d)}</p><p class="small">${esc(p.desc)}</p>
+ <div><div class="meter"><i style="width:${Math.min(100,r/p.goal*100)}%"></i></div><p class="small" style="margin-top:4px"><b>${M(r)}</b> de ${M(p.goal)}${mine?` · su aporte: ${M(mine)}`:''}</p></div>
+ <p class="small muted">Permisos: ${permitList(p)}</p>${noact?'':p.st==='open'?`<button class="btn" data-act="support" data-p="${p.id}">Apoyar este proyecto</button>`:''}</article>`}
+function vProyectos(){return `<section><h1>Proyectos</h1><p class="muted" style="margin-top:8px">Presentados por las cooperativas y revisados por la autoridad antes de abrirse a apoyo.</p></section>
+ <div class="grid" style="margin-top:22px">${S.projects.filter(p=>['open','funded'].includes(p.st)).map(p=>projCard(p)).join('')||'<p class="empty">No hay proyectos abiertos.</p>'}</div>`}
+function settings(){return `<div class="card"><h3>Preferencias</h3>
+ <p style="font-weight:600;font-size:14px;margin:14px 0 6px">Moneda</p>${currSeg(1)}
+ <label style="margin-top:14px">Tipo de cambio de referencia (₡ por US$)<input id="rate" type="number" min="1" step="0.01" value="${P.rate}" inputmode="decimal"></label>
+ <p class="small muted" style="margin-top:4px">Actualícelo con el tipo de cambio del día. Las cifras se guardan en dólares y se convierten con este valor.</p>
+ <p style="font-weight:600;font-size:14px;margin:14px 0 6px">Paleta</p><div class="seg" role="group">${[['gy','Marca: verde y amarillo'],['inv','Inversa: rosa y azul']].map(([k,t])=>`<button type="button" data-act="brand" data-b="${k}" aria-pressed="${P.brand===k}">${t}</button>`).join('')}</div>
+ <div class="swatches"><div><i style="background:#0b7a3b"></i>#0B7A3B</div><div><i style="background:#ffc914"></i>#FFC914</div><div><i style="background:#f485c4"></i>#F485C4</div><div><i style="background:#0036eb"></i>#0036EB</div></div>
+ <p class="small muted" style="margin-top:8px">La paleta inversa usa los opuestos RGB exactos: verde ↔ rosa, amarillo ↔ azul.</p></div>`}
+function vPerfil(){return `<section><h1>Perfil</h1><p class="muted" style="margin-top:8px">${esc(P.session.email)} · cuenta ${ME}</p></section>
+ <div style="display:grid;gap:14px;margin-top:22px"><form class="card" data-form="setup" style="display:grid;gap:14px"><h3>Cómo recibe sus pagos</h3>${methodChoice()}<button class="btn">Guardar</button></form>
+ ${settings()}
+ <div class="card"><h3>Emisor</h3><p class="small muted" style="margin-top:6px">Los certificados los emite una ${ISSUER}. Representan metros cuadrados de producción de Coopropiña y Asopropimopla.</p></div>
+ <div class="acts" style="justify-content:flex-start"><button class="btn dark" data-act="logout">Cerrar sesión</button><button class="btn ghost" data-act="reset">Restablecer datos de ejemplo</button></div>
+ <p class="small muted">Prototipo con datos de ejemplo: fincas, personas, permisos y cifras son ilustrativos. Los cambios se guardan solo en este navegador.</p></div>`}
+
+/* cooperativa */
 function vCoop(){
  const co=S.coop,lots=LOTS.filter(l=>l.coop===co),area=lots.reduce((a,l)=>a+l.area,0),sold=lots.reduce((a,l)=>a+soldM2(l.id),0);
- const capital=S.certs.filter(c=>lot(c.lot).coop===co).reduce((a,c)=>a+c.m2*c.price,0);
- const lastM=MONTHS[10],lastNet=lots.reduce((a,l)=>{const c=cyc(l.id,lastM);return a+(c?net(c):0)},0);
+ const capital=S.certs.filter(c=>lot(c.lot).coop===co).reduce((a,c)=>a+c.m2*c.price,0),lastM=MONTHS[10],lastNet=lots.reduce((a,l)=>{const c=cyc(l.id,lastM);return a+(c?net(c):0)},0);
  const rows=S.cycles.filter(c=>lot(c.lot).coop===co&&(c.m>=MONTHS[8]||c.st!=='verified'||!isDist(c.lot,c.m))).sort((a,b)=>a.m<b.m?1:a.m>b.m?-1:a.lot<b.lot?-1:1);
  const todo=rows.filter(c=>c.st==='verified'&&!isDist(c.lot,c.m)).length;
- const next=l=>{let m=CUR;while(cyc(l.id,m)&&m>MONTHS[0])m=addM(m,-1);return cyc(l.id,m)?CUR:m};
- const permits=S.permits.filter(p=>p.coop===co);
- return `<section class="hero">
-  <div class="seg" role="group" aria-label="Cooperative" style="margin-bottom:16px">${Object.entries(COOPS).map(([k,n])=>`<button type="button" data-act="coop" data-c="${k}" aria-pressed="${k===co}">${n}</button>`).join('')}</div>
-  <h1>${COOPS[co]}: ${num(area)} m² in production, ${pct(sold/area)} backed by investors</h1>
-  <p class="sub">Report each farm's monthly cycle, pay certificate holders once the government verifies it, and submit new projects for member and investor support.</p>
-  <div class="kpis">${kpi(lots.length,'Farms')}${kpi(MEMBERS[co].length,'Members')}${kpi(usd(capital),'Raised through certificates')}${kpi(usd(lastNet),'Net margin, '+mLabel(lastM,1))}${kpi(todo,'Cycles ready to distribute')}</div>
- </section>
- <section class="sec two">
-  <div class="card scroll"><div class="sechead"><div><h2>Monthly cycles</h2><p>Recent and pending reports. Distribution pays ${pct(INV_SHARE)} of net margin to certificate holders and withholds ${pct(WHT)} for tax.</p></div></div>
-  <table class="stack"><thead><tr><th>Farm · month</th><th class="n">Net margin</th><th class="n">Investor pool</th><th>Status</th><th class="n">Action</th></tr></thead><tbody>
+ return `<section><div class="seg" role="group" aria-label="Cooperativa" style="margin-bottom:16px">${Object.entries(COOPS).map(([k,n])=>`<button type="button" data-act="coop" data-c="${k}" aria-pressed="${k===co}">${n}</button>`).join('')}</div>
+  <h1>${COOPS[co]}: ${num(area)} m² en producción, ${pct(sold/area)} respaldado por inversionistas</h1>
+  <p class="muted" style="margin-top:8px;max-width:70ch">Reporte el ciclo mensual de cada finca, pague a los titulares de certificados cuando la autoridad lo verifique y presente proyectos para apoyo.</p>
+  <div class="kpis"><div class="kpi"><b>${lots.length}</b><span>Fincas</span></div><div class="kpi"><b>${MEMBERS[co].length}</b><span>Asociados</span></div><div class="kpi"><b>${M(capital)}</b><span>Captado en certificados</span></div><div class="kpi"><b>${M(lastNet)}</b><span>Margen neto, ${mL(lastM)}</span></div><div class="kpi"><b>${todo}</b><span>Ciclos listos para pagar</span></div></div></section>
+ <section class="sec two"><div class="card scroll"><h2>Ciclos mensuales</h2><p class="muted small" style="margin:4px 0 10px">Al pagar, ${pct(INV_SHARE)} del margen neto va a los titulares (en cheque o por Remitly, según cada uno) y se retiene ${pct(WHT)}.</p>
+  <table class="stack"><thead><tr><th>Finca · mes</th><th class="n">Margen neto</th><th class="n">Bolsa inversionistas</th><th>Estado</th><th class="n">Acción</th></tr></thead><tbody>
   ${rows.map(c=>{const l=lot(c.lot),pool=Math.max(0,npm(c))*eligible(l.id,c.m).reduce((a,x)=>a+x.m2,0)*INV_SHARE,d=isDist(c.lot,c.m);
-   const act=c.st==='verified'?(d?'<span class="muted small">Paid</span>':`<button class="btn sm" data-act="dist" data-l="${c.lot}" data-m="${c.m}">Distribute</button>`):c.st==='returned'?`<button class="btn sm ghost" data-act="resubmit" data-l="${c.lot}" data-m="${c.m}">Resubmit</button>`:'<span class="muted small">With government</span>';
-   return `<tr><td><strong>${l.name}</strong><br><span class="small muted">${mLabel(c.m,1)}</span></td><td class="n">${usd(net(c))}</td><td class="n">${usd(pool)}</td><td>${pill(cyStatus[c.st])}</td><td class="n"><div class="acts">${act}</div></td></tr>`}).join('')}
-  </tbody></table></div>
-  <form class="card" data-form="cycle"><h2>Report a monthly cycle</h2><p class="muted small" style="margin:4px 0 12px">Sent to the government for verification before any payout.</p>
-   <div class="form">
-    <label class="wide">Farm<select name="lot" required>${lots.map(l=>`<option value="${l.id}">${l.name} · ${PRODUCTS[l.prod].label}</option>`).join('')}</select></label>
-    <label>Month<select name="m">${[CUR,...[...MONTHS].reverse()].map(m=>`<option value="${m}" ${m===next(lots[0])?'selected':''}>${mLabel(m,1)}</option>`).join('')}</select></label>
-    <label>Output (${PRODUCTS[lots[0].prod].unit.split(' ')[0]})<input name="units" type="number" min="0" step="1" required inputmode="numeric"></label>
-    <label>Sale price per unit (USD)<input name="price" type="number" min="0" step="0.001" value="${lots[0].price}" required></label>
-    <label>Total cost (USD)<input name="cost" type="number" min="0" step="1" required></label>
-   </div><p class="small muted" id="cyrev" style="margin:10px 0">Revenue is calculated from output × price.</p>
-   <button class="btn">Submit for verification</button></form>
- </section>
- <section class="sec"><div class="sechead"><div><h2>Projects</h2><p>Your cooperative's submissions and where each stands.</p></div></div>
-  <div class="grid">${S.projects.filter(p=>p.coop===co).map(p=>projCard(p,{noact:1}).replace('</article>',p.st==='changes'?`<button class="btn ghost" data-act="presubmit" data-p="${p.id}">Resubmit for review</button></article>`:'</article>')).join('')}</div>
- </section>
- <section class="sec two">
-  <form class="card" data-form="project"><h2>Submit a project for support</h2><p class="muted small" style="margin:4px 0 12px">The government reviews permits before the project opens to investors and members.</p>
-   <div class="form">
-    <label class="wide">Project title<input name="title" required maxlength="90" placeholder="e.g. Shade-house nursery for pineapple suckers"></label>
-    <label>Product<select name="prod">${Object.entries(PRODUCTS).map(([k,p])=>`<option value="${k}">${p.label}</option>`).join('')}</select></label>
-    <label>Area (m²)<input name="area" type="number" min="0" step="100" required></label>
-    <label>Funding goal (USD)<input name="goal" type="number" min="500" step="100" required></label>
-    <label class="wide">What the money does<textarea name="desc" required maxlength="400"></textarea></label>
-    <fieldset class="wide" style="border:0;padding:0;margin:0"><legend class="small muted" style="font-weight:600">Permits already held</legend><div class="checks">${Object.entries(PERMIT_KEYS).map(([k,t])=>`<label><input type="checkbox" name="${k}"> ${t[0].toUpperCase()+t.slice(1)}</label>`).join('')}</div></fieldset>
-   </div><button class="btn" style="margin-top:12px">Submit project</button></form>
-  <div class="card"><h2>Members</h2><p class="muted small" style="margin-bottom:8px">Area each member contributes to the cooperative.</p>
-   <table><thead><tr><th>Member</th><th class="n">m²</th></tr></thead><tbody>${MEMBERS[co].map(([n,r,a])=>`<tr><td><strong>${n}</strong><br><span class="small muted">${r}</span></td><td class="n">${num(a)}</td></tr>`).join('')}</tbody></table>
-   <h3 style="margin-top:22px">Permits</h3>
-   <table><tbody>${permits.map(p=>`<tr><td>${p.type}<br><span class="small muted">${p.lot?lot(p.lot).name:'Cooperative'} · ${p.no}</span></td><td class="n">${pill(permitStatus(p))}</td></tr>`).join('')}</tbody></table></div>
- </section>`;
-}
+   const act=c.st==='verified'?(d?'<span class="muted small">Pagado</span>':`<button class="btn sm" data-act="dist" data-l="${c.lot}" data-m="${c.m}">Pagar</button>`):c.st==='returned'?`<button class="btn sm ghost" data-act="resubmit" data-l="${c.lot}" data-m="${c.m}">Reenviar</button>`:'<span class="muted small">En la autoridad</span>';
+   return `<tr><td><b>${l.name}</b><br><span class="small muted">${mL(c.m)}</span></td><td class="n">${M(net(c))}</td><td class="n">${M(pool)}</td><td>${pill(cyStatus[c.st])}</td><td class="n"><div class="acts">${act}</div></td></tr>`}).join('')}</tbody></table></div>
+  <form class="card" data-form="cycle"><h2>Reportar un ciclo</h2><p class="muted small" style="margin:4px 0 14px">Se envía a la autoridad para verificación antes de cualquier pago.</p>
+   <div class="form"><label class="full">Finca<select name="lot">${lots.map(l=>`<option value="${l.id}">${l.name} · ${PRODUCTS[l.prod].label}</option>`).join('')}</select></label>
+    <label>Mes<select name="m">${[CUR,...[...MONTHS].reverse()].map(m=>`<option value="${m}">${cap(mL(m))}</option>`).join('')}</select></label>
+    <label><span id="ulab">Producción (${PRODUCTS[lots[0].prod].unit})</span><input name="units" type="number" min="0" step="1" required inputmode="numeric"></label>
+    <label>Precio por unidad (${sym()})<input name="price" type="number" min="0" step="0.001" value="${+conv(lots[0].price).toFixed(3)}" required></label>
+    <label>Costo total (millones de ${sym()})<input name="cost" type="number" min="0" step="0.001" required></label></div>
+   <p class="small muted" id="cyrev" style="margin:12px 0">El ingreso se calcula como producción × precio.</p><button class="btn">Enviar a verificación</button></form></section>
+ <section class="sec"><h2 style="margin-bottom:14px">Proyectos</h2><div class="grid">${S.projects.filter(p=>p.coop===co).map(p=>projCard(p,1).replace('</article>',p.st==='changes'?`<button class="btn ghost" data-act="presubmit" data-p="${p.id}">Reenviar a revisión</button></article>`:'</article>')).join('')}</div></section>
+ <section class="sec two"><form class="card" data-form="project"><h2>Presentar un proyecto</h2><p class="muted small" style="margin:4px 0 14px">La autoridad revisa los permisos antes de abrirlo a inversionistas y asociados.</p>
+   <div class="form"><label class="full">Título<input name="title" required maxlength="90" placeholder="Ej.: vivero bajo sombra para hijos de piña"></label>
+    <label>Producto<select name="prod">${Object.entries(PRODUCTS).map(([k,p])=>`<option value="${k}">${p.label}</option>`).join('')}</select></label>
+    <label>Área (m²)<input name="area" type="number" min="0" step="100" required></label>
+    <label>Meta (millones de ${sym()})<input name="goal" type="number" min="0.01" step="0.01" required></label>
+    <label class="full">Destino de los fondos<textarea name="desc" required maxlength="400"></textarea></label>
+    <fieldset class="full" style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:14px">Permisos con que ya cuenta</legend><div class="checks">${Object.entries(PERMIT_KEYS).map(([k,t])=>`<label><input type="checkbox" name="${k}"> ${cap(t)}</label>`).join('')}</div></fieldset></div>
+   <button class="btn" style="margin-top:14px">Presentar proyecto</button></form>
+  <div class="card"><h2>Asociados</h2><table style="margin-top:8px"><thead><tr><th>Asociado</th><th class="n">m² aportados</th></tr></thead><tbody>${MEMBERS[co].map(([n,r,a])=>`<tr><td><b>${n}</b><br><span class="small muted">${r}</span></td><td class="n">${num(a)}</td></tr>`).join('')}</tbody></table>
+   <h3 style="margin-top:22px">Permisos</h3><table><tbody>${S.permits.filter(p=>p.coop===co).map(p=>`<tr><td>${p.type}<br><span class="small muted">${p.lot?lot(p.lot).name:'Cooperativa'} · ${p.no}</span></td><td class="n">${pill(permitStatus(p))}</td></tr>`).join('')}</tbody></table></div></section>`}
 
-let F={coop:'',type:'',q:'',n:40};
+/* gobierno */
+let FL={coop:'',type:'',q:'',n:40};
+const TYPES=['Compra de certificado','Pago a inversionista','Retención de impuesto','Apoyo a proyecto'];
 function vGov(){
- const L=ledger(),sum=t=>L.filter(x=>x.type===t).reduce((a,x)=>a+x.amt,0);
+ const L=ledger(),sum=t=>L.filter(x=>x.type===t).reduce((a,x)=>a+x.amt,0),pays=payouts();
  const pend=S.cycles.filter(c=>c.st==='reported'),projs=S.projects.filter(p=>['submitted','review'].includes(p.st));
  const pa=S.permits.filter(p=>permitStatus(p)[1]==='bad'||(permitStatus(p)[1]==='warn'&&!S.renew.includes(p.id)));
- return `<section class="hero">
-  <p class="eyebrow">Government oversight · all cooperatives · as of ${dLabel(TODAY)}</p>
-  <h1>${usd(sum('Certificate purchase')+sum('Project support'))} raised from investors; ${pend.length+projs.length+pa.length} items need a decision</h1>
-  <p class="sub">Every payment, verification and permit on the platform, compiled in one place. Verify monthly cycles before cooperatives can pay out, approve projects once permits are in order, and export the ledger.</p>
-  <div class="kpis">${kpi(usd(sum('Certificate purchase')),'Certificate purchases')}${kpi(usd(sum('Project support')),'Project support')}${kpi(usd(sum('Investor payout')),'Net paid to investors')}${kpi(usd(sum('Tax withholding')),'Tax withheld')}${kpi(pa.length,'Permits needing action')}</div>
- </section>
- <section class="sec"><div class="sechead"><div><h2>Needs a decision</h2><p>Cycles to verify, projects to review and permits that are expired or expiring within 60 days.</p></div></div>
-  <div class="card scroll"><table class="stack"><thead><tr><th>Item</th><th>Cooperative</th><th>Detail</th><th class="n">Action</th></tr></thead><tbody>
-  ${pend.map(c=>{const l=lot(c.lot);return `<tr><td><strong>Cycle report</strong><br><span class="small muted">${l.name} · ${mLabel(c.m,1)}</span></td><td>${COOPS[l.coop]}</td><td class="small">${num(c.units)} ${PRODUCTS[l.prod].unit} · revenue ${usd(c.rev)} · cost ${usd(c.cost)} · ${usd(npm(c),4)}/m²<br><span class="muted">3-month average ${usd(avgNpm(l.id),4)}/m²</span></td><td class="n"><div class="acts"><button class="btn sm" data-act="verify" data-l="${c.lot}" data-m="${c.m}">Verify</button><button class="btn sm ghost" data-act="return" data-l="${c.lot}" data-m="${c.m}">Return</button></div></td></tr>`}).join('')}
-  ${projs.map(p=>`<tr><td><strong>Project ${p.id}</strong><br><span class="small muted">${esc(p.title)}</span></td><td>${COOPS[p.coop]}</td><td class="small">Goal ${usd(p.goal)} · ${num(p.area)} m²<br>${permitList(p)}</td><td class="n"><div class="acts"><button class="btn sm" data-act="approve" data-p="${p.id}" ${Object.values(p.permits).every(Boolean)?'':'disabled title="All three permits are required"'}>Approve</button><button class="btn sm ghost" data-act="changes" data-p="${p.id}">Request changes</button></div></td></tr>`).join('')}
-  ${pa.map(p=>`<tr><td><strong>Permit ${p.no}</strong><br><span class="small muted">${p.type}</span></td><td>${COOPS[p.coop]}</td><td class="small">${p.lot?lot(p.lot).name:'Cooperative'} · ${p.auth} · expires ${dLabel(p.exp)} ${pill(permitStatus(p))}</td><td class="n"><div class="acts"><button class="btn sm ghost" data-act="renew" data-id="${p.id}">Mark renewal filed</button></div></td></tr>`).join('')}
-  ${pend.length+projs.length+pa.length?'':'<tr><td colspan="4" class="empty">Nothing waiting. Everything is verified and in order.</td></tr>'}
-  </tbody></table></div>
- </section>
- <section class="sec"><div class="sechead"><div><h2>By cooperative</h2></div></div>
-  <div class="card scroll"><table class="stack"><thead><tr><th>Cooperative</th><th class="n">m² in production</th><th class="n">m² certified</th><th class="n">Raised</th><th class="n">Paid out (net)</th><th class="n">Withheld</th><th class="n">Permits valid</th></tr></thead><tbody>
+ const byM=k=>pays.filter(p=>p.method===k).reduce((a,p)=>a+p.net,0);
+ return `<section><p class="muted" style="margin-bottom:6px">Vista gubernamental · todas las cooperativas · al ${dL(TODAY)}</p>
+  <h1>${M(sum(TYPES[0])+sum(TYPES[3]))} captados de inversionistas; ${pend.length+projs.length+pa.length} asuntos requieren decisión</h1>
+  <p class="muted" style="margin-top:8px;max-width:72ch">Todos los pagos, verificaciones y permisos de la plataforma en un solo lugar. Emisor de los certificados: ${ISSUER}.</p>
+  <div class="kpis"><div class="kpi"><b>${M(sum(TYPES[0]))}</b><span>Compras de certificados</span></div><div class="kpi"><b>${M(sum(TYPES[3]))}</b><span>Apoyo a proyectos</span></div><div class="kpi"><b>${M(sum(TYPES[1]))}</b><span>Pagado a inversionistas</span></div><div class="kpi"><b>${M(sum(TYPES[2]))}</b><span>Impuesto retenido</span></div><div class="kpi"><b>${M(byM('remitly'))}</b><span>Pagado por Remitly</span></div><div class="kpi"><b>${M(byM('cheque'))}</b><span>Pagado en cheque</span></div></div></section>
+ <section class="sec"><div class="sechead"><div><h2>Requiere decisión</h2><p>Ciclos por verificar, proyectos por revisar y permisos vencidos o que vencen en 60 días.</p></div></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Asunto</th><th>Cooperativa</th><th>Detalle</th><th class="n">Acción</th></tr></thead><tbody>
+  ${pend.map(c=>{const l=lot(c.lot);return `<tr><td><b>Reporte de ciclo</b><br><span class="small muted">${l.name} · ${mL(c.m)}</span></td><td>${COOPS[l.coop]}</td><td class="small">${num(c.units)} ${PRODUCTS[l.prod].unit} · ingresos ${M(c.rev)} · costos ${M(c.cost)} · ${UNIT(npm(c))}/m²<br><span class="muted">Promedio de 3 meses: ${UNIT(avgNpm(l.id))}/m²</span></td><td class="n"><div class="acts"><button class="btn sm" data-act="verify" data-l="${c.lot}" data-m="${c.m}">Verificar</button><button class="btn sm ghost" data-act="return" data-l="${c.lot}" data-m="${c.m}">Devolver</button></div></td></tr>`}).join('')}
+  ${projs.map(p=>`<tr><td><b>Proyecto ${p.id}</b><br><span class="small muted">${esc(p.title)}</span></td><td>${COOPS[p.coop]}</td><td class="small">Meta ${M(p.goal)} · ${num(p.area)} m²<br>${permitList(p)}</td><td class="n"><div class="acts"><button class="btn sm" data-act="approve" data-p="${p.id}" ${Object.values(p.permits).every(Boolean)?'':'disabled title="Se requieren los tres permisos"'}>Aprobar</button><button class="btn sm ghost" data-act="changes" data-p="${p.id}">Solicitar cambios</button></div></td></tr>`).join('')}
+  ${pa.map(p=>`<tr><td><b>Permiso ${p.no}</b><br><span class="small muted">${p.type}</span></td><td>${COOPS[p.coop]}</td><td class="small">${p.lot?lot(p.lot).name:'Cooperativa'} · ${p.auth} · vence ${dL(p.exp)} ${pill(permitStatus(p))}</td><td class="n"><div class="acts"><button class="btn sm ghost" data-act="renew" data-id="${p.id}">Renovación presentada</button></div></td></tr>`).join('')}
+  ${pend.length+projs.length+pa.length?'':'<tr><td colspan="4" class="empty">Nada pendiente. Todo está verificado y en regla.</td></tr>'}</tbody></table></div></section>
+ <section class="sec"><h2 style="margin-bottom:14px">Por cooperativa</h2><div class="card scroll"><table class="stack"><thead><tr><th>Cooperativa</th><th class="n">m² en producción</th><th class="n">m² certificados</th><th class="n">Captado</th><th class="n">Pagado (neto)</th><th class="n">Retenido</th><th class="n">Permisos vigentes</th></tr></thead><tbody>
   ${Object.entries(COOPS).map(([k,n])=>{const ls=LOTS.filter(l=>l.coop===k),s=t=>L.filter(x=>x.coop===k&&x.type===t).reduce((a,x)=>a+x.amt,0),pm=S.permits.filter(p=>p.coop===k);
-   return `<tr><td><strong>${n}</strong><br><span class="small muted">${ls.map(l=>l.name).join(', ')}</span></td><td class="n">${num(ls.reduce((a,l)=>a+l.area,0))}</td><td class="n">${num(ls.reduce((a,l)=>a+soldM2(l.id),0))}</td><td class="n">${usd(s('Certificate purchase')+s('Project support'))}</td><td class="n">${usd(s('Investor payout'))}</td><td class="n">${usd(s('Tax withholding'))}</td><td class="n">${pm.filter(p=>permitStatus(p)[1]==='ok').length} of ${pm.length}</td></tr>`}).join('')}
-  </tbody></table></div>
- </section>
- <section class="sec"><div class="sechead"><div><h2>Payments ledger</h2><p>Every certificate purchase, payout, withholding and project contribution.</p></div><button class="btn ghost" data-act="csv">Copy as CSV</button></div>
-  <div class="filters">
-   <label>Cooperative<select id="fco"><option value="">All</option>${Object.entries(COOPS).map(([k,n])=>`<option value="${k}" ${F.coop===k?'selected':''}>${n}</option>`).join('')}</select></label>
-   <label>Type<select id="fty"><option value="">All</option>${['Certificate purchase','Investor payout','Tax withholding','Project support'].map(t=>`<option ${F.type===t?'selected':''}>${t}</option>`).join('')}</select></label>
-   <label>Search<input id="fq" type="search" placeholder="Investor, certificate, farm…" value="${esc(F.q)}"></label>
-  </div>
-  <div class="card scroll" id="ledger"></div>
- </section>
- <section class="sec"><div class="sechead"><div><h2>Permits register</h2></div></div>
-  <div class="card scroll"><table class="stack"><thead><tr><th>Permit</th><th>Holder</th><th>Issued by</th><th class="n">Expires</th><th>Status</th></tr></thead><tbody>
-  ${[...S.permits].sort((a,b)=>a.exp<b.exp?-1:1).map(p=>`<tr><td><strong>${p.type}</strong><br><span class="small muted">${p.no}</span></td><td>${COOPS[p.coop]}${p.lot?' · '+lot(p.lot).name:''}</td><td>${p.auth}</td><td class="n">${dLabel(p.exp)}</td><td>${pill(permitStatus(p))}</td></tr>`).join('')}
-  </tbody></table></div>
- </section>`;
-}
-const filtered=()=>{const q=F.q.trim().toLowerCase();return ledger().filter(x=>(!F.coop||x.coop===F.coop)&&(!F.type||x.type===F.type)&&(!q||[x.from,x.to,x.ref,x.type].join(' ').toLowerCase().includes(q)))};
+   return `<tr><td><b>${n}</b><br><span class="small muted">${ls.map(l=>l.name).join(', ')}</span></td><td class="n">${num(ls.reduce((a,l)=>a+l.area,0))}</td><td class="n">${num(ls.reduce((a,l)=>a+soldM2(l.id),0))}</td><td class="n">${M(s(TYPES[0])+s(TYPES[3]))}</td><td class="n">${M(s(TYPES[1]))}</td><td class="n">${M(s(TYPES[2]))}</td><td class="n">${pm.filter(p=>permitStatus(p)[1]==='ok').length} de ${pm.length}</td></tr>`}).join('')}</tbody></table></div></section>
+ <section class="sec"><div class="sechead"><div><h2>Libro de pagos</h2><p>Compras de certificados, pagos en cheque o por Remitly, retenciones y aportes a proyectos.</p></div><button class="btn ghost sm" data-act="csv">Copiar como CSV</button></div>
+  <div class="filters"><label>Cooperativa<select id="fco"><option value="">Todas</option>${Object.entries(COOPS).map(([k,n])=>`<option value="${k}" ${FL.coop===k?'selected':''}>${n}</option>`).join('')}</select></label>
+   <label>Tipo<select id="fty"><option value="">Todos</option>${TYPES.map(t=>`<option ${FL.type===t?'selected':''}>${t}</option>`).join('')}</select></label>
+   <label>Buscar<input id="fq" type="search" placeholder="Inversionista, certificado, finca, Remitly…" value="${esc(FL.q)}"></label></div>
+  <div class="card scroll" id="ledger"></div></section>
+ <section class="sec"><h2 style="margin-bottom:14px">Registro de permisos</h2><div class="card scroll"><table class="stack"><thead><tr><th>Permiso</th><th>Titular</th><th>Emitido por</th><th class="n">Vence</th><th>Estado</th></tr></thead><tbody>
+  ${[...S.permits].sort((a,b)=>a.exp<b.exp?-1:1).map(p=>`<tr><td><b>${p.type}</b><br><span class="small muted">${p.no}</span></td><td>${COOPS[p.coop]}${p.lot?' · '+lot(p.lot).name:''}</td><td>${p.auth}</td><td class="n">${dL(p.exp)}</td><td>${pill(permitStatus(p))}</td></tr>`).join('')}</tbody></table></div></section>`}
+const filtered=()=>{const q=FL.q.trim().toLowerCase();return ledger().filter(x=>(!FL.coop||x.coop===FL.coop)&&(!FL.type||x.type===FL.type)&&(!q||[x.from,x.to,x.ref,x.type,x.via].join(' ').toLowerCase().includes(q)))};
 function renderLedger(){const el=$('#ledger');if(!el)return;const L=filtered(),tot=L.reduce((a,x)=>a+x.amt,0);
- el.innerHTML=`<p class="small muted" style="margin-bottom:6px">${num(L.length)} entries · ${usd(tot,2)} total</p><table class="stack"><thead><tr><th>Date</th><th>Type</th><th>From</th><th>To</th><th>Reference</th><th class="n">Amount</th></tr></thead><tbody>
- ${L.slice(0,F.n).map(x=>`<tr><td style="white-space:nowrap">${dLabel(x.d)}</td><td>${x.type}</td><td>${esc(x.from)}${x.from===ME?' (demo)':''}</td><td>${esc(x.to)}</td><td class="small">${esc(x.ref)}</td><td class="n">${usd(x.amt,2)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No entries match.</td></tr>'}
- </tbody></table>${L.length>F.n?`<p style="margin-top:12px;text-align:center"><button class="btn ghost" data-act="more">Show ${Math.min(40,L.length-F.n)} more of ${num(L.length-F.n)}</button></p>`:''}`}
+ el.innerHTML=`<p class="small muted" style="margin-bottom:6px">${num(L.length)} movimientos · ${M(tot)} en total</p><table class="stack"><thead><tr><th>Fecha</th><th>Tipo</th><th>De</th><th>Para</th><th>Medio</th><th>Referencia</th><th class="n">Monto</th></tr></thead><tbody>
+ ${L.slice(0,FL.n).map(x=>`<tr><td style="white-space:nowrap">${dL(x.d)}</td><td>${x.type}</td><td>${esc(x.from)}</td><td>${esc(x.to)}</td><td>${esc(x.via)}</td><td class="small">${esc(x.ref)}</td><td class="n">${M(x.amt)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Sin movimientos que coincidan.</td></tr>'}
+ </tbody></table>${L.length>FL.n?`<p style="margin-top:12px;text-align:center"><button class="btn ghost sm" data-act="more">Ver ${Math.min(40,L.length-FL.n)} más de ${num(L.length-FL.n)}</button></p>`:''}`}
 
-/* ---------- chart ---------- */
-let ro=null;
+/* gráfico de ciclos */
 function drawCy(){const s=$('#cysvg');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
- const l=lot(S.sel),cs=MONTHS.map(m=>cyc(l.id,m)).filter(Boolean),v=cs.map(npm);
- const hi=Math.max(...v,0)*1.15||1,lo=Math.min(0,...v),narrow=W<520,pl=narrow?10:62,pr=14,pt=14,pb=26;
- const x=i=>pl+i*(W-pl-pr)/Math.max(1,cs.length-1),y=val=>pt+(hi-val)/(hi-lo)*(H-pt-pb),dp=l.prod==='carne'?5:3;
- let g='';[lo,(lo+hi)/2,hi].forEach(val=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(val)}" y2="${y(val)}" style="stroke:var(--line)"/>`;if(!narrow)g+=`<text x="${pl-8}" y="${y(val)+4}" text-anchor="end" font-size="11" style="fill:var(--mute)">$${val.toFixed(dp)}</text>`});
+ const l=lot(S.sel),cs=MONTHS.map(m=>cyc(l.id,m)).filter(Boolean),v=cs.map(c=>conv(npm(c)));
+ const hi=Math.max(...v,0)*1.15||1,lo=Math.min(0,...v),nar=W<520,pl=nar?10:62,pr=14,pt=14,pb=26;
+ const x=i=>pl+i*(W-pl-pr)/Math.max(1,cs.length-1),y=val=>pt+(hi-val)/(hi-lo)*(H-pt-pb),dp=hi<1?3:2;
+ let g='';[lo,(lo+hi)/2,hi].forEach(val=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(val)}" y2="${y(val)}" style="stroke:var(--line)"/>`;if(!nar)g+=`<text x="${pl-8}" y="${y(val)+4}" text-anchor="end" font-size="11" style="fill:var(--mute)">${sym()}${nf(val,dp)}</text>`});
  const pts=v.map((val,i)=>`${x(i)},${y(val)}`).join(' ');
- g+=`<polygon points="${x(0)},${y(lo)} ${pts} ${x(v.length-1)},${y(lo)}" style="fill:var(--link)" opacity=".1"/><polyline points="${pts}" fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:var(--link)"/>`;
- cs.forEach((c,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v[i])}" r="4" stroke-width="2" style="stroke:var(--link);fill:${c.st==='verified'?'var(--link)':'var(--card)'}"><title>${mLabel(c.m,1)}: $${v[i].toFixed(dp)} per m²</title></circle>`;
-  if(!narrow||i%3===0||i===cs.length-1)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i===cs.length-1&&narrow?'end':'middle'}" font-size="11" style="fill:var(--mute)">${mLabel(c.m)}</text>`});
+ g+=`<polygon points="${x(0)},${y(lo)} ${pts} ${x(v.length-1)},${y(lo)}" style="fill:var(--p)" opacity=".12"/><polyline points="${pts}" fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:var(--link)"/>`;
+ cs.forEach((c,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v[i])}" r="4" stroke-width="2" style="stroke:var(--link);fill:${c.st==='verified'?'var(--link)':'var(--card)'}"><title>${mL(c.m)}: ${sym()}${nf(v[i],dp)} por m²</title></circle>`;
+  if(!nar||i%3===0||i===cs.length-1)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i===cs.length-1&&nar?'end':'middle'}" font-size="11" style="fill:var(--mute)">${mS(c.m)}</text>`});
  s.innerHTML=g}
 
-/* ---------- render & events ---------- */
-const VIEWS={investor:vInvestor,cooperative:vCoop,government:vGov};
-function render(){const v=VIEWS[location.hash.slice(1)]?location.hash.slice(1):'investor';
- document.documentElement.dataset.brand=BRAND;
- document.querySelectorAll('[data-act=brand]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===BRAND));
- document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('#app').innerHTML=VIEWS[v]();
- if(ro){ro.disconnect();ro=null}const s=$('#cysvg');if(s){ro=new ResizeObserver(drawCy);ro.observe(s)}
- renderLedger();updRev();}
-let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3800)}
+/* navegación */
+const ICONS={inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',invertir:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',ciclos:'<path d="M3 17l5-6 4 4 8-9"/><path d="M15 6h5v5"/>',proyectos:'<path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M12 7v6M9 10h6"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
+const INV={inicio:['Inicio',vInicio],invertir:['Invertir',vInvertir],ciclos:['Ciclos',vCiclos],proyectos:['Proyectos',vProyectos],perfil:['Perfil',vPerfil]};
+const ROLE_LABEL={inv:'Inversionista',coop:'Cooperativa',gov:'Gobierno'};
+function header(wide){return `<header class="hdr"><div class="in" style="${wide?'':'max-width:760px'}"><div class="logo">${LEAF}<div>Coopropiña / Asopropimopla<small>${ROLE_LABEL[P.session.role]}</small></div></div>
+ ${currSeg()}${P.session.role==='inv'?`<a class="circ" href="#perfil" aria-label="Perfil" style="text-decoration:none;color:inherit">${esc((P.session.email[0]||'?').toUpperCase())}</a>`:`<button class="btn ghost sm" data-act="logout">Salir</button>`}</div></header>`}
+function render(){
+ document.documentElement.dataset.brand=P.brand;
+ if(ro){ro.disconnect();ro=null}
+ const app=$('#app');
+ if(!P.session){authStep=authStep||{step:P.seen?'login':'welcome'};app.innerHTML=authStep.step==='welcome'?vWelcome():vLogin();bindSlides();return}
+ if(P.session.role==='inv'&&!P.setup){app.innerHTML=vSetup();return}
+ const h=location.hash.slice(1);
+ if(P.session.role==='inv'){const v=INV[h]?h:'inicio';
+  app.innerHTML=header()+`<main class="wrap">${INV[v][1]()}</main><nav class="tabs" aria-label="Secciones"><div class="in">${Object.entries(INV).map(([k,[t]])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>${t}</a>`).join('')}</div></nav>`}
+ else{app.innerHTML=header(1)+`<main class="wrap wide" style="padding-bottom:48px">${P.session.role==='gov'?vGov():vCoop()}<div class="foot">${settings()}<p>Prototipo con datos de ejemplo. Emisor: ${ISSUER}. <button class="btn ghost sm" data-act="reset">Restablecer datos de ejemplo</button></p></div></main>`;
+  renderLedger();updRev()}
+ const s=$('#cysvg');if(s){ro=new ResizeObserver(drawCy);ro.observe(s)}}
+function bindSlides(){const el=$('#slides');if(!el)return;el.scrollLeft=slide*el.clientWidth;
+ el.onscroll=()=>{const i=Math.round(el.scrollLeft/el.clientWidth);if(i!==slide){slide=i;document.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===i));$('[data-act=next]').textContent=i<2?'Siguiente':'Comenzar'}}}
+let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),4000)}
 const dlg=$('#dlg');
-function openDlg(html){dlg.innerHTML=html;dlg.showModal();const i=dlg.querySelector('input');if(i)i.focus();updBuy()}
+function openDlg(html){dlg.innerHTML=html;dlg.showModal();updBuy()}
 function updBuy(){const f=dlg.querySelector('form[data-form=buy]');if(!f)return;const l=lot(f.dataset.lot),m2=Math.max(0,+f.m2.value||0),mo=avgNpm(l.id)*m2*INV_SHARE*(1-WHT);
- dlg.querySelector('.calc').innerHTML=`<span>Price</span><b>${usd(m2*l.cert,2)}</b><span>Est. monthly net payout</span><b>${usd(mo,2)}</b><span>Est. yearly net payout</span><b>${usd(mo*12,2)}</b>`}
-function updRev(){const f=document.querySelector('form[data-form=cycle]');if(!f)return;const r=(+f.units.value||0)*(+f.price.value||0),c=+f.cost.value||0;
- $('#cyrev').textContent=f.units.value?`Revenue ${usd(r)} · net margin ${usd(r-c)} · ${usd((r-c)/lot(f.lot.value).area,4)} per m²`:'Revenue is calculated from output × price.'}
+ dlg.querySelector('.calc').innerHTML=`<span>Precio</span><b>${M(m2*l.cert)}</b><span>Pago mensual neto estimado</span><b>${M(mo)}</b><span>Pago anual neto estimado</span><b>${M(mo*12)}</b>`}
+function updRev(){const f=document.querySelector('form[data-form=cycle]');if(!f)return;const r=toUSD((+f.units.value||0)*(+f.price.value||0)),c=toUSD((+f.cost.value||0)*1e6);
+ $('#cyrev').textContent=f.units.value?`Ingresos ${M(r)} · margen neto ${M(r-c)} · ${UNIT((r-c)/lot(f.lot.value).area)} por m²`:'El ingreso se calcula como producción × precio.'}
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,d=b.dataset;
- if(a==='brand'){BRAND=d.b;try{localStorage.setItem(KEY+'-brand',BRAND)}catch(e){}render()}
- else if(a==='sel'){S.sel=d.lot;save();render();$('#cysvg')?.closest('.sec').scrollIntoView({block:'nearest'})}
+ if(a==='next'){if(slide<2){slide++;const el=$('#slides');el.scrollTo({left:slide*el.clientWidth,behavior:smooth()})}else{P.seen=true;save();authStep={step:'login'};render()}}
+ else if(a==='skip'){P.seen=true;save();authStep={step:'login'};render()}
+ else if(a==='role'){authStep.role=d.r;const em=$('input[name=email]')?.value;render();if(em)$('input[name=email]').value=em}
+ else if(a==='curr'){P.curr=d.c;save();const sc=scrollY;const dest=$('input[name=dest]')?.value;render();if(dest!=null&&$('input[name=dest]'))$('input[name=dest]').value=dest;scrollTo(0,sc)}
+ else if(a==='brand'){P.brand=d.b;save();render()}
+ else if(a==='pm'){SELM=d.m;render()}
+ else if(a==='pshift'){const i=PM.indexOf(SELM)+(+d.d);if(PM[i]){SELM=PM[i];render()}}
+ else if(a==='sel'){S.sel=d.lot;save();render()}
  else if(a==='coop'){S.coop=d.c;save();render()}
  else if(a==='close')dlg.close();
- else if(a==='buy'){const l=lot(d.lot),av=l.area-soldM2(l.id);
-  openDlg(`<form method="dialog" data-form="buy" data-lot="${l.id}"><div>${prodChip(l.prod)}<h2 style="margin-top:6px">${l.name}</h2><p class="muted small">${COOPS[l.coop]} · ${usd(l.cert,2)} per m² · ${num(av)} m² available</p></div>
-  <label>Area to certify (m²)<input name="m2" type="number" min="100" step="100" max="${av}" value="${Math.min(1000,av)}" required></label><div class="calc"></div>
-  <p class="small muted">Estimate from the last 3 verified cycles after ${pct(WHT)} withholding. Payouts start with next month's cycle and can be lower, or zero, in a bad month.</p>
-  <div class="acts"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn" value="ok">Confirm purchase</button></div></form>`)}
- else if(a==='support'){const p=S.projects.find(x=>x.id===d.p);
-  openDlg(`<form method="dialog" data-form="support" data-p="${p.id}"><h2>Support ${p.id}</h2><p class="small">${esc(p.title)}</p><p class="small muted">${usd(raised(p))} of ${usd(p.goal)} raised · ${usd(p.goal-raised(p))} to go</p>
-  <label>Amount (USD)<input name="amt" type="number" min="100" step="50" max="${p.goal-raised(p)}" value="${Math.min(500,p.goal-raised(p))}" required></label>
-  <div class="acts"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn" value="ok">Confirm support</button></div></form>`)}
- else if(a==='dist'){const c=cyc(d.l,d.m);if(isDist(d.l,d.m))return;S.dist.push({l:d.l,m:d.m,d:TODAY});save();
-  const ps=payouts().filter(p=>p.lot===d.l&&p.m===d.m);render();toast(`Paid ${usd(ps.reduce((a,p)=>a+p.net,0),2)} to ${ps.length} certificate holders; ${usd(ps.reduce((a,p)=>a+p.wht,0),2)} withheld.`)}
- else if(a==='resubmit'){cyc(d.l,d.m).st='reported';save();render();toast('Cycle resubmitted for verification.')}
- else if(a==='verify'||a==='return'){cyc(d.l,d.m).st=a==='verify'?'verified':'returned';save();render();toast(a==='verify'?`${lot(d.l).name}, ${mLabel(d.m,1)} verified. The cooperative can now distribute.`:'Returned to the cooperative for correction.')}
- else if(a==='approve'||a==='changes'||a==='presubmit'){const p=S.projects.find(x=>x.id===d.p);p.st=a==='approve'?(raised(p)>=p.goal?'funded':'open'):a==='changes'?'changes':'submitted';save();render();toast(a==='approve'?`${p.id} is open for support.`:a==='changes'?`Changes requested on ${p.id}.`:`${p.id} resubmitted for review.`)}
- else if(a==='renew'){S.renew.push(d.id);save();render();toast('Renewal recorded as filed.')}
- else if(a==='more'){F.n+=40;renderLedger()}
- else if(a==='csv'){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const csv=['Date,Type,From,To,Cooperative,Amount USD,Reference',...filtered().map(x=>[x.d,x.type,x.from,x.to,COOPS[x.coop],x.amt.toFixed(2),x.ref].map(q).join(','))].join('\n');
-  navigator.clipboard?.writeText(csv).then(()=>toast(`Copied ${num(filtered().length)} rows as CSV.`),()=>toast('Copy was blocked by the browser.'))??toast('Copy is not available here.')}
- else if(a==='reset'){try{localStorage.removeItem(KEY)}catch(e){}S=seed();F={coop:'',type:'',q:'',n:40};render();toast('Sample data restored.')}
+ else if(a==='logout'){P.session=null;authStep={step:'login'};save();history.replaceState(null,'',location.pathname+location.search);render();scrollTo(0,0)}
+ else if(a==='buy'){const l=lot(d.lot),av=l.area-soldM2(l.id),def=Math.min(av,Math.max(5000,Math.round(av/4/5000)*5000));
+  openDlg(`<form method="dialog" data-form="buy" data-lot="${l.id}"><div>${prodChip(l.prod)}<h2 style="margin-top:6px">${l.name}</h2><p class="muted small">${COOPS[l.coop]} · ${UNIT(l.cert)} por m² · ${num(av)} m² disponibles</p></div>
+  <label>Metros cuadrados a certificar<input name="m2" type="number" min="5000" step="5000" max="${av}" value="${def}" required></label><div class="calc"></div>
+  <p class="small muted">Estimado con los últimos 3 ciclos verificados, después de ${pct(WHT)} de retención. Los pagos inician con el ciclo del próximo mes y pueden ser menores, o cero, en un mal mes. Cobro: ${METHOD[P.method]}.</p>
+  <div class="acts"><button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn" value="ok">Confirmar compra</button></div></form>`)}
+ else if(a==='support'){const p=S.projects.find(x=>x.id===d.p),left=p.goal-raised(p);
+  openDlg(`<form method="dialog" data-form="support" data-p="${p.id}"><h2>Apoyar ${p.id}</h2><p class="small">${esc(p.title)}</p><p class="small muted">${M(raised(p))} de ${M(p.goal)} · faltan ${M(left)}</p>
+  <label>Monto (millones de ${sym()})<input name="amt" type="number" min="0.01" step="0.01" max="${+(conv(left)/1e6).toFixed(2)}" value="${+(Math.min(conv(left),conv(100000))/1e6).toFixed(2)}" required></label>
+  <div class="acts"><button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn" value="ok">Confirmar aporte</button></div></form>`)}
+ else if(a==='dist'){if(isDist(d.l,d.m))return;S.dist.push({l:d.l,m:d.m,d:TODAY});save();const ps=payouts().filter(p=>p.lot===d.l&&p.m===d.m);render();
+  toast(`Pagados ${M(ps.reduce((a,p)=>a+p.net,0))} a ${ps.length} titulares: ${ps.filter(p=>p.method==='remitly').length} por Remitly y ${ps.filter(p=>p.method==='cheque').length} en cheque.`)}
+ else if(a==='resubmit'){cyc(d.l,d.m).st='reported';save();render();toast('Ciclo reenviado a verificación.')}
+ else if(a==='verify'||a==='return'){cyc(d.l,d.m).st=a==='verify'?'verified':'returned';save();render();toast(a==='verify'?`${lot(d.l).name}, ${mL(d.m)}: verificado. La cooperativa ya puede pagar.`:'Devuelto a la cooperativa para corrección.')}
+ else if(a==='approve'||a==='changes'||a==='presubmit'){const p=S.projects.find(x=>x.id===d.p);p.st=a==='approve'?(raised(p)>=p.goal?'funded':'open'):a==='changes'?'changes':'submitted';save();render();toast(a==='approve'?`${p.id} abierto a apoyo.`:a==='changes'?`Cambios solicitados en ${p.id}.`:`${p.id} reenviado a revisión.`)}
+ else if(a==='renew'){S.renew.push(d.id);save();render();toast('Renovación registrada como presentada.')}
+ else if(a==='more'){FL.n+=40;renderLedger()}
+ else if(a==='csv'){const q=v=>'"'+String(v).replace(/"/g,'""')+'"',rows=filtered(),csv=[`Fecha,Tipo,De,Para,Cooperativa,Medio,Monto ${P.curr},Referencia`,...rows.map(x=>[x.d,x.type,x.from,x.to,COOPS[x.coop],x.via,conv(x.amt).toFixed(2),x.ref].map(q).join(','))].join('\n');
+  if(navigator.clipboard)navigator.clipboard.writeText(csv).then(()=>toast(`Copiadas ${num(rows.length)} filas como CSV.`),()=>toast('El navegador bloqueó la copia.'));else toast('Copiar no está disponible aquí.')}
+ else if(a==='reset'){try{localStorage.removeItem(KEY)}catch(e){}S=seed();FL={coop:'',type:'',q:'',n:40};render();toast('Datos de ejemplo restablecidos.')}
 });
 document.addEventListener('submit',e=>{const f=e.target,t=f.dataset.form;if(!t)return;e.preventDefault();const v=Object.fromEntries(new FormData(f));
- if(t==='buy'){const l=lot(f.dataset.lot),m2=Math.round(+v.m2),av=l.area-soldM2(l.id);if(!(m2>=100&&m2<=av))return toast(`Choose between 100 and ${num(av)} m².`);
-  S.certs.push({id:'C-'+S.seq++,lot:l.id,owner:ME,m2,price:l.cert,mo:CUR});dlg.close();save();render();toast(`Certificate for ${num(m2)} m² of ${l.name} issued.`)}
- else if(t==='support'){const p=S.projects.find(x=>x.id===f.dataset.p),amt=Math.round(+v.amt);if(!(amt>=100))return toast('Minimum support is $100.');
-  S.pledges.push({proj:p.id,owner:ME,amt,d:TODAY});if(raised(p)>=p.goal)p.st='funded';dlg.close();save();render();toast(`Thank you: ${usd(amt)} pledged to ${p.id}.`)}
- else if(t==='cycle'){if(cyc(v.lot,v.m))return toast(`${lot(v.lot).name} already has a report for ${mLabel(v.m,1)}.`);const units=Math.round(+v.units),price=+v.price;
-  S.cycles.push({lot:v.lot,m:v.m,units,price,rev:Math.round(units*price),cost:Math.round(+v.cost),st:'reported'});save();render();toast('Cycle report sent to the government for verification.')}
- else if(t==='project'){const n=S.projects.length+1;S.projects.push({id:'P-'+pad(n),coop:S.coop,prod:v.prod,title:v.title.trim(),area:+v.area,goal:+v.goal,base:0,st:'submitted',desc:v.desc.trim(),permits:{env:!!v.env,land:!!v.land,water:!!v.water},d:TODAY});save();render();toast('Project submitted for government review.')}
+ if(t==='login'){P.session={role:authStep.role||'inv',email:v.email.trim()};P.seen=true;save();history.replaceState(null,'',location.pathname+location.search);render();scrollTo(0,0);if(P.session.role!=='inv'||P.setup)toast('Bienvenido.')}
+ else if(t==='setup'){const first=!P.setup;P.method=v.method;P.dest=v.dest.trim();P.setup=true;save();render();scrollTo(0,0);
+  const bal=S.certs.filter(c=>c.owner===ME).reduce((a,c)=>a+c.m2*c.price,0)+upItems().reduce((a,u)=>a+u.net,0);
+  toast(first?`Bienvenido. Su saldo actual es ${M(bal)}.`:`Cobro por ${METHOD[P.method]} a ${P.dest}.`)}
+ else if(t==='buy'){const l=lot(f.dataset.lot),m2=Math.round(+v.m2),av=l.area-soldM2(l.id);if(!(m2>=5000&&m2<=av))return toast(`Elija entre 5.000 y ${num(av)} m².`);
+  S.certs.push({id:'C-'+S.seq++,lot:l.id,owner:ME,m2,price:l.cert,mo:CUR});dlg.close();save();render();toast(`Certificado por ${num(m2)} m² de ${l.name} emitido.`)}
+ else if(t==='support'){const p=S.projects.find(x=>x.id===f.dataset.p),amt=Math.min(p.goal-raised(p),toUSD(+v.amt*1e6));if(!(amt>0))return toast('Ingrese un monto.');
+  S.pledges.push({proj:p.id,owner:ME,amt,d:TODAY});if(raised(p)>=p.goal-0.5)p.st='funded';dlg.close();save();render();toast(`Gracias: ${M(amt)} aportados a ${p.id}.`)}
+ else if(t==='cycle'){if(cyc(v.lot,v.m))return toast(`${lot(v.lot).name} ya tiene reporte de ${mL(v.m)}.`);const units=Math.round(+v.units),price=toUSD(+v.price);
+  S.cycles.push({lot:v.lot,m:v.m,units,price,rev:Math.round(units*price),cost:Math.round(toUSD(+v.cost*1e6)),st:'reported'});save();render();toast('Reporte enviado a la autoridad para verificación.')}
+ else if(t==='project'){const n=S.projects.length+1;S.projects.push({id:'P-'+pad(n),coop:S.coop,prod:v.prod,title:v.title.trim(),area:+v.area,goal:toUSD(+v.goal*1e6),base:0,st:'submitted',desc:v.desc.trim(),permits:{env:!!v.env,land:!!v.land,water:!!v.water},d:TODAY});save();render();toast('Proyecto presentado para revisión.')}
 });
 document.addEventListener('input',e=>{const id=e.target.id;
- if(id==='fco'||id==='fty'||id==='fq'){F={coop:$('#fco').value,type:$('#fty').value,q:$('#fq').value,n:40};renderLedger()}
+ if(id==='fco'||id==='fty'||id==='fq'){FL={coop:$('#fco').value,type:$('#fty').value,q:$('#fq').value,n:40};renderLedger()}
  else if(e.target.closest('form[data-form=buy]'))updBuy();
- else if(e.target.closest('form[data-form=cycle]')){if(e.target.name==='lot'){const l=lot(e.target.value),f=e.target.form;f.price.value=l.price;f.units.closest('label').firstChild.textContent=`Output (${PRODUCTS[l.prod].unit.split(' ')[0]})`}updRev()}
+ else if(e.target.closest('form[data-form=cycle]')){if(e.target.name==='lot'){const l=lot(e.target.value),f=e.target.form;f.price.value=+conv(l.price).toFixed(3);$('#ulab').textContent=`Producción (${PRODUCTS[l.prod].unit})`}updRev()}
 });
-document.addEventListener('change',e=>{if(e.target.id==='fco'||e.target.id==='fty')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('change',e=>{if(e.target.id==='fco'||e.target.id==='fty')e.target.dispatchEvent(new Event('input',{bubbles:true}));
+ if(e.target.id==='rate'){const r=+e.target.value;if(r>0){P.rate=r;save();render();toast(`Tipo de cambio: ₡${nf(r,2)} por US$.`)}}});
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 render();
 }

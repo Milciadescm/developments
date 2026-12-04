@@ -5,6 +5,25 @@ A banking and investment platform where money is tied to **square metres of real
 farm's **monthly cycle**, the government verifies it, and the net margin is distributed.
 
 Prototype: `app/index.html` (one self-contained file, no build step; open it in a browser).
+Interface in Spanish. Flow: welcome slides → sign-in (Inversionista / Cooperativa / Gobierno) →
+first-time payout setup (cheque or Remitly, beneficiary, currency) → app.
+
+## Money display
+
+- Amounts are stored in USD and shown in **colones (₡) by default**, switchable to **dólares (US$)**,
+  using a reference exchange rate the user edits in Perfil (default ₡505 per US$, a placeholder).
+- Balances use **millions as the standard unit**: `₡1 443,57 M`. Amounts under 100 000 show in full.
+- **Saldo actual** (current balance) = capital in certificates + upcoming payouts.
+- **Resumen** follows a host-earnings layout: monthly bars by payout date, solid = paid,
+  light with outline = upcoming (verified but unpaid, awaiting verification, or estimated for the
+  current month); a month card with Pagado / Próximo / Total plus payout breakdown and stats.
+
+## Payouts and issuer
+
+- Investors are paid by **cheque** or **Remitly**, chosen at first login and editable in Perfil.
+  The ledger records the channel and status (cheque emitido / cobrado, enviado por Remitly).
+  The prototype does not connect to Remitly; that needs a business agreement and API access.
+- Certificates are issued by a **Panamanian company (S.A., being incorporated)**, name to be defined.
 
 ## Roles
 
@@ -38,7 +57,7 @@ green ↔ pink `#F485C4`, yellow ↔ blue `#0036EB`. Both are switchable in the 
 
 ## Before going live: what the prototype does not do
 
-1. **Regulation.** Selling investment certificates to the public is usually a regulated securities
+1. **Regulation.** The Panama issuer and any public offering of certificates likely fall under Panama's securities regulator, and investors in Costa Rica or elsewhere may trigger rules there too. Selling investment certificates to the public is usually a regulated securities
    offering, and holding/moving member money may fall under financial or cooperative supervision.
    Get legal review on the certificate structure before taking real money.
 2. **Backend**: data lives in the browser (localStorage). Needs a database (e.g. Postgres), an API,
