@@ -53,7 +53,7 @@ by the cooperatives' statutes and current tax law.
 ## Brand
 
 Green `#0B7A3B` + yellow `#FFC914`. The **Inverse** palette uses their exact RGB complements:
-green ↔ pink `#F485C4`, yellow ↔ blue `#0036EB`. Both are switchable in the header.
+green ↔ pink `#F485C4`, yellow ↔ blue `#0036EB`. Both are switchable in Perfil (investor) or the page footer (cooperative, government).
 
 ## Before going live: what the prototype does not do
 
