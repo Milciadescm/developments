@@ -1,4 +1,4 @@
-# Coopropiña / Asopropimopla: agro-production certificates
+# Coopropiña: agro-production certificates
 
 A banking and investment platform where money is tied to **square metres of real production**
 (pineapple, beef, milk). Investors buy certificates on farm area, cooperatives report each
@@ -10,9 +10,9 @@ first-time payout setup (cheque or Remitly, beneficiary, currency) → app.
 
 ## Money display
 
-- Amounts are stored in USD and shown in **colones (₡) by default**, switchable to **dólares (US$)**,
-  using a reference exchange rate the user edits in Perfil (default ₡505 per US$, a placeholder).
-- Balances use **millions as the standard unit**: `₡1 443,57 M`. Amounts under 100 000 show in full.
+- Amounts are stored in USD and shown in **Dominican pesos (RD$) by default**, switchable to **US$** or
+  **colones (₡)**, using reference rates the user edits in Perfil (defaults RD$63 and ₡505 per US$, placeholders).
+- Balances use **millions as the standard unit**: `RD$180.09 M`. Amounts under 100 000 show in full.
 - **Saldo actual** (current balance) = capital in certificates + upcoming payouts.
 - **Resumen** follows a host-earnings layout: monthly bars by payout date, solid = paid,
   light with outline = upcoming (verified but unpaid, awaiting verification, or estimated for the
@@ -51,6 +51,11 @@ Investor share, withholding rate and the permit checklist are placeholders. They
 by the cooperatives' statutes and current tax law.
 
 ## Brand
+
+Platform brand: **Coopropiña**, with an original glossy 3D pineapple mark (animated: the body pops in,
+the crown grows leaf by leaf, a light sweep crosses the fruit). Asopropimopla is a member cooperative that uses
+the platform; its own logo is not embedded. Add it only with the association's permission.
+
 
 Green `#0B7A3B` + yellow `#FFC914`. The **Inverse** palette uses their exact RGB complements:
 green ↔ pink `#F485C4`, yellow ↔ blue `#0036EB`. Both are switchable in Perfil (investor) or the page footer (cooperative, government).
