@@ -148,3 +148,22 @@ DGII property records, so the records team does it by hand at first:
 
 When an agreement or API with the Jurisdicción Inmobiliaria or DGII exists, a service-role job can
 call `record_title_check` directly.
+
+## Customers first; agents and lenders apply
+
+The base login is the **customer** (buyer and renter): `register_customer` gives both roles.
+Agents and lenders are not chosen at sign-up (`register_role` refuses them). From the customer
+app's profile, "Hazte agente" or "Hazte prestamista" calls `apply_as_partner(kind, fee_plan, details,
+accept_fee_terms)`; the person must accept a fee plan. Milo's partner desk approves with
+`review_partner_application` (a lender approval creates its organization and wallet).
+`my_partner_status()` tells the app whether each upgrade is available, submitted, or active.
+
+| Plan | For | Milo's fee |
+|---|---|---|
+| agent_standard | agents | its share of the 5% at every closing (1.5%, or 2% when Milo referred the buyer) |
+| lender_amount | lenders | 1% of each disbursed loan, minimum US$150 |
+| lender_closing_fees | lenders | 25% of the closing fees the lender charges, minimum US$150 |
+
+Rates live in `partner_fee_plans` for finance to change. Lenders mark a loan disbursed only through
+`report_loan_disbursed(application, amount, closing_fees)`, which issues Milo's invoice; a trigger
+blocks setting the status by hand.

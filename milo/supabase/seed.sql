@@ -29,10 +29,10 @@ insert into public.profile_contacts (user_id, email, phone, whatsapp) values
   ('00000000-0000-0000-0000-00000000a007', 'laura@example.com', '+18090000007', '+18090000007');
 
 -- Organizations (the trigger adds the creator as owner and opens an org wallet).
-insert into public.organizations (id, name, kind, rnc, verification_status, created_by) values
-  ('00000000-0000-0000-0000-0000000b0001', 'Banco Ejemplo', 'bank', '1-00-00001-1', 'verified', '00000000-0000-0000-0000-00000000a004'),
-  ('00000000-0000-0000-0000-0000000b0002', 'Inversiones Ejemplo', 'lender', '1-00-00002-2', 'verified', '00000000-0000-0000-0000-00000000a005'),
-  ('00000000-0000-0000-0000-0000000b0003', 'Grupo Ejemplo SRL', 'company', '1-00-00003-3', 'verified', '00000000-0000-0000-0000-00000000a002');
+insert into public.organizations (id, name, kind, rnc, verification_status, created_by, fee_plan) values
+  ('00000000-0000-0000-0000-0000000b0001', 'Banco Ejemplo', 'bank', '1-00-00001-1', 'verified', '00000000-0000-0000-0000-00000000a004', null),
+  ('00000000-0000-0000-0000-0000000b0002', 'Inversiones Ejemplo', 'lender', '1-00-00002-2', 'verified', '00000000-0000-0000-0000-00000000a005', 'lender_amount'),
+  ('00000000-0000-0000-0000-0000000b0003', 'Grupo Ejemplo SRL', 'company', '1-00-00003-3', 'verified', '00000000-0000-0000-0000-00000000a002', null);
 
 insert into public.user_roles (user_id, role, org_id, verification_status, details) values
   ('00000000-0000-0000-0000-00000000a001', 'agent', null, 'verified', '{"zones": ["Piantini", "Naco", "Bávaro"], "agency": "Independiente"}'),
