@@ -182,3 +182,18 @@ A curated, Luxe-style section with three segments: Zonas Francas (Ley 8-90), Com
 (Confotur). Only Milo's curation team adds a listing (`curate_listing`), after inspecting it. A free-zone
 listing must name its park (`listings.free_zone_park`). The full dossier sits behind an NDA (`sign_nda`
 now covers commercial and Select listings).
+
+## Publishing a property (owner, authorized agent or attorney)
+
+Migration `20261204121200_listing_submission.sql`. A listing starts as a private draft and only Milo turns it live.
+
+1. **Purpose first.** The listing `kind` (sale, long-term rent, short stay, commercial) is chosen before anything else and drives the terms, documents and fees shown later.
+2. **Who publishes** (`publisher_capacity`): `owner`; `authorized_agent` (must be the verified listing agent, with written authorization); `attorney_in_fact` (needs `terms.power_of_attorney`, a *poder notarial*).
+3. **Terms** live in `listings.terms` (jsonb). `missing_listing_terms(kind, terms)` lists what is still missing:
+   - sale: `financing`, `earnest_pct` 0–20 (arras), `due_diligence_days` 7–90;
+   - long-term rent: `deposit_months` 1–6, `min_term_months`, `annual_increase` (IPC, fixed or none);
+   - short stay: `min_nights`, `cancellation` (flexible / moderate / strict), `cleaning_fee`.
+4. `submit_listing(listing, capacity, terms, sworn)` checks the *declaración jurada*, the capacity rule, the location (lat, lng, sector; `exact_location` can stay hidden behind a ~300 m area), at least 5 photos and the terms. A sale also opens a title check (`request_title_check`). The listing moves to `review_status = 'in_review'`.
+5. `review_listing(listing, approve, notes)` (admin) approves and sets the listing active, or asks for changes (`changes_requested` with notes).
+
+The `guard_listing_review` trigger stops anyone but Milo from setting the review status, and stops a listing going live without review. Tests: `supabase/tests/13_listing_submission.sql`.
