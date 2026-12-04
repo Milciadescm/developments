@@ -1,0 +1,12 @@
+# Supabase CLI project config. Defaults cover everything else; see docs/architecture.md.
+project_id = "milo"
+
+[db]
+major_version = 16
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+site_url = "http://localhost:3000"

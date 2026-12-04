@@ -1,0 +1,71 @@
+# Milo architecture
+
+## Overview
+
+```mermaid
+flowchart LR
+  ios[iPhone app<br/>SwiftUI] --> api
+  pc[PC dashboard<br/>Next.js on Vercel] --> api
+  api[Supabase API<br/>PostgREST + RPC] --> db[(Postgres<br/>tables + RLS)]
+  ios <-. live chat .-> rt[Realtime] <-.-> db
+  pc <-. live chat .-> rt
+  api --> st[Storage<br/>photos, documents]
+  pay[Payment processor<br/>webhook] --> fn[Edge function<br/>record_topup] --> db
+  cron[pg_cron 00:05 DR] --> db
+```
+
+Both apps talk to the same Supabase project. Every rule that protects money or privacy lives
+in the database (row-level security and `SECURITY DEFINER` functions), so the iPhone app, the PC
+dashboard and any future partner API cannot bypass it.
+
+## Data model
+
+| Area | Tables | Notes |
+|---|---|---|
+| Identity | `profiles`, `profile_contacts`, `user_roles`, `organizations`, `org_members`, `verification_documents` | Names are public; phone, email and cédula are private to the owner. A person can hold several roles. Banks, lenders and companies act through organizations. |
+| Listings | `listings`, `listing_media`, `valuations`, `favorites`, `saved_searches` | One table for all seven marketplaces; vertical fields in `attributes`. Spanish full-text search. `title_verified_at` only set by Milo. |
+| Businesses for sale | `data_room_documents`, `nda_signatures` | Documents visible only after the NDA is signed. |
+| Inquiries and chat | `inquiries`, `conversations`, `conversation_participants`, `messages`, `brokerage_agreements` | Buyer accepts the brokerage agreement before the first inquiry; each introduction is protected for 12 months. Contact happens in Milo chat (Realtime). |
+| Daily engine | `products`, `wallets`, `subscriptions`, `wallet_ledger` | Prepaid wallet per person or organization. Append-only ledger; balance can't go below the credit limit. Daily run is idempotent and pauses products when the wallet is empty. |
+| Closing engine | `deals`, `deal_events`, `escrow_transactions`, `deal_commissions`, `commission_rules` | Stages move one at a time; escrow must be funded; only the closing desk closes. At closing the split is frozen and the 5% is withheld from escrow. |
+| Financing | `lender_offers`, `loan_applications` | Lenders must publish the total annual rate. Each application bills the lender a lead, respects their daily cap and opens a chat. |
+
+## API surface for the apps
+
+Plain reads go through the REST API (filtered by RLS). Writes that need rules are functions:
+
+| Function | Who | What |
+|---|---|---|
+| `register_role(name, role, details, email, phone)` | new user | Sign-up for any of the 7 roles (admin excluded) |
+| `accept_brokerage_agreement(side, listing)` | owner / buyer | Records the current agreement version |
+| `create_inquiry(listing, subject, body)` | buyer, renter | Routes to agent, owner or organization and opens the chat |
+| `create_org_inquiry(org, subject, body)` | anyone | Ask a bank, lender or company directly |
+| `mark_conversation_read(conversation)` | participant | Unread badges |
+| `subscribe(product, listing, zone)` / `cancel_subscription(id)` | pros | Turn daily products on and off (charges today) |
+| `open_deal(...)` / `advance_deal(deal, stage, note)` | listing side, closing desk | The closing pipeline |
+| `apply_for_loan(offer, amount, term, listing, deal)` | buyer, any user | Loan request to a verified bank or lender |
+| `sign_nda(listing)` | buyer | Unlocks a data room |
+| `commission_split(scenario, price)`, `loan_payment(amount, rate, months)` | anyone | Calculators |
+
+Service-role only: `record_topup` (payment webhook), `run_daily_billing` (cron),
+`resume_paused_subscriptions`, `post_ledger_entry`.
+
+## Decisions
+
+- **Supabase** gives auth, live chat, file storage and Postgres in one managed service, and keeps
+  all rules in SQL that both apps share. Hosted in a US region; review data-residency needs with counsel
+  under Ley 172-13.
+- **SwiftUI for iOS** because the brand's glass layer is the system material; a cross-platform
+  toolkit cannot match it. Android later (Kotlin/Compose or a shared layer, decide after launch).
+- **Next.js on Vercel for PC** reuses `packages/shared` and the same Supabase client.
+- **Money in the database, not the app**: wallet changes, commission splits and deal stages only
+  happen inside locked, audited functions with tests.
+
+## Still to build
+
+1. Storage buckets and policies (`listing-media` public, `verification` and `data-room` private).
+2. Payment top-up edge function once the processor is chosen (local options such as Azul or CardNET, or Stripe for cards abroad).
+3. WhatsApp notifications (Business API) for new inquiries, messages and saved-search alerts.
+4. Valuation job for "Valor Estimado" (starts as comparables by sector and m²).
+5. Admin tools for the closing desk and verification review.
+6. The iPhone app and the PC dashboard, wired to this backend.
