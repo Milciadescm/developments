@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DR Property Marketplace Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a founder's business plan read like a newspaper graphics desk: conclusion first, every figure labelled as assumption.
+   IDEA: a closing statement (hoja de liquidación): the page is built around where the 5% goes at the notary's table.
+   PICTURE: a live closing calculator with the commission split drawn as one long bar.
+   COLOUR and TYPE: Atlas plate. Deep sea #0a2540 ground, sky #8fd3ff, white, signal pink #ff5c8a; Hanken Grotesk 300 large + Hanken Grotesk.
+   LAYOUT: three strips on one axis (title+calculator tallest, key figures, section links), then calm sections with stacked tables. */
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f3157;--bg3:#143c69;--ink:#ffffff;--mut:#b9cbe0;--sky:#8fd3ff;--pink:#ff5c8a;--rule:rgba(143,211,255,.22)}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 16px;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h3{font-size:19px;margin:22px 0 6px;font-weight:600}
+p{max-width:70ch;margin:0 0 12px}.mut{color:var(--mut)}.small{font-size:13px;color:var(--mut)}
+a{color:var(--sky)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.calc{background:var(--bg2);border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.row>label{flex:1 1 160px;display:grid;gap:4px;font-size:13px;color:var(--mut)}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);min-height:44px}.chk input{width:20px;min-height:20px}
+.big{font-size:clamp(34px,5vw,52px);font-weight:300;line-height:1;white-space:nowrap}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:18px 0}
+.kv div span{display:block;font-size:13px;color:var(--mut)}.kv b{font-size:22px;font-weight:600;white-space:nowrap}
+.split{display:flex;height:46px;border-radius:8px;overflow:hidden;margin:8px 0 10px;background:var(--bg)}
+.split i{display:block;height:100%;transition:width .4s ease}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border-block:1px solid var(--rule)}
+.figs div{background:var(--bg);padding:18px max(2vw,12px)}
+.figs b{display:block;font-size:clamp(26px,3vw,36px);font-weight:300;line-height:1.1}
+.figs span{font-size:13px;color:var(--mut)}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:10px 14px;border:1px solid var(--rule);border-radius:999px}
+nav.scroll a:hover{background:var(--bg2)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+section{border-top:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0 6px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;border-top:2px solid var(--sky)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}
+.card{background:var(--bg2);border-radius:12px;padding:18px 20px}
+.card h3{margin-top:0}.card ul{margin:6px 0 0;padding-left:18px}.card li{margin:4px 0}
+.tag{display:inline-block;font-size:13px;color:var(--bg);background:var(--sky);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0}
+.call{border-left:3px solid var(--pink);padding:4px 0 4px 16px;margin:16px 0}
+.bars .yr{display:grid;grid-template-columns:3.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin:10px 0}
+.bars .track{display:flex;height:30px;border-radius:6px;overflow:hidden}
+.bars .track i{height:100%}
+.bars b{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.drv input{padding:6px 8px;min-height:38px;text-align:right;max-width:9em;margin-left:auto;display:block}
+ol.steps{padding-left:20px}ol.steps li{margin:8px 0;max-width:75ch}
+details{background:var(--bg2);border-radius:10px;padding:12px 16px;margin-top:14px}summary{cursor:pointer;min-height:28px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.kv b{font-size:19px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bars .yr{grid-template-columns:2.6em minmax(0,1fr) 5em}}
+@media(prefers-reduced-motion:reduce){.split i{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>A Zillow for the Dominican Republic that earns every day and settles every sale at 5%</h1>
+    <p class="mut">Business plan for a property and business marketplace serving seven user groups. It copies what made Zillow win (a free, trusted audience; pros pay to reach it), drops what failed (owning homes), and adds what Zillow does not have: a closing desk that collects a 5% commission, paid 2.5% by the buyer and 2.5% by the owner.</p>
+    <p class="small">Working name in this draft: <b>Llave</b> (placeholder). All figures in US$ unless marked; RD$ conversions assume RD$63 = US$1. Every market and financial number below is a planning assumption to be checked, not a measured fact.</p>
+  </div>
+  <div class="calc" aria-label="Closing commission calculator">
+    <div class="row">
+      <label>Agreed sale price<input id="price" type="number" inputmode="decimal" min="0" step="1000" value="180000"></label>
+      <label>Currency<select id="cur"><option value="US$">US$</option><option value="RD$">RD$</option></select></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label>Who brought the deal<select id="scn"></select></label>
+    </div>
+    <label class="chk"><input id="tax" type="checkbox" checked> Show buyer's 3% property transfer tax (DGII) in all-in cost</label>
+    <div class="small" style="margin-top:6px">Total closing commission (5%)</div>
+    <div class="big" id="o-com">-</div>
+    <div class="split" id="bar" role="img" aria-label="How the 5% is split"></div>
+    <div class="legend" id="leg"></div>
+    <div class="kv">
+      <div><span>Buyer pays (2.5%)</span><b id="o-buy">-</b></div>
+      <div><span>Owner pays (2.5%)</span><b id="o-own">-</b></div>
+      <div><span>Owner nets</span><b id="o-net">-</b></div>
+      <div><span>Buyer all-in</span><b id="o-all">-</b></div>
+    </div>
+    <p class="small" id="o-note" style="margin:0"></p>
+  </div>
+</div></header>
+
+<div class="figs" aria-label="Key planning figures">
+  <div><b>5%</b><span>closing commission, split 2.5% buyer / 2.5% owner</span></div>
+  <div><b>9</b><span>revenue streams, 6 of them billed daily from a prepaid wallet</span></div>
+  <div><b id="f-y3">-</b><span>year-3 revenue in the base case (editable below)</span></div>
+  <div><b>7 → 3</b><span>user groups organised into three customer tiers</span></div>
+</div>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#summary">Summary</a><a href="#zillow">Zillow, reverse-engineered</a><a href="#market">Market</a><a href="#icp">Customers</a><a href="#revenue">Revenue model</a><a href="#bypass">Protecting the 5%</a><a href="#product">Product roadmap</a><a href="#model">Financial model</a><a href="#gtm">Go-to-market</a><a href="#risk">Legal and risks</a><a href="#kpi">KPIs and next 90 days</a>
+</nav>
+
+<main>
+<section class="band" id="summary"><div class="wrap">
+  <h2>The plan in one page</h2>
+  <p><b>The opportunity.</b> In the DR, property is found on portals (Plusval, ApartamentosRD, SuperCasas), classifieds (Corotos), franchise sites (RE/MAX, Keller Williams, Century 21) and, above all, Instagram and WhatsApp. Listings are duplicated, often stale, prices are opaque, and nobody owns the step where money changes hands. Portals sell visibility; brokerages sell service; no one sells a trusted, end-to-end transaction.</p>
+  <p><b>The product.</b> One app with seven marketplaces on one map (homes for sale, long-term rentals, short-term rentals, new projects, commercial, businesses for sale, and financing), a free price estimate for every home, verified listings, and a closing desk that handles title checks, contracts, escrow and the notary.</p>
+  <p><b>How it makes money.</b> Two engines. <b>Daily engine:</b> pros and owners top up a wallet and are charged by the day for subscriptions, boosts, leads and placements, so revenue arrives every day, not at year end. <b>Closing engine:</b> every sale settled through the platform pays 5%, 2.5% from each side; when a realtor is involved they keep most of it and the platform keeps a referral share.</p>
+  <div class="call"><b>The key decision:</b> do not compete with realtors as a brokerage. Zillow became huge by selling to agents, not replacing them. Charge the full 5% only on owner-direct sales; on agent deals, act as the co-broker and closing desk and keep 1.5–2%. That keeps RE/MAX and Keller Williams agents feeding listings instead of fighting you.</div>
+  <p><b>The ask.</b> A seed round sized for 18 months (base case: US$1.0–1.5M, covering the base-case losses of years 1–2 with a buffer for a slower ramp) to launch in Santo Domingo (Distrito Nacional) and Punta Cana, then Santiago and the US diaspora.</p>
+</div></section>
+
+<section class="band" id="zillow"><div class="wrap">
+  <h2>Zillow, reverse-engineered: what to copy, what to change</h2>
+  <p>Zillow's pattern: give consumers everything free (search, the Zestimate, alerts) to build the largest audience, then charge the professionals who want that audience. Its residential segment, mostly the Premier Agent lead business, is the large majority of revenue; rentals and mortgages are smaller but growing (approx., from Zillow's public filings).</p>
+  <table class="stack"><thead><tr><th>Zillow piece</th><th>How it makes money</th><th>Our DR version</th></tr></thead><tbody id="z"></tbody></table>
+  <div class="call"><b>Lesson from Zillow Offers.</b> Zillow bought and resold homes (iBuying) and shut it down in 2021 after large losses on inventory. We never hold property. The 5% closing model earns on the transaction without owning the asset.</div>
+</div></section>
+
+<section class="band" id="market"><div class="wrap">
+  <h2>Competitors sell visibility; nobody sells the closing</h2>
+  <table class="stack"><thead><tr><th>Player</th><th>Type</th><th>Strength</th><th>Gap we use</th><th>Our stance</th></tr></thead><tbody id="m"></tbody></table>
+  <p class="small">Descriptions are qualitative; confirm each competitor's current pricing and traffic (for example with Similarweb) before fundraising.</p>
+</div></section>
+
+<section class="band" id="icp"><div class="wrap">
+  <h2>Seven user groups, three customer tiers</h2>
+  <p>You listed seven groups under "3 ICP". They fit three tiers by who pays and why: <b>Pros</b> who supply listings, <b>Capital</b> that finances deals, and <b>End users</b> who buy, rent or acquire. Each tier has its own daily product.</p>
+  <div class="cards" id="icpc"></div>
+</div></section>
+
+<section class="band" id="revenue"><div class="wrap">
+  <h2>Two engines: a daily wallet and a 5% closing</h2>
+  <h3>The closing commission</h3>
+  <p>Every sale agreed through the platform carries a 5% commission. The buyer pays 2.5% and the owner pays 2.5%, both collected from escrow at the notary. Owners can build their 2.5% into the asking price, and buyers see the commission line before they make an offer, so both sides negotiate price knowing the cost. How the 5% is shared depends on who brought the deal:</p>
+  <table class="stack"><thead><tr><th>Scenario</th><th class="n">Platform</th><th class="n">Listing agent</th><th class="n">Buyer agent</th><th>Why</th></tr></thead><tbody id="sc"></tbody></table>
+  <h3>The daily engine</h3>
+  <p>Users load a wallet (card, bank transfer, or cash at partner payment points) and the platform deducts a small amount each day a service is on. Daily pricing lowers the entry ticket, matches how agents earn, and turns one-off listings into recurring revenue.</p>
+  <table class="stack"><thead><tr><th>Stream</th><th>Who pays</th><th>Billing</th><th>Starting price (assumption)</th></tr></thead><tbody id="ds"></tbody></table>
+</div></section>
+
+<section class="band" id="bypass"><div class="wrap">
+  <h2>Protecting the 5%: make closing through the platform the easy path</h2>
+  <p>The biggest risk is that buyer and owner meet on the app and close privately. Contracts help; being more useful than going around us helps more.</p>
+  <ol class="steps">
+    <li><b>Agreement before contact.</b> Owners accept a digital brokerage agreement (contrato de corretaje) when they list; buyers accept the 2.5% terms before contact details or a showing are released. It includes a 12-month protection period for introduced buyers.</li>
+    <li><b>Masked contact.</b> Calls and WhatsApp go through relay numbers and in-app chat, so every introduction is logged with a date.</li>
+    <li><b>Closing desk included in the 2.5%.</b> Title check (certificación de estado jurídico), promesa de venta and sale contract from partner lawyers, notary scheduling, and transfer-tax filing. Buying these separately costs real money; with us they come with the commission.</li>
+    <li><b>Escrow.</b> Deposits and the purchase price go into a trust account (fideicomiso under Ley 189-11) with a partner bank; the commission is withheld when funds are released, never chased afterwards.</li>
+    <li><b>Reputation.</b> Closed-in-platform sales earn owners and agents a verified track record, better ranking and lower daily prices. Reported bypasses lose ranking and verification.</li>
+  </ol>
+</div></section>
+
+<section class="band" id="product"><div class="wrap">
+  <h2>Product roadmap: supply first, then the money layer</h2>
+  <table class="stack"><thead><tr><th>Phase</th><th>When</th><th>What ships</th><th>Exit test</th></tr></thead><tbody id="rd"></tbody></table>
+</div></section>
+
+<section class="band" id="model"><div class="wrap">
+  <h2>Financial model: break-even in year 3 in the base case</h2>
+  <p>Edit any driver and the chart and table update. These are planning assumptions, not market data.</p>
+  <div class="bars" id="bars"></div>
+  <div class="legend" id="bleg" style="margin-bottom:10px"></div>
+  <div class="scroll"><table class="drv"><thead><tr><th>Driver</th><th class="n">Year 1</th><th class="n">Year 2</th><th class="n">Year 3</th></tr></thead><tbody id="drv"></tbody></table></div>
+  <h3>Revenue and operating result</h3>
+  <div class="scroll"><table><thead><tr><th>Line</th><th class="n">Year 1</th><th class="n">Year 2</th><th class="n">Year 3</th></tr></thead><tbody id="pl"></tbody></table></div>
+  <p class="small">Closing revenue = closings × average price × (owner-direct share × 5% + agent-deal share × platform share). Daily streams = active payers × daily price × 365. Opex covers team, marketing, legal and closing-desk partners.</p>
+</div></section>
+
+<section class="band" id="gtm"><div class="wrap">
+  <h2>Go-to-market: win the listings, then the buyers follow</h2>
+  <div class="cards">
+    <div class="card"><h3>1. Supply</h3><ul><li>Free 90-day Pro for the first 300 agents; import their listings from Instagram, CSV or portal links in one click.</li><li>Office deals with RE/MAX, Keller Williams and Century 21 franchises: listing feed in exchange for lead routing to their agents.</li><li>Developers of projects in plano (Punta Cana, Santo Domingo Este, Cap Cana) on launch packages.</li></ul></div>
+    <div class="card"><h3>2. Demand</h3><ul><li>Free price estimate for every address: the share-worthy hook (Zestimate playbook).</li><li>Spanish-first SEO pages per sector (Piantini, Naco, Bávaro…) and per price band.</li><li>Diaspora campaigns in New York, New Jersey, Florida and Puerto Rico; video tours and remote closing via power of attorney.</li></ul></div>
+    <div class="card"><h3>3. Trust</h3><ul><li>Verified badge: owner ID plus title check; listings older than 30 days without renewal are hidden.</li><li>WhatsApp-first experience: alerts, showings and documents where users already are.</li><li>Publish a monthly price index by sector; pitch it to the press and banks.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="risk"><div class="wrap">
+  <h2>Legal checks and the risks that matter</h2>
+  <table class="stack"><thead><tr><th>Area</th><th>What to do</th></tr></thead><tbody id="rk"></tbody></table>
+  <p class="small">Not legal advice. Have Dominican counsel review the brokerage agreement, escrow structure, lender rules and data handling before launch.</p>
+</div></section>
+
+<section class="band" id="kpi"><div class="wrap">
+  <h2>What to measure, and the next 90 days</h2>
+  <div class="cards">
+    <div class="card"><h3>Marketplace health</h3><ul><li>Verified active listings by vertical</li><li>Median agent response time (target under 15 min)</li><li>Lead → showing → promesa → closing conversion</li></ul></div>
+    <div class="card"><h3>Money</h3><ul><li>Daily wallet revenue and paying users per day</li><li>Effective take rate on closed sales</li><li>Wallet top-up retention at 30/90 days</li></ul></div>
+    <div class="card"><h3>Leakage</h3><ul><li>Introductions that close off-platform (bypass rate)</li><li>Escrow-funded share of closings</li><li>Fake or duplicate listing reports</li></ul></div>
+  </div>
+  <h3>Next 90 days</h3>
+  <ol class="steps">
+    <li>Interview 20 agents, 10 owners, 10 buyers (5 in the diaspora), 3 banks and 3 lenders; test willingness to pay daily and the 2.5% / 2.5% split.</li>
+    <li>Sign a law firm and a fideicomiso bank partner; draft the brokerage agreement and buyer terms.</li>
+    <li>Ship the MVP: map search, verified listings, agent Pro, wallet with boosts, WhatsApp lead relay, for Distrito Nacional and Bávaro–Punta Cana.</li>
+    <li>Onboard 150 agents and 2 franchise offices; run the first 5 closings by hand through the closing desk to learn the flow.</li>
+    <li>Finalise the financial model with real conversion data and open the seed round.</li>
+  </ol>
+</div></section>
+</main>
+
+<footer class="band small"><div class="wrap">Draft business plan. Competitor descriptions are qualitative; all prices, volumes and projections are illustrative assumptions for planning.</div></footer>
+
+<script>{
+const C={plat:'#ff5c8a',list:'#8fd3ff',buy:'#ffffff'};
+const SC=[
+ {id:'direct',n:'Owner-direct sale (no agents)',p:5,l:0,b:0,w:'Platform does all the work: listing, buyer, closing desk.'},
+ {id:'listing',n:'Agent lists, buyer comes direct',p:1.5,l:3.5,b:0,w:'Agent supplied the listing; platform brings buyer and closes.'},
+ {id:'both',n:'Agents on both sides',p:1.5,l:1.75,b:1.75,w:'Classic co-brokerage; platform is closing desk and escrow.'},
+ {id:'referral',n:'Platform lead sent to an agent',p:2,l:0,b:3,w:'Like Zillow Flex: agent pays a referral at close, nothing upfront.'}];
+const Z=[
+ ['Premier Agent','Agents buy buyer leads and share of voice by zip code','Agent Pro: daily subscription plus zone share; leads routed to whoever answers fastest'],
+ ['Flex (pay at close)','Agent pays a referral fee from the commission when the deal closes','Referral scenario: platform keeps 2 of the 5 points on leads it sends'],
+ ['Zestimate','Free home value estimate that drives traffic; no direct fee','Valor Estimado for every home, built from listings and closed deals; sold to banks as an API'],
+ ['Rentals and Rental Manager','Landlord listing fees, renter applications, rent payments','Long-term rentals with screening fee; short-term rentals with booking fee'],
+ ['Home Loans and lender marketplace','Mortgage origination and lender lead fees','Banks and verified private lenders pay per pre-qualified buyer'],
+ ['Agent software (CRM, showings, e-sign)','Subscriptions; keeps agents working inside Zillow','Built-in CRM, showing scheduler, WhatsApp relay, digital promesa de venta'],
+ ['New construction','Builders pay to promote communities','Developer packages for projects in plano, a large share of DR supply'],
+ ['Display advertising','Banner and sponsor revenue','Sponsored sections from furniture, insurance, moving and solar companies'],
+ ['Zillow Offers (closed)','Bought and resold homes; shut down after losses','Not copied: never hold inventory']];
+const M=[
+ ['Plusval','Listings portal','Established brand with agents and developers','Visibility only; no valuation, escrow or closing','Out-feature it; offer free import'],
+ ['ApartamentosRD','Listings portal','Focused residential and rental inventory','Same model: paid ads, no transaction','Out-feature it'],
+ ['SuperCasas, Corotos','Classifieds','Large audience, free or cheap posting','Duplicates, stale and fake listings, no verification','Win on trust'],
+ ['RE/MAX, Keller Williams, Century 21','Franchised brokerages','Agent networks, training, brand trust','Fragmented tech; each agent markets alone','Partner: they are supply'],
+ ['Instagram, WhatsApp, Facebook','Social','Where many listings actually circulate','No search, no data, no protection','Import from it; relay through it']];
+const ICP=[
+ {t:'Pros',g:['Realtors','Commercial real estate','Businesses for sale'],pain:'Pay for portals that bring weak leads; chase clients on WhatsApp; lose deals to duplicates.',pay:'Agent Pro daily plan, boosts, zone share, referral at close; data room fee for business sales.'},
+ {t:'Capital',g:['Banks','Private lenders (prestamistas)'],pain:'Costly customer acquisition; no early view of buyers who are about to need a loan.',pay:'Pay per pre-qualified buyer, sponsored rate tables, valuation API. Lenders listed only if verified and transparent on total cost.'},
+ {t:'End users',g:['Buyers','Renters (long and short term)','Business buyers'],pain:'Cannot trust prices or listings; fear title problems and losing a deposit.',pay:'2.5% at closing (sales), screening fee (rentals), booking fee (short stays). Browsing stays free.'}];
+const DS=[
+ ['Agent Pro','Realtors, brokers','Daily, from wallet','US$1.50/day (≈RD$95)'],
+ ['Listing boost (Destacado)','Agents, owners, landlords','Daily while active','US$1/day per listing'],
+ ['Zone share (top of a sector)','Agents, brokers','Daily, auctioned per sector','From US$3/day per sector'],
+ ['Lender and bank placements','Banks, private lenders','Per qualified lead, daily cap','US$8–25 per lead'],
+ ['Developer project page','Developers','Daily during launch','US$10/day per project'],
+ ['Business-for-sale data room','Business sellers, brokers','Daily while listed','US$2/day; NDA-gated documents'],
+ ['Rental screening','Renters / landlords','Per application','US$10 per application'],
+ ['Short-term booking fee','Guests and hosts','Per booking','3% guest + 3% host'],
+ ['Valuation and data API','Banks, appraisers, insurers','Monthly contract','From US$500/month']];
+const RD=[
+ ['0. Validate','Months 0–3','Interviews, legal set-up, MVP: map search, verified listings, WhatsApp relay','150 agents, 3,000 verified listings'],
+ ['1. Money layer','Months 3–9','Wallet, daily billing, boosts, Agent Pro, lender pre-qual, closing desk with escrow','First 25 platform closings'],
+ ['2. Rentals and estimate','Months 9–18','Long-term rentals with screening and payments, short-term booking, Valor Estimado v1','30% of revenue from daily engine'],
+ ['3. Expand','Months 18–36','Commercial, businesses for sale with data rooms, data API for banks, Santiago and diaspora','Break-even']];
+const RK=[
+ ['Anti-money-laundering (Ley 155-17)','Real-estate intermediaries have reporting duties. Run ID and source-of-funds checks on both parties at closing; appoint a compliance officer.'],
+ ['Escrow (Ley 189-11)','Hold deposits and funds in a fideicomiso with a partner bank, never in the company\'s own accounts.'],
+ ['Private lenders','List only formal, verified lenders that publish full cost of credit. Exclude anyone abusive; one bad lender can damage the whole brand.'],
+ ['Data protection (Ley 172-13)','Consent for personal data and credit checks; masked contact details by default.'],
+ ['Consumer protection (Ley 358-05)','Show the commission, taxes and fees clearly before an offer.'],
+ ['Short-term rentals','Check current Ministry of Tourism registration rules and condo bylaws before listing a unit.'],
+ ['Bypass of the 5%','See "Protecting the 5%"; track bypass rate monthly.'],
+ ['Agent backlash','Co-broker instead of compete; agents keep most of the commission on their deals.'],
+ ['Title problems','Title check on every closing; no escrow release without clean status.'],
+ ['Cash and US$ deals, FX','Price in US$ or RD$ as listed; wallet accepts both.']];
+const ST=[
+ {k:'clos',n:'Closing commissions',c:'#ff5c8a'},{k:'pro',n:'Agent Pro',c:'#8fd3ff'},{k:'boost',n:'Boosts and zone share',c:'#4fa8e0'},
+ {k:'cap',n:'Banks and lenders',c:'#c9b6ff'},{k:'rent',n:'Rentals',c:'#6fe0c4'},{k:'str',n:'Short-term',c:'#ffd27a'},
+ {k:'biz',n:'Businesses for sale',c:'#ff9e7a'},{k:'data',n:'Data API',c:'#e8eef5'}];
+const D=[
+ {k:'closings',n:'Closings through platform',v:[50,250,600]},
+ {k:'avg',n:'Average sale price (US$)',v:[160000,160000,165000]},
+ {k:'direct',n:'Owner-direct share of closings (%)',v:[35,35,35]},
+ {k:'agentTake',n:'Platform share on agent deals (%)',v:[1.5,1.5,1.6]},
+ {k:'agents',n:'Paying agents (avg active)',v:[250,1000,2200]},
+ {k:'proDay',n:'Agent Pro price (US$/day)',v:[1.5,1.5,1.5]},
+ {k:'boosts',n:'Boosted listings per day',v:[300,1500,3500]},
+ {k:'boostDay',n:'Boost price (US$/day)',v:[1,1,1]},
+ {k:'cap',n:'Banks and lenders (US$/yr)',v:[50000,250000,600000]},
+ {k:'rent',n:'Rentals (US$/yr)',v:[30000,180000,450000]},
+ {k:'str',n:'Short-term rentals (US$/yr)',v:[20000,200000,550000]},
+ {k:'biz',n:'Businesses for sale (US$/yr)',v:[15000,80000,220000]},
+ {k:'data',n:'Data API (US$/yr)',v:[0,80000,300000]},
+ {k:'opex',n:'Operating costs (US$/yr)',v:[950000,3100000,5400000]}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=v=>{const a=Math.abs(v);const s=a>=1e6?(a/1e6).toFixed(1)+'M':a>=1e3?Math.round(a/1e3)+'k':Math.round(a)+'';return (v<0?'−':'')+'US$'+s};
+const tr=(r,nums)=>'<tr>'+r.map((x,i)=>`<td${nums&&nums.includes(i)?' class="n"':''}>${esc(x)}</td>`).join('')+'</tr>';
+$('z').innerHTML=Z.map(r=>tr(r)).join('');
+$('m').innerHTML=M.map(r=>tr(r)).join('');
+$('ds').innerHTML=DS.map(r=>tr(r)).join('');
+$('rd').innerHTML=RD.map(r=>tr(r)).join('');
+$('rk').innerHTML=RK.map(r=>tr(r)).join('');
+$('sc').innerHTML=SC.map(s=>tr([s.n,s.p+'%',s.l?s.l+'%':'–',s.b?s.b+'%':'–',s.w],[1,2,3])).join('');
+$('icpc').innerHTML=ICP.map(c=>`<div class="card"><h3>${esc(c.t)}</h3>${c.g.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}<p><b>Pain:</b> ${esc(c.pain)}</p><p style="margin:0"><b>Pays for:</b> ${esc(c.pay)}</p></div>`).join('');
+$('scn').innerHTML=SC.map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('');
+function calc(){
+ const p=Math.max(0,+$('price').value||0),cur=$('cur').value,s=SC.find(x=>x.id===$('scn').value)||SC[0];
+ const f=v=>cur+' '+Math.round(v).toLocaleString('en-US');
+ const com=p*.05,half=p*.025,tax=$('tax').checked?p*.03:0;
+ $('o-com').textContent=f(com);$('o-buy').textContent=f(half);$('o-own').textContent=f(half);
+ $('o-net').textContent=f(p-half);$('o-all').textContent=f(p+half+tax);
+ const parts=[['Platform',s.p,C.plat],['Listing agent',s.l,C.list],['Buyer agent',s.b,C.buy]].filter(x=>x[1]>0);
+ $('bar').innerHTML=parts.map(x=>`<i style="width:${x[1]/5*100}%;background:${x[2]}"></i>`).join('');
+ $('leg').innerHTML=parts.map(x=>`<span style="--c:${x[2]}">${x[0]} ${x[1]}% · ${esc(f(p*x[1]/100))}</span>`).join('');
+ $('o-note').textContent=s.w+(tax?' Transfer tax shown: '+f(tax)+'.':'');
+}
+['price','cur','scn','tax'].forEach(id=>$(id).addEventListener('input',calc));calc();
+$('drv').innerHTML=D.map((d,i)=>`<tr><td>${esc(d.n)}</td>${d.v.map((v,y)=>`<td class="n"><input aria-label="${esc(d.n)} year ${y+1}" type="number" step="any" data-i="${i}" data-y="${y}" value="${v}"></td>`).join('')}</tr>`).join('');
+$('drv').addEventListener('input',e=>{const t=e.target;if(t.dataset.i){D[+t.dataset.i].v[+t.dataset.y]=+t.value||0;model()}});
+$('bleg').innerHTML=ST.map(s=>`<span style="--c:${s.c}">${s.n}</span>`).join('');
+function model(){
+ const g=k=>D.find(d=>d.k===k).v;
+ const yrs=[0,1,2].map(y=>{
+  const dir=g('direct')[y]/100,clos=g('closings')[y]*g('avg')[y]*(dir*.05+(1-dir)*g('agentTake')[y]/100);
+  const r={clos,pro:g('agents')[y]*g('proDay')[y]*365,boost:g('boosts')[y]*g('boostDay')[y]*365,cap:g('cap')[y],rent:g('rent')[y],str:g('str')[y],biz:g('biz')[y],data:g('data')[y]};
+  r.tot=ST.reduce((a,s)=>a+r[s.k],0);r.opex=g('opex')[y];return r});
+ const mx=Math.max(...yrs.map(r=>r.tot),1);
+ $('bars').innerHTML=yrs.map((r,y)=>`<div class="yr"><span>Y${y+1}</span><div class="track" style="width:${r.tot/mx*100}%">${ST.map(s=>`<i title="${s.n}" style="width:${r.tot?r[s.k]/r.tot*100:0}%;background:${s.c}"></i>`).join('')}</div><b>${usd(r.tot)}</b></div>`).join('');
+ const daily=r=>r.pro+r.boost;
+ $('pl').innerHTML=ST.map(s=>tr([s.n,...yrs.map(r=>usd(r[s.k]))],[1,2,3])).join('')
+  +`<tr class="tot">${['Total revenue',...yrs.map(r=>usd(r.tot))].map((x,i)=>`<td${i?' class="n"':''}>${x}</td>`).join('')}</tr>`
+  +tr(['Daily-billed share',...yrs.map(r=>r.tot?Math.round((daily(r)+r.cap)/r.tot*100)+'%':'–')],[1,2,3])
+  +tr(['Operating costs',...yrs.map(r=>usd(-r.opex))],[1,2,3])
+  +`<tr class="tot">${['Operating result',...yrs.map(r=>usd(r.tot-r.opex))].map((x,i)=>`<td${i?' class="n"':''}>${x}</td>`).join('')}</tr>`;
+ $('f-y3').textContent=usd(yrs[2].tot);
+}
+model();
+}</script>
+</body>
+</html>
