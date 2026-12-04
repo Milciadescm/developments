@@ -4,7 +4,7 @@ declare
   v_id uuid;
 begin
   perform tests.as_anon();
-  perform tests.ok((select count(*) from public.listings) = 6, 'signed-out visitors see the 6 active listings');
+  perform tests.ok((select count(*) from public.listings) = 7, 'signed-out visitors see the 7 active listings');
   perform tests.ok((select count(*) from public.listings where search @@ plainto_tsquery('spanish', 'Piantini')) = 1, 'Spanish search finds Piantini');
 
   perform tests.login('00000000-0000-0000-0000-00000000a001');

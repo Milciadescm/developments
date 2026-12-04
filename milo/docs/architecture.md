@@ -69,3 +69,20 @@ Service-role only: `record_topup` (payment webhook), `run_daily_billing` (cron),
 4. Valuation job for "Valor Estimado" (starts as comparables by sector and m²).
 5. Admin tools for the closing desk and verification review.
 6. The iPhone app and the PC dashboard, wired to this backend.
+
+## Property page
+
+The listing page (modelled on the section order of the big US portals, adapted to the DR):
+
+| Section | Backed by |
+|---|---|
+| Price, specs, title badge | `listings`, `title_verified_at` |
+| Agendar visita (up to 3 slots, video option) | `request_tour`, `answer_tour`, `cancel_tour`, `tour_requests` |
+| Escribir a la agente | `create_inquiry` (agreement + masked contact) |
+| Valor Estimado and estimated rent | `valuations` |
+| Historial de precio | `listing_price_events`, written by trigger on publish, price and status changes |
+| Costo mensual (loan, IPI, maintenance, insurance) | `monthly_cost`; IPI exemption and exchange rate are `app_settings` to update yearly |
+| Similares / Cerca | `similar_listings`, `nearby_listings` |
+
+The DR has no public record of sale prices, so price history only shows what happened on Milo.
+Still to build for this page: points of interest and risk layers (schools, flood, hurricane, seismic), commute times, the offer-strength model.

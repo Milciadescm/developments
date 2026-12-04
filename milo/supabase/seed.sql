@@ -69,6 +69,15 @@ insert into public.listings (id, kind, status, owner_id, listing_agent_id, org_i
    '00000000-0000-0000-0000-00000000a008', 'Villa frente al mar en Las Terrenas', 'Para 6 personas, con parqueo techado.',
    180, 'night', 3, 3, 200, 1, 'Las Terrenas', 'Las Terrenas', 'Samaná', 19.3100, -69.5400, '{"max_guests": 6}');
 
+-- Extra facts for the property page, and a second Piantini-area flat so "similar homes" has a match.
+update public.listings set attributes = '{"maintenance_monthly": 180, "year_built": 2019, "floor": 9, "property_type": "apartment"}'
+ where id = '00000000-0000-0000-0000-0000000c0001';
+insert into public.listings (id, kind, status, listing_agent_id, created_by, title, description, price, price_period,
+                             bedrooms, bathrooms, area_m2, parking, sector, city, province, lat, lng, attributes) values
+  ('00000000-0000-0000-0000-0000000c0007', 'sale', 'active', '00000000-0000-0000-0000-00000000a001', '00000000-0000-0000-0000-00000000a001',
+   'Apartamento de 3 habitaciones en Naco', 'Torre con gimnasio y planta full.', 262000, 'total', 3, 3, 160, 2,
+   'Naco', 'Santo Domingo', 'Distrito Nacional', 18.4785, -69.9325, '{"maintenance_monthly": 210}');
+
 insert into public.valuations (listing_id, estimate, low, high, model_version) values
   ('00000000-0000-0000-0000-0000000c0001', 238000, 226000, 251000, 'v0-manual');
 
