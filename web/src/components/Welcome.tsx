@@ -8,7 +8,7 @@ import { Logo } from "./Logo";
 const SLIDES = [
   ["Su dinero, sembrado en metros cuadrados", "Certificados sobre piña, carne y leche de cooperativas como Asopropimopla."],
   ["Cada ciclo, a la vista", "Producción, ingresos y costos verificados antes de cada pago."],
-  ["Cobre en cheque o por Remitly", "Su saldo en millones de pesos, dólares o colones."],
+  ["Cobre en su cuenta bancaria", "Local o internacional. Su saldo en millones de pesos, dólares o colones."],
 ];
 
 function Stage({ i }: { i: number }) {
@@ -32,8 +32,8 @@ function Stage({ i }: { i: number }) {
       <motion.div className="bal minicard" initial={reduce ? false : { rotateX: 40, rotateY: -30, opacity: 0 }}
         animate={{ rotateX: 16, rotateY: -16, opacity: 1 }} transition={{ type: "spring", stiffness: 80, damping: 12 }}>
         <span className="lab">Saldo actual</span>
-        <div className="big">RD$180.09 <em>M</em></div>
-        <div className="alt">Próximo pago por Remitly</div>
+        <div className="big">RD$0.00</div>
+        <div className="alt">Pagos a su banco · local o internacional</div>
       </motion.div>
     </div>
   );

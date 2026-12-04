@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { createClient } from "./supabase/client";
 import { DEFAULT_RATES, makeFmt, type Fmt } from "./money";
-import type { Certificate, Company, Currency, Cycle, Farm, Payout, Permit, Product, Profile, Project } from "./types";
+import type { BankAccount, Certificate, Company, Currency, Cycle, Farm, Payout, Permit, Product, Profile, Project } from "./types";
 
 export interface Data {
   me: Profile;
@@ -19,6 +19,9 @@ export interface Data {
   raised: Record<string, { raised: number; backers: number }>;
   sold: Record<string, { sold: number; holders: number }>;
   myPledges: { project_id: string; amount: number; created_at: string }[];
+  bank: BankAccount | null;          // own payout account
+  banks: BankAccount[];              // Administración: every investor's account
+  people: Profile[];                 // profiles visible to the user (all for Administración)
 }
 
 type Ctx = {
@@ -55,7 +58,7 @@ async function load(sb: ReturnType<typeof createClient>): Promise<Data | "noprof
   if (!u.user) return null;
   const { data: me } = await sb.from("cp_profiles").select("*").eq("id", u.user.id).maybeSingle();
   if (!me) return "noprofile";
-  const [co, pr, fa, cy, ce, pa, pj, pe, ra, so, pl] = await Promise.all([
+  const [co, pr, fa, cy, ce, pa, pj, pe, ra, so, pl, bk, pp] = await Promise.all([
     sb.from("cp_companies").select("*").order("name"),
     sb.from("cp_products").select("*"),
     sb.from("cp_farms").select("*").order("name"),
@@ -67,7 +70,10 @@ async function load(sb: ReturnType<typeof createClient>): Promise<Data | "noprof
     sb.rpc("cp_project_raised"),
     sb.rpc("cp_farm_sold"),
     sb.from("cp_pledges").select("project_id,amount,created_at").eq("owner", u.user.id),
+    sb.from("cp_bank_accounts").select("*"),
+    sb.from("cp_profiles").select("*"),
   ]);
+  const banks = (bk.data ?? []) as BankAccount[];
   return {
     me: me as Profile,
     email: u.user.email ?? "",
@@ -83,6 +89,9 @@ async function load(sb: ReturnType<typeof createClient>): Promise<Data | "noprof
       .map((r) => [r.project_id, { raised: Number(r.raised), backers: Number(r.backers) }])),
     sold: Object.fromEntries(((so.data ?? []) as { farm_id: string; sold_m2: number; holders: number }[])
       .map((r) => [r.farm_id, { sold: Number(r.sold_m2), holders: Number(r.holders) }])),
+    bank: banks.find((b) => b.owner === u.user!.id) ?? null,
+    banks,
+    people: (pp.data ?? []) as Profile[],
     myPledges: num((pl.data ?? []) as { project_id: string; amount: number; created_at: string }[], ["amount"]),
   };
 }

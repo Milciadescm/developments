@@ -7,7 +7,7 @@ farm's **monthly cycle**, the government verifies it, and the net margin is dist
 Prototype: `app/index.html` (one self-contained file, no build step; open it in a browser).
 App: `web/` (Next.js + React + Motion) on Supabase, schema in `supabase/migrations/`. See `web/README.md`.
 Interface in Spanish. Flow: welcome slides → sign-in (Inversionista / Cooperativa / Administración) →
-first-time payout setup (cheque or Remitly, beneficiary, currency) → app.
+first-time setup (payout bank account, local or international, and display currency) → app.
 
 ## Money display
 
@@ -19,11 +19,20 @@ first-time payout setup (cheque or Remitly, beneficiary, currency) → app.
   light with outline = upcoming (verified but unpaid, awaiting verification, or estimated for the
   current month); a month card with Pagado / Próximo / Total plus payout breakdown and stats.
 
-## Payouts and issuer
+## Balances, buying and payouts
 
-- Investors are paid by **cheque** or **Remitly**, chosen at first login and editable in Perfil.
-  The ledger records the channel and status (cheque emitido / cobrado, enviado por Remitly).
-  The prototype does not connect to Remitly; that needs a business agreement and API access.
+- **Balances start at zero.** Only certificates whose transfer has been confirmed count toward Saldo actual.
+- **Buying is a tracked process** (Invertir → 4 steps): choose m² → payout bank account → review and accept that
+  returns are estimates → transfer instructions with a unique reference (`CP-XXXXXXXX`). The request reserves the m².
+  Administración confirms the transfer (Decisiones → Transferencias por confirmar) and the certificate is issued.
+  The investor or Administración can cancel an unpaid request.
+- **Progress trackers** show how far each item has gone:
+  purchase = Solicitud enviada → Transferencia confirmada → Primer ciclo verificado → Primer pago en su banco;
+  next payout = Ciclo reportado → Verificado → Distribuido → Depositado.
+- **Payouts go to the investor's bank account**, local (bank, account type, number, DOP/USD) or international
+  (bank, country, IBAN/account, SWIFT/BIC, currency). Bank data is visible only to its owner and Administración.
+  The payments ledger shows each payout's destination and exports it to CSV; Administración marks payouts
+  Transferido → Acreditado. The issuer's own bank details are not in the app yet; they are sent by Administración.
 - Certificates are issued by a **Panamanian company (S.A., being incorporated)**, name to be defined.
 
 ## Roles
@@ -40,7 +49,7 @@ Each company on the platform can be expanded or reduced to fit its needs:
 - **Modules** on/off: certificate sales, monthly cycles, projects, permits, members. Turned-off modules disappear
   from that company's screens, from investor views and from the admin decision queue; investor tabs hide when
   no company uses a module.
-- **Payment methods**: Remitly, cheque, bank transfer (at least one stays on).
+- **Payout methods**: local and/or international bank transfer (at least one stays on).
 - **Parameters**: investor share of net margin, tax withholding, minimum m² per certificate.
 - **Products**: add (e.g. café, cacao) or remove (blocked while a farm uses it).
 - **Farms**: add with area, price per m², expected yield and unit economics; remove only if no certificates exist.

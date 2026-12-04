@@ -80,7 +80,7 @@ export function EarningsChart({ bars: all, payouts, up, farms, cycles, fmt }: {
               <summary>Detalle</summary>
               <div className="body">
                 {paidRows.map((p) => (
-                  <div className="li" key={p.id}><span>{farmOf(p)} · {p.method === "remitly" ? "Remitly" : p.method === "cheque" ? "Cheque" : "Transferencia"}</span><b>{fmt.M(p.amount)}</b></div>
+                  <div className="li" key={p.id}><span>{farmOf(p)} · {p.method === "intl" ? "transferencia internacional" : "transferencia local"}</span><b>{fmt.M(p.amount)}</b></div>
                 ))}
                 {upRows.map((u, i) => (
                   <div className="li" key={i}><span>{u.farm.name} · {u.kind === "pending" ? "programado" : u.kind === "verified" ? "verificado, por distribuir" : "estimado, en verificación"}</span><b>{fmt.M(u.amount)}</b></div>

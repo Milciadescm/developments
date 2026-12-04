@@ -27,6 +27,7 @@ export function upcoming(
     if (f) out.push({ month: ym(p.pay_month), farm: f, amount: Number(p.amount), kind: "pending" });
   }
   for (const k of certs) {
+    if (k.status !== "issued") continue;
     const f = F.get(k.farm_id), co = f && C.get(f.company_id);
     if (!f || !co) continue;
     for (const cy of cycles) {

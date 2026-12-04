@@ -5,14 +5,16 @@ import { useState } from "react";
 import { npm } from "@/lib/calc";
 import { CURS, mLong, mShort } from "@/lib/money";
 import { useApp } from "@/lib/store";
-import type { Currency, Method, Project } from "@/lib/types";
+import type { Currency, Project } from "@/lib/types";
+import { BankForm } from "../BankForm";
 import { Modal, Stagger, errMsg, item } from "../Modal";
 
 export const ST: Record<string, [string, string]> = {
   reported: ["En verificación", "warn"], verified: ["Verificado", "ok"], returned: ["Devuelto", "bad"],
   submitted: ["Enviado", "warn"], review: ["En revisión", "warn"], changes: ["Cambios pedidos", "bad"],
   open: ["Abierto", "ok"], funded: ["Financiado", "ok"],
-  pending: ["Programado", "warn"], sent: ["Enviado", "ok"], cashed: ["Cobrado", "ok"],
+  pending: ["Programado", "warn"], sent: ["Transferido", "ok"], cashed: ["Acreditado", "ok"],
+  pending_payment: ["Esperando transferencia", "warn"], issued: ["Emitido", "ok"], cancelled: ["Cancelado", "bad"],
 };
 export const Pill = ({ s }: { s: string }) => <span className={`pill ${ST[s]?.[1] ?? ""}`}>{ST[s]?.[0] ?? s}</span>;
 
@@ -222,9 +224,7 @@ export function ProfileView() {
   async function save(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    await sb.from("cp_profiles").update({
-      full_name: fd.get("name"), payout_method: fd.get("method") || null, beneficiary: fd.get("ben") || null,
-    }).eq("id", me.id);
+    await sb.from("cp_profiles").update({ full_name: fd.get("name") }).eq("id", me.id);
     toast("Perfil actualizado"); await refresh();
   }
   return (
@@ -232,15 +232,15 @@ export function ProfileView() {
       <div className="sechead"><h1>Perfil</h1><span className="muted">{data.email}</span></div>
       <form className="card form" onSubmit={save}>
         <label className="full">Nombre<input name="name" defaultValue={me.full_name ?? ""} /></label>
-        {me.role === "inv" && <>
-          <label>Método de cobro<select name="method" defaultValue={me.payout_method ?? "cheque"}>
-            {(["remitly", "cheque", "transfer"] as Method[]).filter((m) => data.companies.some((c) => c.methods[m]))
-              .map((m) => <option key={m} value={m}>{{ remitly: "Remitly", cheque: "Cheque", transfer: "Transferencia" }[m]}</option>)}
-          </select></label>
-          <label>Beneficiario<input name="ben" defaultValue={me.beneficiary ?? ""} /></label>
-        </>}
         <div className="acts full"><button className="btn">Guardar</button></div>
       </form>
+      {me.role === "inv" && (
+        <section className="card sec">
+          <h2 style={{ marginBottom: 6 }}>Cuenta para sus pagos</h2>
+          <p className="muted small" style={{ marginBottom: 14 }}>Los pagos mensuales se depositan en esta cuenta, local o internacional.</p>
+          <BankForm />
+        </section>
+      )}
       <div className="card sec form">
         <label>Moneda<select value={me.currency} onChange={(e) => setCurrency(e.target.value as Currency)}>
           {(Object.keys(CURS) as Currency[]).map((c) => <option key={c} value={c}>{CURS[c].n}</option>)}</select></label>

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { npm } from "@/lib/calc";
 import { mLong } from "@/lib/money";
 import { useApp } from "@/lib/store";
-import type { Company, Method, Mods } from "@/lib/types";
+import { mask, type Company, type Method, type Mods } from "@/lib/types";
 import { Stagger, errMsg, item } from "../Modal";
 import { Pill } from "./Shared";
 
@@ -15,7 +15,7 @@ export function AdminHome() {
   const queue = data.cycles.filter((c) => c.status === "reported")
     .filter((c) => live("cycles")(data.farms.find((f) => f.id === c.farm_id)!.company_id));
   const projs = data.projects.filter((p) => ["submitted", "review"].includes(p.status) && live("projects")(p.company_id));
-  const capital = data.certs.reduce((a, c) => a + c.m2 * c.price_m2, 0);
+  const capital = data.certs.filter((c) => c.status === "issued").reduce((a, c) => a + c.m2 * c.price_m2, 0);
   const pending = data.payouts.filter((p) => p.status === "pending").reduce((a, p) => a + p.amount, 0);
   const in60 = new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10);
   const expiring = data.permits.filter((p) => p.expires_on && p.expires_on < in60).length;
@@ -33,6 +33,7 @@ export function AdminHome() {
         <motion.div variants={item} className="kpi"><b>{queue.length}</b><span>ciclos por verificar</span></motion.div>
         <motion.div variants={item} className="kpi"><b>{expiring}</b><span>permisos vencidos o por vencer</span></motion.div>
       </Stagger>
+      <Purchases />
       <section className="sec card scroll">
         <h2 style={{ marginBottom: 10 }}>Ciclos por verificar</h2>
         {queue.length === 0 ? <p className="empty">Nada pendiente.</p> : (
@@ -101,8 +102,10 @@ export function Ledger() {
     .sort((a, b) => (a.p.pay_month < b.p.pay_month ? 1 : -1));
   const total = rows.reduce((a, r) => a + r.p.amount, 0);
   const csv = () => {
-    const head = "fecha_pago,empresa,finca,ciclo,beneficiario,monto_usd,metodo,estado\n";
-    const body = rows.map((r) => [r.p.pay_month, r.company.name, r.f.name, r.cy.month, r.p.owner, r.p.amount.toFixed(2), r.p.method, r.p.status].join(",")).join("\n");
+    const head = "fecha_pago,empresa,finca,ciclo,titular,banco,pais,cuenta,swift,moneda,monto_usd,tipo,estado\n";
+    const q = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const body = rows.map((r) => { const b = data.banks.find((x) => x.owner === r.p.owner);
+      return [r.p.pay_month, r.company.name, r.f.name, r.cy.month, b?.holder, b?.bank, b?.country, b?.account_number, b?.swift, b?.currency, r.p.amount.toFixed(2), r.p.method, r.p.status].map(q).join(","); }).join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([head + body], { type: "text/csv" }));
     a.download = "pagos-coopropina.csv"; a.click();
@@ -117,23 +120,25 @@ export function Ledger() {
       <div className="filters">
         <select value={co} onChange={(e) => setCo(e.target.value)} aria-label="Empresa"><option value="">Todas las empresas</option>{data.companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
         <select value={st} onChange={(e) => setSt(e.target.value)} aria-label="Estado"><option value="">Todos los estados</option><option value="pending">Programado</option><option value="sent">Enviado</option><option value="cashed">Cobrado</option></select>
-        <select value={me} onChange={(e) => setMe(e.target.value)} aria-label="Método"><option value="">Todos los métodos</option><option value="remitly">Remitly</option><option value="cheque">Cheque</option><option value="transfer">Transferencia</option></select>
+        <select value={me} onChange={(e) => setMe(e.target.value)} aria-label="Método"><option value="">Local e internacional</option><option value="local">Transferencia local</option><option value="intl">Transferencia internacional</option></select>
       </div>
       <div className="card scroll">
         <p style={{ marginBottom: 10 }}><b>{rows.length}</b> pagos · <b>{fmt.M(total)}</b></p>
         <table className="stack">
-          <thead><tr><th>Pago</th><th>Empresa / finca</th><th>Ciclo</th><th className="n">Monto</th><th>Método</th><th>Estado</th><th /></tr></thead>
+          <thead><tr><th>Pago</th><th>Empresa / finca</th><th>Ciclo</th><th className="n">Monto</th><th>Destino</th><th>Estado</th><th /></tr></thead>
           <tbody>
+            {rows.length === 0 && <tr><td colSpan={7} className="empty">Aún no hay pagos. Aparecen cuando una cooperativa distribuye un ciclo verificado.</td></tr>}
             {rows.map(({ p, f, cy, company }) => (
               <tr key={p.id}>
                 <td data-l="Pago">{p.pay_month.slice(0, 7)}</td>
                 <td data-l="Empresa">{company.name} · {f.name}</td>
                 <td data-l="Ciclo" style={{ textTransform: "capitalize" }}>{mLong(cy.month)}</td>
                 <td data-l="Monto" className="n">{fmt.M(p.amount)}</td>
-                <td data-l="Método">{{ remitly: "Remitly", cheque: "Cheque", transfer: "Transferencia" }[p.method]}</td>
+                <td data-l="Destino">{(() => { const b = data.banks.find((x) => x.owner === p.owner); const who = data.people.find((x) => x.id === p.owner)?.full_name ?? "—";
+                  return <>{who}<br /><span className="muted small">{b ? `${b.bank} ${mask(b.account_number)} · ${b.kind === "intl" ? "internacional" : "local"}` : "Sin cuenta bancaria"}</span></>; })()}</td>
                 <td data-l="Estado"><Pill s={p.status} /></td>
-                <td>{p.status === "pending" && <button className="btn sm" type="button" onClick={() => set(p.id, "sent")}>{p.method === "cheque" ? "Cheque emitido" : "Marcar enviado"}</button>}
-                  {p.status === "sent" && p.method === "cheque" && <button className="btn sm ghost" type="button" onClick={() => set(p.id, "cashed")}>Cobrado</button>}</td>
+                <td>{p.status === "pending" && <button className="btn sm" type="button" onClick={() => set(p.id, "sent")}>Transferido</button>}
+                  {p.status === "sent" && <button className="btn sm ghost" type="button" onClick={() => set(p.id, "cashed")}>Acreditado</button>}</td>
               </tr>
             ))}
           </tbody>
@@ -144,7 +149,7 @@ export function Ledger() {
 }
 
 const MODS: [keyof Mods, string][] = [["invest", "Venta de certificados"], ["cycles", "Ciclos mensuales"], ["projects", "Proyectos"], ["permits", "Permisos"], ["members", "Miembros"]];
-const METH: [Method, string][] = [["remitly", "Remitly"], ["cheque", "Cheque"], ["transfer", "Transferencia"]];
+const METH: [Method, string][] = [["local", "Transferencia local"], ["intl", "Transferencia internacional"]];
 
 /** Per-company configuration: modules, payment methods, parameters, products. */
 export function Config() {
@@ -228,5 +233,43 @@ export function Config() {
         </div>
       </div>
     </>
+  );
+}
+
+/** Purchase requests waiting for the investor's transfer. Confirming issues the certificate. */
+export function Purchases() {
+  const { data, fmt, sb, refresh, toast } = useApp();
+  const rows = data.certs.filter((c) => c.status === "pending_payment");
+  const run = async (fn: string, id: string, ok: string) => {
+    const { error } = await sb.rpc(fn, { p_cert: id });
+    if (error) toast(errMsg(error)); else { toast(ok); await refresh(); }
+  };
+  return (
+    <section className="sec card scroll">
+      <h2 style={{ marginBottom: 10 }}>Transferencias por confirmar</h2>
+      {rows.length === 0 ? <p className="empty">Nada pendiente.</p> : (
+        <table className="stack">
+          <thead><tr><th>Referencia</th><th>Inversionista</th><th>Finca</th><th className="n">m²</th><th className="n">Monto</th><th /></tr></thead>
+          <tbody>
+            {rows.map((c) => {
+              const f = data.farms.find((x) => x.id === c.farm_id)!;
+              return (
+                <motion.tr key={c.id} layout>
+                  <td data-l="Referencia"><b>{c.reference}</b><br /><span className="muted small">{new Date(c.created_at).toLocaleDateString("es-DO")}</span></td>
+                  <td data-l="Inversionista">{data.people.find((p) => p.id === c.owner)?.full_name ?? "—"}</td>
+                  <td data-l="Finca">{f.name}</td>
+                  <td data-l="m²" className="n">{fmt.num(c.m2)}</td>
+                  <td data-l="Monto" className="n">{fmt.M(c.m2 * c.price_m2)}</td>
+                  <td><div className="acts">
+                    <button className="btn sm ghost" type="button" onClick={() => run("cp_cancel_purchase", c.id, "Compra cancelada")}>Cancelar</button>
+                    <button className="btn sm" type="button" onClick={() => run("cp_confirm_purchase", c.id, "Transferencia confirmada. Certificado emitido.")}>Confirmar transferencia</button>
+                  </div></td>
+                </motion.tr>
+              );
+            })}
+          </tbody>
+        </table>
+      )}
+    </section>
   );
 }
