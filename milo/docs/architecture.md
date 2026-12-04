@@ -86,3 +86,22 @@ The listing page (modelled on the section order of the big US portals, adapted t
 
 The DR has no public record of sale prices, so price history only shows what happened on Milo.
 Still to build for this page: points of interest and risk layers (schools, flood, hurricane, seismic), commute times, the offer-strength model.
+
+## Live project
+
+Supabase project `milo` (ref `wgsoddiquwbbvjgadxqp`, us-east-1), all migrations applied, no sample data.
+pg_cron jobs: `milo-daily-billing` (00:05 DR time) and `milo-expire-payments` (every 15 min).
+
+## Payments (wallet top-ups)
+
+| Method | How the user pays | How Milo knows it was paid |
+|---|---|---|
+| Azul | Azul hosted Payment Page, card charged in DOP | Return to `payments-webhook?provider=azul`, AuthHash (HMAC-SHA512) checked |
+| CardNET | CardNET Payment Session page, card charged in DOP | Return with SESSION, then server-to-server status check with the session key |
+| Binance Pay | Binance app / QR, BTC by default (`payment_methods.charge_currency`) | Signed Binance webhook (RSA-SHA256) |
+
+Flow: app calls `create_topup_intent` then the `payments-checkout` edge function; the processor
+confirms; `confirm_payment` credits the USD amount once (idempotent, rejects a charged amount that
+does not match the quote) and resumes paused products. Secrets are listed in `milo/.env.example`.
+Field names and signing follow each processor's merchant guide and must be checked against the
+guide that comes with the merchant account before going live; the functions are not deployed yet.
