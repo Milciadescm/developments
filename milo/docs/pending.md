@@ -1,0 +1,34 @@
+# Milo: pending items (as of 4 Dec 2026)
+
+## Needs your computer (planned for Sunday)
+
+- **Exact map streets.** Allow `overpass-api.de` (OpenStreetMap data) in this cloud environment's network settings. Claude then redraws the map from real street data, so homes and listings sit at their exact location. OpenStreetMap needs a small credit line on the map.
+- **Demo photos.** Upload free-license photos (Unsplash or Pexels license) or approve AI-generated illustrative images. Stock-photo sites are blocked here.
+
+## Decisions for you
+
+- Agent fee on long-term rentals: one month's rent at signing (assumed).
+- Milo service fee on short stays: 3% (assumed).
+- Merchant accounts: Azul and CardNET credentials (sandbox first).
+- Whether the iPhone app or the PC dashboard is built next.
+
+## Product work left
+
+- Property page: show the listing that was tapped (today it is one fixed sample, Piantini US$245k).
+- Partner panels (agent, lender, bank, commercial, business) still use the older login flow; align them with "customer first".
+- Real map in production: Apple MapKit on iPhone, Google Maps or Mapbox on the PC dashboard, each with Milo's own key.
+- Owner outreach kit: invitation message, short guide to "Publicar propiedad", and the document checklist per purpose (sale, rent, short stay, commercial).
+- Demo listings stay labeled "Ejemplo ilustrativo" until real owners publish. Sources: `docs/demo-inventory.md`.
+
+## Legal review (outside counsel)
+
+Questions to take to a Dominican lawyer before collecting payments:
+
+1. **Company and tax set-up:** company registration, RNC, electronic invoicing (e-CF) with the DGII, and ITBIS (18%) on Milo's commissions and service fees.
+2. **Card payments (Azul, CardNET):** merchant agreements, holding money for others (deposits, *arras*) versus only charging Milo's own fees, and refund and chargeback rules.
+3. **Crypto (Binance Pay, BTC):** whether accepting or settling crypto is allowed under current Banco Central and Superintendencia rules, and how to book it for tax.
+4. **Anti-money-laundering (Ley 155-17):** real estate brokers and dealers are reporting subjects; KYC, source of funds and suspicious-transaction reports to the UAF.
+5. **Data protection (Ley 172-13):** consent, storage of cédulas and documents, and how long to keep them.
+6. **Consumer and e-commerce rules:** terms of use, privacy policy, Ley 358-05 (consumer protection) and Ley 126-02 (electronic commerce and digital signatures).
+7. **Brokerage:** whether Milo itself needs to be a registered broker to earn a share of the commission, and how agents' licenses fit in.
+8. **Free zones and Confotur:** what Milo may say about Ley 8-90 and Ley 158-01 incentives without giving legal advice.
