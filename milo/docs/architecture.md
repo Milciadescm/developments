@@ -197,3 +197,16 @@ Migration `20261204121200_listing_submission.sql`. A listing starts as a private
 5. `review_listing(listing, approve, notes)` (admin) approves and sets the listing active, or asks for changes (`changes_requested` with notes).
 
 The `guard_listing_review` trigger stops anyone but Milo from setting the review status, and stops a listing going live without review. Tests: `supabase/tests/13_listing_submission.sql`.
+
+## Businesses for sale (BizBuySell-style)
+
+Owners can sell a running business, with or without its premises. Purpose "Vender mi negocio" in *Publicar* (`kind = business_sale`).
+
+- **Yearly P&L:** `business_financials`, one row per fiscal year: revenue, cost of sales, payroll, rent, utilities, marketing, other expenses, owner's pay, one-off add-backs, depreciation, interest and income tax. The database computes gross profit, EBITDA, net income and **seller's discretionary earnings** (SDE, "flujo del dueño" = EBITDA + owner's pay + add-backs). Only `business_sale` and `commercial_sale` listings take a P&L.
+- **Public teaser:** `business_teaser(listing)` returns asking price, latest revenue, cash flow (SDE), EBITDA, price ÷ cash flow, price ÷ revenue and revenue growth. Visitors without an account can call it. Sellers can hide it (`attributes.hide_financials`).
+- **Full P&L only under NDA:** the line items are readable by the seller side, Milo and buyers who signed the NDA (`sign_nda`). Anonymous visitors are refused.
+- **Frozen after approval:** the seller edits numbers only while the listing is a draft or has changes requested; buyers rely on approved figures.
+- **Required before review:** reason for sale, premises (owned, leased with years left, or none), seller financing, training weeks, inventory included, due diligence days, and at least one full year (12 months) of P&L.
+- **Documents:** 3 years of financial statements signed by a CPA, IR-2 returns (DGII), RNC and mercantile registry, ID, lease with assignment clause (or the title, if the premises are owned), TSS payroll and an asset list. Milo checks the statements against IR-2 and TSS before showing "Finanzas verificadas".
+- **Screens (design canvas):** *Publicar* step "Precio y finanzas" with live SDE and multiple; "7 · Negocio en venta" (iPhone: teaser, 3-year chart, NDA-gated P&L, deal terms, seller-financing estimate); "PC: Negocios en venta" (search with filters, island map by city, detail with gallery, P&L table and a sticky action card); a "Negocios" tab inside Milo Select.
+- Tests: `supabase/tests/14_business_financials.sql`.

@@ -18,6 +18,8 @@
 - Partner panels (agent, lender, bank, commercial, business) still use the older login flow; align them with "customer first".
 - Real map in production: Apple MapKit on iPhone, Google Maps or Mapbox on the PC dashboard, each with Milo's own key.
 - Owner outreach kit: invitation message, short guide to "Publicar propiedad", and the document checklist per purpose (sale, rent, short stay, commercial).
+- Businesses for sale: decide the intermediation fee (5% assumed in the screens) and whether Milo or licensed business brokers handle the sale; write the NDA text with counsel.
+- Owner outreach for businesses: a short guide on preparing 3 years of statements and IR-2 returns before publishing.
 - Demo listings stay labeled "Ejemplo ilustrativo" until real owners publish. Sources: `docs/demo-inventory.md`.
 
 ## Legal review (outside counsel)
@@ -31,4 +33,5 @@ Questions to take to a Dominican lawyer before collecting payments:
 5. **Data protection (Ley 172-13):** consent, storage of cédulas and documents, and how long to keep them.
 6. **Consumer and e-commerce rules:** terms of use, privacy policy, Ley 358-05 (consumer protection) and Ley 126-02 (electronic commerce and digital signatures).
 7. **Brokerage:** whether Milo itself needs to be a registered broker to earn a share of the commission, and how agents' licenses fit in.
-8. **Free zones and Confotur:** what Milo may say about Ley 8-90 and Ley 158-01 incentives without giving legal advice.
+8. **Selling businesses:** whether intermediating the sale of a company or its assets needs a license, the NDA's enforceability, and labor liabilities (Código de Trabajo) that pass to the buyer.
+9. **Free zones and Confotur:** what Milo may say about Ley 8-90 and Ley 158-01 incentives without giving legal advice.

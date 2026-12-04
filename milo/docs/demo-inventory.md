@@ -35,6 +35,10 @@ Every screen that shows them carries a "Demo" note. Keep it there whenever the d
 | Commercial land, sale | Autopista San Isidro | 551 m² | RD$18,000,000 | [Encuentra24](https://www.encuentra24.com/dominican-en/real-estate-for-sale-lots-land/commercial-land-for-sale-on-the-san-isidro-motorway/32230543) |
 | Industrial building, rent | Autopista Las Américas | 750 m² | US$6,500/mo | [Encuentra24](https://www.encuentra24.com/dominican-en/real-estate-for-rent-offices/nave-industrial-en-alquiler-autopista-las-americas-santo-domingo-este/32735003) |
 
+## Businesses for sale
+
+The seven businesses in "Negocios en venta" (restaurant in Ciudad Colonial, gym in Naco, hardware store in Santiago, industrial laundry in Zona Franca Las Américas, pharmacy in Bella Vista, boutique hostel in Las Terrenas, colmado in Los Prados) are **invented**: prices, revenue, cash flow, staff and the trade name "Casa Ozama Bistró" do not come from any ad. They only show how the screens work.
+
 ## Pictures and maps
 
 - Pictures in the demo are Milo's own drawings. Stock-photo sites are blocked from this workspace, and the design canvas cannot load outside images.
