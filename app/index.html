@@ -233,11 +233,12 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const INV_SHARE=0.6,WHT=0.08,ME='INV-0001';
+const ME='INV-0001';
 const ISSUER='sociedad emisora en Panamá (S.A. en constitución)';
 const PRODUCTS={pina:{label:'Piña',unit:'kg',color:'#d99a00'},carne:{label:'Carne',unit:'kg en pie',color:'#b0472e'},leche:{label:'Leche',unit:'L',color:'#3d84b8'}};
-const COOPS={cp:'Coopropiña',ap:'Asopropimopla'};
-const LOTS=[
+const COOPS={};
+const PCOLORS=['#7a5af8','#0e9384','#c11574','#b54708','#2e90fa','#4e5ba6'];
+const LOTS0=[
  {id:'L1',name:'Finca La Esperanza',coop:'cp',prod:'pina',area:1200000,cert:6,yield:.65,price:.30,cost:.20,amp:.25},
  {id:'L2',name:'Finca Los Laureles',coop:'cp',prod:'pina',area:800000,cert:6,yield:.62,price:.30,cost:.205,amp:.25},
  {id:'L3',name:'Hacienda El Roble',coop:'ap',prod:'carne',area:2500000,cert:.15,yield:.0015,price:2.2,cost:1.4,amp:.1},
@@ -247,6 +248,7 @@ const MEMBERS={cp:[['Rosa Elena Mora','Productora',420000],['Óscar Villalobos',
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const cap=s=>s[0].toUpperCase()+s.slice(1);
+let LOTS=[];
 const lot=id=>LOTS.find(l=>l.id===id);
 const now=new Date(),pad=n=>String(n).padStart(2,'0');
 const ym=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
@@ -262,7 +264,10 @@ const daysTo=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round((new D
 
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function seed(){
- const r=rng(42),S={v:2,made:CUR,cycles:[],certs:[],dist:[],pledges:[],projects:[],permits:[],renew:[],methods:{},coop:'cp',sel:'L1',seq:1001};
+ const r=rng(42),S={v:3,cfgSel:'cp',prodx:{},cfg:{
+  cp:{name:'Coopropiña',mods:{invest:1,cycles:1,projects:1,permits:1,members:1},prods:['pina'],share:.6,wht:.08,minM2:5000,methods:{remitly:1,cheque:1,transfer:0}},
+  ap:{name:'Asopropimopla',mods:{invest:1,cycles:1,projects:1,permits:1,members:1},prods:['carne','leche'],share:.6,wht:.08,minM2:5000,methods:{remitly:1,cheque:1,transfer:0}}},made:CUR,cycles:[],certs:[],dist:[],pledges:[],projects:[],permits:[],renew:[],methods:{},coop:'cp',sel:'L1',seq:1001};
+ S.lots=LOTS0.map(l=>({...l}));LOTS=S.lots;
  LOTS.forEach(l=>MONTHS.forEach((m,i)=>{
   const mo=+m.slice(5),f=1+l.amp*Math.sin((mo-3)/12*2*Math.PI)+(r()-.5)*.16,units=Math.round(l.area*l.yield*f);
   S.cycles.push({lot:l.id,m,units,price:l.price,rev:Math.round(units*l.price*(1+(r()-.5)*.08)),cost:Math.round(units*l.cost*(1+(r()-.5)*.1)),st:i===11?'reported':'verified'});
@@ -292,7 +297,10 @@ function seed(){
 const KEY='coopropina-v2',PKEY='coopropina-v3-prefs';
 let S=null,P=null;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||S.v!==2||S.made!==CUR)S=seed();
+if(!S||S.v!==3||S.made!==CUR)S=seed();
+function syncData(){LOTS=S.lots;for(const k in COOPS)delete COOPS[k];for(const k in S.cfg)COOPS[k]=S.cfg[k].name;Object.assign(PRODUCTS,S.prodx||{})}
+syncData();
+const CFG=k=>S.cfg[k],SH=k=>S.cfg[k].share,WH=k=>S.cfg[k].wht,anyMod=m=>Object.values(S.cfg).some(c=>c.mods[m]);
 try{P=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
 P=Object.assign({seen:false,session:null,setup:false,method:'remitly',dest:'',curr:'DOP',rates:{DOP:63,CRC:505},brand:'gy'},P||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
@@ -316,28 +324,29 @@ const net=c=>c.rev-c.cost,npm=c=>net(c)/lot(c.lot).area;
 const soldM2=l=>S.certs.filter(c=>c.lot===l).reduce((a,c)=>a+c.m2,0);
 const verified=l=>S.cycles.filter(c=>c.lot===l&&c.st==='verified').sort((a,b)=>a.m<b.m?-1:1);
 const avgNpm=l=>{const v=verified(l).slice(-3);return v.length?v.reduce((a,c)=>a+npm(c),0)/v.length:0};
-const estYield=l=>avgNpm(l.id)*12/l.cert*INV_SHARE*(1-WHT);
+const estYield=l=>avgNpm(l.id)*12/l.cert*SH(l.coop)*(1-WH(l.coop));
 const isDist=(l,m)=>S.dist.some(d=>d.l===l&&d.m===m);
 const eligible=(l,m)=>S.certs.filter(x=>x.lot===l&&x.mo<m);
-const METHOD={remitly:'Remitly',cheque:'cheque'};
+const METHOD={remitly:'Remitly',cheque:'cheque',transfer:'transferencia bancaria'};
+const METHODS_ON=()=>Object.keys(METHOD).filter(k=>Object.values(S.cfg).some(c=>c.methods[k]));
 const method=o=>o===ME?P.method:(S.methods[o]||'cheque');
 function payouts(){const out=[];S.dist.forEach(d=>{const c=cyc(d.l,d.m);if(!c)return;const p=Math.max(0,npm(c));
- eligible(d.l,d.m).forEach(x=>{const g=p*x.m2*INV_SHARE;out.push({cert:x,m:d.m,lot:d.l,d:d.d,gross:g,wht:g*WHT,net:g*(1-WHT),method:method(x.owner)})})});return out}
+ eligible(d.l,d.m).forEach(x=>{const co=lot(d.l).coop,g=p*x.m2*SH(co);out.push({cert:x,m:d.m,lot:d.l,d:d.d,gross:g,wht:g*WH(co),net:g*(1-WH(co)),method:method(x.owner)})})});return out}
 function upItems(){const out=[],mine=S.certs.filter(c=>c.owner===ME);
  S.cycles.filter(c=>c.st!=='returned'&&!isDist(c.lot,c.m)).forEach(c=>{const p=Math.max(0,npm(c));
-  mine.filter(x=>x.lot===c.lot&&x.mo<c.m).forEach(x=>{const g=p*x.m2*INV_SHARE;let due=addM(c.m,1);if(due<CUR)due=CUR;out.push({cert:x,lot:c.lot,m:c.m,due,net:g*(1-WHT),wht:g*WHT,kind:c.st==='verified'?'verificado, por pagar':'en verificación'})})});
+  mine.filter(x=>x.lot===c.lot&&x.mo<c.m).forEach(x=>{const co=lot(c.lot).coop,g=p*x.m2*SH(co);let due=addM(c.m,1);if(due<CUR)due=CUR;out.push({cert:x,lot:c.lot,m:c.m,due,net:g*(1-WH(co)),wht:g*WH(co),kind:c.st==='verified'?'verificado, por pagar':'en verificación'})})});
  LOTS.forEach(l=>{if(cyc(l.id,CUR))return;const p=Math.max(0,avgNpm(l.id));
-  mine.filter(x=>x.lot===l.id&&x.mo<CUR).forEach(x=>{const g=p*x.m2*INV_SHARE;out.push({cert:x,lot:l.id,m:CUR,due:addM(CUR,1),net:g*(1-WHT),wht:g*WHT,kind:'estimado'})})});
+  mine.filter(x=>x.lot===l.id&&x.mo<CUR).forEach(x=>{const g=p*x.m2*SH(l.coop);out.push({cert:x,lot:l.id,m:CUR,due:addM(CUR,1),net:g*(1-WH(l.coop)),wht:g*WH(l.coop),kind:'estimado'})})});
  return out}
 const raised=p=>p.base+S.pledges.filter(x=>x.proj===p.id).reduce((a,x)=>a+x.amt,0);
 function permitStatus(p){if(S.renew.includes(p.id))return['Renovación presentada','warn'];const k=daysTo(p.exp);return k<0?['Vencido','bad']:k<=60?['Vence en '+k+' d','warn']:['Vigente','ok']}
 const cyStatus={verified:['Verificado','ok'],reported:['En verificación','warn'],returned:['Devuelto para corrección','bad']};
 const prStatus={submitted:['Enviado','warn'],review:['En revisión','warn'],changes:['Cambios solicitados','bad'],open:['Abierto a apoyo','ok'],funded:['Financiado','ok']};
 const pill=([t,k])=>`<span class="pill ${k}">${t}</span>`;
-const prodChip=p=>`<span class="chip"><i style="background:${PRODUCTS[p].color}"></i>${PRODUCTS[p].label}</span>`;
+const prodChip=p=>`<span class="chip"><i style="background:${PRODUCTS[p].color}"></i>${esc(PRODUCTS[p].label)}</span>`;
 const PERMIT_KEYS={env:'ambiental',land:'uso de suelo',water:'agua'};
 const permitList=p=>Object.entries(PERMIT_KEYS).map(([k,t])=>p.permits[k]?`${t} ✓`:`<span style="color:var(--bad)">falta ${t}</span>`).join(' · ');
-const payStatus=x=>x.method==='remitly'?'Enviado por Remitly':daysTo(x.d)<-30?'Cheque cobrado':'Cheque emitido';
+const payStatus=x=>x.method==='remitly'?'Enviado por Remitly':x.method==='transfer'?'Transferencia enviada':daysTo(x.d)<-30?'Cheque cobrado':'Cheque emitido';
 function ledger(){const L=[];
  S.certs.forEach(c=>{const l=lot(c.lot);L.push({d:c.mo+'-05',type:'Compra de certificado',from:c.owner,to:COOPS[l.coop],coop:l.coop,amt:c.m2*c.price,via:'Transferencia',ref:`${c.id} · ${num(c.m2)} m² · ${l.name}`})});
  payouts().forEach(p=>{const co=lot(p.lot).coop;
@@ -374,16 +383,15 @@ function vWelcome(){return `<div class="auth"><div class="brand" style="margin:0
  <button class="btn clear block" style="margin-top:6px" data-act="skip">Ya tengo cuenta</button></div>`}
 function vLogin(){const role=authStep.role||'inv';return `<div class="auth"><div style="display:grid;place-items:center;margin:10px 0 18px">${logo(110,'anim float')}</div>
  <h1 style="text-align:center">Bienvenido a ${BRAND}</h1>
- <div style="display:flex;justify-content:center;margin:22px 0 18px"><div class="seg" role="group" aria-label="Tipo de cuenta">${[['inv','Inversionista'],['coop','Cooperativa'],['gov','Gobierno']].map(([k,t])=>`<button type="button" data-act="role" data-r="${k}" aria-pressed="${k===role}">${t}</button>`).join('')}</div></div>
+ <div style="display:flex;justify-content:center;margin:22px 0 18px"><div class="seg" role="group" aria-label="Tipo de cuenta">${[['inv','Inversionista'],['coop','Cooperativa'],['gov','Administración']].map(([k,t])=>`<button type="button" data-act="role" data-r="${k}" aria-pressed="${k===role}">${t}</button>`).join('')}</div></div>
  <form data-form="login" style="display:grid;gap:14px">
   <label>Correo electrónico<input name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com"></label>
   <label>Contraseña<input name="pw" type="password" autocomplete="current-password" required minlength="4"></label>
   <button class="btn block">Continuar</button></form>
  <p class="note" style="margin-top:16px">Prototipo: la contraseña no se valida ni se guarda.</p></div>`}
-const methodChoice=()=>`<div class="choice">
-  <label><input type="radio" name="method" value="remitly" ${P.method==='remitly'?'checked':''}><span><b>Remitly</b><span class="muted small">A su cuenta o billetera, en el país que elija.</span></span></label>
-  <label><input type="radio" name="method" value="cheque" ${P.method==='cheque'?'checked':''}><span><b>Cheque</b><span class="muted small">A su nombre, en oficina o por mensajería.</span></span></label></div>
-  <label>Beneficiario o cuenta de destino<input name="dest" required maxlength="80" placeholder="Nombre del beneficiario" value="${esc(P.dest)}"></label>`;
+const MDESC={remitly:'A su cuenta o billetera, en el país que elija.',cheque:'A su nombre, en oficina o por mensajería.',transfer:'A su cuenta bancaria local.'};
+const methodChoice=()=>{const on=METHODS_ON();if(!on.includes(P.method))P.method=on[0]||'cheque';return `<div class="choice">${on.map(k=>`<label><input type="radio" name="method" value="${k}" ${P.method===k?'checked':''}><span><b>${cap(METHOD[k])}</b><span class="muted small">${MDESC[k]}</span></span></label>`).join('')}</div>
+  <label>Beneficiario o cuenta de destino<input name="dest" required maxlength="80" placeholder="Nombre del beneficiario" value="${esc(P.dest)}"></label>`};
 function vSetup(){return `<div class="auth"><div style="margin:6px 0 18px">${logo(56,'anim')}</div><h1>¿Cómo desea recibir sus pagos?</h1>
  <form data-form="setup" style="display:grid;gap:18px;margin-top:22px">${methodChoice()}
   <div><p style="font-weight:600;font-size:14px;margin-bottom:6px">Moneda</p>${currSeg(1)}</div>
@@ -429,21 +437,20 @@ function vPerf(pays,ups){setTimeout(()=>rose=true,900);
    <details><summary>Estadísticas</summary><div class="body">
     <div class="li"><span>Certificados con pago</span><b>${new Set(all.map(x=>x.cert.id)).size}</b></div>
     <div class="li"><span>Ciclos incluidos</span><b>${new Set(all.map(x=>x.lot+x.m)).size}</b></div>
-    <div class="li"><span>Retención de impuesto (${pct(WHT)})</span><b>${M(all.reduce((a,x)=>a+x.wht,0))}</b></div>
-    <div class="li"><span>Medio de cobro</span><b>${cap(METHOD[P.method])}</b></div>
-    <div class="li"><span>Su parte del margen neto de cada finca</span><b>${pct(INV_SHARE)}</b></div></div></details>
+    <div class="li"><span>Retención de impuesto</span><b>${M(all.reduce((a,x)=>a+x.wht,0))}</b></div>
+    <div class="li"><span>Medio de cobro</span><b>${cap(METHOD[P.method])}</b></div></div></details>
   </div></section>`}
 function vInvertir(){return `<h1>Invertir</h1>
- <div class="grid" style="margin-top:22px">${LOTS.map(l=>{const s=soldM2(l.id),av=l.area-s,last=verified(l.id).slice(-1)[0];return `<article class="card lot">
+ <div class="grid" style="margin-top:22px">${LOTS.filter(l=>CFG(l.coop).mods.invest).map(l=>{const s=soldM2(l.id),av=l.area-s,mn=CFG(l.coop).minM2,last=verified(l.id).slice(-1)[0];return `<article class="card lot">
   <div>${prodChip(l.prod)}<h3 style="margin-top:6px">${l.name}</h3><p class="muted small">${COOPS[l.coop]} · ${num(l.area)} m² en producción</p></div>
   <div><div class="meter"><i style="width:${s/l.area*100}%"></i></div><p class="small muted" style="margin-top:4px">${pct(s/l.area)} certificado · ${num(av)} m² disponibles</p></div>
   <dl><dt>Precio por m²</dt><dd>${UNIT(l.cert)}</dd><dt>Margen neto por m², ${last?mS(last.m):'—'}</dt><dd>${last?UNIT(npm(last)):'—'}</dd><dt>Valor disponible</dt><dd>${M(av*l.cert)}</dd><dt>Rendimiento neto estimado</dt><dd><b>${pct(estYield(l))}</b> anual</dd></dl>
-  <button class="btn" data-act="buy" data-lot="${l.id}" ${av<5000?'disabled':''}>${av<5000?'Totalmente certificada':'Comprar certificados'}</button></article>`}).join('')}</div>
+  <button class="btn" data-act="buy" data-lot="${l.id}" ${av<mn?'disabled':''}>${av<mn?'Totalmente certificada':'Comprar certificados'}</button></article>`}).join('')}</div>
  <p class="small muted" style="margin-top:14px">Rendimiento estimado con los últimos 3 ciclos verificados, neto de retención. No garantizado.</p>`}
 let ro=null;
-function vCiclos(){const sel=lot(S.sel)||LOTS[0],cys=MONTHS.map(m=>cyc(sel.id,m)).filter(Boolean).reverse();
+function vCiclos(){const LS=LOTS.filter(l=>CFG(l.coop).mods.cycles);if(!LS.length)return '<h1>Ciclos mensuales</h1><p class="empty">Sin fincas con ciclos activos.</p>';const sel=LS.find(l=>l.id===S.sel)||LS[0],cys=MONTHS.map(m=>cyc(sel.id,m)).filter(Boolean).reverse();
  return `<section><h1>Ciclos mensuales</h1>
- <div class="seg" role="group" aria-label="Finca" style="margin-top:18px">${LOTS.map(l=>`<button type="button" data-act="sel" data-lot="${l.id}" aria-pressed="${l.id===sel.id}">${l.name.replace(/^(Finca|Hacienda|Lechería) /,'')}</button>`).join('')}</div></section>
+ <div class="seg" role="group" aria-label="Finca" style="margin-top:18px">${LS.map(l=>`<button type="button" data-act="sel" data-lot="${l.id}" aria-pressed="${l.id===sel.id}">${l.name.replace(/^(Finca|Hacienda|Lechería) /,'')}</button>`).join('')}</div></section>
  <div class="card" style="margin-top:18px"><h3>${sel.name}: margen neto por m²</h3><p class="muted small">${PRODUCTS[sel.prod].label} · ${num(sel.area)} m² · punto vacío = en verificación</p><div class="fig"><svg id="cysvg" role="img" aria-label="Margen neto por metro cuadrado por mes"></svg></div></div>
  <div class="card scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Mes</th><th class="n">Producción</th><th class="n">Ingresos</th><th class="n">Costos</th><th class="n">Neto / m²</th><th>Estado</th></tr></thead><tbody>
  ${cys.map(c=>`<tr><td>${cap(mS(c.m))} ${c.m.slice(0,4)}</td><td class="n">${num(c.units)} ${PRODUCTS[sel.prod].unit}</td><td class="n">${M(c.rev)}</td><td class="n">${M(c.cost)}</td><td class="n">${UNIT(npm(c))}</td><td>${pill(cyStatus[c.st])}</td></tr>`).join('')}</tbody></table></div>`}
@@ -453,7 +460,7 @@ function projCard(p,noact){const r=raised(p),mine=S.pledges.filter(x=>x.proj===p
  <div><div class="meter"><i style="width:${Math.min(100,r/p.goal*100)}%"></i></div><p class="small" style="margin-top:4px"><b>${M(r)}</b> de ${M(p.goal)}${mine?` · su aporte: ${M(mine)}`:''}</p></div>
  <p class="small muted">Permisos: ${permitList(p)}</p>${noact?'':p.st==='open'?`<button class="btn" data-act="support" data-p="${p.id}">Apoyar este proyecto</button>`:''}</article>`}
 function vProyectos(){return `<h1>Proyectos</h1>
- <div class="grid" style="margin-top:22px">${S.projects.filter(p=>['open','funded'].includes(p.st)).map(p=>projCard(p)).join('')||'<p class="empty">No hay proyectos abiertos.</p>'}</div>`}
+ <div class="grid" style="margin-top:22px">${S.projects.filter(p=>['open','funded'].includes(p.st)&&CFG(p.coop).mods.projects).map(p=>projCard(p)).join('')||'<p class="empty">No hay proyectos abiertos.</p>'}</div>`}
 function settings(){return `<div class="card"><h3>Preferencias</h3>
  <p style="font-weight:600;font-size:14px;margin:14px 0 6px">Moneda</p>${currSeg(1)}
  <div class="form" style="margin-top:14px"><label>RD$ por US$<input data-rate="DOP" type="number" min="1" step="0.01" value="${P.rates.DOP}" inputmode="decimal"></label><label>₡ por US$<input data-rate="CRC" type="number" min="1" step="0.01" value="${P.rates.CRC}" inputmode="decimal"></label></div>
@@ -469,43 +476,43 @@ function vCoop(){
  const co=S.coop,lots=LOTS.filter(l=>l.coop===co),area=lots.reduce((a,l)=>a+l.area,0),sold=lots.reduce((a,l)=>a+soldM2(l.id),0);
  const capital=S.certs.filter(c=>lot(c.lot).coop===co).reduce((a,c)=>a+c.m2*c.price,0),lastM=MONTHS[10],lastNet=lots.reduce((a,l)=>{const c=cyc(l.id,lastM);return a+(c?net(c):0)},0);
  const rows=S.cycles.filter(c=>lot(c.lot).coop===co&&(c.m>=MONTHS[8]||c.st!=='verified'||!isDist(c.lot,c.m))).sort((a,b)=>a.m<b.m?1:a.m>b.m?-1:a.lot<b.lot?-1:1);
- const todo=rows.filter(c=>c.st==='verified'&&!isDist(c.lot,c.m)).length;
+ const todo=rows.filter(c=>c.st==='verified'&&!isDist(c.lot,c.m)).length,C=CFG(co),MB=MEMBERS[co]||[];
  return `<section><div class="seg" role="group" aria-label="Cooperativa" style="margin-bottom:16px">${Object.entries(COOPS).map(([k,n])=>`<button type="button" data-act="coop" data-c="${k}" aria-pressed="${k===co}">${n}</button>`).join('')}</div>
-  <h1>${COOPS[co]}: ${num(area)} m² en producción, ${pct(sold/area)} respaldado por inversionistas</h1>
-  <div class="kpis"><div class="kpi"><b>${lots.length}</b><span>Fincas</span></div><div class="kpi"><b>${MEMBERS[co].length}</b><span>Asociados</span></div><div class="kpi"><b>${M(capital)}</b><span>Captado en certificados</span></div><div class="kpi"><b>${M(lastNet)}</b><span>Margen neto, ${mL(lastM)}</span></div><div class="kpi"><b>${todo}</b><span>Ciclos listos para pagar</span></div></div></section>
- <section class="sec two"><div class="card scroll"><h2 style="margin-bottom:8px">Ciclos mensuales</h2>
+  <h1>${esc(COOPS[co])}: ${num(area)} m² en producción${area?`, ${pct(sold/area)} respaldado por inversionistas`:''}</h1>
+  <div class="kpis"><div class="kpi"><b>${lots.length}</b><span>Fincas</span></div>${C.mods.members?`<div class="kpi"><b>${MB.length}</b><span>Asociados</span></div>`:''}<div class="kpi"><b>${M(capital)}</b><span>Captado en certificados</span></div><div class="kpi"><b>${M(lastNet)}</b><span>Margen neto, ${mL(lastM)}</span></div><div class="kpi"><b>${todo}</b><span>Ciclos listos para pagar</span></div></div></section>
+ ${!lots.length?'<p class="empty card sec">Esta empresa aún no tiene fincas. Agréguelas desde Administración.</p>':''}${C.mods.cycles&&lots.length?`<section class="sec two"><div class="card scroll"><h2 style="margin-bottom:8px">Ciclos mensuales</h2>
   <table class="stack"><thead><tr><th>Finca · mes</th><th class="n">Margen neto</th><th class="n">Bolsa inversionistas</th><th>Estado</th><th class="n">Acción</th></tr></thead><tbody>
-  ${rows.map(c=>{const l=lot(c.lot),pool=Math.max(0,npm(c))*eligible(l.id,c.m).reduce((a,x)=>a+x.m2,0)*INV_SHARE,d=isDist(c.lot,c.m);
-   const act=c.st==='verified'?(d?'<span class="muted small">Pagado</span>':`<button class="btn sm" data-act="dist" data-l="${c.lot}" data-m="${c.m}">Pagar</button>`):c.st==='returned'?`<button class="btn sm ghost" data-act="resubmit" data-l="${c.lot}" data-m="${c.m}">Reenviar</button>`:'<span class="muted small">En la autoridad</span>';
-   return `<tr><td><b>${l.name}</b><br><span class="small muted">${mL(c.m)}</span></td><td class="n">${M(net(c))}</td><td class="n">${M(pool)}</td><td>${pill(cyStatus[c.st])}</td><td class="n"><div class="acts">${act}</div></td></tr>`}).join('')}</tbody></table></div>
+  ${rows.map(c=>{const l=lot(c.lot),pool=Math.max(0,npm(c))*eligible(l.id,c.m).reduce((a,x)=>a+x.m2,0)*SH(co),d=isDist(c.lot,c.m);
+   const act=c.st==='verified'?(d?'<span class="muted small">Pagado</span>':`<button class="btn sm" data-act="dist" data-l="${c.lot}" data-m="${c.m}">Pagar</button>`):c.st==='returned'?`<button class="btn sm ghost" data-act="resubmit" data-l="${c.lot}" data-m="${c.m}">Reenviar</button>`:'<span class="muted small">En administración</span>';
+   return `<tr><td><b>${l.name}</b><br><span class="small muted">${mL(c.m)}</span></td><td class="n">${M(net(c))}</td><td class="n">${M(pool)}</td><td>${pill(cyStatus[c.st])}</td><td class="n"><div class="acts">${act}</div></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">Aún no hay ciclos reportados.</td></tr>'}</tbody></table></div>
   <form class="card" data-form="cycle"><h2 style="margin-bottom:14px">Reportar un ciclo</h2>
    <div class="form"><label class="full">Finca<select name="lot">${lots.map(l=>`<option value="${l.id}">${l.name} · ${PRODUCTS[l.prod].label}</option>`).join('')}</select></label>
     <label>Mes<select name="m">${[CUR,...[...MONTHS].reverse()].map(m=>`<option value="${m}">${cap(mL(m))}</option>`).join('')}</select></label>
     <label><span id="ulab">Producción (${PRODUCTS[lots[0].prod].unit})</span><input name="units" type="number" min="0" step="1" required inputmode="numeric"></label>
     <label>Precio por unidad (${sym()})<input name="price" type="number" min="0" step="0.001" value="${+conv(lots[0].price).toFixed(3)}" required></label>
     <label>Costo total (millones de ${sym()})<input name="cost" type="number" min="0" step="0.001" required></label></div>
-   <p class="small muted" id="cyrev" style="margin:12px 0">El ingreso se calcula como producción × precio.</p><button class="btn">Enviar a verificación</button></form></section>
- <section class="sec"><h2 style="margin-bottom:14px">Proyectos</h2><div class="grid">${S.projects.filter(p=>p.coop===co).map(p=>projCard(p,1).replace('</article>',p.st==='changes'?`<button class="btn ghost" data-act="presubmit" data-p="${p.id}">Reenviar a revisión</button></article>`:'</article>')).join('')}</div></section>
- <section class="sec two"><form class="card" data-form="project"><h2 style="margin-bottom:14px">Presentar un proyecto</h2>
+   <p class="small muted" id="cyrev" style="margin:12px 0">El ingreso se calcula como producción × precio.</p><button class="btn">Enviar a verificación</button></form></section>`:''}
+ ${C.mods.projects?`<section class="sec"><h2 style="margin-bottom:14px">Proyectos</h2><div class="grid">${S.projects.filter(p=>p.coop===co).map(p=>projCard(p,1).replace('</article>',p.st==='changes'?`<button class="btn ghost" data-act="presubmit" data-p="${p.id}">Reenviar a revisión</button></article>`:'</article>')).join('')||'<p class="empty">Sin proyectos.</p>'}</div></section>`:''}
+ <section class="sec two">${C.mods.projects?`<form class="card" data-form="project"><h2 style="margin-bottom:14px">Presentar un proyecto</h2>
    <div class="form"><label class="full">Título<input name="title" required maxlength="90" placeholder="Ej.: vivero bajo sombra para hijos de piña"></label>
-    <label>Producto<select name="prod">${Object.entries(PRODUCTS).map(([k,p])=>`<option value="${k}">${p.label}</option>`).join('')}</select></label>
+    <label>Producto<select name="prod">${C.prods.map(k=>`<option value="${k}">${esc(PRODUCTS[k].label)}</option>`).join('')}</select></label>
     <label>Área (m²)<input name="area" type="number" min="0" step="100" required></label>
     <label>Meta (millones de ${sym()})<input name="goal" type="number" min="0.01" step="0.01" required></label>
     <label class="full">Destino de los fondos<textarea name="desc" required maxlength="400"></textarea></label>
     <fieldset class="full" style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:14px">Permisos con que ya cuenta</legend><div class="checks">${Object.entries(PERMIT_KEYS).map(([k,t])=>`<label><input type="checkbox" name="${k}"> ${cap(t)}</label>`).join('')}</div></fieldset></div>
-   <button class="btn" style="margin-top:14px">Presentar proyecto</button></form>
-  <div class="card"><h2>Asociados</h2><table style="margin-top:8px"><thead><tr><th>Asociado</th><th class="n">m² aportados</th></tr></thead><tbody>${MEMBERS[co].map(([n,r,a])=>`<tr><td><b>${n}</b><br><span class="small muted">${r}</span></td><td class="n">${num(a)}</td></tr>`).join('')}</tbody></table>
-   <h3 style="margin-top:22px">Permisos</h3><table><tbody>${S.permits.filter(p=>p.coop===co).map(p=>`<tr><td>${p.type}<br><span class="small muted">${p.lot?lot(p.lot).name:'Cooperativa'} · ${p.no}</span></td><td class="n">${pill(permitStatus(p))}</td></tr>`).join('')}</tbody></table></div></section>`}
+   <button class="btn" style="margin-top:14px">Presentar proyecto</button></form>`:''}
+  ${C.mods.members||C.mods.permits?`<div class="card">${C.mods.members?`<h2>Asociados</h2><table style="margin-top:8px"><thead><tr><th>Asociado</th><th class="n">m² aportados</th></tr></thead><tbody>${MB.map(([n,r,a])=>`<tr><td><b>${n}</b><br><span class="small muted">${r}</span></td><td class="n">${num(a)}</td></tr>`).join('')||'<tr><td class="muted">Sin asociados registrados.</td></tr>'}</tbody></table>`:''}
+   ${C.mods.permits?`<h3 style="margin-top:22px">Permisos</h3><table><tbody>${S.permits.filter(p=>p.coop===co).map(p=>`<tr><td>${p.type}<br><span class="small muted">${p.lot?lot(p.lot).name:'Cooperativa'} · ${p.no}</span></td><td class="n">${pill(permitStatus(p))}</td></tr>`).join('')||'<tr><td class="muted">Sin permisos registrados.</td></tr>'}</tbody></table>`:''}</div>`:''}</section>`}
 
-/* gobierno */
+/* administración */
 let FL={coop:'',type:'',q:'',n:40};
 const TYPES=['Compra de certificado','Pago a inversionista','Retención de impuesto','Apoyo a proyecto'];
 function vGov(){
  const L=ledger(),sum=t=>L.filter(x=>x.type===t).reduce((a,x)=>a+x.amt,0),pays=payouts();
- const pend=S.cycles.filter(c=>c.st==='reported'),projs=S.projects.filter(p=>['submitted','review'].includes(p.st));
- const pa=S.permits.filter(p=>permitStatus(p)[1]==='bad'||(permitStatus(p)[1]==='warn'&&!S.renew.includes(p.id)));
+ const pend=S.cycles.filter(c=>c.st==='reported'&&CFG(lot(c.lot).coop).mods.cycles),projs=S.projects.filter(p=>['submitted','review'].includes(p.st)&&CFG(p.coop).mods.projects);
+ const pa=S.permits.filter(p=>CFG(p.coop).mods.permits).filter(p=>permitStatus(p)[1]==='bad'||(permitStatus(p)[1]==='warn'&&!S.renew.includes(p.id)));
  const byM=k=>pays.filter(p=>p.method===k).reduce((a,p)=>a+p.net,0);
- return `<section><p class="muted" style="margin-bottom:6px">Vista gubernamental · todas las cooperativas · al ${dL(TODAY)}</p>
+ return `<section><p class="muted" style="margin-bottom:6px">Administración · todas las empresas · al ${dL(TODAY)}</p>
   <h1>${M(sum(TYPES[0])+sum(TYPES[3]))} captados de inversionistas; ${pend.length+projs.length+pa.length} asuntos requieren decisión</h1>
   <div class="kpis"><div class="kpi"><b>${M(sum(TYPES[0]))}</b><span>Compras de certificados</span></div><div class="kpi"><b>${M(sum(TYPES[3]))}</b><span>Apoyo a proyectos</span></div><div class="kpi"><b>${M(sum(TYPES[1]))}</b><span>Pagado a inversionistas</span></div><div class="kpi"><b>${M(sum(TYPES[2]))}</b><span>Impuesto retenido</span></div><div class="kpi"><b>${M(byM('remitly'))}</b><span>Pagado por Remitly</span></div><div class="kpi"><b>${M(byM('cheque'))}</b><span>Pagado en cheque</span></div></div></section>
  <section class="sec"><h2 style="margin-bottom:14px">Requiere decisión</h2>
@@ -514,16 +521,36 @@ function vGov(){
   ${projs.map(p=>`<tr><td><b>Proyecto ${p.id}</b><br><span class="small muted">${esc(p.title)}</span></td><td>${COOPS[p.coop]}</td><td class="small">Meta ${M(p.goal)} · ${num(p.area)} m²<br>${permitList(p)}</td><td class="n"><div class="acts"><button class="btn sm" data-act="approve" data-p="${p.id}" ${Object.values(p.permits).every(Boolean)?'':'disabled title="Se requieren los tres permisos"'}>Aprobar</button><button class="btn sm ghost" data-act="changes" data-p="${p.id}">Solicitar cambios</button></div></td></tr>`).join('')}
   ${pa.map(p=>`<tr><td><b>Permiso ${p.no}</b><br><span class="small muted">${p.type}</span></td><td>${COOPS[p.coop]}</td><td class="small">${p.lot?lot(p.lot).name:'Cooperativa'} · ${p.auth} · vence ${dL(p.exp)} ${pill(permitStatus(p))}</td><td class="n"><div class="acts"><button class="btn sm ghost" data-act="renew" data-id="${p.id}">Renovación presentada</button></div></td></tr>`).join('')}
   ${pend.length+projs.length+pa.length?'':'<tr><td colspan="4" class="empty">Nada pendiente. Todo está verificado y en regla.</td></tr>'}</tbody></table></div></section>
- <section class="sec"><h2 style="margin-bottom:14px">Por cooperativa</h2><div class="card scroll"><table class="stack"><thead><tr><th>Cooperativa</th><th class="n">m² en producción</th><th class="n">m² certificados</th><th class="n">Captado</th><th class="n">Pagado (neto)</th><th class="n">Retenido</th><th class="n">Permisos vigentes</th></tr></thead><tbody>
+ ${vConfig()}
+ <section class="sec"><h2 style="margin-bottom:14px">Por empresa</h2><div class="card scroll"><table class="stack"><thead><tr><th>Empresa</th><th class="n">m² en producción</th><th class="n">m² certificados</th><th class="n">Captado</th><th class="n">Pagado (neto)</th><th class="n">Retenido</th><th class="n">Permisos vigentes</th></tr></thead><tbody>
   ${Object.entries(COOPS).map(([k,n])=>{const ls=LOTS.filter(l=>l.coop===k),s=t=>L.filter(x=>x.coop===k&&x.type===t).reduce((a,x)=>a+x.amt,0),pm=S.permits.filter(p=>p.coop===k);
-   return `<tr><td><b>${n}</b><br><span class="small muted">${ls.map(l=>l.name).join(', ')}</span></td><td class="n">${num(ls.reduce((a,l)=>a+l.area,0))}</td><td class="n">${num(ls.reduce((a,l)=>a+soldM2(l.id),0))}</td><td class="n">${M(s(TYPES[0])+s(TYPES[3]))}</td><td class="n">${M(s(TYPES[1]))}</td><td class="n">${M(s(TYPES[2]))}</td><td class="n">${pm.filter(p=>permitStatus(p)[1]==='ok').length} de ${pm.length}</td></tr>`}).join('')}</tbody></table></div></section>
+   return `<tr><td><b>${esc(n)}</b><br><span class="small muted">${esc(ls.map(l=>l.name).join(', '))||'Sin fincas'}</span></td><td class="n">${num(ls.reduce((a,l)=>a+l.area,0))}</td><td class="n">${num(ls.reduce((a,l)=>a+soldM2(l.id),0))}</td><td class="n">${M(s(TYPES[0])+s(TYPES[3]))}</td><td class="n">${M(s(TYPES[1]))}</td><td class="n">${M(s(TYPES[2]))}</td><td class="n">${pm.filter(p=>permitStatus(p)[1]==='ok').length} de ${pm.length}</td></tr>`}).join('')}</tbody></table></div></section>
  <section class="sec"><div class="sechead"><h2>Libro de pagos</h2><button class="btn ghost sm" data-act="csv">Copiar como CSV</button></div>
-  <div class="filters"><label>Cooperativa<select id="fco"><option value="">Todas</option>${Object.entries(COOPS).map(([k,n])=>`<option value="${k}" ${FL.coop===k?'selected':''}>${n}</option>`).join('')}</select></label>
+  <div class="filters"><label>Empresa<select id="fco"><option value="">Todas</option>${Object.entries(COOPS).map(([k,n])=>`<option value="${k}" ${FL.coop===k?'selected':''}>${n}</option>`).join('')}</select></label>
    <label>Tipo<select id="fty"><option value="">Todos</option>${TYPES.map(t=>`<option ${FL.type===t?'selected':''}>${t}</option>`).join('')}</select></label>
    <label>Buscar<input id="fq" type="search" placeholder="Inversionista, certificado, finca, Remitly…" value="${esc(FL.q)}"></label></div>
   <div class="card scroll" id="ledger"></div></section>
  <section class="sec"><h2 style="margin-bottom:14px">Registro de permisos</h2><div class="card scroll"><table class="stack"><thead><tr><th>Permiso</th><th>Titular</th><th>Emitido por</th><th class="n">Vence</th><th>Estado</th></tr></thead><tbody>
   ${[...S.permits].sort((a,b)=>a.exp<b.exp?-1:1).map(p=>`<tr><td><b>${p.type}</b><br><span class="small muted">${p.no}</span></td><td>${COOPS[p.coop]}${p.lot?' · '+lot(p.lot).name:''}</td><td>${p.auth}</td><td class="n">${dL(p.exp)}</td><td>${pill(permitStatus(p))}</td></tr>`).join('')}</tbody></table></div></section>`}
+const MODS=[['invest','Venta de certificados'],['cycles','Ciclos mensuales'],['projects','Proyectos'],['permits','Permisos'],['members','Asociados']];
+const clean=v=>String(v).replace(/[<>"'&`$\\]/g,'').trim();
+function vConfig(){const k=S.cfg[S.cfgSel]?S.cfgSel:Object.keys(S.cfg)[0];S.cfgSel=k;const c=S.cfg[k],ls=LOTS.filter(l=>l.coop===k),used=new Set(ls.map(l=>l.prod));
+ return `<section class="sec" id="config"><div class="sechead"><h2>Configuración por empresa</h2><button class="btn ghost sm" data-act="addco">Agregar empresa</button></div>
+ <div class="seg" role="group" aria-label="Empresa">${Object.entries(S.cfg).map(([id,x])=>`<button type="button" data-act="cfgsel" data-c="${id}" aria-pressed="${id===k}">${esc(x.name)}</button>`).join('')}</div>
+ <div class="two" style="margin-top:14px">
+  <div class="card" style="display:grid;gap:20px">
+   <label>Nombre de la empresa<input data-cfg="name" value="${esc(c.name)}" maxlength="60"></label>
+   <div><h3>Módulos</h3><div class="checks">${MODS.map(([m,t])=>`<label><input type="checkbox" data-cfg="mods.${m}" ${c.mods[m]?'checked':''}> ${t}</label>`).join('')}</div></div>
+   <div><h3>Medios de pago</h3><div class="checks">${Object.keys(METHOD).map(m=>`<label><input type="checkbox" data-cfg="methods.${m}" ${c.methods[m]?'checked':''}> ${cap(METHOD[m])}</label>`).join('')}</div></div>
+   <div><h3>Parámetros</h3><div class="form" style="margin-top:8px"><label>Parte para inversionistas (%)<input type="number" data-cfg="share" min="0" max="100" step="1" value="${+(c.share*100).toFixed(2)}"></label><label>Retención (%)<input type="number" data-cfg="wht" min="0" max="50" step="0.5" value="${+(c.wht*100).toFixed(2)}"></label><label>Mínimo por certificado (m²)<input type="number" data-cfg="minM2" min="100" step="100" value="${c.minM2}"></label></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:20px">
+   <div><h3>Productos</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">${c.prods.map(p=>`<span class="pill" style="display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 11px">${prodChip(p)}<button type="button" class="arrow" style="width:30px;height:30px;font-size:16px" data-act="rmprod" data-p="${p}" aria-label="Quitar ${esc(PRODUCTS[p].label)}" ${used.has(p)?'disabled title="En uso por una finca"':''}>×</button></span>`).join('')||'<span class="muted small">Sin productos.</span>'}</div>
+    <form data-form="addprod" class="form"><label>Producto<input name="label" list="prodlist" required maxlength="30" placeholder="Ej.: Café"></label><label>Unidad<input name="unit" required maxlength="16" placeholder="kg, L, quintal"></label><button class="btn sm" style="align-self:end">Agregar producto</button></form>
+    <datalist id="prodlist">${Object.values(PRODUCTS).map(p=>`<option value="${esc(p.label)}">`).join('')}</datalist></div>
+   <div><h3>Fincas</h3><table style="margin-top:6px"><tbody>${ls.map(l=>{const n=S.certs.filter(x=>x.lot===l.id).length;return `<tr><td><b>${esc(l.name)}</b><br><span class="small muted">${esc(PRODUCTS[l.prod].label)} · ${num(l.area)} m²</span></td><td class="n"><button class="btn ghost sm" data-act="rmlot" data-l="${l.id}" ${n?`disabled title="Tiene ${n} certificados"`:''}>${n?'Con certificados':'Quitar'}</button></td></tr>`}).join('')||'<tr><td class="muted">Sin fincas.</td></tr>'}</tbody></table>
+    ${c.prods.length?`<form data-form="addlot" class="form" style="margin-top:12px"><label class="full">Nombre de la finca<input name="name" required maxlength="50"></label><label>Producto<select name="prod">${c.prods.map(p=>`<option value="${p}">${esc(PRODUCTS[p].label)}</option>`).join('')}</select></label><label>Área (m²)<input name="area" type="number" min="1000" step="100" required></label><label>Precio por m² (${sym()})<input name="cert" type="number" min="0.01" step="0.01" required></label><label>Producción por m² al mes<input name="yield" type="number" min="0" step="0.0001" required></label><label>Precio por unidad (${sym()})<input name="price" type="number" min="0" step="0.001" required></label><label>Costo por unidad (${sym()})<input name="cost" type="number" min="0" step="0.001" required></label><button class="btn sm full">Agregar finca</button></form>`:'<p class="small muted">Agregue un producto para crear fincas.</p>'}</div>
+  </div></div></section>`}
 const filtered=()=>{const q=FL.q.trim().toLowerCase();return ledger().filter(x=>(!FL.coop||x.coop===FL.coop)&&(!FL.type||x.type===FL.type)&&(!q||[x.from,x.to,x.ref,x.type,x.via].join(' ').toLowerCase().includes(q)))};
 function renderLedger(){const el=$('#ledger');if(!el)return;const L=filtered(),tot=L.reduce((a,x)=>a+x.amt,0);
  el.innerHTML=`<p class="small muted" style="margin-bottom:6px">${num(L.length)} movimientos · ${M(tot)} en total</p><table class="stack"><thead><tr><th>Fecha</th><th>Tipo</th><th>De</th><th>Para</th><th>Medio</th><th>Referencia</th><th class="n">Monto</th></tr></thead><tbody>
@@ -545,7 +572,7 @@ function drawCy(){const s=$('#cysvg');if(!s)return;const W=s.clientWidth,H=s.cli
 /* navegación */
 const ICONS={inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',invertir:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',ciclos:'<path d="M3 17l5-6 4 4 8-9"/><path d="M15 6h5v5"/>',proyectos:'<path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M12 7v6M9 10h6"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
 const INV={inicio:['Inicio',vInicio],invertir:['Invertir',vInvertir],ciclos:['Ciclos',vCiclos],proyectos:['Proyectos',vProyectos],perfil:['Perfil',vPerfil]};
-const ROLE_LABEL={inv:'Inversionista',coop:'Cooperativa',gov:'Gobierno'};
+const ROLE_LABEL={inv:'Inversionista',coop:'Cooperativa',gov:'Administración'};
 let first=true;
 function header(wide){const c=first?'anim':'';first=false;return `<header class="hdr"><div class="in" style="${wide?'':'max-width:760px'}"><div class="brand">${logo(40,c)}<div>${BRAND}<small>${ROLE_LABEL[P.session.role]}</small></div></div>
  ${currSeg()}${P.session.role==='inv'?`<a class="circ" href="#perfil" aria-label="Perfil" style="text-decoration:none;color:inherit">${esc((P.session.email[0]||'?').toUpperCase())}</a>`:`<button class="btn ghost sm" data-act="logout">Salir</button>`}</div></header>`}
@@ -556,8 +583,8 @@ function render(){
  if(!P.session){authStep=authStep||{step:P.seen?'login':'welcome'};app.innerHTML=authStep.step==='welcome'?vWelcome():vLogin();bindSlides();return}
  if(P.session.role==='inv'&&!P.setup){app.innerHTML=vSetup();return}
  const h=location.hash.slice(1);
- if(P.session.role==='inv'){const v=INV[h]?h:'inicio';
-  app.innerHTML=header()+`<main class="wrap">${INV[v][1]()}</main><nav class="tabs" aria-label="Secciones"><div class="in">${Object.entries(INV).map(([k,[t]])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>${t}</a>`).join('')}</div></nav>`}
+ if(P.session.role==='inv'){const ON={invertir:anyMod('invest'),ciclos:anyMod('cycles'),proyectos:anyMod('projects')},TABS=Object.entries(INV).filter(([k])=>ON[k]!==false),v=TABS.some(([k])=>k===h)?h:'inicio';
+  app.innerHTML=header()+`<main class="wrap">${INV[v][1]()}</main><nav class="tabs" aria-label="Secciones"><div class="in">${TABS.map(([k,[t]])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>${t}</a>`).join('')}</div></nav>`}
  else{app.innerHTML=header(1)+`<main class="wrap wide" style="padding-bottom:48px">${P.session.role==='gov'?vGov():vCoop()}<div class="foot">${settings()}<p>Emisor: ${ISSUER}. Prototipo con datos de ejemplo. <button class="btn ghost sm" data-act="reset">Restablecer datos</button></p></div></main>`;
   renderLedger();updRev()}
  const s=$('#cysvg');if(s){ro=new ResizeObserver(drawCy);ro.observe(s)}}
@@ -566,7 +593,7 @@ function bindSlides(){const el=$('#slides');if(!el)return;el.scrollLeft=slide*el
 let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),4000)}
 const dlg=$('#dlg');
 function openDlg(html){dlg.innerHTML=html;dlg.showModal();updBuy()}
-function updBuy(){const f=dlg.querySelector('form[data-form=buy]');if(!f)return;const l=lot(f.dataset.lot),m2=Math.max(0,+f.m2.value||0),mo=avgNpm(l.id)*m2*INV_SHARE*(1-WHT);
+function updBuy(){const f=dlg.querySelector('form[data-form=buy]');if(!f)return;const l=lot(f.dataset.lot),m2=Math.max(0,+f.m2.value||0),mo=avgNpm(l.id)*m2*SH(l.coop)*(1-WH(l.coop));
  dlg.querySelector('.calc').innerHTML=`<span>Precio</span><b>${M(m2*l.cert)}</b><span>Pago mensual neto estimado</span><b>${M(mo)}</b><span>Pago anual neto estimado</span><b>${M(mo*12)}</b>`}
 function updRev(){const f=document.querySelector('form[data-form=cycle]');if(!f)return;const r=toUSD((+f.units.value||0)*(+f.price.value||0)),c=toUSD((+f.cost.value||0)*1e6);
  $('#cyrev').textContent=f.units.value?`Ingresos ${M(r)} · margen neto ${M(r-c)} · ${UNIT((r-c)/lot(f.lot.value).area)} por m²`:'El ingreso se calcula como producción × precio.'}
@@ -583,11 +610,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='sel'){S.sel=d.lot;save();render()}
  else if(a==='coop'){S.coop=d.c;save();render()}
  else if(a==='close')dlg.close();
+ else if(a==='cfgsel'){S.cfgSel=d.c;save();const sc=scrollY;render();scrollTo(0,sc)}
+ else if(a==='addco')openDlg(`<form method="dialog" data-form="addco"><h2>Agregar empresa</h2><label>Nombre<input name="name" required maxlength="60"></label><p class="small muted">Empieza con todos los módulos activos; ajústelos después.</p><div class="acts"><button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn" value="ok">Agregar</button></div></form>`)
+ else if(a==='rmprod'){const c=S.cfg[S.cfgSel];c.prods=c.prods.filter(x=>x!==d.p);save();const sc=scrollY;render();scrollTo(0,sc);toast('Producto quitado.')}
+ else if(a==='rmlot'){if(S.certs.some(x=>x.lot===d.l))return;const nm=lot(d.l).name;S.lots.splice(S.lots.findIndex(l=>l.id===d.l),1);S.cycles=S.cycles.filter(c=>c.lot!==d.l);S.dist=S.dist.filter(x=>x.l!==d.l);S.permits=S.permits.filter(x=>x.lot!==d.l);save();syncData();const sc=scrollY;render();scrollTo(0,sc);toast(`${nm} quitada.`)}
  else if(a==='logout'){P.session=null;authStep={step:'login'};save();history.replaceState(null,'',location.pathname+location.search);render();scrollTo(0,0)}
- else if(a==='buy'){const l=lot(d.lot),av=l.area-soldM2(l.id),def=Math.min(av,Math.max(5000,Math.round(av/4/5000)*5000));
+ else if(a==='buy'){const l=lot(d.lot),av=l.area-soldM2(l.id),mn=CFG(l.coop).minM2,def=Math.min(av,Math.max(mn,Math.round(av/4/mn)*mn));
   openDlg(`<form method="dialog" data-form="buy" data-lot="${l.id}"><div>${prodChip(l.prod)}<h2 style="margin-top:6px">${l.name}</h2><p class="muted small">${COOPS[l.coop]} · ${UNIT(l.cert)} por m² · ${num(av)} m² disponibles</p></div>
-  <label>Metros cuadrados a certificar<input name="m2" type="number" min="5000" step="5000" max="${av}" value="${def}" required></label><div class="calc"></div>
-  <p class="small muted">Estimado con los últimos 3 ciclos verificados, después de ${pct(WHT)} de retención. Los pagos inician con el ciclo del próximo mes y pueden ser menores, o cero, en un mal mes. Cobro: ${METHOD[P.method]}.</p>
+  <label>Metros cuadrados a certificar<input name="m2" type="number" min="${mn}" step="${mn}" max="${av}" value="${def}" required></label><div class="calc"></div>
+  <p class="small muted">Estimado con los últimos 3 ciclos verificados, después de ${pct(WH(l.coop))} de retención. Los pagos inician con el ciclo del próximo mes y pueden ser menores, o cero, en un mal mes. Cobro: ${METHOD[P.method]}.</p>
   <div class="acts"><button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn" value="ok">Confirmar compra</button></div></form>`)}
  else if(a==='support'){const p=S.projects.find(x=>x.id===d.p),left=p.goal-raised(p);
   openDlg(`<form method="dialog" data-form="support" data-p="${p.id}"><h2>Apoyar ${p.id}</h2><p class="small">${esc(p.title)}</p><p class="small muted">${M(raised(p))} de ${M(p.goal)} · faltan ${M(left)}</p>
@@ -602,19 +633,23 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='more'){FL.n+=40;renderLedger()}
  else if(a==='csv'){const q=v=>'"'+String(v).replace(/"/g,'""')+'"',rows=filtered(),csv=[`Fecha,Tipo,De,Para,Cooperativa,Medio,Monto ${P.curr},Referencia`,...rows.map(x=>[x.d,x.type,x.from,x.to,COOPS[x.coop],x.via,conv(x.amt).toFixed(2),x.ref].map(q).join(','))].join('\n');
   if(navigator.clipboard)navigator.clipboard.writeText(csv).then(()=>toast(`Copiadas ${num(rows.length)} filas como CSV.`),()=>toast('El navegador bloqueó la copia.'));else toast('Copiar no está disponible aquí.')}
- else if(a==='reset'){try{localStorage.removeItem(KEY)}catch(e){}S=seed();FL={coop:'',type:'',q:'',n:40};render();toast('Datos de ejemplo restablecidos.')}
+ else if(a==='reset'){try{localStorage.removeItem(KEY)}catch(e){}S=seed();syncData();FL={coop:'',type:'',q:'',n:40};render();toast('Datos de ejemplo restablecidos.')}
 });
 document.addEventListener('submit',e=>{const f=e.target,t=f.dataset.form;if(!t)return;e.preventDefault();const v=Object.fromEntries(new FormData(f));
  if(t==='login'){P.session={role:authStep.role||'inv',email:v.email.trim()};P.seen=true;save();history.replaceState(null,'',location.pathname+location.search);render();scrollTo(0,0);if(P.session.role!=='inv'||P.setup)toast('Bienvenido.')}
  else if(t==='setup'){const first=!P.setup;P.method=v.method;P.dest=v.dest.trim();P.setup=true;save();render();scrollTo(0,0);
   const bal=S.certs.filter(c=>c.owner===ME).reduce((a,c)=>a+c.m2*c.price,0)+upItems().reduce((a,u)=>a+u.net,0);
   toast(first?`Bienvenido. Su saldo actual es ${M(bal)}.`:`Cobro por ${METHOD[P.method]} a ${P.dest}.`)}
- else if(t==='buy'){const l=lot(f.dataset.lot),m2=Math.round(+v.m2),av=l.area-soldM2(l.id);if(!(m2>=5000&&m2<=av))return toast(`Elija entre 5.000 y ${num(av)} m².`);
+ else if(t==='buy'){const l=lot(f.dataset.lot),m2=Math.round(+v.m2),av=l.area-soldM2(l.id);const mn=CFG(l.coop).minM2;if(!(m2>=mn&&m2<=av))return toast(`Elija entre ${num(mn)} y ${num(av)} m².`);
   S.certs.push({id:'C-'+S.seq++,lot:l.id,owner:ME,m2,price:l.cert,mo:CUR});dlg.close();save();render();toast(`Certificado por ${num(m2)} m² de ${l.name} emitido.`)}
  else if(t==='support'){const p=S.projects.find(x=>x.id===f.dataset.p),amt=Math.min(p.goal-raised(p),toUSD(+v.amt*1e6));if(!(amt>0))return toast('Ingrese un monto.');
   S.pledges.push({proj:p.id,owner:ME,amt,d:TODAY});if(raised(p)>=p.goal-0.5)p.st='funded';dlg.close();save();render();toast(`Gracias: ${M(amt)} aportados a ${p.id}.`)}
  else if(t==='cycle'){if(cyc(v.lot,v.m))return toast(`${lot(v.lot).name} ya tiene reporte de ${mL(v.m)}.`);const units=Math.round(+v.units),price=toUSD(+v.price);
-  S.cycles.push({lot:v.lot,m:v.m,units,price,rev:Math.round(units*price),cost:Math.round(toUSD(+v.cost*1e6)),st:'reported'});save();render();toast('Reporte enviado a la autoridad para verificación.')}
+  S.cycles.push({lot:v.lot,m:v.m,units,price,rev:Math.round(units*price),cost:Math.round(toUSD(+v.cost*1e6)),st:'reported'});save();render();toast('Reporte enviado a administración para verificación.')}
+ else if(t==='addco'){const name=clean(v.name);if(!name)return;const k='e'+Date.now().toString(36);S.cfg[k]={name,mods:{invest:1,cycles:1,projects:1,permits:1,members:1},prods:[],share:.6,wht:.08,minM2:1000,methods:{remitly:1,cheque:1,transfer:1}};S.cfgSel=k;dlg.close();save();syncData();render();$('#config')?.scrollIntoView();toast(`${name} agregada.`)}
+ else if(t==='addprod'){const c=S.cfg[S.cfgSel],label=clean(v.label),unit=clean(v.unit);if(!label||!unit)return;let k=Object.keys(PRODUCTS).find(x=>PRODUCTS[x].label.toLowerCase()===label.toLowerCase());
+  if(!k){k='x'+Date.now().toString(36);S.prodx[k]={label,unit,color:PCOLORS[Object.keys(S.prodx).length%PCOLORS.length]};syncData()}if(!c.prods.includes(k))c.prods.push(k);save();const sc=scrollY;render();scrollTo(0,sc);toast(`${label} agregado a ${c.name}.`)}
+ else if(t==='addlot'){const name=clean(v.name);if(!name)return;S.lots.push({id:'L'+Date.now().toString(36),name,coop:S.cfgSel,prod:v.prod,area:Math.round(+v.area),cert:toUSD(+v.cert),yield:+v.yield,price:toUSD(+v.price),cost:toUSD(+v.cost),amp:0});save();syncData();const sc=scrollY;render();scrollTo(0,sc);toast(`${name} agregada. Ya aparece en Invertir.`)}
  else if(t==='project'){const n=S.projects.length+1;S.projects.push({id:'P-'+pad(n),coop:S.coop,prod:v.prod,title:v.title.trim(),area:+v.area,goal:toUSD(+v.goal*1e6),base:0,st:'submitted',desc:v.desc.trim(),permits:{env:!!v.env,land:!!v.land,water:!!v.water},d:TODAY});save();render();toast('Proyecto presentado para revisión.')}
 });
 document.addEventListener('input',e=>{const id=e.target.id;
@@ -622,7 +657,12 @@ document.addEventListener('input',e=>{const id=e.target.id;
  else if(e.target.closest('form[data-form=buy]'))updBuy();
  else if(e.target.closest('form[data-form=cycle]')){if(e.target.name==='lot'){const l=lot(e.target.value),f=e.target.form;f.price.value=+conv(l.price).toFixed(3);$('#ulab').textContent=`Producción (${PRODUCTS[l.prod].unit})`}updRev()}
 });
-document.addEventListener('change',e=>{if(e.target.id==='fco'||e.target.id==='fty')e.target.dispatchEvent(new Event('input',{bubbles:true}));
+document.addEventListener('change',e=>{const tg=e.target;
+ if(tg.dataset.cfg){const c=S.cfg[S.cfgSel],path=tg.dataset.cfg.split('.');let val;
+  if(tg.type==='checkbox')val=tg.checked?1:0;else if(path[0]==='name')val=clean(tg.value)||c.name;else{val=+tg.value;if(!(val>=0)||tg.value==='')return;if(path[0]==='share'||path[0]==='wht')val=Math.min(100,val)/100;if(path[0]==='minM2')val=Math.max(100,Math.round(val))}
+  const old=path.length===2?c[path[0]][path[1]]:c[path[0]];if(path.length===2)c[path[0]][path[1]]=val;else c[path[0]]=val;
+  if(path[0]==='methods'&&!Object.values(c.methods).some(Boolean)){c.methods[path[1]]=old;tg.checked=true;return toast('Deje al menos un medio de pago activo.')}
+  save();syncData();const sc=scrollY;render();scrollTo(0,sc);toast('Configuración guardada.');return}if(e.target.id==='fco'||e.target.id==='fty')e.target.dispatchEvent(new Event('input',{bubbles:true}));
  if(e.target.dataset.rate){const k=e.target.dataset.rate,r=+e.target.value;if(r>0){P.rates[k]=r;save();render();toast(`Tipo de cambio: ${CURS[k].s}${nf(r,2,k)} por US$.`)}}});
 document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('#bal');if(!b)return;const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
  b.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');b.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');b.style.setProperty('--mx',(x*100).toFixed(1)+'%');b.style.setProperty('--my',(y*100).toFixed(1)+'%')});

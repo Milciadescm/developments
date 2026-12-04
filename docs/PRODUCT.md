@@ -5,7 +5,7 @@ A banking and investment platform where money is tied to **square metres of real
 farm's **monthly cycle**, the government verifies it, and the net margin is distributed.
 
 Prototype: `app/index.html` (one self-contained file, no build step; open it in a browser).
-Interface in Spanish. Flow: welcome slides → sign-in (Inversionista / Cooperativa / Gobierno) →
+Interface in Spanish. Flow: welcome slides → sign-in (Inversionista / Cooperativa / Administración) →
 first-time payout setup (cheque or Remitly, beneficiary, currency) → app.
 
 ## Money display
@@ -31,7 +31,19 @@ first-time payout setup (cheque or Remitly, beneficiary, currency) → app.
 |---|---|
 | **Investor** | See portfolio and monthly payouts by product; buy certificates (m²) on any farm; screen every farm's monthly cycles; support projects. |
 | **Cooperative** (Coopropiña, Asopropimopla) | Report monthly cycles; distribute verified cycles to certificate holders; submit projects for support; see members and permits. |
-| **Government** | Verify or return cycle reports; approve projects once permits are complete; track permits (expired / expiring in 60 days); full payments ledger with filters and CSV export; per-cooperative summary. |
+| **Administración** (platform admin) | Verify or return cycle reports; approve projects once permits are complete; track permits (expired / expiring in 60 days); full payments ledger with filters and CSV export; per-cooperative summary. |
+
+## Per-company configuration (Administración → Configuración por empresa)
+
+Each company on the platform can be expanded or reduced to fit its needs:
+- **Modules** on/off: certificate sales, monthly cycles, projects, permits, members. Turned-off modules disappear
+  from that company's screens, from investor views and from the admin decision queue; investor tabs hide when
+  no company uses a module.
+- **Payment methods**: Remitly, cheque, bank transfer (at least one stays on).
+- **Parameters**: investor share of net margin, tax withholding, minimum m² per certificate.
+- **Products**: add (e.g. café, cacao) or remove (blocked while a farm uses it).
+- **Farms**: add with area, price per m², expected yield and unit economics; remove only if no certificates exist.
+- **New companies** can be added; they start with every module on.
 
 ## Economic model (all values configurable)
 
@@ -41,7 +53,7 @@ first-time payout setup (cheque or Remitly, beneficiary, currency) → app.
   Status: `reported` → `verified` (or `returned`).
 - **Certificate**: owner, farm, m², price per m², purchase month. Earns from cycles after the purchase month.
 - **Distribution** (verified cycles only): payout = max(0, net/m²) × m² held × **investor share (60%)**,
-  minus **withholding (8%)**. Losses are not charged to investors in the prototype (payout floors at 0).
+  minus **withholding (default 8%, per company)**. Losses are not charged to investors in the prototype (payout floors at 0).
 - **Estimated yield** shown to investors = average net/m² of the last 3 verified cycles × 12 / price per m²
   × share × (1 − withholding). Always labelled as an estimate.
 - **Project**: cooperative, product, area, funding goal, permits held (environmental, land use, water).
