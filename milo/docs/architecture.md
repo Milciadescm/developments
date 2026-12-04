@@ -105,3 +105,46 @@ confirms; `confirm_payment` credits the USD amount once (idempotent, rejects a c
 does not match the quote) and resumes paused products. Secrets are listed in `milo/.env.example`.
 Field names and signing follow each processor's merchant guide and must be checked against the
 guide that comes with the merchant account before going live; the functions are not deployed yet.
+
+## Closings, deal records and title checks
+
+Milo shows the property; the agent closes the deal off-platform (notary, Registro de Títulos) and
+reports it here. Everything uploaded becomes the deal's permanent record.
+
+**Deal record (expediente).** Files go to the private `deal-records` bucket under `deals/<deal_id>/`
+(PDF, JPG, PNG, HEIC, 25 MB). `add_deal_document` registers each file with its SHA-256 fingerprint.
+Rows can never be edited or deleted (`block_record_changes`); a correction is a new version that
+`supersedes` the old one. Every upload is logged in the deal timeline. Only deal parties can read.
+
+**Reporting a closing.** `report_deal_closed(deal, final_price, closing_date, notary)`, done by the
+listing agent (or the buyer's agent, or the owner if there is no agent). It requires the sale
+contract, the notarial act and the IDs. It creates the fees to track:
+
+| Fee | Paid by | Amount |
+|---|---|---|
+| buyer_commission | buyer | 2.5% |
+| owner_commission | owner | 2.5% |
+| transfer_tax (DGII) | buyer | 3% |
+
+`mark_fee_paid` marks one paid against a matching receipt (transfer-tax receipt or commission proof).
+
+**Verification (Milo closing desk).** `verify_closing(deal, approve, notes)` needs all five documents
+and the three fees paid. On approval it fixes the commission split, issues Milo's platform-share
+invoice (due in 15 days), closes the deal and marks the listing closed. On rejection it goes back to
+the agent with notes. `mark_invoice_paid` records payment.
+
+**Title and fee check (national records).** There is no public API for the Registro de Títulos or
+DGII property records, so the records team does it by hand at first:
+
+1. The agent or owner calls `request_title_check(listing)`.
+2. The team requests the *certificación de estado jurídico* from the Jurisdicción Inmobiliaria
+   (title holder, matrícula, liens/mortgages) and checks IPI and transfer-tax status with the DGII;
+   municipal and condominium fees when available.
+3. They save the evidence under `titles/` (admins only) and call `record_title_check(check, result)`.
+4. The result is **clear** only if the holder matches the owner, there are no liens, IPI and transfer
+   tax are paid or exempt, and nothing else is due. Clear turns on the listing's "Título verificado"
+   badge; issues turn it off. Visitors see only `title_summary` (status, holder match, liens yes/no,
+   taxes up to date), never the documents.
+
+When an agreement or API with the Jurisdicción Inmobiliaria or DGII exists, a service-role job can
+call `record_title_check` directly.
