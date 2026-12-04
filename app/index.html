@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coopropiña · Asopropimopla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cooperative bank statement for farmland: plain, exact, trustworthy, with the warmth of the field.
+   IDEA: every dollar is a square metre of real production; the page behaves like a passbook for a plot of land.
+   PICTURE: the investor's monthly returns, stacked by crop, as the first thing seen; furrowed field band in the header.
+   COLOUR and TYPE: brand green #0B7A3B + yellow #FFC914; "Inverse" = exact RGB complements, pink #F485C4 + blue #0036EB. Archivo 800 + Inter.
+   LAYOUT: brand band with three role tabs (Investor, Cooperative, Government); finding as title, KPIs, chart, then tables and actions. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6ee,#0c140f);--card:light-dark(#fff,#131f17);--ink:light-dark(#11241a,#e8f1ea);--mute:light-dark(#53675a,#a2b8a9);
+--line:light-dark(#e1e4d6,#26372c);--soft:light-dark(#eef1e4,#1b2b21);
+--brand:#0b7a3b;--brand2:#086130;--on-brand:#fff;--acc:#ffc914;--on-acc:#241d00;--btn:#0b7a3b;--on-btn:#fff;
+--link:light-dark(#0b6b34,#62d394);--ok:light-dark(#0b7a3b,#62d394);--warn:light-dark(#8a5d00,#ffd54a);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-brand=inv]{--brand:#f485c4;--brand2:#e468b0;--on-brand:#22071a;--acc:#0036eb;--on-acc:#fff;--btn:#0036eb;--on-btn:#fff;
+--link:light-dark(#0036eb,#9db0ff);--ok:light-dark(#0036eb,#9db0ff);
+--bg:light-dark(#f9f6f9,#100c14);--card:light-dark(#fff,#1a1420);--ink:light-dark(#1d1024,#f1eaf4);--mute:light-dark(#66586d,#b9abc0);
+--line:light-dark(#e9e0eb,#31273b);--soft:light-dark(#f4edf6,#231b2b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,46px);font-weight:800}
+h2{font-size:24px;font-weight:800;margin:0 0 4px}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+a{color:var(--link)}
+.top{background:var(--brand);color:var(--on-brand)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px max(5vw,16px) 4px;max-width:1340px;margin:auto}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:800 20px/1.1 Archivo,sans-serif}
+.logo small{display:block;font:500 12.5px Inter,sans-serif;opacity:.85}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:inherit;text-decoration:none;padding:0 16px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:#ffffff26}
+nav a[aria-current]{background:var(--acc);color:var(--on-acc)}
+.sw{display:flex;gap:6px;align-items:center;font-size:13px}
+.sw button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid #ffffff55;background:transparent;color:inherit;font:600 13px Inter;cursor:pointer}
+.sw button[aria-pressed=true]{background:#ffffff33;border-color:currentColor}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px #0002}
+.field{display:block;width:100%;height:64px}
+main{max-width:1340px;margin:auto;padding:0 max(5vw,16px) 56px}
+.hero{padding:26px 0 4px}
+.eyebrow{font-size:14px;color:var(--mute);margin-bottom:6px}
+.sub{color:var(--mute);max-width:72ch;margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:20px 0 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:800 clamp(22px,2.5vw,29px)/1.15 Archivo,sans-serif;white-space:nowrap}
+.kpi span{color:var(--mute);font-size:13.5px}
+.sec{margin-top:40px}
+.sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px;margin-bottom:14px}
+.sechead p{color:var(--mute);font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.two{display:grid;gap:18px;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}
+@media(max-width:920px){.two{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:13px}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--soft)}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid transparent;background:var(--btn);color:var(--on-btn);cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--link);border-color:var(--line)}
+.btn.sm{min-height:38px;font-size:14px;padding:0 12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;margin-top:4px}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-size:13.5px;font-weight:600;color:var(--mute)}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.form .wide{grid-column:1/-1}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px}
+.checks label{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:500;font-size:15px;min-height:44px}
+.checks input{width:20px;min-height:20px;margin:0}
+.meter{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--link)}
+.lotcard{display:flex;flex-direction:column;gap:10px}
+.lotcard dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0;font-size:14px}
+.lotcard dt{color:var(--mute)}.lotcard dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lotcard .btn{margin-top:auto}
+.muted{color:var(--mute)}.small{font-size:13px}
+.chart{display:flex;align-items:flex-end;gap:clamp(3px,1vw,10px);height:250px;padding-top:24px}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;position:relative}
+.col i{display:block}.col i:first-of-type{border-radius:5px 5px 0 0}
+.col em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:600 11.5px Inter;color:var(--mute);font-style:normal;white-space:nowrap;padding-bottom:3px}
+.axis{display:flex;gap:clamp(3px,1vw,10px);font-size:11.5px;color:var(--mute);margin-top:6px}.axis span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px}
+.fig{position:relative;min-height:250px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap;background:var(--card)}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 14px Inter;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--on-btn)}
+.filters{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin-bottom:12px}
+.empty{padding:18px;color:var(--mute);text-align:center}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#0009}
+dialog form{padding:22px;display:grid;gap:14px}
+.calc{background:var(--soft);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14.5px}
+.calc b{text-align:right;font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;max-width:92vw;transition:transform .25s;z-index:9}
+.toast.on{transform:translate(-50%,0)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.swatches div{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.swatches i{width:34px;height:34px;border-radius:9px;display:inline-block;box-shadow:inset 0 0 0 1px #0002}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:var(--mute);font-size:14px;display:grid;gap:14px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){nav a{padding:0 11px;font-size:15px}.logo small{display:none}.kpi{padding:12px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}.stack .acts{justify-content:flex-start}.col em{display:none}.col:last-child em{display:block;left:auto;right:0;transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="logo">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="27" cy="13" r="8" style="fill:var(--acc)"/><path d="M6 34c2-12 10-19 22-19-2 11-9 18-22 19z" fill="currentColor" opacity=".95"/><path d="M8 32c5-6 10-10 16-13" stroke="var(--brand)" style="stroke:var(--brand)" stroke-width="1.6" fill="none"/></svg>
+      <div>Coopropiña <span style="opacity:.75">/</span> Asopropimopla<small>Agro-production certificates &amp; cooperative banking</small></div>
+    </div>
+    <nav aria-label="Role">
+      <a href="#investor" data-v="investor">Investor</a>
+      <a href="#cooperative" data-v="cooperative">Cooperative</a>
+      <a href="#government" data-v="government">Government</a>
+    </nav>
+    <div class="sw" role="group" aria-label="Brand palette">
+      <button type="button" data-act="brand" data-b="gy" aria-pressed="true"><i class="dot" style="background:#0b7a3b"></i><i class="dot" style="background:#ffc914"></i>Brand</button>
+      <button type="button" data-act="brand" data-b="inv" aria-pressed="false"><i class="dot" style="background:#f485c4"></i><i class="dot" style="background:#0036eb"></i>Inverse</button>
+    </div>
+  </div>
+  <svg class="field" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40 Q300 10 600 34 T1200 26 V64 H0Z" style="fill:var(--brand2)"/>
+    <path d="M0 52 Q320 30 640 48 T1200 42 V64 H0Z" style="fill:var(--bg)" opacity=".18"/>
+    <g style="stroke:var(--acc)" stroke-width="2" opacity=".55" fill="none">
+      <path d="M0 50 Q300 22 600 44 T1200 36"/><path d="M0 58 Q300 34 600 54 T1200 48"/>
+    </g>
+    <path d="M0 64 V60 Q600 50 1200 60 V64Z" style="fill:var(--bg)"/>
+  </svg>
+</header>
+
+<main id="app"><p class="hero">Loading…</p></main>
+
+<main style="padding-top:0">
+<footer>
+  <div>
+    <strong style="color:var(--ink)">Brand palette.</strong> Green and yellow carry the brand. The "Inverse" palette uses their exact RGB opposites: green #0B7A3B ↔ pink #F485C4, and yellow #FFC914 ↔ blue #0036EB (yellow's opposite is blue, just as green's is pink).
+    <div class="swatches">
+      <div><i style="background:#0b7a3b"></i>#0B7A3B</div><div><i style="background:#ffc914"></i>#FFC914</div>
+      <div><i style="background:#f485c4"></i>#F485C4</div><div><i style="background:#0036eb"></i>#0036EB</div>
+    </div>
+  </div>
+  <p>Prototype with sample data: farms, people, permits and figures are illustrative. Yields are estimates from verified past cycles, not guarantees. Changes you make are kept in this browser only. <button type="button" class="btn ghost sm" data-act="reset">Reset sample data</button></p>
+</footer>
+</main>
+
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=(n,d=0)=>(n<0?'−$':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const num=(n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=n=>(n*100).toFixed(1)+'%';
+const INV_SHARE=0.6, WHT=0.08, ME='INV-0001';
+const PRODUCTS={pina:{label:'Pineapple',unit:'kg',color:'#d99a00'},carne:{label:'Beef',unit:'kg live weight',color:'#b0472e'},leche:{label:'Milk',unit:'L',color:'#3d84b8'}};
+const COOPS={cp:'Coopropiña',ap:'Asopropimopla'};
+const LOTS=[
+ {id:'L1',name:'Finca La Esperanza',coop:'cp',prod:'pina',area:120000,cert:6,yield:.65,price:.30,cost:.20,amp:.25},
+ {id:'L2',name:'Finca Los Laureles',coop:'cp',prod:'pina',area:80000,cert:6,yield:.62,price:.30,cost:.205,amp:.25},
+ {id:'L3',name:'Hacienda El Roble',coop:'ap',prod:'carne',area:250000,cert:.15,yield:.0015,price:2.2,cost:1.4,amp:.1},
+ {id:'L4',name:'Lechería San Isidro',coop:'ap',prod:'leche',area:90000,cert:2,yield:.135,price:.55,cost:.42,amp:.15}];
+const MEMBERS={cp:[['Rosa Elena Mora','Producer',42000],['Óscar Villalobos','Producer',38000],['Marta Quesada','Producer',30000],['Luis Diego Arce','Producer',50000],['Ana Lucía Solís','Treasurer',22000],['Jorge Ramírez','President',18000]],
+ ap:[['Carlos Méndez','Cattle producer',120000],['Yorleny Castro','Dairy producer',45000],['Rafael Jiménez','Cattle producer',80000],['Silvia Rojas','Dairy producer',45000],['Henry Alfaro','Treasurer',30000],['María José Vega','President',20000]]};
+const lot=id=>LOTS.find(l=>l.id===id);
+const prodChip=p=>`<span class="chip"><i style="background:${PRODUCTS[p].color}"></i>${PRODUCTS[p].label}</span>`;
+const now=new Date();
+const pad=n=>String(n).padStart(2,'0');
+const ym=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const TODAY=iso(now);
+const addM=(s,k)=>{const [y,m]=s.split('-').map(Number);return ym(new Date(y,m-1+k,1))};
+const CUR=ym(now);
+const MONTHS=Array.from({length:12},(_,i)=>addM(CUR,i-12));
+const mLabel=(s,long)=>{const [y,m]=s.split('-').map(Number);return new Date(y,m-1,1).toLocaleString('en-US',long?{month:'long',year:'numeric'}:{month:'short'})};
+const dLabel=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})};
+const daysTo=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round((new Date(y,m-1,d)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5)};
+
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function seed(){
+ const r=rng(42),S={v:1,made:CUR,cycles:[],certs:[],dist:[],pledges:[],projects:[],permits:[],renew:[],coop:'cp',sel:'L1',seq:1001};
+ LOTS.forEach(l=>MONTHS.forEach((m,i)=>{
+  const mo=+m.slice(5),f=1+l.amp*Math.sin((mo-3)/12*2*Math.PI)+(r()-.5)*.16,units=Math.round(l.area*l.yield*f);
+  S.cycles.push({lot:l.id,m,units,price:l.price,rev:Math.round(units*l.price*(1+(r()-.5)*.08)),cost:Math.round(units*l.cost*(1+(r()-.5)*.1)),st:i===11?'reported':'verified'});
+  if(i<10)S.dist.push({l:l.id,m,d:addM(m,1)+'-15'});
+ }));
+ [['L1',5000,addM(MONTHS[0],-1)],['L4',8000,addM(MONTHS[0],2)],['L3',40000,addM(MONTHS[0],5)]].forEach(([l,m2,mo])=>S.certs.push({id:'C-'+S.seq++,lot:l,owner:ME,m2,price:lot(l).cert,mo}));
+ const sold={L1:.7,L2:.45,L3:.6,L4:.55};
+ LOTS.forEach(l=>{let left=l.area*sold[l.id]-S.certs.filter(c=>c.lot===l.id).reduce((a,c)=>a+c.m2,0);
+  while(left>0){const m2=Math.min(left,Math.max(500,Math.round(l.area*(.05+r()*.12)/500)*500));
+   S.certs.push({id:'C-'+S.seq++,lot:l.id,owner:'INV-'+(1100+Math.floor(r()*800)),m2,price:l.cert,mo:addM(MONTHS[0],Math.floor(r()*16)-8)});left-=m2}});
+ S.projects=[
+  {id:'P-01',coop:'cp',prod:'pina',title:'Finca Las Brisas: 60,000 m² MD-2 pineapple expansion',area:60000,goal:360000,base:214000,st:'open',permits:{env:true,land:true,water:true},desc:'New planting block next to Finca La Esperanza, sharing its packing shed. First harvest expected 16 months after planting.',d:addM(CUR,-3)+'-02'},
+  {id:'P-02',coop:'ap',prod:'leche',title:'Milking parlour and 2,000 L cold-chain tank',area:90000,goal:85000,base:85000,st:'funded',permits:{env:true,land:true,water:true},desc:'Raises milk quality grade at Lechería San Isidro and cuts spoilage losses.',d:addM(CUR,-6)+'-11'},
+  {id:'P-03',coop:'ap',prod:'carne',title:'Silvopastoral rotational grazing on 150,000 m²',area:150000,goal:22500,base:0,st:'review',permits:{env:true,land:true,water:false},desc:'Live fencing, shade trees and paddock rotation at Hacienda El Roble.',d:addM(CUR,-1)+'-20'},
+  {id:'P-04',coop:'cp',prod:'pina',title:'Drip fertigation pilot on 20,000 m²',area:20000,goal:48000,base:0,st:'submitted',permits:{env:false,land:true,water:false},desc:'Pilot to reduce fertiliser and water use per kilogram of fruit at Finca Los Laureles.',d:TODAY}];
+ S.pledges=[{proj:'P-01',owner:ME,amt:2500,d:addM(CUR,-2)+'-08'}];
+ const dd=k=>{const x=new Date(now);x.setDate(x.getDate()+k);return iso(x)};
+ S.permits=[
+  ['cp','L1','Environmental viability','Environmental authority','EV-2291',410],['cp','L1','Agrochemical application registry','Ministry of Agriculture','AG-0874',38],
+  ['cp','L2','Environmental viability','Environmental authority','EV-2410',-12],['cp','L2','Water concession','Water authority','WC-1130',220],
+  ['cp',null,'Cooperative registration','Cooperative registry','CR-0042',900],['ap','L3','Animal health operating certificate','Animal health service','AH-5521',25],
+  ['ap','L3','Livestock movement registry','Animal health service','LM-7810',160],['ap','L4','Sanitary operating permit (dairy)','Ministry of Health','SP-3307',75],
+  ['ap','L4','Water concession','Water authority','WC-1388',300],['ap',null,'Cooperative registration','Cooperative registry','CR-0057',640]
+ ].map(([coop,l,type,auth,no,k],i)=>({id:'PM-'+(i+1),coop,lot:l,type,auth,no,exp:dd(k)}));
+ return S;
+}
+const KEY='coopropina-v1';
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||S.v!==1||S.made!==CUR)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let BRAND='gy';try{BRAND=localStorage.getItem(KEY+'-brand')||'gy'}catch(e){}
+
+/* ---------- derived data ---------- */
+const cyc=(l,m)=>S.cycles.find(c=>c.lot===l&&c.m===m);
+const net=c=>c.rev-c.cost;
+const npm=c=>net(c)/lot(c.lot).area;
+const soldM2=l=>S.certs.filter(c=>c.lot===l).reduce((a,c)=>a+c.m2,0);
+const verified=l=>S.cycles.filter(c=>c.lot===l&&c.st==='verified').sort((a,b)=>a.m<b.m?-1:1);
+const avgNpm=l=>{const v=verified(l).slice(-3);return v.length?v.reduce((a,c)=>a+npm(c),0)/v.length:0};
+const estYield=l=>avgNpm(l.id)*12/l.cert*INV_SHARE*(1-WHT);
+const isDist=(l,m)=>S.dist.some(d=>d.l===l&&d.m===m);
+const eligible=(l,m)=>S.certs.filter(x=>x.lot===l&&x.mo<m);
+function payouts(){const out=[];S.dist.forEach(d=>{const c=cyc(d.l,d.m);if(!c)return;const p=Math.max(0,npm(c));
+ eligible(d.l,d.m).forEach(x=>{const g=p*x.m2*INV_SHARE;out.push({cert:x,m:d.m,lot:d.l,d:d.d,gross:g,wht:g*WHT,net:g*(1-WHT)})})});return out}
+const raised=p=>p.base+S.pledges.filter(x=>x.proj===p.id).reduce((a,x)=>a+x.amt,0);
+function permitStatus(p){if(S.renew.includes(p.id))return['Renewal filed','warn'];const k=daysTo(p.exp);return k<0?['Expired','bad']:k<=60?['Expires in '+k+' d','warn']:['Valid','ok']}
+const cyStatus={verified:['Verified','ok'],reported:['Awaiting verification','warn'],returned:['Returned for correction','bad']};
+const prStatus={submitted:['Submitted','warn'],review:['Under review','warn'],changes:['Changes requested','bad'],open:['Open for support','ok'],funded:['Funded','ok']};
+const pill=([t,k])=>`<span class="pill ${k}">${t}</span>`;
+function ledger(){const L=[];
+ S.certs.forEach(c=>{const l=lot(c.lot);L.push({d:c.mo+'-05',type:'Certificate purchase',from:c.owner,to:COOPS[l.coop],coop:l.coop,amt:c.m2*c.price,ref:`${c.id} · ${num(c.m2)} m² · ${l.name}`})});
+ payouts().forEach(p=>{const co=lot(p.lot).coop;
+  L.push({d:p.d,type:'Investor payout',from:COOPS[co],to:p.cert.owner,coop:co,amt:p.net,ref:`${p.cert.id} · ${mLabel(p.m,1)} cycle`});
+  L.push({d:p.d,type:'Tax withholding',from:COOPS[co],to:'Tax authority',coop:co,amt:p.wht,ref:`${p.cert.id} · ${mLabel(p.m,1)} cycle`})});
+ S.pledges.forEach(p=>{const pr=S.projects.find(x=>x.id===p.proj);L.push({d:p.d,type:'Project support',from:p.owner,to:COOPS[pr.coop],coop:pr.coop,amt:p.amt,ref:`${pr.id} · ${pr.title}`})});
+ return L.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0)}
+
+/* ---------- views ---------- */
+const kpi=(v,l)=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+function vInvestor(){
+ const mine=S.certs.filter(c=>c.owner===ME),pays=payouts().filter(p=>p.cert.owner===ME);
+ const invested=mine.reduce((a,c)=>a+c.m2*c.price,0),received=pays.reduce((a,p)=>a+p.net,0),area=mine.reduce((a,c)=>a+c.m2,0);
+ const wht=pays.reduce((a,p)=>a+p.wht,0),support=S.pledges.filter(p=>p.owner===ME).reduce((a,p)=>a+p.amt,0);
+ const byM=MONTHS.map(m=>{const o={m,t:0};Object.keys(PRODUCTS).forEach(k=>o[k]=0);pays.filter(p=>p.m===m).forEach(p=>{o[lot(p.lot).prod]+=p.net;o.t+=p.net});return o});
+ const max=Math.max(...byM.map(o=>o.t),1),lastPaid=[...byM].reverse().find(o=>o.t>0);
+ const cols=byM.map(o=>`<div class="col" title="${mLabel(o.m,1)}: ${usd(o.t,2)} net">${o.t?`<em>${usd(o.t)}</em>`:''}${['leche','carne','pina'].map(k=>o[k]?`<i style="height:${o[k]/max*100}%;background:${PRODUCTS[k].color}"></i>`:'').join('')}</div>`).join('');
+ const sel=lot(S.sel)||LOTS[0];
+ const cys=MONTHS.map(m=>cyc(sel.id,m)).filter(Boolean).reverse();
+ return `<section class="hero">
+  <p class="eyebrow">Investor account ${ME} · certificates on ${num(area)} m² of production</p>
+  <h1>Your land returned ${usd(received)} net over the last 12 months</h1>
+  <p class="sub">Each certificate is a share of real square metres. Every month the cooperative reports what those metres produced, the government verifies it, and ${pct(INV_SHARE)} of the net margin is paid to certificate holders.</p>
+  <div class="kpis">${kpi(usd(invested),'Capital in certificates')}${kpi(usd(received),'Net paid to you, 12 months')}${kpi(pct(received/invested),'Net return on capital')}${kpi(usd(wht),'Tax withheld on your behalf')}${kpi(usd(support),'Projects you support')}</div>
+ </section>
+ <section class="sec two">
+  <div class="card"><div class="sechead"><div><h2>Monthly payouts by product</h2><p>${lastPaid?`Latest: ${usd(lastPaid.t,2)} for the ${mLabel(lastPaid.m,1)} cycle`:'No payouts yet'}</p></div></div>
+   <div class="chart" role="img" aria-label="Monthly net payouts, stacked by product">${cols}</div>
+   <div class="axis">${byM.map((o,i)=>`<span>${innerWidth<520&&i%3?'':mLabel(o.m)}</span>`).join('')}</div>
+   <div class="legend">${['pina','carne','leche'].map(prodChip).join('')}</div></div>
+  <div class="card"><h2>Your certificates</h2><p class="muted small" style="margin-bottom:8px">Estimated yield uses the last 3 verified cycles, after withholding.</p>
+   <table class="stack"><thead><tr><th>Farm</th><th class="n">m²</th><th class="n">Invested</th><th class="n">Received</th><th class="n">Est. yield</th></tr></thead><tbody>
+   ${mine.map(c=>{const l=lot(c.lot),r=pays.filter(p=>p.cert.id===c.id).reduce((a,p)=>a+p.net,0);return `<tr><td><strong>${l.name}</strong><br><span class="muted small">${c.id} · ${PRODUCTS[l.prod].label} · since ${mLabel(c.mo)} ${c.mo.slice(0,4)}</span></td><td class="n">${num(c.m2)}</td><td class="n">${usd(c.m2*c.price)}</td><td class="n">${usd(r)}</td><td class="n">${pct(estYield(l))}</td></tr>`}).join('')}
+   </tbody></table></div>
+ </section>
+ <section class="sec"><div class="sechead"><div><h2>Buy production certificates</h2><p>Priced per square metre. Returns follow each farm's verified monthly margin, so they rise and fall with harvests and prices.</p></div></div>
+  <div class="grid">${LOTS.map(l=>{const s=soldM2(l.id),av=l.area-s,last=verified(l.id).slice(-1)[0];return `<article class="card lotcard">
+   <div>${prodChip(l.prod)}<h3 style="margin-top:6px">${l.name}</h3><p class="muted small">${COOPS[l.coop]} · ${num(l.area)} m² in production</p></div>
+   <div><div class="meter" aria-hidden="true"><i style="width:${s/l.area*100}%"></i></div><p class="small muted" style="margin-top:4px">${pct(s/l.area)} certified · ${num(av)} m² available</p></div>
+   <dl><dt>Price per m²</dt><dd>${usd(l.cert,2)}</dd><dt>Net margin per m², ${last?mLabel(last.m):'n/a'}</dt><dd>${last?usd(npm(last),4):'n/a'}</dd><dt>Est. net yield to you</dt><dd><strong>${pct(estYield(l))}</strong> / yr</dd></dl>
+   <button class="btn" data-act="buy" data-lot="${l.id}" ${av<100?'disabled':''}>${av<100?'Fully certified':'Buy certificates'}</button></article>`}).join('')}</div>
+ </section>
+ <section class="sec"><div class="sechead"><div><h2>Monthly cycle screening</h2><p>What each farm produced, earned and spent, month by month. Net margin per m² is what certificates are paid from.</p></div>
+  <div class="seg" role="group" aria-label="Farm">${LOTS.map(l=>`<button type="button" data-act="sel" data-lot="${l.id}" aria-pressed="${l.id===sel.id}">${l.name.replace(/^(Finca|Hacienda|Lechería) /,'')}</button>`).join('')}</div></div>
+  <div class="two"><div class="card"><h3>${sel.name}: net margin per m²</h3><p class="muted small">${PRODUCTS[sel.prod].label} · ${num(sel.area)} m² · open dot = not yet verified</p><div class="fig"><svg id="cysvg" role="img" aria-label="Net margin per square metre by month"></svg></div></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Month</th><th class="n">Output</th><th class="n">Revenue</th><th class="n">Cost</th><th class="n">Net / m²</th><th>Status</th></tr></thead><tbody>
+  ${cys.map(c=>`<tr><td>${mLabel(c.m)} ${c.m.slice(0,4)}</td><td class="n">${num(c.units)} ${PRODUCTS[sel.prod].unit.split(' ')[0]}</td><td class="n">${usd(c.rev)}</td><td class="n">${usd(c.cost)}</td><td class="n">${usd(npm(c),4)}</td><td>${pill(cyStatus[c.st])}</td></tr>`).join('')}
+  </tbody></table></div></div>
+ </section>
+ <section class="sec"><div class="sechead"><div><h2>Projects seeking support</h2><p>Submitted by cooperative members, reviewed for permits by the government before they open.</p></div></div>
+  <div class="grid">${S.projects.filter(p=>['open','funded'].includes(p.st)).map(projCard).join('')||'<p class="empty">No open projects right now.</p>'}</div>
+ </section>`;
+}
+function projCard(p,opts={}){const r=raised(p),mine=S.pledges.filter(x=>x.proj===p.id&&x.owner===ME).reduce((a,x)=>a+x.amt,0);
+ return `<article class="card lotcard"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">${prodChip(p.prod)}${pill(prStatus[p.st])}</div>
+ <h3>${esc(p.title)}</h3><p class="small muted">${COOPS[p.coop]} · ${p.id} · submitted ${dLabel(p.d)}</p><p class="small">${esc(p.desc)}</p>
+ <div><div class="meter"><i style="width:${Math.min(100,r/p.goal*100)}%"></i></div><p class="small" style="margin-top:4px"><strong>${usd(r)}</strong> of ${usd(p.goal)}${mine?` · you: ${usd(mine)}`:''}</p></div>
+ <p class="small muted">Permits: ${permitList(p)}</p>
+ ${opts.noact?'':p.st==='open'?`<button class="btn" data-act="support" data-p="${p.id}">Support this project</button>`:''}</article>`}
+const PERMIT_KEYS={env:'environmental',land:'land use',water:'water'};
+const permitList=p=>Object.entries(PERMIT_KEYS).map(([k,t])=>p.permits[k]?`${t} ✓`:`<span style="color:var(--bad)">${t} missing</span>`).join(' · ');
+
+function vCoop(){
+ const co=S.coop,lots=LOTS.filter(l=>l.coop===co),area=lots.reduce((a,l)=>a+l.area,0),sold=lots.reduce((a,l)=>a+soldM2(l.id),0);
+ const capital=S.certs.filter(c=>lot(c.lot).coop===co).reduce((a,c)=>a+c.m2*c.price,0);
+ const lastM=MONTHS[10],lastNet=lots.reduce((a,l)=>{const c=cyc(l.id,lastM);return a+(c?net(c):0)},0);
+ const rows=S.cycles.filter(c=>lot(c.lot).coop===co&&(c.m>=MONTHS[8]||c.st!=='verified'||!isDist(c.lot,c.m))).sort((a,b)=>a.m<b.m?1:a.m>b.m?-1:a.lot<b.lot?-1:1);
+ const todo=rows.filter(c=>c.st==='verified'&&!isDist(c.lot,c.m)).length;
+ const next=l=>{let m=CUR;while(cyc(l.id,m)&&m>MONTHS[0])m=addM(m,-1);return cyc(l.id,m)?CUR:m};
+ const permits=S.permits.filter(p=>p.coop===co);
+ return `<section class="hero">
+  <div class="seg" role="group" aria-label="Cooperative" style="margin-bottom:16px">${Object.entries(COOPS).map(([k,n])=>`<button type="button" data-act="coop" data-c="${k}" aria-pressed="${k===co}">${n}</button>`).join('')}</div>
+  <h1>${COOPS[co]}: ${num(area)} m² in production, ${pct(sold/area)} backed by investors</h1>
+  <p class="sub">Report each farm's monthly cycle, pay certificate holders once the government verifies it, and submit new projects for member and investor support.</p>
+  <div class="kpis">${kpi(lots.length,'Farms')}${kpi(MEMBERS[co].length,'Members')}${kpi(usd(capital),'Raised through certificates')}${kpi(usd(lastNet),'Net margin, '+mLabel(lastM,1))}${kpi(todo,'Cycles ready to distribute')}</div>
+ </section>
+ <section class="sec two">
+  <div class="card scroll"><div class="sechead"><div><h2>Monthly cycles</h2><p>Recent and pending reports. Distribution pays ${pct(INV_SHARE)} of net margin to certificate holders and withholds ${pct(WHT)} for tax.</p></div></div>
+  <table class="stack"><thead><tr><th>Farm · month</th><th class="n">Net margin</th><th class="n">Investor pool</th><th>Status</th><th class="n">Action</th></tr></thead><tbody>
+  ${rows.map(c=>{const l=lot(c.lot),pool=Math.max(0,npm(c))*eligible(l.id,c.m).reduce((a,x)=>a+x.m2,0)*INV_SHARE,d=isDist(c.lot,c.m);
+   const act=c.st==='verified'?(d?'<span class="muted small">Paid</span>':`<button class="btn sm" data-act="dist" data-l="${c.lot}" data-m="${c.m}">Distribute</button>`):c.st==='returned'?`<button class="btn sm ghost" data-act="resubmit" data-l="${c.lot}" data-m="${c.m}">Resubmit</button>`:'<span class="muted small">With government</span>';
+   return `<tr><td><strong>${l.name}</strong><br><span class="small muted">${mLabel(c.m,1)}</span></td><td class="n">${usd(net(c))}</td><td class="n">${usd(pool)}</td><td>${pill(cyStatus[c.st])}</td><td class="n"><div class="acts">${act}</div></td></tr>`}).join('')}
+  </tbody></table></div>
+  <form class="card" data-form="cycle"><h2>Report a monthly cycle</h2><p class="muted small" style="margin:4px 0 12px">Sent to the government for verification before any payout.</p>
+   <div class="form">
+    <label class="wide">Farm<select name="lot" required>${lots.map(l=>`<option value="${l.id}">${l.name} · ${PRODUCTS[l.prod].label}</option>`).join('')}</select></label>
+    <label>Month<select name="m">${[CUR,...[...MONTHS].reverse()].map(m=>`<option value="${m}" ${m===next(lots[0])?'selected':''}>${mLabel(m,1)}</option>`).join('')}</select></label>
+    <label>Output (${PRODUCTS[lots[0].prod].unit.split(' ')[0]})<input name="units" type="number" min="0" step="1" required inputmode="numeric"></label>
+    <label>Sale price per unit (USD)<input name="price" type="number" min="0" step="0.001" value="${lots[0].price}" required></label>
+    <label>Total cost (USD)<input name="cost" type="number" min="0" step="1" required></label>
+   </div><p class="small muted" id="cyrev" style="margin:10px 0">Revenue is calculated from output × price.</p>
+   <button class="btn">Submit for verification</button></form>
+ </section>
+ <section class="sec"><div class="sechead"><div><h2>Projects</h2><p>Your cooperative's submissions and where each stands.</p></div></div>
+  <div class="grid">${S.projects.filter(p=>p.coop===co).map(p=>projCard(p,{noact:1}).replace('</article>',p.st==='changes'?`<button class="btn ghost" data-act="presubmit" data-p="${p.id}">Resubmit for review</button></article>`:'</article>')).join('')}</div>
+ </section>
+ <section class="sec two">
+  <form class="card" data-form="project"><h2>Submit a project for support</h2><p class="muted small" style="margin:4px 0 12px">The government reviews permits before the project opens to investors and members.</p>
+   <div class="form">
+    <label class="wide">Project title<input name="title" required maxlength="90" placeholder="e.g. Shade-house nursery for pineapple suckers"></label>
+    <label>Product<select name="prod">${Object.entries(PRODUCTS).map(([k,p])=>`<option value="${k}">${p.label}</option>`).join('')}</select></label>
+    <label>Area (m²)<input name="area" type="number" min="0" step="100" required></label>
+    <label>Funding goal (USD)<input name="goal" type="number" min="500" step="100" required></label>
+    <label class="wide">What the money does<textarea name="desc" required maxlength="400"></textarea></label>
+    <fieldset class="wide" style="border:0;padding:0;margin:0"><legend class="small muted" style="font-weight:600">Permits already held</legend><div class="checks">${Object.entries(PERMIT_KEYS).map(([k,t])=>`<label><input type="checkbox" name="${k}"> ${t[0].toUpperCase()+t.slice(1)}</label>`).join('')}</div></fieldset>
+   </div><button class="btn" style="margin-top:12px">Submit project</button></form>
+  <div class="card"><h2>Members</h2><p class="muted small" style="margin-bottom:8px">Area each member contributes to the cooperative.</p>
+   <table><thead><tr><th>Member</th><th class="n">m²</th></tr></thead><tbody>${MEMBERS[co].map(([n,r,a])=>`<tr><td><strong>${n}</strong><br><span class="small muted">${r}</span></td><td class="n">${num(a)}</td></tr>`).join('')}</tbody></table>
+   <h3 style="margin-top:22px">Permits</h3>
+   <table><tbody>${permits.map(p=>`<tr><td>${p.type}<br><span class="small muted">${p.lot?lot(p.lot).name:'Cooperative'} · ${p.no}</span></td><td class="n">${pill(permitStatus(p))}</td></tr>`).join('')}</tbody></table></div>
+ </section>`;
+}
+
+let F={coop:'',type:'',q:'',n:40};
+function vGov(){
+ const L=ledger(),sum=t=>L.filter(x=>x.type===t).reduce((a,x)=>a+x.amt,0);
+ const pend=S.cycles.filter(c=>c.st==='reported'),projs=S.projects.filter(p=>['submitted','review'].includes(p.st));
+ const pa=S.permits.filter(p=>permitStatus(p)[1]==='bad'||(permitStatus(p)[1]==='warn'&&!S.renew.includes(p.id)));
+ return `<section class="hero">
+  <p class="eyebrow">Government oversight · all cooperatives · as of ${dLabel(TODAY)}</p>
+  <h1>${usd(sum('Certificate purchase')+sum('Project support'))} raised from investors; ${pend.length+projs.length+pa.length} items need a decision</h1>
+  <p class="sub">Every payment, verification and permit on the platform, compiled in one place. Verify monthly cycles before cooperatives can pay out, approve projects once permits are in order, and export the ledger.</p>
+  <div class="kpis">${kpi(usd(sum('Certificate purchase')),'Certificate purchases')}${kpi(usd(sum('Project support')),'Project support')}${kpi(usd(sum('Investor payout')),'Net paid to investors')}${kpi(usd(sum('Tax withholding')),'Tax withheld')}${kpi(pa.length,'Permits needing action')}</div>
+ </section>
+ <section class="sec"><div class="sechead"><div><h2>Needs a decision</h2><p>Cycles to verify, projects to review and permits that are expired or expiring within 60 days.</p></div></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Item</th><th>Cooperative</th><th>Detail</th><th class="n">Action</th></tr></thead><tbody>
+  ${pend.map(c=>{const l=lot(c.lot);return `<tr><td><strong>Cycle report</strong><br><span class="small muted">${l.name} · ${mLabel(c.m,1)}</span></td><td>${COOPS[l.coop]}</td><td class="small">${num(c.units)} ${PRODUCTS[l.prod].unit} · revenue ${usd(c.rev)} · cost ${usd(c.cost)} · ${usd(npm(c),4)}/m²<br><span class="muted">3-month average ${usd(avgNpm(l.id),4)}/m²</span></td><td class="n"><div class="acts"><button class="btn sm" data-act="verify" data-l="${c.lot}" data-m="${c.m}">Verify</button><button class="btn sm ghost" data-act="return" data-l="${c.lot}" data-m="${c.m}">Return</button></div></td></tr>`}).join('')}
+  ${projs.map(p=>`<tr><td><strong>Project ${p.id}</strong><br><span class="small muted">${esc(p.title)}</span></td><td>${COOPS[p.coop]}</td><td class="small">Goal ${usd(p.goal)} · ${num(p.area)} m²<br>${permitList(p)}</td><td class="n"><div class="acts"><button class="btn sm" data-act="approve" data-p="${p.id}" ${Object.values(p.permits).every(Boolean)?'':'disabled title="All three permits are required"'}>Approve</button><button class="btn sm ghost" data-act="changes" data-p="${p.id}">Request changes</button></div></td></tr>`).join('')}
+  ${pa.map(p=>`<tr><td><strong>Permit ${p.no}</strong><br><span class="small muted">${p.type}</span></td><td>${COOPS[p.coop]}</td><td class="small">${p.lot?lot(p.lot).name:'Cooperative'} · ${p.auth} · expires ${dLabel(p.exp)} ${pill(permitStatus(p))}</td><td class="n"><div class="acts"><button class="btn sm ghost" data-act="renew" data-id="${p.id}">Mark renewal filed</button></div></td></tr>`).join('')}
+  ${pend.length+projs.length+pa.length?'':'<tr><td colspan="4" class="empty">Nothing waiting. Everything is verified and in order.</td></tr>'}
+  </tbody></table></div>
+ </section>
+ <section class="sec"><div class="sechead"><div><h2>By cooperative</h2></div></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Cooperative</th><th class="n">m² in production</th><th class="n">m² certified</th><th class="n">Raised</th><th class="n">Paid out (net)</th><th class="n">Withheld</th><th class="n">Permits valid</th></tr></thead><tbody>
+  ${Object.entries(COOPS).map(([k,n])=>{const ls=LOTS.filter(l=>l.coop===k),s=t=>L.filter(x=>x.coop===k&&x.type===t).reduce((a,x)=>a+x.amt,0),pm=S.permits.filter(p=>p.coop===k);
+   return `<tr><td><strong>${n}</strong><br><span class="small muted">${ls.map(l=>l.name).join(', ')}</span></td><td class="n">${num(ls.reduce((a,l)=>a+l.area,0))}</td><td class="n">${num(ls.reduce((a,l)=>a+soldM2(l.id),0))}</td><td class="n">${usd(s('Certificate purchase')+s('Project support'))}</td><td class="n">${usd(s('Investor payout'))}</td><td class="n">${usd(s('Tax withholding'))}</td><td class="n">${pm.filter(p=>permitStatus(p)[1]==='ok').length} of ${pm.length}</td></tr>`}).join('')}
+  </tbody></table></div>
+ </section>
+ <section class="sec"><div class="sechead"><div><h2>Payments ledger</h2><p>Every certificate purchase, payout, withholding and project contribution.</p></div><button class="btn ghost" data-act="csv">Copy as CSV</button></div>
+  <div class="filters">
+   <label>Cooperative<select id="fco"><option value="">All</option>${Object.entries(COOPS).map(([k,n])=>`<option value="${k}" ${F.coop===k?'selected':''}>${n}</option>`).join('')}</select></label>
+   <label>Type<select id="fty"><option value="">All</option>${['Certificate purchase','Investor payout','Tax withholding','Project support'].map(t=>`<option ${F.type===t?'selected':''}>${t}</option>`).join('')}</select></label>
+   <label>Search<input id="fq" type="search" placeholder="Investor, certificate, farm…" value="${esc(F.q)}"></label>
+  </div>
+  <div class="card scroll" id="ledger"></div>
+ </section>
+ <section class="sec"><div class="sechead"><div><h2>Permits register</h2></div></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Permit</th><th>Holder</th><th>Issued by</th><th class="n">Expires</th><th>Status</th></tr></thead><tbody>
+  ${[...S.permits].sort((a,b)=>a.exp<b.exp?-1:1).map(p=>`<tr><td><strong>${p.type}</strong><br><span class="small muted">${p.no}</span></td><td>${COOPS[p.coop]}${p.lot?' · '+lot(p.lot).name:''}</td><td>${p.auth}</td><td class="n">${dLabel(p.exp)}</td><td>${pill(permitStatus(p))}</td></tr>`).join('')}
+  </tbody></table></div>
+ </section>`;
+}
+const filtered=()=>{const q=F.q.trim().toLowerCase();return ledger().filter(x=>(!F.coop||x.coop===F.coop)&&(!F.type||x.type===F.type)&&(!q||[x.from,x.to,x.ref,x.type].join(' ').toLowerCase().includes(q)))};
+function renderLedger(){const el=$('#ledger');if(!el)return;const L=filtered(),tot=L.reduce((a,x)=>a+x.amt,0);
+ el.innerHTML=`<p class="small muted" style="margin-bottom:6px">${num(L.length)} entries · ${usd(tot,2)} total</p><table class="stack"><thead><tr><th>Date</th><th>Type</th><th>From</th><th>To</th><th>Reference</th><th class="n">Amount</th></tr></thead><tbody>
+ ${L.slice(0,F.n).map(x=>`<tr><td style="white-space:nowrap">${dLabel(x.d)}</td><td>${x.type}</td><td>${esc(x.from)}${x.from===ME?' (demo)':''}</td><td>${esc(x.to)}</td><td class="small">${esc(x.ref)}</td><td class="n">${usd(x.amt,2)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No entries match.</td></tr>'}
+ </tbody></table>${L.length>F.n?`<p style="margin-top:12px;text-align:center"><button class="btn ghost" data-act="more">Show ${Math.min(40,L.length-F.n)} more of ${num(L.length-F.n)}</button></p>`:''}`}
+
+/* ---------- chart ---------- */
+let ro=null;
+function drawCy(){const s=$('#cysvg');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const l=lot(S.sel),cs=MONTHS.map(m=>cyc(l.id,m)).filter(Boolean),v=cs.map(npm);
+ const hi=Math.max(...v,0)*1.15||1,lo=Math.min(0,...v),narrow=W<520,pl=narrow?10:62,pr=14,pt=14,pb=26;
+ const x=i=>pl+i*(W-pl-pr)/Math.max(1,cs.length-1),y=val=>pt+(hi-val)/(hi-lo)*(H-pt-pb),dp=l.prod==='carne'?5:3;
+ let g='';[lo,(lo+hi)/2,hi].forEach(val=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(val)}" y2="${y(val)}" style="stroke:var(--line)"/>`;if(!narrow)g+=`<text x="${pl-8}" y="${y(val)+4}" text-anchor="end" font-size="11" style="fill:var(--mute)">$${val.toFixed(dp)}</text>`});
+ const pts=v.map((val,i)=>`${x(i)},${y(val)}`).join(' ');
+ g+=`<polygon points="${x(0)},${y(lo)} ${pts} ${x(v.length-1)},${y(lo)}" style="fill:var(--link)" opacity=".1"/><polyline points="${pts}" fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:var(--link)"/>`;
+ cs.forEach((c,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v[i])}" r="4" stroke-width="2" style="stroke:var(--link);fill:${c.st==='verified'?'var(--link)':'var(--card)'}"><title>${mLabel(c.m,1)}: $${v[i].toFixed(dp)} per m²</title></circle>`;
+  if(!narrow||i%3===0||i===cs.length-1)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i===cs.length-1&&narrow?'end':'middle'}" font-size="11" style="fill:var(--mute)">${mLabel(c.m)}</text>`});
+ s.innerHTML=g}
+
+/* ---------- render & events ---------- */
+const VIEWS={investor:vInvestor,cooperative:vCoop,government:vGov};
+function render(){const v=VIEWS[location.hash.slice(1)]?location.hash.slice(1):'investor';
+ document.documentElement.dataset.brand=BRAND;
+ document.querySelectorAll('[data-act=brand]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===BRAND));
+ document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#app').innerHTML=VIEWS[v]();
+ if(ro){ro.disconnect();ro=null}const s=$('#cysvg');if(s){ro=new ResizeObserver(drawCy);ro.observe(s)}
+ renderLedger();updRev();}
+let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3800)}
+const dlg=$('#dlg');
+function openDlg(html){dlg.innerHTML=html;dlg.showModal();const i=dlg.querySelector('input');if(i)i.focus();updBuy()}
+function updBuy(){const f=dlg.querySelector('form[data-form=buy]');if(!f)return;const l=lot(f.dataset.lot),m2=Math.max(0,+f.m2.value||0),mo=avgNpm(l.id)*m2*INV_SHARE*(1-WHT);
+ dlg.querySelector('.calc').innerHTML=`<span>Price</span><b>${usd(m2*l.cert,2)}</b><span>Est. monthly net payout</span><b>${usd(mo,2)}</b><span>Est. yearly net payout</span><b>${usd(mo*12,2)}</b>`}
+function updRev(){const f=document.querySelector('form[data-form=cycle]');if(!f)return;const r=(+f.units.value||0)*(+f.price.value||0),c=+f.cost.value||0;
+ $('#cyrev').textContent=f.units.value?`Revenue ${usd(r)} · net margin ${usd(r-c)} · ${usd((r-c)/lot(f.lot.value).area,4)} per m²`:'Revenue is calculated from output × price.'}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,d=b.dataset;
+ if(a==='brand'){BRAND=d.b;try{localStorage.setItem(KEY+'-brand',BRAND)}catch(e){}render()}
+ else if(a==='sel'){S.sel=d.lot;save();render();$('#cysvg')?.closest('.sec').scrollIntoView({block:'nearest'})}
+ else if(a==='coop'){S.coop=d.c;save();render()}
+ else if(a==='close')dlg.close();
+ else if(a==='buy'){const l=lot(d.lot),av=l.area-soldM2(l.id);
+  openDlg(`<form method="dialog" data-form="buy" data-lot="${l.id}"><div>${prodChip(l.prod)}<h2 style="margin-top:6px">${l.name}</h2><p class="muted small">${COOPS[l.coop]} · ${usd(l.cert,2)} per m² · ${num(av)} m² available</p></div>
+  <label>Area to certify (m²)<input name="m2" type="number" min="100" step="100" max="${av}" value="${Math.min(1000,av)}" required></label><div class="calc"></div>
+  <p class="small muted">Estimate from the last 3 verified cycles after ${pct(WHT)} withholding. Payouts start with next month's cycle and can be lower, or zero, in a bad month.</p>
+  <div class="acts"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn" value="ok">Confirm purchase</button></div></form>`)}
+ else if(a==='support'){const p=S.projects.find(x=>x.id===d.p);
+  openDlg(`<form method="dialog" data-form="support" data-p="${p.id}"><h2>Support ${p.id}</h2><p class="small">${esc(p.title)}</p><p class="small muted">${usd(raised(p))} of ${usd(p.goal)} raised · ${usd(p.goal-raised(p))} to go</p>
+  <label>Amount (USD)<input name="amt" type="number" min="100" step="50" max="${p.goal-raised(p)}" value="${Math.min(500,p.goal-raised(p))}" required></label>
+  <div class="acts"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn" value="ok">Confirm support</button></div></form>`)}
+ else if(a==='dist'){const c=cyc(d.l,d.m);if(isDist(d.l,d.m))return;S.dist.push({l:d.l,m:d.m,d:TODAY});save();
+  const ps=payouts().filter(p=>p.lot===d.l&&p.m===d.m);render();toast(`Paid ${usd(ps.reduce((a,p)=>a+p.net,0),2)} to ${ps.length} certificate holders; ${usd(ps.reduce((a,p)=>a+p.wht,0),2)} withheld.`)}
+ else if(a==='resubmit'){cyc(d.l,d.m).st='reported';save();render();toast('Cycle resubmitted for verification.')}
+ else if(a==='verify'||a==='return'){cyc(d.l,d.m).st=a==='verify'?'verified':'returned';save();render();toast(a==='verify'?`${lot(d.l).name}, ${mLabel(d.m,1)} verified. The cooperative can now distribute.`:'Returned to the cooperative for correction.')}
+ else if(a==='approve'||a==='changes'||a==='presubmit'){const p=S.projects.find(x=>x.id===d.p);p.st=a==='approve'?(raised(p)>=p.goal?'funded':'open'):a==='changes'?'changes':'submitted';save();render();toast(a==='approve'?`${p.id} is open for support.`:a==='changes'?`Changes requested on ${p.id}.`:`${p.id} resubmitted for review.`)}
+ else if(a==='renew'){S.renew.push(d.id);save();render();toast('Renewal recorded as filed.')}
+ else if(a==='more'){F.n+=40;renderLedger()}
+ else if(a==='csv'){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const csv=['Date,Type,From,To,Cooperative,Amount USD,Reference',...filtered().map(x=>[x.d,x.type,x.from,x.to,COOPS[x.coop],x.amt.toFixed(2),x.ref].map(q).join(','))].join('\n');
+  navigator.clipboard?.writeText(csv).then(()=>toast(`Copied ${num(filtered().length)} rows as CSV.`),()=>toast('Copy was blocked by the browser.'))??toast('Copy is not available here.')}
+ else if(a==='reset'){try{localStorage.removeItem(KEY)}catch(e){}S=seed();F={coop:'',type:'',q:'',n:40};render();toast('Sample data restored.')}
+});
+document.addEventListener('submit',e=>{const f=e.target,t=f.dataset.form;if(!t)return;e.preventDefault();const v=Object.fromEntries(new FormData(f));
+ if(t==='buy'){const l=lot(f.dataset.lot),m2=Math.round(+v.m2),av=l.area-soldM2(l.id);if(!(m2>=100&&m2<=av))return toast(`Choose between 100 and ${num(av)} m².`);
+  S.certs.push({id:'C-'+S.seq++,lot:l.id,owner:ME,m2,price:l.cert,mo:CUR});dlg.close();save();render();toast(`Certificate for ${num(m2)} m² of ${l.name} issued.`)}
+ else if(t==='support'){const p=S.projects.find(x=>x.id===f.dataset.p),amt=Math.round(+v.amt);if(!(amt>=100))return toast('Minimum support is $100.');
+  S.pledges.push({proj:p.id,owner:ME,amt,d:TODAY});if(raised(p)>=p.goal)p.st='funded';dlg.close();save();render();toast(`Thank you: ${usd(amt)} pledged to ${p.id}.`)}
+ else if(t==='cycle'){if(cyc(v.lot,v.m))return toast(`${lot(v.lot).name} already has a report for ${mLabel(v.m,1)}.`);const units=Math.round(+v.units),price=+v.price;
+  S.cycles.push({lot:v.lot,m:v.m,units,price,rev:Math.round(units*price),cost:Math.round(+v.cost),st:'reported'});save();render();toast('Cycle report sent to the government for verification.')}
+ else if(t==='project'){const n=S.projects.length+1;S.projects.push({id:'P-'+pad(n),coop:S.coop,prod:v.prod,title:v.title.trim(),area:+v.area,goal:+v.goal,base:0,st:'submitted',desc:v.desc.trim(),permits:{env:!!v.env,land:!!v.land,water:!!v.water},d:TODAY});save();render();toast('Project submitted for government review.')}
+});
+document.addEventListener('input',e=>{const id=e.target.id;
+ if(id==='fco'||id==='fty'||id==='fq'){F={coop:$('#fco').value,type:$('#fty').value,q:$('#fq').value,n:40};renderLedger()}
+ else if(e.target.closest('form[data-form=buy]'))updBuy();
+ else if(e.target.closest('form[data-form=cycle]')){if(e.target.name==='lot'){const l=lot(e.target.value),f=e.target.form;f.price.value=l.price;f.units.closest('label').firstChild.textContent=`Output (${PRODUCTS[l.prod].unit.split(' ')[0]})`}updRev()}
+});
+document.addEventListener('change',e=>{if(e.target.id==='fco'||e.target.id==='fty')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
