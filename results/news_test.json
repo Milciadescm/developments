@@ -1,0 +1,104 @@
+{
+ "XAUUSD": {
+  "base": {
+   "n": 237,
+   "R": 0.043,
+   "t": 0.73,
+   "mitad1": 0.012,
+   "mitad2": 0.072,
+   "suma_R": 10.2
+  },
+  "solo días de noticia": {
+   "n": 15,
+   "R": -0.148,
+   "t": -0.79,
+   "mitad1": -0.253,
+   "mitad2": -0.027,
+   "suma_R": -2.2
+  },
+  "(a) sin operar días de noticia": {
+   "n": 222,
+   "R": 0.056,
+   "t": 0.9,
+   "mitad1": 0.032,
+   "mitad2": 0.078,
+   "suma_R": 12.4
+  },
+  "(b) cerrar antes de las 08:00 NY el día de NFP": {
+   "n": 237,
+   "R": 0.045,
+   "t": 0.77,
+   "mitad1": 0.025,
+   "mitad2": 0.064,
+   "suma_R": 10.7
+  }
+ },
+ "XAGUSD": {
+  "base": {
+   "n": 223,
+   "R": 0.034,
+   "t": 0.4,
+   "mitad1": -0.035,
+   "mitad2": 0.078,
+   "suma_R": 7.5
+  },
+  "solo días de noticia": {
+   "n": 17,
+   "R": -0.519,
+   "t": -3.25,
+   "mitad1": -0.387,
+   "mitad2": -0.667,
+   "suma_R": -8.8
+  },
+  "(a) sin operar días de noticia": {
+   "n": 206,
+   "R": 0.079,
+   "t": 0.89,
+   "mitad1": 0.005,
+   "mitad2": 0.125,
+   "suma_R": 16.3
+  },
+  "(b) cerrar antes de las 08:00 NY el día de NFP": {
+   "n": 223,
+   "R": 0.042,
+   "t": 0.5,
+   "mitad1": -0.032,
+   "mitad2": 0.09,
+   "suma_R": 9.3
+  }
+ },
+ "Prop24 V2": {
+  "base": {
+   "n": 70,
+   "R": 0.464,
+   "t": 2.12,
+   "mitad1": 0.453,
+   "mitad2": 0.477,
+   "suma_R": 32.5
+  },
+  "solo entradas en día de noticia": {
+   "n": 9,
+   "R": 2.258,
+   "t": 1.74,
+   "mitad1": 3.314,
+   "mitad2": 0.939,
+   "suma_R": 20.3
+  },
+  "(a) sin entrar días de noticia": {
+   "n": 61,
+   "R": 0.199,
+   "t": 1.38,
+   "mitad1": 0.02,
+   "mitad2": 0.411,
+   "suma_R": 12.2
+  },
+  "(b) cerrar antes de la noticia": {
+   "n": 70,
+   "R": 0.404,
+   "t": 1.87,
+   "mitad1": 0.405,
+   "mitad2": 0.403,
+   "suma_R": 28.3
+  }
+ }
+}

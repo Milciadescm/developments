@@ -40,6 +40,8 @@ input double GuardBufferPct  = 1;      // the bot stops trading this far before 
 input string SymbolsToTrade  = "XAUUSD,XAGUSD"; // mercados separados por coma (nombres exactos del broker)
 input string RiskPcts        = "0.9,0.6";       // % de StartBalance por operacion, uno por mercado (oro 0.9, plata 0.6)
 input string Magics          = "7713100,7713200"; // numero magico de cada mercado
+input bool   SkipNewsDays    = true;  // no operar dias de noticias de alto impacto (NFP = primer viernes del mes + fechas de abajo)
+input string NewsDates       = "2026.12.09"; // otras fechas (FOMC, CPI...) formato AAAA.MM.DD separadas por coma
 input bool   WriteLog        = true;
 input bool   ShowPanel       = true;
 
@@ -289,6 +291,14 @@ void Setup()
    if(doneDay == d) return;
    doneDay = d; GlobalVariableSet(GV("done"), (double)d);
    int dw = NYDow(ny); if(dw == 0 || dw == 6) return;
+   if(SkipNewsDays)
+   {
+      MqlDateTime t; TimeToStruct(ny, t);
+      bool news = (dw == 5 && t.day <= 7);                               // NFP: primer viernes del mes
+      string today = TimeToString(d, TIME_DATE);
+      if(StringFind(NewsDates, today) >= 0) news = true;
+      if(news) { Log("SKIP", Sym, "high-impact news day (" + today + ")"); return; }
+   }
    int b = TrendBias(), y = YesterdayDir();
    if(b == 0 || b != y) { Log("SKIP", Sym, StringFormat("bias %d and yesterday %d do not agree", b, y)); return; }
    double A = ATRd(14); if(A <= 0) return;

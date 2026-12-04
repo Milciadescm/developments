@@ -13,3 +13,5 @@ WriteLog=true
 ShowPanel=true
 StopATR=0.75
 BreakevenAt=0.5
+SkipNewsDays=true
+NewsDates=2026.12.09
