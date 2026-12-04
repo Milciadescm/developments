@@ -167,3 +167,18 @@ accept_fee_terms)`; the person must accept a fee plan. Milo's partner desk appro
 Rates live in `partner_fee_plans` for finance to change. Lenders mark a loan disbursed only through
 `report_loan_disbursed(application, amount, closing_fees)`, which issues Milo's invoice; a trigger
 blocks setting the status by hand.
+
+## No direct purchases: letter of intent, then due diligence
+
+Nothing is bought in one tap. A buyer sends a non-binding **carta de intención**
+(`submit_letter_of_intent`: price, financing, due-diligence days, arras %). It opens a protected chat
+with the agent. The agent accepts, counters or declines (`answer_letter_of_intent`). Accepting sells
+nothing: due diligence follows (title check, liens, taxes), then the agent opens the deal and closes
+it outside Milo and reports the closing. Rentals use applications, not letters of intent.
+
+## Milo Select: commercial real estate and Zonas Francas
+
+A curated, Luxe-style section with three segments: Zonas Francas (Ley 8-90), Comercial and Hotelería
+(Confotur). Only Milo's curation team adds a listing (`curate_listing`), after inspecting it. A free-zone
+listing must name its park (`listings.free_zone_park`). The full dossier sits behind an NDA (`sign_nda`
+now covers commercial and Select listings).
