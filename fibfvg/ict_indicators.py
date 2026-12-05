@@ -95,36 +95,40 @@ def stats(x,end):
     return dict(n=len(r),R=round(r.mean(),3),t=round(r.mean()/(r.std(ddof=1)/np.sqrt(len(r))),2),
                 aciertos=round(np.mean(r>0)*100),m1=round(x[x.t<mid].r.mean(),3),m2=round(x[x.t>=mid].r.mean(),3),
                 caida_pct_075=round(dd,1),por_mes=round(len(r)/max(1,(x.t.max()-x.t.min()).days/30.44),1))
-END=pd.Timestamp("2026-11-22",tz="UTC")
-res={}
-# intradía: 4h -> 15m (BTC) y 4h -> 1h (5 mercados)
-intr=[]
-intr+=engine("BTCUSD",load("data/BTCUSD_M15.csv"),"4h",True,96,dol_prev_day)
-for s,f in (("XAUUSD","XAUUSD_H1"),("XAGUSD","XAGUSD_H1"),("US500","US500F_H1"),("NAS100","NAS100F_H1"),("BTCUSD","BTCUSD_H1")):
-    tag=s+"_1h"; o=engine(s,load(f"data/{f}.csv"),"4h",True,24,dol_prev_day)
-    for x in o: x["sym"]=tag
-    intr+=o
-I=pd.DataFrame(intr)
-# escala diaria 2006-2026: semanal -> diario
-dl=[]
-for s in ("XAUUSD","XAGUSD","BTCUSD","US500","NAS100"):
-    d=load_long(s); d.index=d.index+pd.Timedelta("12h")
-    dl+=engine(s,d,"W",False,20,dol_prev_month)
-D=pd.DataFrame(dl)
+def main():
+    END=pd.Timestamp("2026-11-22",tz="UTC")
+    res={}
+    # intradía: 4h -> 15m (BTC) y 4h -> 1h (5 mercados)
+    intr=[]
+    intr+=engine("BTCUSD",load("data/BTCUSD_M15.csv"),"4h",True,96,dol_prev_day)
+    for s,f in (("XAUUSD","XAUUSD_H1"),("XAGUSD","XAGUSD_H1"),("US500","US500F_H1"),("NAS100","NAS100F_H1"),("BTCUSD","BTCUSD_H1")):
+        tag=s+"_1h"; o=engine(s,load(f"data/{f}.csv"),"4h",True,24,dol_prev_day)
+        for x in o: x["sym"]=tag
+        intr+=o
+    I=pd.DataFrame(intr)
+    # escala diaria 2006-2026: semanal -> diario
+    dl=[]
+    for s in ("XAUUSD","XAGUSD","BTCUSD","US500","NAS100"):
+        d=load_long(s); d.index=d.index+pd.Timedelta("12h")
+        dl+=engine(s,d,"W",False,20,dol_prev_month)
+    D=pd.DataFrame(dl)
+    
+    def show(df,label,years):
+        x=df[df.t>=END-pd.DateOffset(years=years)]
+        print(f"\n=== {label} — últimos {years} año(s) ===")
+        for e in sorted(x.e.unique()):
+            for o in ["1R","2R","0.25 % (≈100 pips oro)","0.5 % (≈200 pips oro)","DOL"]:
+                y=x[(x.e==e)&(x.obj==o)]
+                if len(y): print(f"  {e:22s} {o:24s} {stats(y,END)}")
+    for yrs in (10,5,2,1): show(D,"ESCALA DIARIA (sesgo semanal, MSS diario, 5 mercados)",yrs)
+    for yrs in (2,1): show(I[I.sym!="BTCUSD_1h"],"INTRADÍA (4h->15m BTC, 4h->1h oro, plata, S&P, Nasdaq), killzones",yrs)
+    out={}
+    for yrs in (10,5,2,1):
+        for lab,df in (("diario",D),("intradia",I[I.sym!="BTCUSD_1h"])):
+            x=df[df.t>=END-pd.DateOffset(years=yrs)]
+            for (e,o),y in x.groupby(["e","obj"]):
+                s=stats(y,END); out[f"{yrs}a | {lab} | {e} | {o}"]={k:(float(v) if not isinstance(v,int) else v) for k,v in s.items()}
+    json.dump(out,open("results/ict_indicators.json","w"),indent=1,ensure_ascii=False)
 
-def show(df,label,years):
-    x=df[df.t>=END-pd.DateOffset(years=years)]
-    print(f"\n=== {label} — últimos {years} año(s) ===")
-    for e in sorted(x.e.unique()):
-        for o in ["1R","2R","0.25 % (≈100 pips oro)","0.5 % (≈200 pips oro)","DOL"]:
-            y=x[(x.e==e)&(x.obj==o)]
-            if len(y): print(f"  {e:22s} {o:24s} {stats(y,END)}")
-for yrs in (10,5,2,1): show(D,"ESCALA DIARIA (sesgo semanal, MSS diario, 5 mercados)",yrs)
-for yrs in (2,1): show(I[I.sym!="BTCUSD_1h"],"INTRADÍA (4h->15m BTC, 4h->1h oro, plata, S&P, Nasdaq), killzones",yrs)
-out={}
-for yrs in (10,5,2,1):
-    for lab,df in (("diario",D),("intradia",I[I.sym!="BTCUSD_1h"])):
-        x=df[df.t>=END-pd.DateOffset(years=yrs)]
-        for (e,o),y in x.groupby(["e","obj"]):
-            s=stats(y,END); out[f"{yrs}a | {lab} | {e} | {o}"]={k:(float(v) if not isinstance(v,int) else v) for k,v in s.items()}
-json.dump(out,open("results/ict_indicators.json","w"),indent=1,ensure_ascii=False)
+if __name__ == "__main__":
+    main()
