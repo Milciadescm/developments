@@ -118,19 +118,28 @@ export function ProducerHome() {
 
 /** Custodian bank: incoming payments to confirm, payout batches and financing decisions. */
 export function BankHome() {
-  const { data, fmt } = useApp();
+  const { data, fmt, sb, refresh, toast } = useApp();
+  const [busy, setBusy] = useState<Rail | null>(null);
   const custody = data.certs.filter((c) => c.status === "issued").reduce((a, c) => a + c.m2 * c.price_m2, 0);
   const incoming = data.certs.filter((c) => c.status === "pending_payment" || c.status === "payment_sent");
   const due = data.payouts.filter((p) => p.status === "pending");
   const fin = data.requests.filter((r) => r.kind === "financing");
   const lent = fin.filter((r) => r.status === "disbursed").reduce((a, r) => a + (r.amount ?? 0), 0);
   // Payout batches by destination rail. Bank accounts go by ACH or SWIFT; wallets by their network.
-  const batches = new Map<Rail, { n: number; usd: number }>();
+  const batches = new Map<Rail, { n: number; usd: number; ids: string[] }>();
   for (const p of due) {
     const b = data.banks.find((x) => x.owner === p.owner);
     const k: Rail = !b ? "bank_local" : b.kind === "crypto" ? b.network! : b.kind === "intl" ? "bank_intl" : "bank_local";
-    const cur = batches.get(k) ?? { n: 0, usd: 0 };
-    batches.set(k, { n: cur.n + 1, usd: cur.usd + p.amount });
+    const cur = batches.get(k) ?? { n: 0, usd: 0, ids: [] };
+    batches.set(k, { n: cur.n + 1, usd: cur.usd + p.amount, ids: [...cur.ids, p.id] });
+  }
+  async function sendBatch(k: Rail, ids: string[]) {
+    setBusy(k);
+    const res = await Promise.all(ids.map((id) => sb.rpc("cp_set_payout_status", { p_payout: id, p_status: "sent" })));
+    setBusy(null);
+    const bad = res.filter((r) => r.error).length;
+    toast(bad ? `${ids.length - bad} de ${ids.length} pagos marcados; revise los demás en Pagos` : `Lote de ${ids.length} pagos marcado como transferido`);
+    await refresh();
   }
   return (
     <>
@@ -146,13 +155,14 @@ export function BankHome() {
         <div className="ptitle"><h2>Lotes de pago del mes</h2><Link className="btn sm ghost" href="/app/pagos">Ver pagos</Link></div>
         {batches.size === 0 ? <p className="empty">No hay pagos programados.</p> : (
           <table className="stack" style={{ marginTop: 10 }}>
-            <thead><tr><th>Ruta</th><th className="n">Pagos</th><th className="n">Total</th><th className="n">Costo est. del lote</th><th>Tiempo</th></tr></thead>
+            <thead><tr><th>Ruta</th><th className="n">Pagos</th><th className="n">Total</th><th className="n">Costo est. del lote</th><th>Tiempo</th><th /></tr></thead>
             <tbody>{[...batches].map(([k, b]) => {
               const r = rail(k);
               const cost = r.fixed * b.n; // already in the asset: no conversion spread
               return (
                 <tr key={k}><td data-l="Ruta">{r.name}</td><td data-l="Pagos" className="n">{b.n}</td><td data-l="Total" className="n">{fmt.M(b.usd)}</td>
-                  <td data-l="Costo" className="n">US${cost.toFixed(2)}</td><td data-l="Tiempo">{r.time}</td></tr>
+                  <td data-l="Costo" className="n">US${cost.toFixed(2)}</td><td data-l="Tiempo">{r.time}</td>
+                  <td><button className="btn sm" type="button" disabled={busy === k} onClick={() => sendBatch(k, b.ids)}>{busy === k ? "Marcando…" : "Marcar lote transferido"}</button></td></tr>
               );
             })}</tbody>
           </table>
@@ -321,3 +331,104 @@ export function FarmDetail({ id }: { id: string }) {
   );
 }
 
+
+/** Investor account statement: purchases and payouts, with totals and CSV. */
+export function Statement() {
+  const { data, fmt } = useApp();
+  const me = data.me.id;
+  const farm = (id: string) => data.farms.find((f) => f.id === id);
+  const rows = [
+    ...data.certs.filter((c) => c.owner === me && c.status !== "cancelled").map((c) => ({
+      date: (c.issued_at ?? c.created_at).slice(0, 10), what: `Compra ${c.reference ?? ""} · ${fmt.num(c.m2)} m²`,
+      farm: farm(c.farm_id)?.name ?? "—", usd: -(c.m2 * c.price_m2), st: c.status, via: rail(c.pay_rail ?? "bank_local").name,
+    })),
+    ...data.payouts.filter((p) => p.owner === me).map((p) => {
+      const cy = data.cycles.find((y) => y.id === p.cycle_id);
+      return { date: p.pay_month, what: `Pago del ciclo ${cy ? mLong(cy.month) : ""}`, farm: farm(cy?.farm_id ?? "")?.name ?? "—",
+        usd: p.amount, st: p.status, via: p.method === "crypto" ? "Billetera cripto" : p.method === "intl" ? "Banco internacional" : "Banco local" };
+    }),
+  ].sort((a, b) => (a.date < b.date ? 1 : -1));
+  const invested = rows.filter((r) => r.usd < 0 && r.st === "issued").reduce((a, r) => a - r.usd, 0);
+  const paid = rows.filter((r) => r.usd > 0 && r.st !== "pending").reduce((a, r) => a + r.usd, 0);
+  const due = rows.filter((r) => r.usd > 0 && r.st === "pending").reduce((a, r) => a + r.usd, 0);
+  const csv = () => {
+    const q = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const body = rows.map((r) => [r.date, r.what, r.farm, r.usd.toFixed(2), r.st, r.via].map(q).join(",")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["fecha,concepto,finca,monto_usd,estado,via\n" + body], { type: "text/csv" }));
+    a.download = "estado-de-cuenta-coopropina.csv"; a.click();
+  };
+  return (
+    <>
+      <div className="sechead"><div><h1>Estado de cuenta</h1><p className="muted">Compras y pagos recibidos. Montos guardados en US$, mostrados en {fmt.sym}.</p></div>
+        <button className="btn ghost" type="button" onClick={csv} disabled={rows.length === 0}>Descargar CSV</button></div>
+      <Stagger className="kpis">
+        <motion.div variants={item} className="kpi"><b>{fmt.M(invested)}</b><span>invertido</span></motion.div>
+        <motion.div variants={item} className="kpi"><b>{fmt.M(paid)}</b><span>cobrado</span></motion.div>
+        <motion.div variants={item} className="kpi"><b>{fmt.M(due)}</b><span>programado</span></motion.div>
+      </Stagger>
+      <div className="card scroll sec">
+        <table className="stack">
+          <thead><tr><th>Fecha</th><th>Concepto</th><th>Finca</th><th>Vía</th><th className="n">Monto</th><th>Estado</th></tr></thead>
+          <tbody>
+            {rows.length === 0 && <tr><td colSpan={6} className="empty">Aún no hay movimientos. Aparecen al comprar su primer certificado.</td></tr>}
+            {rows.map((r, i) => (
+              <tr key={i}><td data-l="Fecha">{r.date}</td><td data-l="Concepto">{r.what}</td><td data-l="Finca">{r.farm}</td><td data-l="Vía">{r.via}</td>
+                <td data-l="Monto" className="n" style={{ color: r.usd > 0 ? "var(--ok)" : undefined }}>{r.usd > 0 ? "+" : "−"}{fmt.M(Math.abs(r.usd))}</td>
+                <td data-l="Estado"><Pill s={r.st} /></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="note sec">Documento informativo, no es un comprobante fiscal. Los pagos tienen la retención indicada por cada cooperativa.</p>
+    </>
+  );
+}
+
+/** Cooperative: its producers, the farms each one runs, and who reports each farm. */
+export function Producers() {
+  const { data, fmt, sb, refresh, toast } = useApp();
+  const co = data.companies.find((c) => c.id === data.me.company_id);
+  if (!co) return <p className="card empty">Sin acceso.</p>;
+  const farms = data.farms.filter((f) => f.company_id === co.id);
+  const prods = data.people.filter((p) => p.role === "prod" && p.company_id === co.id);
+  const assign = async (f: Farm, id: string) => {
+    const { error } = await sb.from("cp_farms").update({ producer_id: id || null }).eq("id", f.id);
+    if (error) toast(errMsg(error)); else { toast(id ? "Productor asignado" : "Finca a cargo de la cooperativa"); await refresh(); }
+  };
+  return (
+    <>
+      <div className="sechead"><div><h1>Productores</h1><p className="muted">Quién lleva cada finca de {co.name}. El productor asignado reporta sus ciclos y ve su margen.</p></div></div>
+      <Stagger className="grid">
+        {prods.length === 0 && <p className="card empty" style={{ gridColumn: "1/-1" }}>No hay productores en {co.name}. Administración asigna el rol en Usuarios.</p>}
+        {prods.map((p) => {
+          const mine = farms.filter((f) => f.producer_id === p.id);
+          const open = data.requests.filter((r) => r.requester === p.id && ["submitted", "pre_approved", "changes", "approved"].includes(r.status)).length;
+          return (
+            <motion.div variants={item} key={p.id} className="card lot">
+              <h3>{p.full_name}</h3>
+              <p className="muted small">{p.email}</p>
+              <dl>
+                <dt>Fincas</dt><dd>{mine.map((f) => f.name).join(", ") || "—"}</dd>
+                <dt>Área</dt><dd>{fmt.num(mine.reduce((a, f) => a + f.area_m2, 0))} m²</dd>
+                <dt>Solicitudes en curso</dt><dd>{open}</dd>
+                <dt>Identidad</dt><dd><span className={`pill ${p.kyc_status === "verified" ? "ok" : "warn"}`}>{p.kyc_status === "verified" ? "Verificada" : "Pendiente"}</span></dd>
+              </dl>
+            </motion.div>
+          );
+        })}
+      </Stagger>
+      <section className="sec card scroll">
+        <h2 style={{ marginBottom: 10 }}>Asignación de fincas</h2>
+        <table className="stack">
+          <thead><tr><th>Finca</th><th>Ubicación</th><th>Productor</th></tr></thead>
+          <tbody>{farms.map((f) => (
+            <tr key={f.id}><td data-l="Finca"><Link href={`/app/fincas/${f.id}`}>{f.name}</Link></td><td data-l="Ubicación">{f.location}</td>
+              <td data-l="Productor"><select value={f.producer_id ?? ""} onChange={(e) => assign(f, e.target.value)} aria-label={`Productor de ${f.name}`}>
+                <option value="">La cooperativa</option>{prods.map((p) => <option key={p.id} value={p.id}>{p.full_name}</option>)}</select></td></tr>
+          ))}</tbody>
+        </table>
+      </section>
+    </>
+  );
+}

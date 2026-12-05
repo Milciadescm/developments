@@ -230,7 +230,7 @@ export function ProfileView() {
   }
   return (
     <>
-      <div className="sechead"><h1>Perfil</h1><span className="muted">{data.email} · <a href="/app/actividad">Ver mi actividad</a></span></div>
+      <div className="sechead"><h1>Perfil</h1><span className="muted">{data.email} · {me.role === "inv" && <><a href="/app/estado">Estado de cuenta</a> · </>}<a href="/app/actividad">Ver mi actividad</a></span></div>
       <form className="card form" onSubmit={save}>
         <label className="full">Nombre<input name="name" defaultValue={me.full_name ?? ""} /></label>
         <div className="acts full"><button className="btn">Guardar</button></div>

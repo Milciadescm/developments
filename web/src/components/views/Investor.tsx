@@ -75,7 +75,7 @@ export function InvestorHome() {
       <BalanceCard label="Saldo actual" usd={v.capital + v.upT} format={fmt.M}
         alt={empty ? "Aún no tiene certificados" : dest ? `Pagos a ${dest}` : "Agregue su cuenta de cobro en Perfil"}
         rows={[["Capital en certificados", fmt.M(v.capital)], ["Pagos próximos", fmt.M(v.upT)], ["Cobrado a la fecha", fmt.M(v.paid)]]}
-        actions={[{ href: "/app/invertir", label: empty ? "Comprar mi primer certificado" : "Invertir", gold: true }, { href: "/app/ciclos", label: "Ver ciclos" }]} />
+        actions={[{ href: "/app/invertir", label: empty ? "Comprar mi primer certificado" : "Invertir", gold: true }, { href: "/app/estado", label: "Estado de cuenta" }]} />
 
       {v.pending.length > 0 && (
         <section className="sec">

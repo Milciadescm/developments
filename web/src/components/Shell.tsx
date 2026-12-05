@@ -7,7 +7,7 @@ import { CURS } from "@/lib/money";
 import { useApp } from "@/lib/store";
 import type { Currency } from "@/lib/types";
 import { Logo } from "./Logo";
-import { navFor } from "./nav";
+import { navFor, todoCounts } from "./nav";
 import { Onboarding } from "./Setup";
 
 import { ROLE_LABEL as ROLE } from "./views/Ops";
@@ -21,6 +21,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const me = data.me;
   if (me.role === "inv" && !me.onboarded) return <Onboarding />;
   const nav = navFor(me, data.companies);
+  const todo = todoCounts(data);
+  const badge = (h: string) => todo[h] ? <i className="badge" aria-label={`${todo[h]} pendientes`}>{todo[h]}</i> : null;
   const company = data.companies.find((c) => c.id === me.company_id);
   const wide = me.role !== "inv";
   const signOut = async () => { await sb.auth.signOut(); router.replace("/login"); router.refresh(); };
@@ -35,7 +37,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </Link>
           {wide && (
             <nav aria-label="Secciones">
-              {nav.map((n) => <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</Link>)}
+              {nav.map((n) => <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}{badge(n.href)}</Link>)}
             </nav>
           )}
           <div className="seg" role="group" aria-label="Moneda">
@@ -57,7 +59,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 <Link key={n.href} href={n.href} aria-current={on ? "page" : undefined} style={{ position: "relative" }}>
                   {on && <motion.span layoutId="tab" className="tabpill" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={n.icon} /></svg>
-                  {n.label}
+                  {n.label}{badge(n.href)}
                 </Link>
               );
             })}

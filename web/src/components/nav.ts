@@ -1,3 +1,4 @@
+import type { Data } from "@/lib/store";
 import type { Company, Profile } from "@/lib/types";
 
 export type NavItem = { href: string; label: string; icon: string };
@@ -51,6 +52,7 @@ export function navFor(me: Profile, companies: Company[]): NavItem[] {
     return [
       { href: "/app", label: "Cooperativa", icon: I.home },
       { href: "/app/solicitudes", label: "Solicitudes", icon: I.inbox },
+      { href: "/app/productores", label: "Productores", icon: I.users },
       ...(on("projects") ? [{ href: "/app/proyectos", label: "Proyectos", icon: I.sprout }] : []),
       ...(on("permits") ? [{ href: "/app/permisos", label: "Permisos", icon: I.doc }] : []),
       ...(on("cycles") ? [{ href: "/app/ciclos", label: "Ciclos", icon: I.chart }] : []),
@@ -67,4 +69,26 @@ export function navFor(me: Profile, companies: Company[]): NavItem[] {
     { href: "/app/actividad", label: "Actividad", icon: I.list },
     { href: "/app/config", label: "Empresas", icon: I.gear },
   ];
+}
+
+/** Items waiting on the signed-in user, per page: shown as badges in the navigation. */
+export function todoCounts(d: Data): Record<string, number> {
+  const me = d.me, c: Record<string, number> = {};
+  const add = (k: string, n: number) => { if (n > 0) c[k] = (c[k] ?? 0) + n; };
+  const mine = (r: Data["requests"][number]) => r.requester === me.id;
+  if (me.role === "inv") add("/app", d.certs.filter((x) => x.owner === me.id && x.status === "pending_payment").length);
+  if (me.role === "prod" || me.role === "coop") add("/app/solicitudes", d.requests.filter((r) => mine(r) && r.status === "changes").length);
+  if (me.role === "prod") add("/app", d.cycles.filter((y) => y.status === "returned" && d.farms.some((f) => f.id === y.farm_id && f.producer_id === me.id)).length);
+  if (me.role === "coop") add("/app", d.cycles.filter((y) => y.status === "verified" && !y.distributed && d.farms.some((f) => f.id === y.farm_id && f.company_id === me.company_id)).length);
+  if (me.role === "bank" || me.role === "admin") add("/app", d.certs.filter((x) => x.status === "payment_sent").length);
+  if (me.role === "bank") {
+    add("/app/solicitudes", d.requests.filter((r) => r.kind === "financing" && (r.status === "pre_approved" || r.status === "approved")).length);
+    add("/app/pagos", d.payouts.filter((p) => p.status === "pending" && p.pay_month <= new Date().toISOString().slice(0, 10)).length);
+  }
+  if (me.role === "admin") {
+    add("/app", d.cycles.filter((y) => y.status === "reported").length);
+    add("/app/solicitudes", d.requests.filter((r) => r.status === "submitted" || (r.status === "pre_approved" && r.kind !== "financing")).length);
+    add("/app/usuarios", d.people.filter((p) => p.kyc_status === "pending").length);
+  }
+  return c;
 }
