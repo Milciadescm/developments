@@ -244,3 +244,104 @@ revoke execute on function public.cp_submit_request(text, text, uuid, numeric, i
   public.cp_decide_request(uuid, text, text) from public, anon;
 grant execute on function public.cp_submit_request(text, text, uuid, numeric, integer, text, jsonb),
   public.cp_decide_request(uuid, text, text) to authenticated;
+
+-- Crypto rails and demo payments --------------------------------------------------
+-- Payout accounts can be a crypto wallet; purchases record the rail used to pay
+-- (bank or crypto). The investor marks "ya pagué" with a transaction reference and
+-- the bank/Administración confirms. In demo mode no real money moves.
+alter table public.cp_bank_accounts drop constraint cp_bank_accounts_kind_check;
+alter table public.cp_bank_accounts add constraint cp_bank_accounts_kind_check
+  check (kind in ('local','intl','crypto'));
+alter table public.cp_bank_accounts drop constraint cp_bank_accounts_check;
+alter table public.cp_bank_accounts add column network text
+  check (network in ('btc','lightning','usdt_trc20','usdc_polygon','usdc_solana'));
+alter table public.cp_bank_accounts add constraint cp_bank_accounts_rail_check
+  check ((kind = 'intl' and swift is not null) or kind = 'local' or (kind = 'crypto' and network is not null));
+alter table public.cp_bank_accounts drop constraint cp_bank_accounts_currency_check;
+alter table public.cp_bank_accounts add constraint cp_bank_accounts_currency_check
+  check (currency in ('DOP','USD','CRC','EUR','BTC','USDT','USDC'));
+
+alter table public.cp_payouts drop constraint cp_payouts_method_check;
+alter table public.cp_payouts add constraint cp_payouts_method_check check (method in ('local','intl','crypto'));
+update public.cp_companies set methods = methods || '{"crypto":true}';
+alter table public.cp_companies alter column methods set default '{"local":true,"intl":true,"crypto":true}';
+
+alter table public.cp_certificates drop constraint cp_certificates_status_check;
+alter table public.cp_certificates add constraint cp_certificates_status_check
+  check (status in ('pending_payment','payment_sent','issued','cancelled'));
+alter table public.cp_certificates
+  add column pay_rail text not null default 'bank_local'
+    check (pay_rail in ('bank_local','bank_intl','btc','lightning','usdt_trc20','usdc_polygon','usdc_solana')),
+  add column tx_ref text,
+  add column paid_at timestamptz;
+
+drop function public.cp_buy(uuid, numeric);
+create function public.cp_buy(p_farm uuid, p_m2 numeric, p_rail text default 'bank_local')
+returns public.cp_certificates
+language plpgsql security definer set search_path = '' as $$
+declare f public.cp_farms; c public.cp_companies; used numeric; r public.cp_certificates;
+begin
+  if auth.uid() is null then raise exception 'Inicia sesión'; end if;
+  select * into f from public.cp_farms where id = p_farm for update;
+  if not found then raise exception 'Finca no encontrada'; end if;
+  select * into c from public.cp_companies where id = f.company_id;
+  if not coalesce((c.mods->>'invest')::boolean, true) then
+    raise exception '% no vende certificados en este momento', c.name;
+  end if;
+  if p_m2 < c.min_m2 then raise exception 'Mínimo % m² por certificado', c.min_m2; end if;
+  select coalesce(sum(m2), 0) into used from public.cp_certificates
+   where farm_id = p_farm and status <> 'cancelled';
+  if used + p_m2 > f.area_m2 then
+    raise exception 'Solo quedan % m² disponibles', f.area_m2 - used;
+  end if;
+  insert into public.cp_certificates(owner, farm_id, m2, price_m2, status, pay_rail)
+  values (auth.uid(), p_farm, p_m2, f.price_m2, 'pending_payment', p_rail) returning * into r;
+  update public.cp_certificates set reference = 'CP-' || upper(substr(replace(r.id::text, '-', ''), 1, 8))
+   where id = r.id returning * into r;
+  perform cp_private.audit('purchase_request', 'certificate', r.id::text,
+    jsonb_build_object('farm', p_farm, 'm2', p_m2, 'usd', p_m2 * f.price_m2, 'rail', p_rail));
+  return r;
+end $$;
+
+-- Investor reports the payment (bank reference or transaction hash).
+create or replace function public.cp_mark_paid(p_cert uuid, p_tx text)
+returns public.cp_certificates
+language plpgsql security definer set search_path = '' as $$
+declare r public.cp_certificates;
+begin
+  update public.cp_certificates set status = 'payment_sent', tx_ref = nullif(trim(p_tx), ''), paid_at = now()
+   where id = p_cert and owner = auth.uid() and status = 'pending_payment'
+  returning * into r;
+  if r.id is null then raise exception 'La compra no está esperando pago'; end if;
+  perform cp_private.audit('purchase_paid', 'certificate', r.id::text, jsonb_build_object('tx', p_tx));
+  return r;
+end $$;
+
+create or replace function public.cp_confirm_purchase(p_cert uuid)
+returns public.cp_certificates
+language plpgsql security definer set search_path = '' as $$
+declare r public.cp_certificates;
+begin
+  if not cp_private.is_bank() then raise exception 'Solo el banco o Administración confirman pagos'; end if;
+  update public.cp_certificates
+     set status = 'issued', issued_at = now(), purchased_month = date_trunc('month', now())::date
+   where id = p_cert and status in ('pending_payment','payment_sent')
+  returning * into r;
+  if r.id is null then raise exception 'La compra no está pendiente'; end if;
+  perform cp_private.audit('purchase_confirm', 'certificate', r.id::text, null);
+  return r;
+end $$;
+
+create or replace function public.cp_cancel_purchase(p_cert uuid)
+returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  update public.cp_certificates set status = 'cancelled'
+   where id = p_cert and status in ('pending_payment','payment_sent')
+     and ((owner = auth.uid() and status = 'pending_payment') or cp_private.is_bank());
+  if not found then raise exception 'No se puede cancelar'; end if;
+  perform cp_private.audit('purchase_cancel', 'certificate', p_cert::text, null);
+end $$;
+
+revoke execute on function public.cp_buy(uuid, numeric, text), public.cp_mark_paid(uuid, text) from public, anon;
+grant execute on function public.cp_buy(uuid, numeric, text), public.cp_mark_paid(uuid, text) to authenticated;
