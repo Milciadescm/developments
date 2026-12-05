@@ -52,6 +52,18 @@ export interface FinancialYear {
 
 export interface User { id: string; name: string; email: string; demo?: boolean }
 
+/** One of my listings, with what Milo's review has done so far. */
+export interface MyListing extends Listing {
+  review: 'draft' | 'in_review' | 'changes_requested' | 'approved';
+  reviewNotes?: string;
+  submittedAt?: string;
+  capacity?: 'owner' | 'authorized_agent' | 'attorney_in_fact';
+  docs: { type: string; status: 'pending' | 'verified' | 'rejected' }[];
+}
+
+export type PartnerKind = 'agent' | 'lender';
+export interface PartnerStatus { status: 'available' | 'submitted' | 'in_review' | 'approved' | 'rejected' | 'active'; plan?: string; premium?: boolean; notes?: string }
+
 export interface Draft {
   purpose: 'sale' | 'rent' | 'short' | 'commercial' | 'business';
   commercialMode: 'sale' | 'rent';

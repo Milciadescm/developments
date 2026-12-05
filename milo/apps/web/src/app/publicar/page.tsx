@@ -35,7 +35,7 @@ export default function Publicar() {
     min_term_months: 12, annual_increase: 'ipc', min_nights: 2, cancellation: 'moderate', cleaning_fee: 45, real_estate: 'leased', lease_years_left: 5, seller_financing: true,
     training_weeks: 4, inventory_included: true, reason_for_sale: '', power_of_attorney: '' });
   const [f, setF] = useState({ revenue: '', cogs: '', payroll: '', rent: '', other: '', owner: '', employees: '' });
-  const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [sent, setSent] = useState<string | null>(null);
   const up = (o: Partial<Draft>) => setD({ ...d, ...o });
   const kind = draftKind(d), biz = d.purpose === 'business', homeLike = ['sale', 'rent', 'short'].includes(d.purpose);
   const types = TYPES[biz ? 'business' : d.purpose === 'commercial' ? 'commercial' : 'home'];
@@ -72,8 +72,7 @@ export default function Publicar() {
   const submit = async () => {
     setBusy(true); setErr('');
     try {
-      await backend.publish({ ...d, terms: terms(), financials: biz ? fy : null });
-      setSent(true);
+      setSent(await backend.publish({ ...d, terms: terms(), financials: biz ? fy : null }));
     } catch (e) { setErr(plain(e)); }
     setBusy(false);
   };
@@ -88,7 +87,8 @@ export default function Publicar() {
     <p className="sub">{biz ? 'Revisamos el anuncio (hasta 2 horas) y cotejamos tus cifras con las declaraciones IR-2 y la TSS (3 a 5 días). Te pediremos los estados financieros de 3 años, el RNC y el contrato de alquiler.'
       : sale ? 'Revisamos el anuncio (hasta 2 horas) y pedimos la certificación de estado jurídico al Registro de Títulos (24 a 72 horas). Te pediremos el certificado de título y tu cédula.'
         : 'Revisamos el anuncio (hasta 2 horas) y verificamos tu derecho a arrendar (24 horas).'}</p>
-    <Link className="btn soft" href="/cuenta">Ver mis anuncios</Link>
+    <Link className="btn" href={'/cuenta/anuncio/' + sent}>Ver qué sigue y subir documentos</Link>
+    <Link className="btn soft" href="/cuenta">Mis anuncios</Link>
   </div>;
 
   return (

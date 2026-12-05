@@ -232,3 +232,28 @@ action bar; from 900px wide the layout switches to a desktop top bar, a list bes
   production should use a keyed provider such as Mapbox or MapTiler).
 - Env vars: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_DEMO`,
   `NEXT_PUBLIC_MAP_TILES`, `NEXT_PUBLIC_MAP_ATTRIBUTION`.
+
+## After publishing: what the owner sees
+
+`/cuenta/anuncio/<id>` turns the review into a timeline (`src/lib/journey.ts`), different for sales,
+rentals, short stays and businesses: sent → Milo reviews the ad (up to 2 h) → documents → title check at
+the Registro de Títulos (sales, 24–72 h) or numbers checked against IR-2 and TSS (businesses, 3–5 days) →
+published → visits, messages and letters of intent (or NDA for businesses) → promise of sale with earnest
+money in escrow → closing before a notary. It shows what the owner receives after Milo's fee.
+
+The owner uploads the papers Milo asks for (title certificate, cédula, IPI; statements, IR-2, RNC, TSS
+for businesses; brokerage contract or power of attorney when not the owner) to the private
+`verification` bucket at `listings/<listing_id>/…`, filed in `verification_documents.listing_id`. Only
+someone who can manage the listing may file papers; only the uploader and Milo's desk can read them.
+In demo mode a "Simular" button plays Milo's desk so the next steps can be seen.
+
+## Partners: Standard or Premium
+
+Joining as agent or lender costs nothing up front; Milo's fee comes out of each deal (agent: 1.5% of
+the price, 2% when Milo refers the buyer, taken from the 5%; lender: 1% of the loan or 25% of the
+closing fees, US$150 minimum). On top, the applicant can pick Premium, a subscription billed daily from
+the wallet: **Agente Pro** (`agent_pro`, US$1.50/day) or **Prestamista Pro** (`lender_pro`,
+US$2.00/day). The choice is stored as `details.premium` (column `partner_applications.premium`). When
+Milo approves the application, `review_partner_application` starts the product on the right wallet
+(the agent's own; the lender organization's). With an empty wallet it waits paused and resumes on the
+first top-up.

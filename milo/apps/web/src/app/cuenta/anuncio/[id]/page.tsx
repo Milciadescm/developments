@@ -1,0 +1,84 @@
+'use client';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
+import { useCallback, useEffect, useState } from 'react';
+import Icon from '@/components/Icon';
+import { backend, IS_DEMO, plain } from '@/lib/data';
+import { money, unit } from '@/lib/format';
+import { docsFor, feeFor, stepsFor, trackOf } from '@/lib/journey';
+import { useSession } from '@/lib/session';
+import type { MyListing } from '@/lib/types';
+
+const REVIEW: Record<MyListing['review'], [string, string]> = { draft: ['Borrador', 'pill'], in_review: ['En revisión', 'pill amber'], changes_requested: ['Cambios pedidos', 'pill red'], approved: ['Publicado', 'pill green'] };
+
+export default function Seguimiento() {
+  const { id } = useParams<{ id: string }>();
+  const { user, ready } = useSession();
+  const [l, setL] = useState<MyListing | null | undefined>(undefined), [busy, setBusy] = useState(''), [err, setErr] = useState('');
+  const load = useCallback(() => backend.myListing(id).then(setL).catch(e => { setErr(plain(e)); setL(null); }), [id]);
+  useEffect(() => { if (user) load(); }, [user, load]);
+
+  if (!ready || (user && l === undefined)) return <p className="wrap sub">Cargando…</p>;
+  if (!user) return <div className="wrap"><Link className="btn" href={'/entrar?next=/cuenta/anuncio/' + id}>Entrar para ver tu anuncio</Link></div>;
+  if (!l) return <div className="wrap"><p className="sub">{err || 'No encontramos este anuncio entre los tuyos.'}</p><Link href="/cuenta">Volver a Mi cuenta</Link></div>;
+
+  const steps = stepsFor(l), current = steps.findIndex(s => !s.done), docs = docsFor(l), t = trackOf(l);
+  const upload = async (type: string, f?: File) => {
+    if (!f) return; setBusy(type); setErr('');
+    try { await backend.uploadListingDoc(l.id, type, f); await load(); } catch (e) { setErr(plain(e)); }
+    setBusy('');
+  };
+  const simulate = async () => { setBusy('sim'); await backend.simulateReview?.(l.id); await load(); setBusy(''); };
+  const status = (type: string) => l.docs.find(d => d.type === type)?.status;
+
+  return (
+    <div className="wrap track" style={{ maxWidth: 1080 }}>
+      <div style={{ gridArea: 'head', display: 'grid', gap: 8 }}>
+        <Link href="/cuenta" className="sub small" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icon name="back" size={16} /> Mi cuenta</Link>
+        <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}><span className={REVIEW[l.review][1]}>{REVIEW[l.review][0]}</span>{l.titleVerified && <span className="pill green">✓ Título verificado</span>}</span>
+        <h1 style={{ fontSize: 28 }}>{l.title}</h1>
+        <span className="sub">{money(l.price, l.currency)}{unit(l.period)} · {[l.sector, l.city].filter(Boolean).join(', ')}</span>
+      </div>
+
+      <section style={{ gridArea: 'steps' }}>
+        <h2 style={{ fontSize: 20, margin: '0 0 12px' }}>Qué pasa ahora</h2>
+        <ol className="steps">{steps.map((s, i) => (
+          <li key={s.title} className={s.done ? 'done' : i === current ? 'now' : ''} data-tone={s.tone}>
+            <span className="dot" aria-hidden="true">{s.done ? <Icon name="check" size={14} color="#fff" stroke={3} /> : i + 1}</span>
+            <div><b>{s.title}</b>{s.when && <span className="pill" style={{ marginLeft: 8 }}>{s.when}</span>}
+              <p className="sub" style={{ margin: '4px 0 0' }}>{s.detail}</p>
+              {i === current && <span className="small" style={{ color: 'var(--blue)', fontWeight: 600 }}>En este paso</span>}
+            </div>
+          </li>))}
+        </ol>
+      </section>
+
+      <aside style={{ gridArea: 'side', display: 'grid', gap: 14, alignContent: 'start' }}>
+        <div className="card" style={{ padding: 18, display: 'grid', gap: 10 }}>
+          <b style={{ fontSize: 18 }}>Documentos que te pedimos</b>
+          <span className="sub small">PDF o foto clara. Solo el equipo de Milo los ve; nunca se muestran en el anuncio.</span>
+          {docs.map(d => { const st = status(d.type); return (
+            <div key={d.type} className="row" style={{ alignItems: 'flex-start' }}>
+              <span style={{ display: 'grid', gap: 2 }}><span style={{ fontWeight: 600 }}>{d.name}{d.optional && <span className="sub small"> · opcional</span>}</span><span className="sub small">{d.why}</span></span>
+              {st === 'verified' ? <span className="pill green">✓ Verificado</span> : st === 'rejected' ? <span className="pill red">Rechazado</span>
+                : <label className={'btn ' + (st ? 'soft' : 'ghost')} style={{ minHeight: 38, padding: '0 14px', flex: 'none', cursor: 'pointer' }}>
+                  {busy === d.type ? 'Subiendo…' : st ? '✓ Subido' : 'Subir'}
+                  <input type="file" accept="application/pdf,image/*" style={{ display: 'none' }} onChange={e => upload(d.type, e.target.files?.[0])} /></label>}
+            </div>); })}
+        </div>
+        <div className="card" style={{ padding: 18, display: 'grid', gap: 6 }}>
+          <b style={{ fontSize: 18 }}>{t === 'short' ? 'Lo que cobras' : 'Lo que recibes'}</b>
+          <span className="sub">{feeFor(l)}</span>
+          <span className="sub small">Sin cargos por publicar. Milo cobra solo cuando hay negocio.</span>
+        </div>
+        {l.review === 'approved' && <Link className="btn soft" href={(t === 'business' ? '/negocios/' : '/l/') + l.id}>Ver el anuncio como comprador</Link>}
+        {IS_DEMO && <div className="card" style={{ padding: 16, display: 'grid', gap: 8, borderStyle: 'dashed' }}>
+          <b>Modo demostración</b>
+          <span className="sub small">Haz de revisor de Milo para ver los siguientes pasos. {l.review === 'approved' ? 'El segundo paso verifica los documentos que subiste.' : 'El primero aprueba el anuncio y lo pone en la búsqueda.'}</span>
+          <button className="btn ghost" disabled={busy === 'sim'} onClick={simulate}>{busy === 'sim' ? 'Revisando…' : l.review === 'approved' ? 'Simular: verificar documentos' : 'Simular: Milo aprueba'}</button>
+        </div>}
+        {err && <p className="err" role="alert">{err}</p>}
+      </aside>
+    </div>
+  );
+}

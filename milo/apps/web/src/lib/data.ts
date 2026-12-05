@@ -3,7 +3,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { DEMO_LISTINGS, demoFinancials } from './demo';
 import { MODE_KINDS, pnl } from './format';
-import type { Draft, FinancialYear, Kind, Listing, LoiFinancing, Mode, Teaser, User } from './types';
+import type { Draft, FinancialYear, Kind, Listing, LoiFinancing, Mode, MyListing, PartnerKind, PartnerStatus, Teaser, User } from './types';
 
 export const IS_DEMO = process.env.NEXT_PUBLIC_DEMO === '1' || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -23,9 +23,14 @@ export interface Backend {
   inquire(id: string, body: string): Promise<void>;
   requestTour(id: string, slots: Date[], virtual: boolean): Promise<void>;
   letterOfIntent(id: string, price: number, financing: LoiFinancing, ddDays: number, earnestPct: number, conditions: string): Promise<void>;
-  myListings(): Promise<(Listing & { review: string })[]>;
+  myListings(): Promise<MyListing[]>;
+  myListing(id: string): Promise<MyListing | null>;
+  uploadListingDoc(id: string, docType: string, file: File): Promise<void>;
   publish(d: Draft): Promise<string>;
-  applyAsPartner(kind: 'agent' | 'lender', plan: string, details: Record<string, unknown>): Promise<void>;
+  partnerStatus(): Promise<Record<PartnerKind, PartnerStatus>>;
+  applyAsPartner(kind: PartnerKind, plan: string, details: Record<string, unknown>): Promise<void>;
+  /** Demo only: play Milo's review desk so the owner can see the next steps. */
+  simulateReview?(id: string): Promise<void>;
 }
 
 // ---------------------------------------------------------------- errors in plain Spanish
@@ -33,11 +38,15 @@ const ERR: Record<string, string> = {
   not_authenticated: 'Entra a tu cuenta para continuar.',
   'Invalid login credentials': 'Correo o contraseña incorrectos.',
   missing_terms: 'Faltan términos obligatorios',
+  zones_required: 'Elige al menos una zona donde trabajas.',
+  lender_details_required: 'Escribe el nombre legal y el monto máximo que prestas.',
+  application_already_open: 'Ya tienes una solicitud abierta. Te escribimos al revisarla.',
+  already_partner: 'Ya estás aprobado.',
+  customer_account_required: 'Primero completa tu cuenta de cliente.',
   five_photos_required: 'Sube al menos 5 fotos.',
   location_required: 'Indica el sector y la ubicación en el mapa.',
   financials_required: 'Agrega al menos un año completo de ingresos y gastos.',
   sworn_statement_required: 'Acepta la declaración jurada.',
-  customer_account_required: 'Primero completa tu cuenta de cliente.',
 };
 export const plain = (e: unknown) => {
   const m = e instanceof Error ? e.message : String((e as { message?: string })?.message ?? e);
@@ -67,7 +76,7 @@ const demo: Backend = {
   async signOut() { localStorage.removeItem('milo.user'); },
   async search(mode, q) {
     const kinds = MODE_KINDS[mode], s = (q || '').toLowerCase();
-    const mine = store.get<Listing[]>('published', []).filter(l => l.demo === false);
+    const mine = store.get<MyListing[]>('published', []).filter(l => l.review === 'approved');
     return DEMO_LISTINGS.concat(mine).filter(l => kinds.includes(l.kind) && (!s || (l.title + ' ' + l.sector + ' ' + l.city).toLowerCase().includes(s)));
   },
   async listing(id) { return DEMO_LISTINGS.find(l => l.id === id) || store.get<Listing[]>('published', []).find(l => l.id === id) || null; },
@@ -79,20 +88,46 @@ const demo: Backend = {
   async inquire() { if (!store.get('user', null)) throw new Error('not_authenticated'); await wait(); },
   async requestTour() { if (!store.get('user', null)) throw new Error('not_authenticated'); await wait(); },
   async letterOfIntent() { if (!store.get('user', null)) throw new Error('not_authenticated'); await wait(); },
-  async myListings() { return store.get<(Listing & { review: string })[]>('published', []); },
+  async myListings() { return store.get<MyListing[]>('published', []).map(l => ({ ...l, docs: l.docs || [] })).reverse(); },
+  async myListing(id) { const l = store.get<MyListing[]>('published', []).find(x => x.id === id); return l ? { ...l, docs: l.docs || [] } : null; },
+  async uploadListingDoc(id, docType) {
+    await wait(400);
+    store.set('published', store.get<MyListing[]>('published', []).map(l => l.id !== id ? l
+      : { ...l, docs: [...(l.docs || []).filter(d => d.type !== docType), { type: docType, status: 'pending' as const }] }));
+  },
+  async simulateReview(id) {
+    await wait(600);
+    store.set('published', store.get<MyListing[]>('published', []).map(l => {
+      if (l.id !== id) return l;
+      if (l.review !== 'approved') return { ...l, review: 'approved' as const };
+      const docs = (l.docs || []).map(d => ({ ...d, status: 'verified' as const }));
+      return { ...l, docs, titleVerified: docs.some(d => d.type === 'certificado_titulo') };
+    }));
+  },
+  async partnerStatus() {
+    const a = store.get<Record<string, PartnerStatus>>('partners', {});
+    return { agent: a.agent || { status: 'available' }, lender: a.lender || { status: 'available' } };
+  },
   async publish(d) {
     if (!store.get('user', null)) throw new Error('not_authenticated');
     await wait(500);
     const id = 'mine-' + Date.now();
-    const l: Listing & { review: string } = {
+    const l: MyListing = {
       id, kind: draftKind(d), title: d.title, description: d.description, price: d.price, currency: d.currency, period: draftPeriod(d),
       beds: d.beds, baths: d.baths, area: d.area, parking: d.parking, sector: d.sector, city: d.city, lat: d.lat, lng: d.lng,
       attributes: { type: d.type, ...d.terms }, titleVerified: false, photos: [], demo: false, review: 'in_review',
+      submittedAt: new Date().toISOString(), capacity: d.capacity, docs: [],
     };
     store.set('published', [...store.get<Listing[]>('published', []), l]);
     return id;
   },
-  async applyAsPartner() { if (!store.get('user', null)) throw new Error('not_authenticated'); await wait(); },
+  async applyAsPartner(kind, plan, details) {
+    if (!store.get('user', null)) throw new Error('not_authenticated');
+    if (kind === 'agent' && !(details.zones as string[] | undefined)?.length) throw new Error('zones_required');
+    if (kind === 'lender' && (!String(details.legal_name || '').trim() || !(Number(details.max_amount) > 0))) throw new Error('lender_details_required');
+    await wait();
+    store.set('partners', { ...store.get('partners', {}), [kind]: { status: 'submitted', plan, premium: !!details.premium } });
+  },
 };
 
 export const draftKind = (d: Draft): Kind =>
@@ -111,8 +146,11 @@ type Row = {
   bedrooms: number | null; bathrooms: number | null; area_m2: number | null; parking: number | null; sector: string | null; city: string | null;
   lat: number | null; lng: number | null; attributes: Record<string, unknown>; title_verified_at: string | null; review_status?: string;
   listing_media?: { storage_path: string; position: number; kind: string }[]; select_collection?: { segment: Listing['select'] } | null;
+  review_notes?: string | null; submitted_at?: string | null; publisher_capacity?: MyListing['capacity'] | null;
+  verification_documents?: { doc_type: string; status: MyListing['docs'][number]['status'] }[];
 };
 const COLS = 'id, kind, title, description, price, currency, price_period, bedrooms, bathrooms, area_m2, parking, sector, city, lat, lng, attributes, title_verified_at, review_status, listing_media(storage_path, position, kind)';
+const MINE = COLS + ', review_notes, submitted_at, publisher_capacity, verification_documents(doc_type, status)';
 const mediaUrl = (p: string) => sb().storage.from('listing-media').getPublicUrl(p).data.publicUrl;
 const toListing = (r: Row): Listing => ({
   id: r.id, kind: r.kind, title: r.title, description: r.description, price: Number(r.price), currency: r.currency, period: r.price_period,
@@ -121,6 +159,9 @@ const toListing = (r: Row): Listing => ({
   photos: (r.listing_media || []).filter(m => m.kind === 'photo').sort((a, b) => a.position - b.position).map(m => mediaUrl(m.storage_path)),
   select: r.select_collection?.segment ?? undefined,
 });
+const toMine = (r: Row): MyListing => ({ ...toListing(r), review: (r.review_status || 'draft') as MyListing['review'], reviewNotes: r.review_notes || undefined,
+  submittedAt: r.submitted_at || undefined, capacity: r.publisher_capacity || undefined,
+  docs: (r.verification_documents || []).map(d => ({ type: d.doc_type, status: d.status })) });
 const uid = async () => { const u = (await sb().auth.getUser()).data.user; if (!u) throw new Error('not_authenticated'); return u.id; };
 
 const live: Backend = {
@@ -184,8 +225,25 @@ const live: Backend = {
   },
   async myListings() {
     const u = await uid();
-    return (must(await sb().from('listings').select(COLS).eq('created_by', u).order('created_at', { ascending: false })) as unknown as Row[])
-      .map(r => ({ ...toListing(r), review: r.review_status || 'draft' }));
+    return (must(await sb().from('listings').select(MINE).eq('created_by', u).order('created_at', { ascending: false })) as unknown as Row[]).map(toMine);
+  },
+  async myListing(id) {
+    await uid();
+    const r = must(await sb().from('listings').select(MINE).eq('id', id).maybeSingle()) as unknown as Row | null;
+    return r ? toMine(r) : null;
+  },
+  async uploadListingDoc(id, docType, file) {
+    const u = await uid(), path = `listings/${id}/${docType}-${Date.now()}-${file.name.replace(/[^\w.-]/g, '_')}`;
+    must(await sb().storage.from('verification').upload(path, file, { upsert: false }));
+    must(await sb().from('verification_documents').insert({ user_id: u, listing_id: id, doc_type: docType, storage_path: path }));
+  },
+  async partnerStatus() {
+    await uid();
+    const st = must(await sb().rpc('my_partner_status')) as { kind: PartnerKind; status: PartnerStatus['status']; fee_plan: string | null; review_notes: string | null }[];
+    const apps = must(await sb().from('partner_applications').select('kind, premium').order('created_at', { ascending: false })) as { kind: PartnerKind; premium: boolean }[];
+    const one = (k: PartnerKind): PartnerStatus => { const s = st.find(x => x.kind === k); return { status: s?.status || 'available', plan: s?.fee_plan || undefined,
+      premium: apps.find(a => a.kind === k)?.premium, notes: s?.review_notes || undefined }; };
+    return { agent: one('agent'), lender: one('lender') };
   },
   async publish(d) {
     const u = await uid();

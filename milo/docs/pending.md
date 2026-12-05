@@ -14,6 +14,8 @@
 
 ## Product work left
 
+- Premium plans: confirm prices (Agente Pro US$1.50/day, Prestamista Pro US$2.00/day are starting values) and the perks promised on screen. The billing works; the perks themselves (lead priority, stats, featured profile, first place in "Cómo se paga") still need building.
+- Review desk: an admin screen to approve listings, verify uploaded documents and set "Título verificado" (today done in the database).
 - Web app live test: run `apps/web` with the anon key against the live project (this cloud session cannot reach Supabase), then deploy to Vercel.
 - Map tiles for production: pick Mapbox or MapTiler and set `NEXT_PUBLIC_MAP_TILES` with Milo's key.
 - Live database has no listings yet; the web app shows demo listings only in demo mode.
