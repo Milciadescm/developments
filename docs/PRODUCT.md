@@ -21,27 +21,56 @@ first-time setup (payout bank account, local or international, and display curre
 
 ## Balances, buying and payouts
 
-- **Balances start at zero.** Only certificates whose transfer has been confirmed count toward Saldo actual.
-- **Buying is a tracked process** (Invertir → 4 steps): choose m² → payout bank account → review and accept that
-  returns are estimates → transfer instructions with a unique reference (`CP-XXXXXXXX`). The request reserves the m².
-  Administración confirms the transfer (Decisiones → Transferencias por confirmar) and the certificate is issued.
-  The investor or Administración can cancel an unpaid request.
-- **Progress trackers** show how far each item has gone:
-  purchase = Solicitud enviada → Transferencia confirmada → Primer ciclo verificado → Primer pago en su banco;
-  next payout = Ciclo reportado → Verificado → Distribuido → Depositado.
-- **Payouts go to the investor's bank account**, local (bank, account type, number, DOP/USD) or international
-  (bank, country, IBAN/account, SWIFT/BIC, currency). Bank data is visible only to its owner and Administración.
-  The payments ledger shows each payout's destination and exports it to CSV; Administración marks payouts
-  Transferido → Acreditado. The issuer's own bank details are not in the app yet; they are sent by Administración.
+- **Balances start at zero.** Only certificates whose payment has been confirmed count toward Saldo actual.
+- **Buying is a tracked process** (Invertir → 5 steps): choose m² → payout account → payment rail → review and
+  accept that returns are estimates → pay with a unique reference (`CP-XXXXXXXX`) and tap **Ya pagué** (optional
+  receipt number or transaction hash). The request reserves the m². The custodian bank (or Administración)
+  confirms the payment and the certificate is issued. The investor can cancel before paying; the bank can cancel
+  either state.
+- **Progress trackers**: purchase = Solicitud enviada → Pago enviado → Certificado emitido → Primer ciclo
+  verificado → Primer pago recibido; next payout = Ciclo reportado → Verificado → Distribuido → Depositado;
+  requests = Enviada → Pre-aprobada → Aprobada (→ Desembolsada for financing).
+- **Payout account**: local bank (DOP/USD), international bank (SWIFT/BIC), or a **crypto wallet**
+  (USDC on Solana or Polygon, USDT on Tron, Bitcoin on-chain or Lightning). Visible only to its owner,
+  the custodian bank and Administración.
 - Certificates are issued by a **Panamanian company (S.A., being incorporated)**, name to be defined.
+
+## Payment rails: fastest and cheapest
+
+The app compares every rail the company allows for the exact amount and recommends one
+(`web/src/lib/rails.ts`). Rule: **cheapest always; the fastest one when it costs about the same**
+(within US$5 or 0.05 % of the amount). Fees and times are indicative estimates, labelled as such in the app,
+not quotes.
+
+| Rail | Est. cost | Time | Notes |
+|---|---|---|---|
+| ACH local (DR) | ~US$1 | same business day | cheapest for investors already banking in DR |
+| SWIFT | ~US$35 + 0.5 % FX | 1–3 days | last resort |
+| USDC on Solana | ~US$0.01 (+ ~0.2 % to buy USDC) | seconds | recommended crypto rail: no price risk |
+| USDC on Polygon | ~US$0.05 | ~1 min | same, alternative network |
+| USDT on Tron | ~US$1–3 | 1–3 min | widely used in the region |
+| Bitcoin Lightning | ~US$0.01 | seconds | small amounts (up to ~US$5,000); BTC price moves |
+| Bitcoin on-chain | ~US$2 (varies) | 10–60 min | BTC price moves |
+
+**Proposed dynamic for our own funds (treasury):** keep operating money in USDC; collect investor payments in
+USDC (Solana/Polygon) or local ACH; pay monthly payouts in batches: USDC to wallets (cents each, seconds) and
+ACH to local accounts, SWIFT only when the investor has no cheaper option. Converting to or from pesos goes
+through a regulated exchange or the custodian bank, which is where most of the cost is, so negotiate a volume rate.
+
+**The demo moves no money.** Deposit details are placeholders (`DEMO-…-no-enviar-fondos`), the BTC price is read
+from CoinGecko in the browser with a fixed fallback, and confirming a payment is a button for the bank.
+To go live: a custodian bank or licensed payment provider for fiat, and a regulated crypto custodian or payment
+processor (with on-chain monitoring) for USDC, USDT and BTC.
 
 ## Roles
 
 | Role | Can do |
 |---|---|
-| **Investor** | See portfolio and monthly payouts by product; buy certificates (m²) on any farm; screen every farm's monthly cycles; support projects. |
-| **Cooperative** (Coopropiña, Asopropimopla) | Report monthly cycles; distribute verified cycles to certificate holders; submit projects for support; see members and permits. |
-| **Administración** (platform admin) | Verify or return cycle reports; approve projects once permits are complete; track permits (expired / expiring in 60 days); full payments ledger with filters and CSV export; per-cooperative summary. |
+| **Inversionista** | Portfolio and monthly payouts; buy certificates (m²) by bank or crypto; farm due-diligence page; screen every farm's cycles; support projects; own activity log. |
+| **Productor** | Farms assigned to them: revenue, investors' part and own margin (12 months); report cycles; send requests (financing, new farm, other) and follow each step. |
+| **Cooperativa** (Coopropiña, Asopropimopla) | Report cycles; distribute verified cycles; add farms; requests of the company and its producers; projects, permits. |
+| **Banco** (custodian) | Confirm incoming purchase payments (bank or crypto, with tx reference); monthly payout batches by rail with estimated batch cost; approve, deny and disburse financing that Administración pre-approved; full activity log. |
+| **Administración** | Validates, pre-approves, approves, denies or asks for changes on every request (a note is required to deny or ask for changes); verifies cycles; approves projects; users page (role, cooperative, identity check / KYC); payments ledger (CSV with bank and wallet details); permits; company configuration incl. payment methods (local, international, crypto). |
 
 ## Per-company configuration (Administración → Configuración por empresa)
 
@@ -91,7 +120,7 @@ green ↔ pink `#F485C4`, yellow ↔ blue `#0036EB`. Both are switchable in Perf
    Still missing: double-entry accounting and reconciliation.
 3. **Auth and roles**: login, KYC/AML for investors, role-based access (investor / cooperative staff /
    government auditor), audit log of every verification and approval.
-4. **Payments**: bank transfer / payment-rail integration for purchases and payouts; reconciliation.
+4. **Payments**: the demo simulates them. Live needs a custodian bank or licensed payment provider for fiat and a regulated crypto custodian for USDC, USDT and BTC, with automatic payment matching and reconciliation.
 5. **Evidence for cycles**: attach sales invoices, weigh tickets, milk delivery receipts, photos;
    field inspections before verification.
 6. **Documents**: permit files with expiry reminders by email/SMS; certificate PDFs.

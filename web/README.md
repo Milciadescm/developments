@@ -27,15 +27,19 @@ Deploy: any Next.js host (e.g. Vercel). Set the two `NEXT_PUBLIC_SUPABASE_*` var
 
 | Role | Routes |
 |---|---|
-| Inversionista | `/app` saldo + resumen de pagos, `/app/invertir`, `/app/ciclos`, `/app/proyectos`, `/app/perfil` |
-| Cooperativa | `/app` reportar ciclos, distribuir, agregar fincas; `/app/proyectos`, `/app/permisos`, `/app/ciclos` |
-| Administración | `/app` verificar ciclos y decidir proyectos; `/app/pagos` (filtros, CSV), `/app/permisos`, `/app/config` (módulos, métodos, parámetros, productos, empresas) |
+| Inversionista | `/app` saldo, compras en proceso, resumen de pagos; `/app/invertir` (5 pasos, ruta de pago recomendada, "Ya pagué"); `/app/fincas/[id]`; `/app/ciclos`, `/app/proyectos`, `/app/perfil` (cuenta de cobro: banco o billetera), `/app/actividad` |
+| Productor | `/app` mis fincas, margen, solicitudes; `/app/solicitudes`, `/app/ciclos`, `/app/perfil` |
+| Cooperativa | `/app` reportar ciclos, distribuir, agregar fincas; `/app/solicitudes`, `/app/proyectos`, `/app/permisos`, `/app/ciclos` |
+| Banco | `/app` custodia, pagos por confirmar, lotes de pago, financiamientos; `/app/solicitudes`, `/app/pagos`, `/app/actividad` |
+| Administración | `/app` decisiones; `/app/solicitudes`, `/app/pagos`, `/app/usuarios`, `/app/permisos`, `/app/ciclos`, `/app/actividad`, `/app/config` |
 
-New sign-ups are investors. Administración promotes accounts:
-`update cp_profiles set role = 'coop', company_id = 'cp' where id = '<user id>';` (run as service role / SQL editor).
+New sign-ups are investors. Administración changes role, cooperative and identity status in `/app/usuarios`.
+
+**Demo mode** is on unless `NEXT_PUBLIC_DEMO=0`: a striped banner says no real money moves, the login page lists the
+demo accounts (password shared separately, never in the repo), and payment details are placeholders.
 
 ## Database
 
 Migrations live in `../supabase/migrations`. Tables are prefixed `cp_` because they share the Cuetoandco project
 with other apps. Money-moving actions are `SECURITY DEFINER` RPCs that check the caller's role and recompute amounts:
-`cp_buy`, `cp_report_cycle`, `cp_review_cycle`, `cp_distribute`, `cp_set_payout_status`, `cp_review_project`, `cp_pledge`.
+`cp_buy` (with payment rail), `cp_mark_paid`, `cp_confirm_purchase`, `cp_cancel_purchase`, `cp_submit_request`, `cp_decide_request`, `cp_report_cycle`, `cp_review_cycle`, `cp_distribute`, `cp_set_payout_status`, `cp_review_project`, `cp_pledge`.
