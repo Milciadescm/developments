@@ -10,7 +10,9 @@ import { Logo } from "./Logo";
 import { navFor } from "./nav";
 import { Onboarding } from "./Setup";
 
-const ROLE = { inv: "Inversionista", coop: "Cooperativa", admin: "Administración" } as const;
+import { ROLE_LABEL as ROLE } from "./views/Ops";
+
+export const DEMO = process.env.NEXT_PUBLIC_DEMO !== "0";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const { data, setCurrency, sb, toastMsg } = useApp();
@@ -24,6 +26,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const signOut = async () => { await sb.auth.signOut(); router.replace("/login"); router.refresh(); };
   return (
     <>
+      {DEMO && <div className="demo-bar" role="note">DEMO · sin dinero real · los pagos bancarios y cripto son simulados</div>}
       <header className="hdr">
         <div className={`in${wide ? " wide" : ""}`}>
           <Link href="/app" className="brand" style={{ textDecoration: "none", color: "inherit" }}>

@@ -6,9 +6,11 @@ import { useMemo, useState } from "react";
 import { estYield, monthBars, upcoming, type UpItem } from "@/lib/calc";
 import { mLong } from "@/lib/money";
 import { useApp } from "@/lib/store";
-import { METHOD_LABEL, mask, type Certificate, type Farm } from "@/lib/types";
+import { rail } from "@/lib/rails";
+import { METHOD_LABEL, type Certificate, type Farm, type Rail } from "@/lib/types";
 import { BalanceCard } from "../BalanceCard";
-import { BankForm } from "../BankForm";
+import { BankForm, accountLine } from "../BankForm";
+import { PayNow, RailPicker, allowedRails } from "../Rails";
 import { EarningsChart } from "../EarningsChart";
 import { Modal, Stagger, errMsg, item } from "../Modal";
 import { Tracker, type Step } from "../Tracker";
@@ -18,7 +20,7 @@ export function useInvestor() {
   return useMemo(() => {
     const mine = data.certs.filter((c) => c.owner === data.me.id);
     const certs = mine.filter((c) => c.status === "issued");
-    const pending = mine.filter((c) => c.status === "pending_payment");
+    const pending = mine.filter((c) => c.status === "pending_payment" || c.status === "payment_sent");
     const payouts = data.payouts.filter((p) => p.owner === data.me.id);
     const up = upcoming(certs, payouts, data.cycles, data.farms, data.companies);
     const capital = certs.reduce((a, c) => a + c.m2 * c.price_m2, 0);
@@ -31,13 +33,16 @@ export function useInvestor() {
 /** Steps of a purchase, from request to first deposit. */
 function purchaseSteps(c: Certificate, f: Farm, data: ReturnType<typeof useApp>["data"], fmt: ReturnType<typeof useApp>["fmt"]): Step[] {
   const issued = c.status === "issued";
+  const sent = issued || c.status === "payment_sent";
+  const r = rail(c.pay_rail ?? "bank_local");
   const firstCycle = issued && data.cycles.some((y) => y.farm_id === f.id && y.status === "verified" && y.month > c.purchased_month);
   const firstPay = data.payouts.some((p) => p.certificate_id === c.id && p.status !== "pending");
   return [
     { label: "Solicitud enviada", note: new Date(c.created_at).toLocaleDateString("es-DO"), done: true },
-    { label: "Transferencia confirmada", note: issued ? "Recibida" : `Envíe ${fmt.M(c.m2 * c.price_m2)} · ref. ${c.reference}`, done: issued },
+    { label: "Pago enviado", note: sent ? (c.tx_ref ? `${r.name} · ${c.tx_ref.slice(0, 10)}…` : r.name) : `Envíe ${fmt.M(c.m2 * c.price_m2)} por ${r.name}`, done: sent },
+    { label: "Certificado emitido", note: issued ? "Pago confirmado por el banco" : "El banco confirma el pago", done: issued },
     { label: "Primer ciclo verificado", note: issued ? `Ciclos desde ${mLong(c.purchased_month)}` : "Tras la emisión", done: firstCycle },
-    { label: "Primer pago en su banco", note: "Mes siguiente al ciclo", done: firstPay },
+    { label: "Primer pago recibido", note: "Mes siguiente al ciclo", done: firstPay },
   ];
 }
 
@@ -63,11 +68,12 @@ export function InvestorHome() {
   const next = [...v.up].sort((a, b) => (a.month < b.month ? -1 : 1))[0];
   const nextTotal = next ? v.up.filter((u) => u.month === next.month).reduce((a, u) => a + u.amount, 0) : 0;
   const empty = v.certs.length === 0;
-  const dest = data.bank ? `${data.bank.bank} ${mask(data.bank.account_number)}` : null;
+  const dest = data.bank ? accountLine(data.bank) : null;
+  const [paying, setPaying] = useState<Certificate | null>(null);
   return (
     <>
       <BalanceCard label="Saldo actual" usd={v.capital + v.upT} format={fmt.M}
-        alt={empty ? "Aún no tiene certificados" : dest ? `Pagos a ${dest}` : "Agregue su cuenta bancaria en Perfil"}
+        alt={empty ? "Aún no tiene certificados" : dest ? `Pagos a ${dest}` : "Agregue su cuenta de cobro en Perfil"}
         rows={[["Capital en certificados", fmt.M(v.capital)], ["Pagos próximos", fmt.M(v.upT)], ["Cobrado a la fecha", fmt.M(v.paid)]]}
         actions={[{ href: "/app/invertir", label: empty ? "Comprar mi primer certificado" : "Invertir", gold: true }, { href: "/app/ciclos", label: "Ver ciclos" }]} />
 
@@ -79,15 +85,21 @@ export function InvestorHome() {
               const f = data.farms.find((x) => x.id === c.farm_id)!;
               return (
                 <motion.div variants={item} key={c.id} className="card" style={{ gridColumn: "1/-1" }}>
-                  <div className="ptitle"><h3>{f.name} · {fmt.num(c.m2)} m²</h3><span className="pill warn">Esperando transferencia</span></div>
+                  <div className="ptitle"><h3>{f.name} · {fmt.num(c.m2)} m²</h3><span className={`pill ${c.status === "payment_sent" ? "ok" : "warn"}`}>{c.status === "payment_sent" ? "Pago en confirmación" : "Esperando pago"}</span></div>
                   <Tracker steps={purchaseSteps(c, f, data, fmt)} />
                   <div className="acts" style={{ marginTop: 12 }}>
-                    <button className="btn sm ghost" type="button" onClick={() => cancel(c.id)}>Cancelar solicitud</button>
+                    {c.status === "pending_payment" && <>
+                      <button className="btn sm ghost" type="button" onClick={() => cancel(c.id)}>Cancelar solicitud</button>
+                      <button className="btn sm" type="button" onClick={() => setPaying(c)}>Cómo pagar / Ya pagué</button>
+                    </>}
                   </div>
                 </motion.div>
               );
             })}
           </Stagger>
+          <Modal open={!!paying} onClose={() => setPaying(null)} title="Pagar su compra">
+            {paying && <PayNow cert={paying} onDone={() => setPaying(null)} />}
+          </Modal>
         </section>
       )}
 
@@ -98,12 +110,12 @@ export function InvestorHome() {
           <div className="howto">
             <div><b>Elija una finca</b><span className="muted small">Piña, carne o leche. Vea sus ciclos verificados.</span></div>
             <div><b>Defina los m²</b><span className="muted small">Desde 5.000 m². Precio fijo por m².</span></div>
-            <div><b>Transfiera</b><span className="muted small">Con la referencia de su compra. Administración la confirma.</span></div>
-            <div><b>Cobre cada mes</b><span className="muted small">En su cuenta bancaria, local o internacional.</span></div>
+            <div><b>Pague</b><span className="muted small">Por banco o cripto (USDC, USDT, BTC). Le mostramos la ruta más rápida y barata.</span></div>
+            <div><b>Cobre cada mes</b><span className="muted small">En su banco, local o internacional, o en su billetera cripto.</span></div>
           </div>
           <div className="acts" style={{ justifyContent: "flex-start", marginTop: 18 }}>
             <Link className="btn gold" href="/app/invertir">Ver fincas</Link>
-            {!data.bank && <Link className="btn ghost" href="/app/perfil">Agregar cuenta bancaria</Link>}
+            {!data.bank && <Link className="btn ghost" href="/app/perfil">Agregar cuenta de cobro</Link>}
           </div>
         </section>
       ) : (
@@ -116,7 +128,7 @@ export function InvestorHome() {
           {next && (
             <section className="sec card">
               <div className="ptitle"><h2>Próximo pago</h2><b>{fmt.M(nextTotal)}</b></div>
-              <p className="muted small">{next.farm.name} · {dest ? `a ${dest}` : "agregue su cuenta bancaria en Perfil"}</p>
+              <p className="muted small">{next.farm.name} · {dest ? `a ${dest}` : "agregue su cuenta de cobro en Perfil"}</p>
               <Tracker steps={payoutSteps(next)} />
             </section>
           )}
@@ -152,7 +164,7 @@ export function InvestorHome() {
   );
 }
 
-const STEPS = ["Metros", "Cuenta de cobro", "Revisar", "Transferencia"];
+const STEPS = ["Metros", "Cuenta de cobro", "Forma de pago", "Revisar", "Pagar"];
 
 export function Invest() {
   const { data, fmt, sb, refresh } = useApp();
@@ -163,18 +175,19 @@ export function Invest() {
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<Certificate | null>(null);
+  const [payRail, setPayRail] = useState<Rail | null>(null);
   const farms = data.farms.filter((f) => data.companies.find((c) => c.id === f.company_id)?.mods.invest);
   const co = sel && data.companies.find((c) => c.id === sel.company_id)!;
   const left = sel ? sel.area_m2 - (data.sold[sel.id]?.sold ?? 0) : 0;
-  const open = (f: Farm, c: { min_m2: number }) => { setSel(f); setStep(0); setOk(false); setDone(null); setErr(null); setM2(Math.max(c.min_m2, 50000)); };
+  const open = (f: Farm, c: { min_m2: number }) => { setSel(f); setStep(0); setOk(false); setDone(null); setErr(null); setPayRail(null); setM2(Math.max(c.min_m2, 50000)); };
   async function buy() {
     if (!sel) return;
     setBusy(true); setErr(null);
-    const { data: r, error } = await sb.rpc("cp_buy", { p_farm: sel.id, p_m2: m2 });
+    const { data: r, error } = await sb.rpc("cp_buy", { p_farm: sel.id, p_m2: m2, p_rail: payRail ?? "bank_local" });
     setBusy(false);
     if (error) { setErr(errMsg(error)); return; }
     setDone({ ...(r as Certificate), m2: Number((r as Certificate).m2), price_m2: Number((r as Certificate).price_m2) });
-    setStep(3); refresh();
+    setStep(4); refresh();
   }
   return (
     <>
@@ -198,7 +211,8 @@ export function Invest() {
                 <dt>Precio por m²</dt><dd>{fmt.unit(f.price_m2)}</dd>
                 <dt>Rendimiento est.</dt><dd>{fmt.pct(estYield(f, c, data.cycles))} anual</dd>
               </dl>
-              <button className="btn" type="button" onClick={() => open(f, c)}>Comprar m²</button>
+              <div className="acts"><Link className="btn ghost" href={`/app/fincas/${f.id}`}>Ver finca</Link>
+                <button className="btn" type="button" onClick={() => open(f, c)}>Comprar m²</button></div>
             </motion.div>
           );
         })}
@@ -207,10 +221,10 @@ export function Invest() {
       <Modal open={!!sel} onClose={() => setSel(null)} title={sel ? `Comprar en ${sel.name}` : ""}>
         {sel && co && (
           <>
-            <div className="wiz-head" aria-label={`Paso ${step + 1} de 4: ${STEPS[step]}`}>
+            <div className="wiz-head" aria-label={`Paso ${step + 1} de ${STEPS.length}: ${STEPS[step]}`}>
               {STEPS.map((s, i) => <i key={s} className={i <= step ? "on" : ""} title={s} />)}
             </div>
-            <p className="muted small" style={{ marginBottom: 12 }}>Paso {step + 1} de 4 · {STEPS[step]}</p>
+            <p className="muted small" style={{ marginBottom: 12 }}>Paso {step + 1} de {STEPS.length} · {STEPS[step]}</p>
             <AnimatePresence mode="wait">
               <motion.div key={step} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.25 }}
                 style={{ display: "grid", gap: 14 }}>
@@ -225,7 +239,7 @@ export function Invest() {
                   <div className="acts"><button className="btn" type="button" disabled={m2 < co.min_m2 || m2 > left} onClick={() => setStep(1)}>Continuar</button></div>
                 </>}
                 {step === 1 && (data.bank ? <>
-                  <div className="bankline"><span className="ico">🏦</span><div><b>{data.bank.bank} · {mask(data.bank.account_number)}</b>
+                  <div className="bankline"><span className="ico">{data.bank.kind === "crypto" ? "₿" : "🏦"}</span><div><b>{accountLine(data.bank)}</b>
                     <div className="muted small">{METHOD_LABEL[data.bank.kind]} · {data.bank.holder} · {data.bank.currency}</div></div></div>
                   <p className="muted small">Aquí recibirá sus pagos mensuales. Puede cambiarla en Perfil.</p>
                   <div className="acts"><button className="btn ghost" type="button" onClick={() => setStep(0)}>Atrás</button>
@@ -233,30 +247,31 @@ export function Invest() {
                 </> : <BankForm submitLabel="Guardar y continuar" onSaved={() => setStep(2)}
                   extra={<button className="btn ghost" type="button" onClick={() => setStep(0)}>Atrás</button>} />)}
                 {step === 2 && <>
+                  <RailPicker usd={m2 * sel.price_m2} allowed={allowedRails(co)} value={payRail} onChange={setPayRail} />
+                  <div className="acts"><button className="btn ghost" type="button" onClick={() => setStep(1)}>Atrás</button>
+                    <button className="btn" type="button" disabled={!payRail} onClick={() => setStep(3)}>Continuar</button></div>
+                </>}
+                {step === 3 && <>
                   <div className="calc">
                     <span>Finca</span><b>{sel.name}</b>
                     <span>Área</span><b>{fmt.num(m2)} m²</b>
                     <span>Precio por m²</span><b>{fmt.unit(sel.price_m2)}</b>
-                    <span>Total a transferir</span><b>{fmt.M(m2 * sel.price_m2)}</b>
+                    <span>Total a pagar</span><b>{fmt.M(m2 * sel.price_m2)}</b>
+                    <span>Forma de pago</span><b>{payRail ? rail(payRail).name : "—"}</b>
                     <span>Participación / retención</span><b>{fmt.pct(co.share)} / {fmt.pct(co.wht)}</b>
-                    <span>Pagos a</span><b>{data.bank ? `${data.bank.bank} ${mask(data.bank.account_number)}` : "—"}</b>
+                    <span>Cobros a</span><b>{data.bank ? accountLine(data.bank) : "—"}</b>
                   </div>
                   <div className="checks"><label><input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} />
-                    Entiendo que el rendimiento es estimado, no garantizado, y que el certificado se emite al confirmarse la transferencia.</label></div>
+                    Entiendo que el rendimiento es estimado, no garantizado, y que el certificado se emite cuando el banco confirma el pago.</label></div>
                   {err && <p className="err" role="alert">{err}</p>}
-                  <div className="acts"><button className="btn ghost" type="button" onClick={() => setStep(1)}>Atrás</button>
+                  <div className="acts"><button className="btn ghost" type="button" onClick={() => setStep(2)}>Atrás</button>
                     <button className="btn gold" type="button" disabled={!ok || busy} onClick={buy}>{busy ? "Enviando…" : "Enviar solicitud"}</button></div>
                 </>}
-                {step === 3 && done && <>
-                  <p>Su solicitud quedó registrada. Transfiera el monto con esta referencia para que Administración emita su certificado.</p>
-                  <div className="calc">
-                    <span>Monto</span><b>{fmt.M(done.m2 * done.price_m2)}</b>
-                    <span>Referencia</span><b>{done.reference}</b>
-                    <span>Beneficiario</span><b>Sociedad emisora (Panamá, en constitución)</b>
-                  </div>
-                  <p className="note" style={{ textAlign: "left" }}>Administración le enviará los datos bancarios del emisor. No transfiera a cuentas que lleguen por otro medio.</p>
-                  <Tracker steps={sel ? purchaseSteps(done, sel, data, fmt) : []} />
-                  <div className="acts"><Link className="btn" href="/app" onClick={() => setSel(null)}>Ver mis compras</Link></div>
+                {step === 4 && done && <>
+                  <p>Su solicitud quedó registrada. Pague con estos datos e infórmenos; el banco custodio confirma y emite su certificado.</p>
+                  <PayNow cert={done} onDone={() => setSel(null)} />
+                  <Tracker compact steps={purchaseSteps(done, sel, data, fmt)} />
+                  <div className="acts"><Link className="btn ghost" href="/app" onClick={() => setSel(null)}>Pagar después</Link></div>
                 </>}
               </motion.div>
             </AnimatePresence>

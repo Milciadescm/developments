@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { createClient } from "./supabase/client";
 import { DEFAULT_RATES, makeFmt, type Fmt } from "./money";
-import type { BankAccount, Certificate, Company, Currency, Cycle, Farm, Payout, Permit, Product, Profile, Project } from "./types";
+import type { Audit, BankAccount, Certificate, Company, Currency, Cycle, Farm, Payout, Permit, Product, Profile, Project, Request, RequestEvent } from "./types";
 
 export interface Data {
   me: Profile;
@@ -21,7 +21,10 @@ export interface Data {
   myPledges: { project_id: string; amount: number; created_at: string }[];
   bank: BankAccount | null;          // own payout account
   banks: BankAccount[];              // Administración: every investor's account
-  people: Profile[];                 // profiles visible to the user (all for Administración)
+  people: Profile[];                 // profiles visible to the user (all for Administración and the bank)
+  requests: Request[];               // requests the user can see (own, company, or all for Administración)
+  events: RequestEvent[];
+  audit: Audit[];                    // bank and Administración: everything; others: own actions
 }
 
 type Ctx = {
@@ -58,7 +61,7 @@ async function load(sb: ReturnType<typeof createClient>): Promise<Data | "noprof
   if (!u.user) return null;
   const { data: me } = await sb.from("cp_profiles").select("*").eq("id", u.user.id).maybeSingle();
   if (!me) return "noprofile";
-  const [co, pr, fa, cy, ce, pa, pj, pe, ra, so, pl, bk, pp] = await Promise.all([
+  const [co, pr, fa, cy, ce, pa, pj, pe, ra, so, pl, bk, pp, rq, ev, au] = await Promise.all([
     sb.from("cp_companies").select("*").order("name"),
     sb.from("cp_products").select("*"),
     sb.from("cp_farms").select("*").order("name"),
@@ -72,6 +75,9 @@ async function load(sb: ReturnType<typeof createClient>): Promise<Data | "noprof
     sb.from("cp_pledges").select("project_id,amount,created_at").eq("owner", u.user.id),
     sb.from("cp_bank_accounts").select("*"),
     sb.from("cp_profiles").select("*"),
+    sb.from("cp_requests").select("*").order("updated_at", { ascending: false }),
+    sb.from("cp_request_events").select("*").order("at"),
+    sb.from("cp_audit").select("*").order("at", { ascending: false }).limit(300),
   ]);
   const banks = (bk.data ?? []) as BankAccount[];
   return {
@@ -92,6 +98,9 @@ async function load(sb: ReturnType<typeof createClient>): Promise<Data | "noprof
     bank: banks.find((b) => b.owner === u.user!.id) ?? null,
     banks,
     people: (pp.data ?? []) as Profile[],
+    requests: ((rq.data ?? []) as Request[]).map((r) => ({ ...r, amount: r.amount == null ? null : Number(r.amount) })),
+    events: (ev.data ?? []) as RequestEvent[],
+    audit: (au.data ?? []) as Audit[],
     myPledges: num((pl.data ?? []) as { project_id: string; amount: number; created_at: string }[], ["amount"]),
   };
 }

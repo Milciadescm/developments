@@ -18,7 +18,7 @@ export function NewProfile() {
       const { data } = await sb.auth.getUser();
       if (!data.user) return;
       const { error } = await sb.from("cp_profiles").insert({
-        id: data.user.id, role: "inv", full_name: (data.user.user_metadata?.full_name as string) || data.user.email,
+        id: data.user.id, role: "inv", email: data.user.email, full_name: (data.user.user_metadata?.full_name as string) || data.user.email,
       });
       if (error) setErr(error.message); else window.location.reload();
     })();

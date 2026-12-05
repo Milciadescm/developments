@@ -6,6 +6,11 @@ import { useState } from "react";
 import { Logo } from "@/components/Logo";
 import { createClient } from "@/lib/supabase/client";
 
+const DEMO_USERS: [string, string][] = [
+  ["Inversionista", "inversionista@example.com"], ["Productor", "productor@example.com"],
+  ["Cooperativa", "coopropina@example.com"], ["Banco", "banco@example.com"], ["Administración", "admin@example.com"],
+];
+
 export default function Login() {
   const router = useRouter();
   const [mode, setMode] = useState<"in" | "up">("in");
@@ -49,7 +54,16 @@ export default function Login() {
         {msg && <p className="err" role="alert">{msg}</p>}
         <button className="btn block" disabled={busy}>{busy ? "Un momento…" : mode === "in" ? "Entrar" : "Crear cuenta"}</button>
       </motion.form>
-      <p className="note">Las cuentas nuevas entran como inversionistas. Administración asigna los accesos de cooperativa.</p>
+      <p className="note">Las cuentas nuevas entran como inversionistas. Administración asigna los demás roles.</p>
+      {process.env.NEXT_PUBLIC_DEMO !== "0" && mode === "in" && (
+        <div className="card" style={{ display: "grid", gap: 8 }}>
+          <b>Cuentas de demostración</b>
+          <span className="muted small">Toque un rol para llenar el correo. La contraseña se entrega aparte.</span>
+          <div className="tags">
+            {DEMO_USERS.map(([r, e]) => <button key={e} type="button" className="btn sm ghost" onClick={() => setEmail(e)}>{r}</button>)}
+          </div>
+        </div>
+      )}
     </main>
   );
 }

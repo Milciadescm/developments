@@ -14,7 +14,8 @@ export const ST: Record<string, [string, string]> = {
   submitted: ["Enviado", "warn"], review: ["En revisión", "warn"], changes: ["Cambios pedidos", "bad"],
   open: ["Abierto", "ok"], funded: ["Financiado", "ok"],
   pending: ["Programado", "warn"], sent: ["Transferido", "ok"], cashed: ["Acreditado", "ok"],
-  pending_payment: ["Esperando transferencia", "warn"], issued: ["Emitido", "ok"], cancelled: ["Cancelado", "bad"],
+  pending_payment: ["Esperando pago", "warn"], payment_sent: ["Pago en confirmación", "warn"], issued: ["Emitido", "ok"], cancelled: ["Cancelado", "bad"],
+  pre_approved: ["Pre-aprobada", "warn"], approved: ["Aprobada", "ok"], denied: ["Denegada", "bad"], disbursed: ["Desembolsada", "ok"], withdrawn: ["Retirada", ""],
 };
 export const Pill = ({ s }: { s: string }) => <span className={`pill ${ST[s]?.[1] ?? ""}`}>{ST[s]?.[0] ?? s}</span>;
 
@@ -229,15 +230,15 @@ export function ProfileView() {
   }
   return (
     <>
-      <div className="sechead"><h1>Perfil</h1><span className="muted">{data.email}</span></div>
+      <div className="sechead"><h1>Perfil</h1><span className="muted">{data.email} · <a href="/app/actividad">Ver mi actividad</a></span></div>
       <form className="card form" onSubmit={save}>
         <label className="full">Nombre<input name="name" defaultValue={me.full_name ?? ""} /></label>
         <div className="acts full"><button className="btn">Guardar</button></div>
       </form>
-      {me.role === "inv" && (
+      {(me.role === "inv" || me.role === "prod") && (
         <section className="card sec">
-          <h2 style={{ marginBottom: 6 }}>Cuenta para sus pagos</h2>
-          <p className="muted small" style={{ marginBottom: 14 }}>Los pagos mensuales se depositan en esta cuenta, local o internacional.</p>
+          <h2 style={{ marginBottom: 6 }}>Cuenta de cobro</h2>
+          <p className="muted small" style={{ marginBottom: 14 }}>Los pagos se depositan aquí: banco local o internacional, o billetera cripto.</p>
           <BankForm />
         </section>
       )}

@@ -12,6 +12,10 @@ const I = {
   cash: "M3 7h18v10H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
   gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .2-1.5-1.5L16.7 5 14 4l-1 2h-2l-1-2-3 1 .2 2L5.7 8.5 4 8.3 3 11l2 1v0l-2 1 1 3 2-.2 1.5 1.5-.2 2 3 1 1-2h2l1 2 3-1-.2-2 1.5-1.5 2 .2 1-3z",
   check: "M4 12l5 5L20 6",
+  inbox: "M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z",
+  users: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 7M22 21a7 7 0 0 0-4-6",
+  list: "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",
+  bank: "M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18",
 };
 
 export function navFor(me: Profile, companies: Company[]): NavItem[] {
@@ -25,11 +29,28 @@ export function navFor(me: Profile, companies: Company[]): NavItem[] {
       { href: "/app/perfil", label: "Perfil", icon: I.user },
     ];
   }
+  if (me.role === "prod") {
+    return [
+      { href: "/app", label: "Inicio", icon: I.home },
+      { href: "/app/solicitudes", label: "Solicitudes", icon: I.inbox },
+      { href: "/app/ciclos", label: "Ciclos", icon: I.chart },
+      { href: "/app/perfil", label: "Perfil", icon: I.user },
+    ];
+  }
+  if (me.role === "bank") {
+    return [
+      { href: "/app", label: "Custodia", icon: I.bank },
+      { href: "/app/solicitudes", label: "Financiamientos", icon: I.inbox },
+      { href: "/app/pagos", label: "Pagos", icon: I.cash },
+      { href: "/app/actividad", label: "Actividad", icon: I.list },
+    ];
+  }
   if (me.role === "coop") {
     const co = companies.find((c) => c.id === me.company_id);
     const on = (m: keyof Company["mods"]) => !!co?.mods[m];
     return [
       { href: "/app", label: "Cooperativa", icon: I.home },
+      { href: "/app/solicitudes", label: "Solicitudes", icon: I.inbox },
       ...(on("projects") ? [{ href: "/app/proyectos", label: "Proyectos", icon: I.sprout }] : []),
       ...(on("permits") ? [{ href: "/app/permisos", label: "Permisos", icon: I.doc }] : []),
       ...(on("cycles") ? [{ href: "/app/ciclos", label: "Ciclos", icon: I.chart }] : []),
@@ -38,9 +59,12 @@ export function navFor(me: Profile, companies: Company[]): NavItem[] {
   }
   return [
     { href: "/app", label: "Decisiones", icon: I.check },
+    { href: "/app/solicitudes", label: "Solicitudes", icon: I.inbox },
     { href: "/app/pagos", label: "Pagos", icon: I.cash },
+    { href: "/app/usuarios", label: "Usuarios", icon: I.users },
     { href: "/app/permisos", label: "Permisos", icon: I.doc },
     { href: "/app/ciclos", label: "Ciclos", icon: I.chart },
+    { href: "/app/actividad", label: "Actividad", icon: I.list },
     { href: "/app/config", label: "Empresas", icon: I.gear },
   ];
 }
