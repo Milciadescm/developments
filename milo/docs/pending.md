@@ -14,6 +14,9 @@
 
 ## Product work left
 
+- Web app live test: run `apps/web` with the anon key against the live project (this cloud session cannot reach Supabase), then deploy to Vercel.
+- Map tiles for production: pick Mapbox or MapTiler and set `NEXT_PUBLIC_MAP_TILES` with Milo's key.
+- Live database has no listings yet; the web app shows demo listings only in demo mode.
 - Property page: show the listing that was tapped (today it is one fixed sample, Piantini US$245k).
 - Partner panels (agent, lender, bank, commercial, business) still use the older login flow; align them with "customer first".
 - Real map in production: Apple MapKit on iPhone, Google Maps or Mapbox on the PC dashboard, each with Milo's own key.

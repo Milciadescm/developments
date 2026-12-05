@@ -63,12 +63,12 @@ Service-role only: `record_topup` (payment webhook), `run_daily_billing` (cron),
 
 ## Still to build
 
-1. Storage buckets and policies (`listing-media` public, `verification` and `data-room` private).
+1. Storage buckets `verification` and `data-room` (private). `listing-media` is done.
 2. Payment top-up edge function once the processor is chosen (local options such as Azul or CardNET, or Stripe for cards abroad).
 3. WhatsApp notifications (Business API) for new inquiries, messages and saved-search alerts.
 4. Valuation job for "Valor Estimado" (starts as comparables by sector and m²).
 5. Admin tools for the closing desk and verification review.
-6. The iPhone app and the PC dashboard, wired to this backend.
+6. The iPhone app (SwiftUI). The web app in `apps/web` is built; see below.
 
 ## Property page
 
@@ -210,3 +210,25 @@ Owners can sell a running business, with or without its premises. Purpose "Vende
 - **Documents:** 3 years of financial statements signed by a CPA, IR-2 returns (DGII), RNC and mercantile registry, ID, lease with assignment clause (or the title, if the premises are owned), TSS payroll and an asset list. Milo checks the statements against IR-2 and TSS before showing "Finanzas verificadas".
 - **Screens (design canvas):** *Publicar* step "Precio y finanzas" with live SDE and multiple; "7 · Negocio en venta" (iPhone: teaser, 3-year chart, NDA-gated P&L, deal terms, seller-financing estimate); "PC: Negocios en venta" (search with filters, island map by city, detail with gallery, P&L table and a sticky action card); a "Negocios" tab inside Milo Select.
 - Tests: `supabase/tests/14_business_financials.sql`.
+
+## Web app (`apps/web`)
+
+One Next.js 15 app serves phone and desktop. Phones get a glass tab bar, list/map toggle and a sticky
+action bar; from 900px wide the layout switches to a desktop top bar, a list beside a sticky map
+(Zillow-style), and a photo mosaic with a sticky side panel on listing pages (Airbnb-style).
+
+- **Two backends, one interface** (`src/lib/data.ts`). Demo mode (`NEXT_PUBLIC_DEMO=1`, or no anon key)
+  keeps users, favorites, inquiries and drafts in localStorage and shows the illustrative inventory from
+  `src/lib/demo.ts`. Live mode uses supabase-js with the anon key; every write goes through the RPCs
+  (`create_inquiry`, `request_tour`, `submit_letter_of_intent`, `sign_nda`, `submit_listing`,
+  `apply_as_partner`), so row-level security and the database rules stay the authority.
+- **Publishing** (`/publicar`): purpose, capacity, pin on the map, details, photos (5 minimum live),
+  the term keys `submit_listing` checks for each kind, a 12-month P&L for businesses, sworn statement.
+  Photos go to the public `listing-media` bucket at `listings/<listing_id>/…`; only someone who can
+  manage the listing may upload or remove them.
+- **Businesses**: the teaser (revenue, owner's cash flow, multiple) is public; the P&L stays blurred until
+  the buyer signs the NDA, then the letter of intent opens.
+- **Map**: Leaflet with price pins. Tiles come from `NEXT_PUBLIC_MAP_TILES` (OpenStreetMap by default;
+  production should use a keyed provider such as Mapbox or MapTiler).
+- Env vars: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_DEMO`,
+  `NEXT_PUBLIC_MAP_TILES`, `NEXT_PUBLIC_MAP_ATTRIBUTION`.
