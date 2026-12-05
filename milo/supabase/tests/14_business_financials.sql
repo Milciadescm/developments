@@ -63,6 +63,6 @@ begin
                        'financials_for_business_or_commercial_only', 'P&L only for businesses and commercial sales');
 
   perform tests.as_anon();
-  perform tests.ok(not exists (select 1 from public.business_teaser(v_biz)), 'no public teaser until Milo approves');
+  perform tests.ok((select cash_flow from public.business_teaser(v_biz)) = 84000, 'teaser is public as soon as the business is listed');
 end $$;
 rollback;

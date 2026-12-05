@@ -28,7 +28,7 @@ begin
   perform tests.ok(r.charged = 4 and r.paused = 0, 'daily run charges 4 subscriptions');
   select * into r from public.run_daily_billing(current_date + 1);
   perform tests.ok(r.charged = 0 and r.skipped = 4, 're-running the same day charges nothing');
-  perform tests.ok((select balance from public.wallets where id = v_wallet) = 31.00, 'balance 39.50 - 8.50 = 31.00');
+  perform tests.ok((select balance from public.wallets where id = v_wallet) = 31.50, 'balance 39.50 - 8.00 = 31.50');
   for i in 2..5 loop perform public.run_daily_billing(current_date + i); end loop;
   perform tests.ok((select balance from public.wallets where id = v_wallet) >= 0, 'balance never goes negative');
   perform tests.ok(exists (select 1 from public.subscriptions where wallet_id = v_wallet and status = 'paused' and paused_reason = 'insufficient_funds'),

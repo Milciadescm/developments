@@ -23,6 +23,7 @@ export interface Listing {
   titleVerified: boolean;
   photos: string[];          // public URLs; empty = Milo's drawn placeholder
   badge?: string;
+  promos?: Promo[];
   value?: number;            // Valor Estimado Milo
   select?: 'commercial' | 'free_zone' | 'hospitality';
   demo?: boolean;
@@ -52,9 +53,12 @@ export interface FinancialYear {
 
 export interface User { id: string; name: string; email: string; demo?: boolean }
 
+export interface Promo { code: 'new_listing' | 'weekly' | 'monthly' | 'early_bird' | 'last_minute' | 'first_month' | 'launch_price' | 'closing_costs'; pct: number; since?: string }
+
 /** One of my listings, with what Milo's review has done so far. */
 export interface MyListing extends Listing {
   review: 'draft' | 'in_review' | 'changes_requested' | 'approved';
+  live: boolean;            // visible in search (listed on submit; paused if Milo asks for changes)
   reviewNotes?: string;
   submittedAt?: string;
   capacity?: 'owner' | 'authorized_agent' | 'attorney_in_fact';
@@ -76,6 +80,7 @@ export interface Draft {
   financials: FinancialYear | null;
   photos: File[];
   sworn: boolean;
+  promos: Promo[];
 }
 
 export type LoiFinancing = 'cash' | 'bank_mortgage' | 'private_loan';

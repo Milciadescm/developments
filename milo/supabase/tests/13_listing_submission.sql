@@ -45,6 +45,10 @@ begin
   perform public.review_listing(v_sale, true);
   perform tests.as_anon();
   perform tests.ok(exists (select 1 from public.listings where id = v_sale), 'approved listing is public');
-  perform tests.ok(not exists (select 1 from public.listings where id = v_rent), 'listing in review stays private');
+  perform tests.ok(exists (select 1 from public.listings where id = v_rent), 'a submitted listing is public right away, review runs in parallel');
+  perform tests.login('00000000-0000-0000-0000-00000000a009');
+  perform public.review_listing(v_rent, false, 'Fotos borrosas');
+  perform tests.as_anon();
+  perform tests.ok(not exists (select 1 from public.listings where id = v_rent), 'asking for changes takes the listing down');
 end $$;
 rollback;

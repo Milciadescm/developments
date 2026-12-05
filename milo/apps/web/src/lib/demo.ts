@@ -69,7 +69,16 @@ const businesses: Listing[] = BIZ.map(b => ({
     seller_financing_pct: b[13], training_weeks: b[14], reason_for_sale: b[15], revenue_k: b[8], cash_flow_k: b[9] },
 }));
 
-export const DEMO_LISTINGS: Listing[] = [...homes, ...select, ...businesses];
+// A few illustrative promotions, so the badges show in the demo search.
+const today = new Date().toISOString().slice(0, 10);
+const PROMOS: Record<string, Listing['promos']> = {
+  'demo-h1': [{ code: 'launch_price', pct: 3, since: today }],
+  'demo-h3': [{ code: 'closing_costs', pct: 2, since: today }],
+  'demo-h16': [{ code: 'new_listing', pct: 20, since: today }, { code: 'weekly', pct: 10, since: today }],
+  'demo-h7': [{ code: 'first_month', pct: 50, since: today }],
+  'demo-bg1': [{ code: 'launch_price', pct: 5, since: today }],
+};
+export const DEMO_LISTINGS: Listing[] = [...homes, ...select, ...businesses].map(l => PROMOS[l.id] ? { ...l, promos: PROMOS[l.id] } : l);
 
 const R1: number[][] = [[760, 270, 152, 58, 31, 10, 38, 46, 4, 15, 0, 22], [820, 287, 164, 60, 33, 12, 41, 48, 6, 15, 0, 28], [900, 306, 175, 62, 35, 14, 44, 50, 8, 15, 0, 32]];
 const COGS: Record<string, number> = { Restaurante: 0.34, Gimnasio: 0.04, 'Ferretería': 0.68, 'Lavandería': 0.22, Farmacia: 0.71, Hostal: 0.12, Colmado: 0.76 };

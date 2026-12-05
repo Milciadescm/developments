@@ -38,6 +38,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; line-heig
 .pill.green { background: var(--green-l); color: var(--green-d); }
 .pill.red { background: #FDECE8; color: #B3341A; }
 .pill.amber { background: var(--amber-l); color: var(--amber-d); }
+.pill.promo { background: #FFE9E3; color: #B3341A; font-weight: 700; }
+.promocard.on { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue) inset; }
+.strike { text-decoration: line-through; color: var(--muted, #6B7280); font-weight: 500; }
 .field { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .field input, .field select, .field textarea { min-height: 48px; padding: 0 14px; border: 1px solid #D5DBE7; border-radius: 14px; background: #fff; font-size: 16px; font-weight: 400; width: 100%; }
 .field textarea { padding: 12px 14px; min-height: 96px; resize: vertical; }

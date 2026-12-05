@@ -7,6 +7,7 @@ import Photo from '@/components/Photo';
 import { backend, plain } from '@/lib/data';
 import { money, payment, pnl, short, thousands } from '@/lib/format';
 import { useSession } from '@/lib/session';
+import { activePromos, launchPrice, promoLabel } from '@/lib/promos';
 import type { FinancialYear, Listing, Teaser } from '@/lib/types';
 
 const LINES: [string, (y: FinancialYear, c: ReturnType<typeof pnl>) => number, '' | 'b' | 'h'][] = [
@@ -75,10 +76,10 @@ export default function BusinessPage() {
       <div className="cols">
         <div className="detail">
           <div style={{ padding: '18px 16px 22px', display: 'grid', gap: 12 }}>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><span className="pill amber">Negocio en venta · {String(a.business_sector || '')}</span>{t && t.yearsReported > 0 && <span className="pill green">✓ Finanzas cotejadas con IR-2</span>}</div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><span className="pill amber">Negocio en venta · {String(a.business_sector || '')}</span>{t && t.yearsReported > 0 && <span className="pill green">✓ Finanzas cotejadas con IR-2</span>}{activePromos(l).map(p => <span key={p.code} className="pill promo">{promoLabel(p, l)}</span>)}</div>
             <h1 style={{ fontSize: 30 }}>{l.title}</h1>
             <span className="sub">{l.sector}, {l.city} · desde {String(a.established_year ?? '—')} · {String(a.employees ?? '—')} empleados</span>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}><b style={{ fontFamily: 'var(--display)', fontSize: 34 }}>{money(l.price)}</b><span className="sub">precio pedido</span></div>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>{launchPrice(l) && <span className="strike" style={{ fontSize: 20 }}>{money(l.price)}</span>}<b style={{ fontFamily: 'var(--display)', fontSize: 34 }}>{money(launchPrice(l) ?? l.price)}</b><span className="sub">precio pedido</span></div>
             {t ? <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8 }}>
               {[['Ingresos ' + t.fiscalYear, short(t.revenue), t.growthPct != null ? (t.growthPct >= 0 ? '+' : '') + t.growthPct + '% vs. año anterior' : ''],
                 ['Flujo del dueño', short(t.cashFlow), Math.round((t.cashFlow / t.revenue) * 100) + '% de las ventas'],
@@ -131,7 +132,7 @@ export default function BusinessPage() {
         </div>
 
         <aside className="aside">
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}><b style={{ fontFamily: 'var(--display)', fontSize: 32 }}>{money(l.price)}</b><span className="sub">precio pedido</span></div>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}><b style={{ fontFamily: 'var(--display)', fontSize: 32 }}>{money(launchPrice(l) ?? l.price)}</b><span className="sub">precio pedido</span></div>
           {t?.priceToCashFlow && <span className="sub" style={{ marginTop: -8 }}>{t.priceToCashFlow.toFixed(2)}× flujo del dueño · {t.priceToRevenue?.toFixed(2)}× ventas</span>}
           {action}
           <button className={broker ? 'btn ok block' : 'btn ghost block'} onClick={() => setBroker(true)}>{broker ? 'Un intermediario te escribe hoy' : 'Hablar con un intermediario'}</button>
@@ -140,7 +141,7 @@ export default function BusinessPage() {
       </div>
 
       <div className="actionbar gl">
-        <span style={{ flex: 1, display: 'grid', lineHeight: 1.2 }}><b style={{ fontSize: 17 }}>{money(l.price)}</b><span className="sub small">{t?.priceToCashFlow ? t.priceToCashFlow.toFixed(2) + '× flujo del dueño' : 'precio pedido'}</span></span>
+        <span style={{ flex: 1, display: 'grid', lineHeight: 1.2 }}><b style={{ fontSize: 17 }}>{money(launchPrice(l) ?? l.price)}</b><span className="sub small">{t?.priceToCashFlow ? t.priceToCashFlow.toFixed(2) + '× flujo del dueño' : 'precio pedido'}</span></span>
         <span style={{ flex: 'none' }}>{action}</span>
       </div>
     </div>

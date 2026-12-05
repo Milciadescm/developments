@@ -79,8 +79,8 @@ begin
   perform tests.login('00000000-0000-0000-0000-00000000a009');
   perform public.verify_closing(v_deal, true, 'Documentos conformes');
   select * into v_inv from public.commission_invoices where deal_id = v_deal;
-  perform tests.ok(v_inv.amount = 3570 and v_inv.payer_id = '00000000-0000-0000-0000-00000000a001', 'Ana billed Milo''s 1.5% = 3,570');
-  perform tests.ok((select amount from public.deal_commissions where deal_id = v_deal and party = 'listing_agent') = 8330, 'agent keeps 3.5% = 8,330');
+  perform tests.ok(v_inv.amount = 2380 and v_inv.payer_id = '00000000-0000-0000-0000-00000000a001', 'Ana billed Milo''s 1% = 2,380');
+  perform tests.ok((select amount from public.deal_commissions where deal_id = v_deal and party = 'listing_agent') = 9520, 'agent keeps 4% = 9,520');
   perform tests.ok((select stage from public.deals where id = v_deal) = 'closed', 'deal closed');
   perform tests.ok((select status from public.listings where id = '00000000-0000-0000-0000-0000000c0001') = 'closed', 'listing closed');
   perform public.mark_invoice_paid(v_inv.id, 'TRF-889');

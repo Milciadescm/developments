@@ -235,11 +235,15 @@ action bar; from 900px wide the layout switches to a desktop top bar, a list bes
 
 ## After publishing: what the owner sees
 
-`/cuenta/anuncio/<id>` turns the review into a timeline (`src/lib/journey.ts`), different for sales,
-rentals, short stays and businesses: sent → Milo reviews the ad (up to 2 h) → documents → title check at
-the Registro de Títulos (sales, 24–72 h) or numbers checked against IR-2 and TSS (businesses, 3–5 days) →
-published → visits, messages and letters of intent (or NDA for businesses) → promise of sale with earnest
-money in escrow → closing before a notary. It shows what the owner receives after Milo's fee.
+A listing goes **live the moment the owner submits it** (`submit_listing` sets `status = 'active'` and
+`published_at`); Milo's review runs in parallel. If the desk asks for changes (`review_listing` with
+`p_approve = false`) the listing is paused until the owner fixes and resubmits it; approving keeps it live.
+
+`/cuenta/anuncio/<id>` turns this into a timeline (`src/lib/journey.ts`), different for sales, rentals,
+short stays and businesses: sent and published → Milo's review, in parallel (up to 2 h) → documents →
+title check at the Registro de Títulos (sales, 24–72 h) or numbers checked against IR-2 and TSS
+(businesses, 3–5 days) → visits, messages and letters of intent (or NDA for businesses) → promise of sale
+with earnest money in escrow → closing before a notary. It shows what the owner receives after Milo's fee.
 
 The owner uploads the papers Milo asks for (title certificate, cédula, IPI; statements, IR-2, RNC, TSS
 for businesses; brokerage contract or power of attorney when not the owner) to the private
@@ -249,11 +253,30 @@ In demo mode a "Simular" button plays Milo's desk so the next steps can be seen.
 
 ## Partners: Standard or Premium
 
-Joining as agent or lender costs nothing up front; Milo's fee comes out of each deal (agent: 1.5% of
-the price, 2% when Milo refers the buyer, taken from the 5%; lender: 1% of the loan or 25% of the
-closing fees, US$150 minimum). On top, the applicant can pick Premium, a subscription billed daily from
-the wallet: **Agente Pro** (`agent_pro`, US$1.50/day) or **Prestamista Pro** (`lender_pro`,
-US$2.00/day). The choice is stored as `details.premium` (column `partner_applications.premium`). When
+Joining as agent or lender costs nothing up front; Milo's fee comes out of each deal (agent: 1% of
+the price, 1.5% when Milo refers the buyer, taken from the 5%; lender: 0.5% of the loan or 30% of the
+closing fees, US$100 minimum). On top, the applicant can pick Premium, a subscription billed daily from
+the wallet: **Agente Pro** (`agent_pro`, US$1.00/day) or **Prestamista Pro** (`lender_pro`,
+US$1.50/day). The market study behind these numbers is in [pricing.md](pricing.md). The choice is stored as `details.premium` (column `partner_applications.premium`). When
 Milo approves the application, `review_partner_application` starts the product on the right wallet
 (the agent's own; the lender organization's). With an empty wallet it waits paused and resumes on the
 first top-up.
+
+## Promotions (Airbnb-style)
+
+The last step of publishing, before the sworn statement, offers discounts that help a new listing get
+its first buyers, tenants or guests. The recommended one for the kind of listing starts switched on.
+The owner can change or remove them any time from `/cuenta/anuncio/<id>`.
+
+| Code | For | Range | Shown as |
+|---|---|---|---|
+| `new_listing` | short stays | 10–30% | "20% en las 3 primeras reservas" |
+| `weekly` / `monthly` | short stays | 5–40% / 10–60% | 7+ / 28+ nights |
+| `early_bird` / `last_minute` | short stays | 5–25% | 30+ days ahead / next 7 days |
+| `first_month` | long-term and commercial rent | 10–100% | "Primer mes gratis" at 100% |
+| `launch_price` | sales, projects, businesses | 2–15% | old price struck through, 30 days |
+| `closing_costs` | sales and projects | 1–3% of price | "Vendedor aporta US$X al cierre" |
+
+Stored in `listings.promotions` (`[{code, pct, since}]`), validated by `set_listing_promotions` against
+`promotion_types`; `since` is kept while a promotion stays on, so the 30-day window counts from launch.
+The web mirror is `src/lib/promos.ts`. Booking and closing flows still have to apply the discounts.

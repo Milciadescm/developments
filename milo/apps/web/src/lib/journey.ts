@@ -47,34 +47,32 @@ export function stepsFor(l: MyListing): Step[] {
   const got = (x: string) => l.docs.some(d => d.type === x);
   const required = docs.filter(d => !d.optional), haveAll = required.every(d => got(d.type));
   const fee = feeFor(l);
-  const review: Step = l.review === 'changes_requested'
-    ? { title: 'Milo pidió cambios', detail: l.reviewNotes || 'Revisa las notas, corrige y vuelve a enviar.', done: false, tone: 'warn' }
-    : { title: 'Revisión del anuncio', detail: 'Miramos fotos, precio, descripción y términos.', when: 'Hasta 2 horas', done: approved };
+  const paused = l.review === 'changes_requested';
+  const review: Step = paused
+    ? { title: 'Pausado: Milo pidió cambios', detail: (l.reviewNotes ? l.reviewNotes + ' ' : '') + 'Corrige y vuelve a enviar; se publica de nuevo al instante.', done: false, tone: 'warn' }
+    : { title: 'Revisión del anuncio, en paralelo', detail: 'Tu anuncio ya está en línea mientras miramos fotos, precio, descripción y términos. Si algo no cuadra, lo pausamos y te decimos qué corregir.', when: approved ? undefined : 'Hasta 2 horas', done: approved };
   const docsStep: Step = { title: 'Tus documentos', detail: `${required.filter(d => got(d.type)).length} de ${required.length} subidos. Solo el equipo de Milo los ve.`, done: haveAll };
-  const first: Step[] = [{ title: 'Enviado a revisión', detail: 'Recibimos tu anuncio y tu declaración jurada.', when: l.submittedAt ? new Date(l.submittedAt).toLocaleString('es-DO', { dateStyle: 'medium', timeStyle: 'short' }) : undefined, done: true }, review, docsStep];
-  const live: Step = { title: 'Publicado', detail: t === 'business' ? 'Los compradores ven el resumen (precio, ventas, flujo del dueño). Las finanzas completas, solo con NDA firmado.' : 'Visible en la búsqueda y en el mapa, con ubicación aproximada.', done: approved };
+  const sentAt = l.submittedAt ? new Date(l.submittedAt).toLocaleString('es-DO', { dateStyle: 'medium', timeStyle: 'short' }) : undefined;
+  const live: Step = { title: 'Enviado y publicado', detail: t === 'business' ? 'Los compradores ya ven el resumen (precio, ventas, flujo del dueño). Las finanzas completas, solo con NDA firmado.' : 'Visible al instante en la búsqueda y en el mapa, con ubicación aproximada y tus promociones.', when: sentAt, done: l.live };
+  const first: Step[] = [live, review, docsStep];
   const rest: Record<typeof t, Step[]> = {
     sale: [
       { title: 'Verificación del título', detail: 'Pedimos la certificación de estado jurídico al Registro de Títulos. Si está limpio, tu anuncio lleva la insignia "Título verificado".', when: '24 a 72 horas', done: l.titleVerified },
-      live,
       { title: 'Visitas, mensajes y cartas de intención', detail: 'Te avisamos por WhatsApp y aquí. Nadie compra directo: el comprador envía una carta de intención con precio, forma de pago y plazos.', done: false },
       { title: 'Promesa de venta y arras', detail: 'Aceptas una oferta, se firma la promesa y las arras (5 a 20%) quedan en custodia mientras el comprador hace su debida diligencia.', done: false },
       { title: 'Cierre ante notario', detail: `Firma del contrato de compraventa, pago y traspaso en el Registro de Títulos. ${fee}`, done: false },
     ],
     rent: [
       { title: 'Verificación de tu derecho a arrendar', detail: 'Cotejamos el título o el mandato con tu cédula.', when: '24 horas', done: approved && haveAll },
-      live,
       { title: 'Solicitudes de inquilinos', detail: 'Ves perfil, ingresos declarados y referencias. Puedes pedir la evaluación de inquilino.', done: false },
       { title: 'Contrato y depósito', detail: `Firma del contrato; el depósito queda en custodia. ${fee}`, done: false },
     ],
     short: [
-      live,
       { title: 'Reservas', detail: 'Los huéspedes reservan y pagan por adelantado; te avisamos al instante.', done: false },
       { title: 'Cobro', detail: `Te pagamos 24 horas después de la llegada del huésped. ${fee}`, done: false },
     ],
     business: [
       { title: 'Cotejo de cifras', detail: 'Comparamos tu estado de resultados con las declaraciones IR-2 y la nómina TSS. Si cuadran, el anuncio lleva "Finanzas cotejadas".', when: '3 a 5 días', done: approved && haveAll && l.docs.every(d => d.status === 'verified') },
-      live,
       { title: 'NDA y preguntas', detail: 'Cada comprador firma el acuerdo de confidencialidad antes de ver tus números. Sabes quién firmó.', done: false },
       { title: 'Carta de intención y debida diligencia', detail: 'El comprador propone precio, forma de pago y plazo. Si aceptas, revisa libros, contratos y empleados.', done: false },
       { title: 'Cierre', detail: `Contrato de venta de acciones o de activos ante notario, y traspaso. ${fee}`, done: false },

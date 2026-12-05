@@ -3,7 +3,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { DEMO_LISTINGS, demoFinancials } from './demo';
 import { MODE_KINDS, pnl } from './format';
-import type { Draft, FinancialYear, Kind, Listing, LoiFinancing, Mode, MyListing, PartnerKind, PartnerStatus, Teaser, User } from './types';
+import type { Promo, Draft, FinancialYear, Kind, Listing, LoiFinancing, Mode, MyListing, PartnerKind, PartnerStatus, Teaser, User } from './types';
 
 export const IS_DEMO = process.env.NEXT_PUBLIC_DEMO === '1' || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -26,6 +26,7 @@ export interface Backend {
   myListings(): Promise<MyListing[]>;
   myListing(id: string): Promise<MyListing | null>;
   uploadListingDoc(id: string, docType: string, file: File): Promise<void>;
+  setPromotions(id: string, promos: Promo[]): Promise<void>;
   publish(d: Draft): Promise<string>;
   partnerStatus(): Promise<Record<PartnerKind, PartnerStatus>>;
   applyAsPartner(kind: PartnerKind, plan: string, details: Record<string, unknown>): Promise<void>;
@@ -76,7 +77,7 @@ const demo: Backend = {
   async signOut() { localStorage.removeItem('milo.user'); },
   async search(mode, q) {
     const kinds = MODE_KINDS[mode], s = (q || '').toLowerCase();
-    const mine = store.get<MyListing[]>('published', []).filter(l => l.review === 'approved');
+    const mine = store.get<MyListing[]>('published', []).filter(l => l.review !== 'changes_requested');
     return DEMO_LISTINGS.concat(mine).filter(l => kinds.includes(l.kind) && (!s || (l.title + ' ' + l.sector + ' ' + l.city).toLowerCase().includes(s)));
   },
   async listing(id) { return DEMO_LISTINGS.find(l => l.id === id) || store.get<Listing[]>('published', []).find(l => l.id === id) || null; },
@@ -94,6 +95,12 @@ const demo: Backend = {
     await wait(400);
     store.set('published', store.get<MyListing[]>('published', []).map(l => l.id !== id ? l
       : { ...l, docs: [...(l.docs || []).filter(d => d.type !== docType), { type: docType, status: 'pending' as const }] }));
+  },
+  async setPromotions(id, promos) {
+    await wait();
+    const today = new Date().toISOString().slice(0, 10);
+    store.set('published', store.get<MyListing[]>('published', []).map(l => l.id !== id ? l
+      : { ...l, promos: promos.map(p => ({ ...p, since: (l.promos || []).find(x => x.code === p.code)?.since || today })) }));
   },
   async simulateReview(id) {
     await wait(600);
@@ -116,7 +123,8 @@ const demo: Backend = {
       id, kind: draftKind(d), title: d.title, description: d.description, price: d.price, currency: d.currency, period: draftPeriod(d),
       beds: d.beds, baths: d.baths, area: d.area, parking: d.parking, sector: d.sector, city: d.city, lat: d.lat, lng: d.lng,
       attributes: { type: d.type, ...d.terms }, titleVerified: false, photos: [], demo: false, review: 'in_review',
-      submittedAt: new Date().toISOString(), capacity: d.capacity, docs: [],
+      submittedAt: new Date().toISOString(), capacity: d.capacity, docs: [], live: true,
+      promos: d.promos.map(p => ({ ...p, since: new Date().toISOString().slice(0, 10) })),
     };
     store.set('published', [...store.get<Listing[]>('published', []), l]);
     return id;
@@ -146,10 +154,11 @@ type Row = {
   bedrooms: number | null; bathrooms: number | null; area_m2: number | null; parking: number | null; sector: string | null; city: string | null;
   lat: number | null; lng: number | null; attributes: Record<string, unknown>; title_verified_at: string | null; review_status?: string;
   listing_media?: { storage_path: string; position: number; kind: string }[]; select_collection?: { segment: Listing['select'] } | null;
+  status?: string; promotions?: Promo[] | null;
   review_notes?: string | null; submitted_at?: string | null; publisher_capacity?: MyListing['capacity'] | null;
   verification_documents?: { doc_type: string; status: MyListing['docs'][number]['status'] }[];
 };
-const COLS = 'id, kind, title, description, price, currency, price_period, bedrooms, bathrooms, area_m2, parking, sector, city, lat, lng, attributes, title_verified_at, review_status, listing_media(storage_path, position, kind)';
+const COLS = 'id, kind, title, description, price, currency, price_period, bedrooms, bathrooms, area_m2, parking, sector, city, lat, lng, attributes, title_verified_at, review_status, status, promotions, listing_media(storage_path, position, kind)';
 const MINE = COLS + ', review_notes, submitted_at, publisher_capacity, verification_documents(doc_type, status)';
 const mediaUrl = (p: string) => sb().storage.from('listing-media').getPublicUrl(p).data.publicUrl;
 const toListing = (r: Row): Listing => ({
@@ -157,9 +166,9 @@ const toListing = (r: Row): Listing => ({
   beds: r.bedrooms, baths: r.bathrooms == null ? null : Number(r.bathrooms), area: r.area_m2 == null ? null : Number(r.area_m2), parking: r.parking,
   sector: r.sector || '', city: r.city || '', lat: r.lat, lng: r.lng, attributes: r.attributes || {}, titleVerified: !!r.title_verified_at,
   photos: (r.listing_media || []).filter(m => m.kind === 'photo').sort((a, b) => a.position - b.position).map(m => mediaUrl(m.storage_path)),
-  select: r.select_collection?.segment ?? undefined,
+  select: r.select_collection?.segment ?? undefined, promos: r.promotions || [],
 });
-const toMine = (r: Row): MyListing => ({ ...toListing(r), review: (r.review_status || 'draft') as MyListing['review'], reviewNotes: r.review_notes || undefined,
+const toMine = (r: Row): MyListing => ({ ...toListing(r), live: r.status === 'active' || r.status === 'under_offer', review: (r.review_status || 'draft') as MyListing['review'], reviewNotes: r.review_notes || undefined,
   submittedAt: r.submitted_at || undefined, capacity: r.publisher_capacity || undefined,
   docs: (r.verification_documents || []).map(d => ({ type: d.doc_type, status: d.status })) });
 const uid = async () => { const u = (await sb().auth.getUser()).data.user; if (!u) throw new Error('not_authenticated'); return u.id; };
@@ -265,7 +274,12 @@ const live: Backend = {
         rent: f.rent, utilities: f.utilities, marketing: f.marketing, other_opex: f.otherOpex, owner_comp: f.ownerComp, addbacks: f.addbacks }));
     }
     must(await sb().rpc('submit_listing', { p_listing: row.id, p_capacity: d.capacity, p_terms: d.terms, p_sworn: d.sworn }));
+    if (d.promos.length) must(await sb().rpc('set_listing_promotions', { p_listing: row.id, p_promotions: d.promos }));
     return row.id;
+  },
+  async setPromotions(id, promos) {
+    await uid();
+    must(await sb().rpc('set_listing_promotions', { p_listing: id, p_promotions: promos.map(({ code, pct }) => ({ code, pct })) }));
   },
   async applyAsPartner(kind, plan, details) { must(await sb().rpc('apply_as_partner', { p_kind: kind, p_fee_plan: plan, p_details: details, p_accept_fee_terms: true })); },
 };

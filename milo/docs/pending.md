@@ -1,4 +1,4 @@
-# Milo: pending items (as of 4 Dec 2026)
+# Milo: pending items (as of 5 Dec 2026)
 
 ## Needs your computer (planned for Sunday)
 
@@ -14,8 +14,10 @@
 
 ## Product work left
 
-- Premium plans: confirm prices (Agente Pro US$1.50/day, Prestamista Pro US$2.00/day are starting values) and the perks promised on screen. The billing works; the perks themselves (lead priority, stats, featured profile, first place in "Cómo se paga") still need building.
-- Review desk: an admin screen to approve listings, verify uploaded documents and set "Título verificado" (today done in the database).
+- Prices: confirm the Dec 2026 repricing in [pricing.md](pricing.md) (agents 1% / 1.5% referred; lenders 0.5% of the loan or 30% of closing fees, US$100 minimum; Agente Pro US$1.00/day, Prestamista Pro US$1.50/day).
+- Premium perks: The billing works; the perks themselves (lead priority, stats, featured profile, first place in "Cómo se paga") still need building.
+- Promotions: apply the chosen discount in the booking flow (short stays), the lease (first month) and the closing statement (launch price, closing-cost credit).
+- Review desk: listings now go live on submit, so the desk matters more: an admin screen to pause or approve listings, verify uploaded documents and set "Título verificado" (today done in the database).
 - Web app live test: run `apps/web` with the anon key against the live project (this cloud session cannot reach Supabase), then deploy to Vercel.
 - Map tiles for production: pick Mapbox or MapTiler and set `NEXT_PUBLIC_MAP_TILES` with Milo's key.
 - Live database has no listings yet; the web app shows demo listings only in demo mode.

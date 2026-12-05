@@ -8,8 +8,8 @@ import type { PartnerKind, PartnerStatus } from '@/lib/types';
 const ZONES = ['Piantini', 'Naco', 'Evaristo Morales', 'Bella Vista', 'Serrallés', 'Arroyo Hondo', 'Zona Colonial', 'Gazcue', 'Santiago', 'Punta Cana', 'Las Terrenas', 'La Romana'];
 
 const PRO = {
-  agent: { name: 'Agente Pro', perDay: 1.5, perks: ['Insignia Pro en tu perfil y tus anuncios', 'Primero en la fila para compradores que Milo refiere en tus zonas', 'Estadísticas de cada anuncio: vistas, guardados, visitas', 'Perfil destacado en tus zonas'] },
-  lender: { name: 'Prestamista Pro', perDay: 2, perks: ['Insignia Pro en tus ofertas', 'Primero en "Cómo se paga" de los anuncios', 'Solicitudes precalificadas antes que el resto', 'Estadísticas de solicitudes y desembolsos'] },
+  agent: { name: 'Agente Pro', perDay: 1, perks: ['Insignia Pro en tu perfil y tus anuncios', 'Primero en la fila para compradores que Milo refiere en tus zonas', 'Estadísticas de cada anuncio: vistas, guardados, visitas', 'Perfil destacado en tus zonas'] },
+  lender: { name: 'Prestamista Pro', perDay: 1.5, perks: ['Insignia Pro en tus ofertas', 'Primero en "Cómo se paga" de los anuncios', 'Solicitudes precalificadas antes que el resto', 'Estadísticas de solicitudes y desembolsos'] },
 } as const;
 
 const LABEL: Record<PartnerStatus['status'], string> = { available: '', submitted: 'Solicitud enviada', in_review: 'En revisión', approved: 'Aprobado', active: 'Activo', rejected: 'No aprobada' };
@@ -26,7 +26,7 @@ export default function PartnerApply({ kind, status, onDone }: { kind: PartnerKi
       <div className="card" style={{ padding: 18, display: 'grid', gap: 8 }}>
         <span style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}><b style={{ fontSize: 18 }}>{agent ? 'Agente' : 'Prestamista'}</b>
           <span className={status.status === 'active' ? 'pill green' : 'pill amber'}>{LABEL[status.status]}</span></span>
-        <span className="sub">Plan: {status.premium ? pro.name + ` (US$${pro.perDay.toFixed(2)} al día)` : 'Estándar'}{status.plan === 'lender_closing_fees' ? ' · Milo cobra 25% de tus gastos de cierre' : status.plan === 'lender_amount' ? ' · Milo cobra 1% de cada préstamo' : ''}.</span>
+        <span className="sub">Plan: {status.premium ? pro.name + ` (US$${pro.perDay.toFixed(2)} al día)` : 'Estándar'}{status.plan === 'lender_closing_fees' ? ' · Milo cobra 30% de tus gastos de cierre' : status.plan === 'lender_amount' ? ' · Milo cobra 0.5% de cada préstamo' : ''}.</span>
         <span className="sub small">{status.status === 'active' ? (status.premium ? 'Pro se cobra cada día desde tu billetera; si queda en cero, se pausa solo.' : 'Puedes pasar a Pro cuando quieras.')
           : agent ? 'Te pediremos tu cédula y, si la tienes, tu licencia o carnet de agente. Respondemos en 1 a 2 días hábiles.' : 'Te pediremos RNC, estatutos y origen de fondos. Respondemos en 2 a 3 días hábiles.'}</span>
       </div>
@@ -45,7 +45,7 @@ export default function PartnerApply({ kind, status, onDone }: { kind: PartnerKi
     <div className="card" style={{ padding: 18, display: 'grid', gap: 10, alignContent: 'start' }}>
       <b style={{ fontSize: 18 }}>{agent ? 'Hazte agente' : 'Hazte prestamista'}</b>
       <span className="sub">{agent ? 'Publica para tus clientes y recibe compradores de Milo.' : 'Ofrece hipotecas y préstamos a los compradores de Milo, con tasa anual total publicada.'}</span>
-      <span className="okbox" style={{ fontSize: 14 }}>Unirte no cuesta nada por adelantado. {agent ? 'Milo cobra su parte del negocio cerrado: 1.5% del precio (2% si Milo te refiere el comprador), tomado del 5% de comisión.' : 'Milo cobra cuando desembolsas a un cliente de Milo, según el plan que elijas abajo.'}</span>
+      <span className="okbox" style={{ fontSize: 14 }}>Unirte no cuesta nada por adelantado. {agent ? 'Milo cobra su parte del negocio cerrado: 1% del precio si el negocio es tuyo (1.5% si Milo te refiere el comprador), tomado del 5% de comisión. Te quedas con 4% (o 3.5%).' : 'Milo cobra cuando desembolsas a un cliente de Milo, según el plan que elijas abajo.'}</span>
       {status.status === 'rejected' && <span className="err">Tu solicitud anterior no fue aprobada{status.notes ? ': ' + status.notes : ''}. Puedes volver a solicitar.</span>}
       {!open ? <button className="btn ghost" onClick={() => setOpen(true)}>Ver planes y solicitar</button> : <>
         {agent ? <>
@@ -63,7 +63,7 @@ export default function PartnerApply({ kind, status, onDone }: { kind: PartnerKi
           </div>
           <div className="field">Prestas como<div style={{ display: 'flex', gap: 8 }}>{(['empresa', 'persona'] as const).map(x => <button key={x} className="chip" aria-pressed={ltype === x} onClick={() => setLtype(x)}>{x === 'empresa' ? 'Empresa' : 'Persona física'}</button>)}</div></div>
           <div className="field">Cómo cobra Milo, de cada préstamo
-            {([['lender_amount', '1% del monto desembolsado', 'Mínimo US$150 por préstamo. Ej.: préstamo de US$80,000 → US$800.'], ['lender_closing_fees', '25% de tus gastos de cierre', 'Mínimo US$150. Ej.: cobras US$2,000 de cierre → US$500.']] as const).map(([k, n, d]) =>
+            {([['lender_amount', '0.5% del monto desembolsado', 'Mínimo US$100 por préstamo. Ej.: préstamo de US$80,000 → US$400.'], ['lender_closing_fees', '30% de tus gastos de cierre', 'Mínimo US$100. Ej.: cobras US$1,500 de cierre → US$450.']] as const).map(([k, n, d]) =>
               <button key={k} role="radio" aria-checked={basis === k} className="plan" onClick={() => setBasis(k)}><b>{n}</b><span className="sub small">{d}</span></button>)}
           </div>
         </>}

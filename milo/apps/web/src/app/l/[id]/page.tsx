@@ -7,6 +7,7 @@ import Photo from '@/components/Photo';
 import { backend, plain } from '@/lib/data';
 import { facts, KIND_LABEL, money, monthlyCost, unit } from '@/lib/format';
 import { useSession } from '@/lib/session';
+import { activePromos, launchPrice, promoLabel } from '@/lib/promos';
 import type { Listing, LoiFinancing } from '@/lib/types';
 
 const isSale = (l: Listing) => l.kind === 'sale' || l.kind === 'commercial_sale' || l.kind === 'project';
@@ -22,7 +23,8 @@ export default function ListingPage() {
 
 function Detail({ l }: { l: Listing }) {
   const { favs, toggleFav } = useSession(), fav = favs.includes(l.id), sale = isSale(l);
-  const cost = sale ? monthlyCost(l.price) : null;
+  const asked = launchPrice(l) ?? l.price;
+  const cost = sale ? monthlyCost(l.currency === 'DOP' ? asked / 63 : asked) : null; // estimate in US$, ~RD$63 per dollar
   const photos = l.photos.length ? l.photos : Array(5).fill('');
   return (
     <div className="detail-wrap">
@@ -42,9 +44,11 @@ function Detail({ l }: { l: Listing }) {
               <span className="pill red"><span style={{ width: 8, height: 8, borderRadius: 4, background: 'var(--red)' }} />{KIND_LABEL[l.kind]}</span>
               {l.titleVerified && <span className="pill green">✓ Título verificado por Milo</span>}
               {l.badge && <span className="pill">{l.badge}</span>}
+              {activePromos(l).map(p => <span key={p.code} className="pill promo">{promoLabel(p, l)}</span>)}
             </div>
-            <div style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 38, lineHeight: 1 }}>{money(l.price, l.currency)}<span className="sub" style={{ fontSize: 16, fontFamily: 'var(--font)' }}>{unit(l.period)}</span></div>
-            {l.area && sale && <span className="sub">{money(l.price / l.area)}/m²</span>}
+            {launchPrice(l) && <span className="strike" style={{ fontSize: 18 }}>{money(l.price, l.currency)}</span>}
+            <div style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 38, lineHeight: 1, overflowWrap: 'anywhere' }}>{money(launchPrice(l) ?? l.price, l.currency)}<span className="sub" style={{ fontSize: 16, fontFamily: 'var(--font)' }}>{unit(l.period)}</span></div>
+            {l.area && sale && <span className="sub">{money(asked / l.area, l.currency)}/m²</span>}
             <div style={{ fontSize: 17 }}>{facts(l)}</div>
             <h1 style={{ fontSize: 22, fontFamily: 'var(--font)', fontWeight: 600 }}>{l.title}</h1>
             <span className="sub">{l.sector}, {l.city} · ubicación aproximada</span>
@@ -75,7 +79,7 @@ function Detail({ l }: { l: Listing }) {
         </div>
 
         <aside className="aside">
-          <b style={{ fontFamily: 'var(--display)', fontSize: 30 }}>{money(l.price, l.currency)}<span className="sub" style={{ fontSize: 15 }}>{unit(l.period)}</span></b>
+          <b style={{ fontFamily: 'var(--display)', fontSize: 30 }}>{money(launchPrice(l) ?? l.price, l.currency)}<span className="sub" style={{ fontSize: 15 }}>{unit(l.period)}</span></b>
           <span className="sub" style={{ marginTop: -8 }}>{facts(l)}</span>
           <a className="btn block" href="#visita">Agendar visita</a>
           <a className="btn ghost block" href="#mensaje">Escribir</a>
@@ -85,7 +89,7 @@ function Detail({ l }: { l: Listing }) {
       </div>
 
       <div className="actionbar gl">
-        <span style={{ flex: 1, display: 'grid', lineHeight: 1.2 }}><b style={{ fontSize: 17 }}>{money(l.price, l.currency)}{unit(l.period)}</b><span className="sub small">{facts(l)}</span></span>
+        <span style={{ flex: 1, display: 'grid', lineHeight: 1.2 }}><b style={{ fontSize: 17 }}>{money(launchPrice(l) ?? l.price, l.currency)}{unit(l.period)}</b><span className="sub small">{facts(l)}</span></span>
         <a className="btn" href="#visita">Agendar visita</a>
       </div>
     </div>

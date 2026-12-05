@@ -55,9 +55,9 @@ begin
                    'applicant owns the lender org');
 
   -- Lender fee on disbursement (seed lender: 1% of the amount, minimum US$150)
-  perform tests.ok(public.lender_fee('lender_amount', 40000, 0) = 400, '1% of a US$40,000 loan');
-  perform tests.ok(public.lender_fee('lender_amount', 5000, 0) = 150, 'minimum fee applies');
-  perform tests.ok(public.lender_fee('lender_closing_fees', 40000, 1200) = 300, '25% of US$1,200 closing fees');
+  perform tests.ok(public.lender_fee('lender_amount', 40000, 0) = 200, '0.5% of a US$40,000 loan');
+  perform tests.ok(public.lender_fee('lender_amount', 5000, 0) = 100, 'minimum fee applies');
+  perform tests.ok(public.lender_fee('lender_closing_fees', 40000, 1200) = 360, '30% of US$1,200 closing fees');
 
   perform tests.login('00000000-0000-0000-0000-00000000a007');
   v_loan := public.apply_for_loan('00000000-0000-0000-0000-0000000d0002', 40000, 24);
@@ -68,7 +68,7 @@ begin
   perform tests.throws(format($q$update public.loan_applications set amount = 1 where id = %L$q$, v_loan),
                        'permission denied', 'lender cannot edit the amount');
   v_inv := public.report_loan_disbursed(v_loan, 40000, 900);
-  perform tests.ok((select amount from public.commission_invoices where id = v_inv) = 400, 'Milo invoices 1% of the disbursed loan');
+  perform tests.ok((select amount from public.commission_invoices where id = v_inv) = 200, 'Milo invoices 0.5% of the disbursed loan');
   perform tests.ok((select status from public.loan_applications where id = v_loan) = 'disbursed', 'loan marked disbursed');
   perform tests.throws(format($q$update public.loan_applications set status = 'approved' where id = %L$q$, v_loan),
                        'loan_already_disbursed', 'disbursed loans are final');

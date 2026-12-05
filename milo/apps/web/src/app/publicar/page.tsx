@@ -6,7 +6,8 @@ import Icon from '@/components/Icon';
 import { backend, draftKind, IS_DEMO, plain } from '@/lib/data';
 import { money, pnl } from '@/lib/format';
 import { useSession } from '@/lib/session';
-import type { Draft } from '@/lib/types';
+import { promoLabel, promoTypesFor } from '@/lib/promos';
+import type { Draft, Promo } from '@/lib/types';
 
 const PinPicker = dynamic(() => import('@/components/PinPicker'), { ssr: false });
 
@@ -23,10 +24,10 @@ const TYPES: Record<string, string[]> = {
   home: ['Apartamento', 'Casa', 'Villa', 'Penthouse', 'Estudio', 'Solar'], commercial: ['Local', 'Oficina', 'Nave', 'Solar', 'Edificio', 'Hotel'],
   business: ['Restaurante', 'Colmado', 'Ferretería', 'Farmacia', 'Gimnasio', 'Salón', 'Lavandería', 'Otro'],
 };
-const STEPS = ['Propósito', 'Ubicación', 'Descripción', 'Fotos', 'Términos', 'Revisión'];
+const STEPS = ['Propósito', 'Ubicación', 'Descripción', 'Fotos', 'Términos', 'Promociones', 'Revisión'];
 
 const blank: Draft = { purpose: 'sale', commercialMode: 'sale', capacity: 'owner', title: '', description: '', sector: '', city: 'Santo Domingo', street: '', lat: 18.4765, lng: -69.935,
-  type: '', beds: 2, baths: 2, parking: 1, area: 0, year: 2019, price: 0, currency: 'USD', terms: {}, financials: null, photos: [], sworn: false };
+  type: '', beds: 2, baths: 2, parking: 1, area: 0, year: 2019, price: 0, currency: 'USD', terms: {}, financials: null, photos: [], promos: [], sworn: false };
 
 export default function Publicar() {
   const { user, ready } = useSession();
@@ -35,7 +36,7 @@ export default function Publicar() {
     min_term_months: 12, annual_increase: 'ipc', min_nights: 2, cancellation: 'moderate', cleaning_fee: 45, real_estate: 'leased', lease_years_left: 5, seller_financing: true,
     training_weeks: 4, inventory_included: true, reason_for_sale: '', power_of_attorney: '' });
   const [f, setF] = useState({ revenue: '', cogs: '', payroll: '', rent: '', other: '', owner: '', employees: '' });
-  const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [sent, setSent] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [sent, setSent] = useState<string | null>(null), [promoKind, setPromoKind] = useState('');
   const up = (o: Partial<Draft>) => setD({ ...d, ...o });
   const kind = draftKind(d), biz = d.purpose === 'business', homeLike = ['sale', 'rent', 'short'].includes(d.purpose);
   const types = TYPES[biz ? 'business' : d.purpose === 'commercial' ? 'commercial' : 'home'];
@@ -64,10 +65,21 @@ export default function Publicar() {
     !!d.type && d.title.trim().length >= 5 && (biz || d.area > 0),
     d.photos.length >= minPhotos,
     d.price > 0 && (!sale || (t.financing as string[]).length > 0) && (!biz || (fy.revenue > 0 && String(t.reason_for_sale).trim().length >= 3)),
+    true,
     d.sworn,
   ][step];
   const hint = ['Si actúas con poder, escribe el número del poder', 'Escribe el sector y toca el mapa para ubicarla', 'Elige el tipo, escribe un título' + (biz ? '' : ' y el área'),
-    `Sube al menos ${minPhotos} fotos`, biz ? 'Escribe el precio, los ingresos del año y el motivo de la venta' : sale ? 'Escribe el precio y al menos una forma de pago' : 'Escribe el precio', 'Acepta la declaración jurada'][step];
+    `Sube al menos ${minPhotos} fotos`, biz ? 'Escribe el precio, los ingresos del año y el motivo de la venta' : sale ? 'Escribe el precio y al menos una forma de pago' : 'Escribe el precio', '', 'Acepta la declaración jurada'][step];
+
+  // Promotions offered for this kind of listing; the recommended one starts on (Airbnb-style), once per kind.
+  const promoTypes = promoTypesFor(kind);
+  if (step === 5 && promoKind !== kind) {
+    setPromoKind(kind);
+    up({ promos: promoTypes.filter(x => x.recommended).map(x => ({ code: x.code, pct: x.suggested })) });
+  }
+  const promoOf = (code: Promo['code']) => d.promos.find(x => x.code === code);
+  const setPromo = (code: Promo['code'], pct: number | null) =>
+    up({ promos: pct === null ? d.promos.filter(x => x.code !== code) : [...d.promos.filter(x => x.code !== code), { code, pct }] });
 
   const submit = async () => {
     setBusy(true); setErr('');
@@ -83,12 +95,11 @@ export default function Publicar() {
 
   if (sent) return <div className="wrap" style={{ maxWidth: 620, display: 'grid', gap: 16, textAlign: 'center' }}>
     <span style={{ justifySelf: 'center', width: 76, height: 76, borderRadius: 38, background: 'var(--green)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="check" size={38} color="#fff" stroke={3} /></span>
-    <h1>Enviado a revisión</h1>
-    <p className="sub">{biz ? 'Revisamos el anuncio (hasta 2 horas) y cotejamos tus cifras con las declaraciones IR-2 y la TSS (3 a 5 días). Te pediremos los estados financieros de 3 años, el RNC y el contrato de alquiler.'
-      : sale ? 'Revisamos el anuncio (hasta 2 horas) y pedimos la certificación de estado jurídico al Registro de Títulos (24 a 72 horas). Te pediremos el certificado de título y tu cédula.'
-        : 'Revisamos el anuncio (hasta 2 horas) y verificamos tu derecho a arrendar (24 horas).'}</p>
-    <Link className="btn" href={'/cuenta/anuncio/' + sent}>Ver qué sigue y subir documentos</Link>
-    <Link className="btn soft" href="/cuenta">Mis anuncios</Link>
+    <h1>¡Tu anuncio ya está publicado!</h1>
+    <p className="sub">Ya aparece en la búsqueda{d.promos.length ? ', con tus promociones' : ''}. Mientras tanto, Milo lo revisa en paralelo{biz ? ' y coteja tus cifras con las declaraciones IR-2 y la TSS (3 a 5 días).' : sale ? ' y pide la certificación de estado jurídico al Registro de Títulos (24 a 72 horas).' : ' y verifica tu derecho a arrendar (24 horas).'} Si algo no cuadra, lo pausamos y te decimos qué corregir.</p>
+    {d.promos.length > 0 && <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>{d.promos.map(x => <span key={x.code} className="pill promo">{promoLabel(x, d)}</span>)}</div>}
+    <Link className="btn" href={(biz ? '/negocios/' : '/l/') + sent}>Ver mi anuncio</Link>
+    <Link className="btn soft" href={'/cuenta/anuncio/' + sent}>Subir documentos y ver qué sigue</Link>
   </div>;
 
   return (
@@ -96,7 +107,7 @@ export default function Publicar() {
       <div>
         <span className="sub small" style={{ fontWeight: 600 }}>Publicar · Paso {step + 1} de {STEPS.length} · {STEPS[step]}</span>
         <div style={{ display: 'flex', gap: 5, margin: '10px 0 12px' }} aria-hidden="true">{STEPS.map((_, i) => <span key={i} style={{ flex: 1, height: 5, borderRadius: 3, background: i <= step ? 'var(--blue)' : '#D5DBE7' }} />)}</div>
-        <h1 style={{ fontSize: 28 }}>{['¿Qué quieres hacer?', '¿Dónde está?', biz ? 'Describe el negocio' : 'Describe la propiedad', 'Fotos', biz ? 'Precio y finanzas' : sale ? 'Términos de la venta' : rent ? 'Términos del alquiler' : 'Términos de la estadía', 'Revisa y envía'][step]}</h1>
+        <h1 style={{ fontSize: 28 }}>{['¿Qué quieres hacer?', '¿Dónde está?', biz ? 'Describe el negocio' : 'Describe la propiedad', 'Fotos', biz ? 'Precio y finanzas' : sale ? 'Términos de la venta' : rent ? 'Términos del alquiler' : 'Términos de la estadía', 'Atrae a tus primeros ' + (sale || biz ? 'compradores' : rent ? 'inquilinos' : 'huéspedes'), 'Revisa y publica'][step]}</h1>
       </div>
 
       {step === 0 && <>
@@ -198,14 +209,29 @@ export default function Publicar() {
       </>}
 
       {step === 5 && <>
+        <p className="sub" style={{ margin: 0 }}>{short ? 'Como en las grandes plataformas de estadías: un descuento al empezar te trae las primeras reservas y reseñas.' : 'Un incentivo al lanzar hace que tu anuncio destaque en la búsqueda con una etiqueta de oferta.'} Puedes cambiarlas o quitarlas cuando quieras desde Mi cuenta.</p>
+        {promoTypes.map(pt => { const on = promoOf(pt.code); return (
+          <div key={pt.code} className={'card promocard' + (on ? ' on' : '')} style={{ padding: 16, display: 'grid', gap: 10 }}>
+            <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', cursor: 'pointer' }}>
+              <input type="checkbox" checked={!!on} onChange={e => setPromo(pt.code, e.target.checked ? pt.suggested : null)} style={{ width: 22, height: 22, flex: 'none', margin: 0 }} />
+              <span style={{ display: 'grid', gap: 2 }}><b>{pt.name}{pt.recommended && <span className="pill green" style={{ marginLeft: 8 }}>Recomendada</span>}</b><span className="sub small">{pt.summary}</span></span>
+            </label>
+            {on && <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, paddingLeft: 34 }}>{pt.options.map(o =>
+              <button key={o} className="chip" aria-pressed={on.pct === o} onClick={() => setPromo(pt.code, o)}>{pt.code === 'first_month' && o === 100 ? 'Gratis' : o + '%'}</button>)}
+              <span className="sub small" style={{ alignSelf: 'center' }}>· {promoLabel(on, d)}{pt.code === 'launch_price' && d.price ? ` → ${money(Math.round(d.price * (1 - on.pct / 100)), d.currency)}` : ''}</span></div>}
+          </div>); })}
+        {!d.promos.length && <span className="sub small">Sin promociones: tu anuncio se publica igual, con el precio completo.</span>}
+      </>}
+
+      {step === 6 && <>
         <div className="card" style={{ padding: '6px 16px' }}>{[['Propósito', PURPOSES.find(x => x[0] === d.purpose)![1]], ['Publicas como', CAPS.find(c => c[0] === d.capacity)![1]], ['Título', d.title], ['Ubicación', [d.sector, d.city].join(', ')],
-          ['Precio', money(d.price, d.currency)], ['Fotos', String(d.photos.length)], ...(biz ? [['Ingresos del año', money(fy.revenue)], ['Flujo del dueño', money(p.sde)]] : [])].map(r =>
+          ['Precio', money(d.price, d.currency)], ['Fotos', String(d.photos.length)], ['Promociones', d.promos.length ? d.promos.map(x => promoLabel(x, d)).join(' · ') : 'Ninguna'], ...(biz ? [['Ingresos del año', money(fy.revenue)], ['Flujo del dueño', money(p.sde)]] : [])].map(r =>
           <div key={r[0]} className="row"><span className="sub" style={{ fontSize: 14 }}>{r[0]}</span><b style={{ textAlign: 'right' }}>{r[1]}</b></div>)}</div>
         <label className="card" style={{ display: 'flex', gap: 12, padding: 14, alignItems: 'flex-start', fontSize: 14 }}>
           <input type="checkbox" checked={d.sworn} onChange={e => up({ sworn: e.target.checked })} style={{ width: 22, height: 22, flex: 'none', margin: 0 }} />
           <span><b>Declaración jurada.</b> Declaro de buena fe que {d.capacity === 'owner' ? (biz ? 'soy dueño del negocio o de sus acciones' : 'soy el titular del inmueble (justo título)') : d.capacity === 'authorized_agent' ? 'el propietario me autorizó por escrito' : 'actúo con poder vigente del propietario'}, que la información es veraz y que {biz ? 'informaré cualquier deuda, demanda laboral o reclamo fiscal.' : sale ? 'informaré cualquier carga, gravamen o litis sobre el inmueble.' : 'tengo derecho a arrendarlo.'}</span>
         </label>
-        <div className="notice"><Icon name="lock" size={18} /> Después de enviar te pediremos los documentos ({biz ? 'estados financieros de 3 años, IR-2, RNC, contrato del local' : sale ? 'certificado de título, cédula, IPI' : 'cédula y justo título o mandato'}). Solo el equipo de Milo los ve.</div>
+        <div className="notice"><Icon name="lock" size={18} /> Se publica en cuanto lo envías. Después te pediremos los documentos ({biz ? 'estados financieros de 3 años, IR-2, RNC, contrato del local' : sale ? 'certificado de título, cédula, IPI' : 'cédula y justo título o mandato'}). Solo el equipo de Milo los ve.</div>
         {err && <p className="err" role="alert">{err}</p>}
       </>}
 
@@ -213,7 +239,7 @@ export default function Publicar() {
         {step > 0 && <button className="btn soft" onClick={() => setStep(step - 1)}>Atrás</button>}
         <span className="sub small" style={{ flex: 1 }}>{valid ? '' : hint}</span>
         {step < STEPS.length - 1 ? <button className="btn" disabled={!valid} onClick={() => setStep(step + 1)}>Continuar</button>
-          : <button className="btn" disabled={!valid || busy} onClick={submit}>{busy ? 'Enviando…' : 'Enviar a revisión'}</button>}
+          : <button className="btn" disabled={!valid || busy} onClick={submit}>{busy ? 'Publicando…' : 'Publicar ahora'}</button>}
       </div>
     </div>
   );

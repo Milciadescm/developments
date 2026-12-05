@@ -7,14 +7,15 @@ import { backend, IS_DEMO, plain } from '@/lib/data';
 import { money, unit } from '@/lib/format';
 import { docsFor, feeFor, stepsFor, trackOf } from '@/lib/journey';
 import { useSession } from '@/lib/session';
-import type { MyListing } from '@/lib/types';
+import { promoLabel, promoTypesFor } from '@/lib/promos';
+import type { MyListing, Promo } from '@/lib/types';
 
-const REVIEW: Record<MyListing['review'], [string, string]> = { draft: ['Borrador', 'pill'], in_review: ['En revisión', 'pill amber'], changes_requested: ['Cambios pedidos', 'pill red'], approved: ['Publicado', 'pill green'] };
+const REVIEW: Record<MyListing['review'], [string, string]> = { draft: ['Borrador', 'pill'], in_review: ['Publicado · en revisión', 'pill green'], changes_requested: ['Pausado: cambios pedidos', 'pill red'], approved: ['Publicado · revisado', 'pill green'] };
 
 export default function Seguimiento() {
   const { id } = useParams<{ id: string }>();
   const { user, ready } = useSession();
-  const [l, setL] = useState<MyListing | null | undefined>(undefined), [busy, setBusy] = useState(''), [err, setErr] = useState('');
+  const [l, setL] = useState<MyListing | null | undefined>(undefined), [busy, setBusy] = useState(''), [err, setErr] = useState(''), [promos, setPromos] = useState<Promo[] | null>(null);
   const load = useCallback(() => backend.myListing(id).then(setL).catch(e => { setErr(plain(e)); setL(null); }), [id]);
   useEffect(() => { if (user) load(); }, [user, load]);
 
@@ -29,6 +30,13 @@ export default function Seguimiento() {
     setBusy('');
   };
   const simulate = async () => { setBusy('sim'); await backend.simulateReview?.(l.id); await load(); setBusy(''); };
+  const savePromos = async () => {
+    if (!promos) return; setBusy('promos'); setErr('');
+    try { await backend.setPromotions(l.id, promos); await load(); setPromos(null); } catch (e) { setErr(plain(e)); }
+    setBusy('');
+  };
+  const editing = promos ?? l.promos ?? [];
+  const toggle = (code: Promo['code'], pct: number | null) => setPromos(pct === null ? editing.filter(x => x.code !== code) : [...editing.filter(x => x.code !== code), { code, pct, since: editing.find(x => x.code === code)?.since }]);
   const status = (type: string) => l.docs.find(d => d.type === type)?.status;
 
   return (
@@ -71,10 +79,23 @@ export default function Seguimiento() {
           <span className="sub">{feeFor(l)}</span>
           <span className="sub small">Sin cargos por publicar. Milo cobra solo cuando hay negocio.</span>
         </div>
-        {l.review === 'approved' && <Link className="btn soft" href={(t === 'business' ? '/negocios/' : '/l/') + l.id}>Ver el anuncio como comprador</Link>}
+        <div className="card" style={{ padding: 18, display: 'grid', gap: 10 }}>
+          <b style={{ fontSize: 18 }}>Promociones</b>
+          <span className="sub small">Descuentos que atraen a los primeros {t === 'short' ? 'huéspedes' : t === 'rent' ? 'inquilinos' : 'compradores'}. Se muestran como etiqueta en tu anuncio.</span>
+          {promoTypesFor(l.kind).map(pt => { const on = editing.find(x => x.code === pt.code); return (
+            <div key={pt.code} style={{ display: 'grid', gap: 6 }}>
+              <label style={{ display: 'flex', gap: 10, alignItems: 'center', fontWeight: 600 }}>
+                <input type="checkbox" checked={!!on} onChange={e => toggle(pt.code, e.target.checked ? pt.suggested : null)} style={{ width: 20, height: 20, margin: 0 }} />{pt.name}</label>
+              {on && <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', paddingLeft: 30 }}>{pt.options.map(o =>
+                <button key={o} className="chip" aria-pressed={on.pct === o} onClick={() => toggle(pt.code, o)}>{pt.code === 'first_month' && o === 100 ? 'Gratis' : o + '%'}</button>)}
+                <span className="pill promo">{promoLabel(on, l)}</span></div>}
+            </div>); })}
+          {promos && <button className="btn" disabled={busy === 'promos'} onClick={savePromos}>{busy === 'promos' ? 'Guardando…' : 'Guardar promociones'}</button>}
+        </div>
+        {l.live && <Link className="btn soft" href={(t === 'business' ? '/negocios/' : '/l/') + l.id}>Ver el anuncio como comprador</Link>}
         {IS_DEMO && <div className="card" style={{ padding: 16, display: 'grid', gap: 8, borderStyle: 'dashed' }}>
           <b>Modo demostración</b>
-          <span className="sub small">Haz de revisor de Milo para ver los siguientes pasos. {l.review === 'approved' ? 'El segundo paso verifica los documentos que subiste.' : 'El primero aprueba el anuncio y lo pone en la búsqueda.'}</span>
+          <span className="sub small">Haz de revisor de Milo para ver los siguientes pasos. {l.review === 'approved' ? 'El segundo paso verifica los documentos que subiste.' : 'Tu anuncio ya está en la búsqueda; el primer paso marca la revisión como aprobada.'}</span>
           <button className="btn ghost" disabled={busy === 'sim'} onClick={simulate}>{busy === 'sim' ? 'Revisando…' : l.review === 'approved' ? 'Simular: verificar documentos' : 'Simular: Milo aprueba'}</button>
         </div>}
         {err && <p className="err" role="alert">{err}</p>}

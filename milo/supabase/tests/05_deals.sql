@@ -28,8 +28,8 @@ begin
 
   perform tests.login('00000000-0000-0000-0000-00000000a009');
   perform public.advance_deal(v_deal, 'closed', 'Firmado ante notario');
-  perform tests.ok((select amount from public.deal_commissions where deal_id = v_deal and party = 'listing_agent') = 8400, 'agent earns 3.5% = 8,400');
-  perform tests.ok((select amount from public.deal_commissions where deal_id = v_deal and party = 'platform') = 3600, 'Milo earns 1.5% = 3,600');
+  perform tests.ok((select amount from public.deal_commissions where deal_id = v_deal and party = 'listing_agent') = 9600, 'agent earns 4% = 9,600');
+  perform tests.ok((select amount from public.deal_commissions where deal_id = v_deal and party = 'platform') = 2400, 'Milo earns 1% = 2,400');
   perform tests.ok((select amount from public.escrow_transactions where deal_id = v_deal and kind = 'commission_withhold') = 12000, '5% withheld from escrow');
   perform tests.ok((select status from public.listings where id = '00000000-0000-0000-0000-0000000c0001') = 'closed', 'listing closed');
 
