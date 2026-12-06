@@ -38,6 +38,8 @@ export default function Publicar() {
   const [f, setF] = useState({ revenue: '', cogs: '', payroll: '', rent: '', other: '', owner: '', employees: '' });
   const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [sent, setSent] = useState<string | null>(null), [promoKind, setPromoKind] = useState('');
   const up = (o: Partial<Draft>) => setD({ ...d, ...o });
+  const [dir, setDir] = useState<'fwd' | 'back'>('fwd');
+  const go = (n: number) => { setDir(n < step ? 'back' : 'fwd'); setStep(n); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const kind = draftKind(d), biz = d.purpose === 'business', homeLike = ['sale', 'rent', 'short'].includes(d.purpose);
   const types = TYPES[biz ? 'business' : d.purpose === 'commercial' ? 'commercial' : 'home'];
   const sale = kind === 'sale' || kind === 'commercial_sale', rent = kind === 'long_term_rent' || kind === 'commercial_rent', short = kind === 'short_term_rent';
@@ -94,10 +96,10 @@ export default function Publicar() {
     <p className="sub">Necesitas una cuenta para publicar. Verificamos quién publica antes de mostrar el anuncio.</p><Link className="btn" href="/entrar?next=/publicar">Entrar o crear cuenta</Link></div>;
 
   if (sent) return <div className="wrap" style={{ maxWidth: 620, display: 'grid', gap: 16, textAlign: 'center' }}>
-    <span style={{ justifySelf: 'center', width: 76, height: 76, borderRadius: 38, background: 'var(--green)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="check" size={38} color="#fff" stroke={3} /></span>
+    <span className="pop-in" style={{ justifySelf: 'center', width: 76, height: 76, borderRadius: 38, background: 'var(--green)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="check" size={38} color="#fff" stroke={3} /></span>
     <h1>¡Tu anuncio ya está publicado!</h1>
     <p className="sub">Ya aparece en la búsqueda{d.promos.length ? ', con tus promociones' : ''}. Mientras tanto, Milo lo revisa en paralelo{biz ? ' y coteja tus cifras con las declaraciones IR-2 y la TSS (3 a 5 días).' : sale ? ' y pide la certificación de estado jurídico al Registro de Títulos (24 a 72 horas).' : ' y verifica tu derecho a arrendar (24 horas).'} Si algo no cuadra, lo pausamos y te decimos qué corregir.</p>
-    {d.promos.length > 0 && <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>{d.promos.map(x => <span key={x.code} className="pill promo">{promoLabel(x, d)}</span>)}</div>}
+    {d.promos.length > 0 && <div className="stagger" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>{d.promos.map(x => <span key={x.code} className="pill promo">{promoLabel(x, d)}</span>)}</div>}
     <Link className="btn" href={(biz ? '/negocios/' : '/l/') + sent}>Ver mi anuncio</Link>
     <Link className="btn soft" href={'/cuenta/anuncio/' + sent}>Subir documentos y ver qué sigue</Link>
   </div>;
@@ -106,10 +108,11 @@ export default function Publicar() {
     <div className="wrap" style={{ maxWidth: 720, display: 'grid', gap: 16, paddingBottom: 160 }}>
       <div>
         <span className="sub small" style={{ fontWeight: 600 }}>Publicar · Paso {step + 1} de {STEPS.length} · {STEPS[step]}</span>
-        <div style={{ display: 'flex', gap: 5, margin: '10px 0 12px' }} aria-hidden="true">{STEPS.map((_, i) => <span key={i} style={{ flex: 1, height: 5, borderRadius: 3, background: i <= step ? 'var(--blue)' : '#D5DBE7' }} />)}</div>
+        <div style={{ display: 'flex', gap: 5, margin: '10px 0 12px' }} aria-hidden="true">{STEPS.map((_, i) => <span key={i} className="bar-fill" style={{ flex: 1, height: 5, borderRadius: 3, background: i <= step ? 'var(--blue)' : '#D5DBE7' }} />)}</div>
         <h1 style={{ fontSize: 28 }}>{['¿Qué quieres hacer?', '¿Dónde está?', biz ? 'Describe el negocio' : 'Describe la propiedad', 'Fotos', biz ? 'Precio y finanzas' : sale ? 'Términos de la venta' : rent ? 'Términos del alquiler' : 'Términos de la estadía', 'Atrae a tus primeros ' + (sale || biz ? 'compradores' : rent ? 'inquilinos' : 'huéspedes'), 'Revisa y publica'][step]}</h1>
       </div>
 
+      <div key={step} className="step-in" data-dir={dir}>
       {step === 0 && <>
         <p className="sub" style={{ margin: 0 }}>El propósito define los términos, los documentos y quién verá tu anuncio. No cambia después de publicar.</p>
         {PURPOSES.map(([id, name, desc, color]) => <button key={id} role="radio" aria-checked={d.purpose === id} onClick={() => up({ purpose: id, type: '' })} className="card"
@@ -235,10 +238,12 @@ export default function Publicar() {
         {err && <p className="err" role="alert">{err}</p>}
       </>}
 
+      </div>
+
       <div className="gl wizbar" style={{ position: 'fixed', left: 12, right: 12, zIndex: 56, display: 'flex', gap: 10, alignItems: 'center', padding: 10, borderRadius: 28, maxWidth: 720, margin: '0 auto' }}>
-        {step > 0 && <button className="btn soft" onClick={() => setStep(step - 1)}>Atrás</button>}
+        {step > 0 && <button className="btn soft" onClick={() => go(step - 1)}>Atrás</button>}
         <span className="sub small" style={{ flex: 1 }}>{valid ? '' : hint}</span>
-        {step < STEPS.length - 1 ? <button className="btn" disabled={!valid} onClick={() => setStep(step + 1)}>Continuar</button>
+        {step < STEPS.length - 1 ? <button className="btn" disabled={!valid} onClick={() => go(step + 1)}>Continuar</button>
           : <button className="btn" disabled={!valid || busy} onClick={submit}>{busy ? 'Publicando…' : 'Publicar ahora'}</button>}
       </div>
     </div>

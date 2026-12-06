@@ -170,3 +170,64 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; line-heig
 .plan { display: grid; gap: 6px; padding: 14px; border-radius: 18px; border: 1px solid var(--line); background: #fff; text-align: left; }
 .plan[aria-checked='true'] { border: 2px solid var(--blue); padding: 13px; }
 .plan ul { margin: 4px 0 0; padding-left: 18px; color: #5B6478; font-size: 14px; }
+
+/* ---------- motion ---------- */
+:root { --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-spring: cubic-bezier(.34, 1.56, .64, 1); --t-fast: .14s; --t: .28s; --t-slow: .5s; }
+
+/* press feedback: everything tappable gives a little */
+.btn, .chip, .plan, .tabbar a, .heart, .seg button, .seg button[aria-selected='true'], .top nav a, .row a { transition: transform var(--t-fast) var(--ease-out), background-color var(--t) var(--ease-out),
+  color var(--t) var(--ease-out), box-shadow var(--t) var(--ease-out), border-color var(--t) var(--ease-out); }
+.btn:not(:disabled):hover { transform: translateY(-1px); }
+.btn:not(:disabled):active, .chip:active, .plan:active, .seg button:active { transform: scale(.96); transition-duration: .06s; }
+.btn:not(:disabled):not(.ghost):not(.soft):not(.ok):active { box-shadow: 0 4px 12px rgba(31,79,216,.24); }
+.chip[aria-pressed='true'] { animation: pop .32s var(--ease-spring); }
+.tabbar a:active { transform: scale(.9); }
+.seg button[aria-selected='true'] { animation: pop .3s var(--ease-spring); }
+.tabbar a[aria-current='page'] svg { animation: hop .45s var(--ease-spring); }
+.heart:active { transform: scale(.85); }
+.heart[aria-pressed='true'] svg { animation: beat .5s var(--ease-spring); }
+input[type=checkbox] { transition: transform var(--t-fast) var(--ease-out); }
+input[type=checkbox]:active { transform: scale(.88); }
+input[type=checkbox]:checked { animation: pop .3s var(--ease-spring); }
+
+/* cards lift on hover (pointer devices) and sink on press */
+.lcard { transition: box-shadow var(--t) var(--ease-out), transform var(--t) var(--ease-out); }
+@media (hover: hover) { .lcard:hover { transform: translateY(-3px); } .lcard:hover .ph img, .lcard:hover .ph .bld { transform: scale(1.04); } }
+.lcard .ph img, .lcard .ph .bld { transition: transform var(--t-slow) var(--ease-out); }
+.lcard:active { transform: scale(.985); }
+.promocard { transition: border-color var(--t), box-shadow var(--t), background-color var(--t); }
+
+/* screens: each route and each publishing step slides in */
+.page-in { animation: page-in .32s var(--ease-out) both; }
+.step-in { display: grid; gap: 16px; animation: step-fwd .36s var(--ease-out) both; }
+.step-in[data-dir='back'] { animation-name: step-back; }
+.swap { animation: rise .4s var(--ease-out) both; }
+.pop-in { animation: pop-in .55s var(--ease-spring) both; }
+.stagger > * { animation: rise .45s var(--ease-out) both; }
+.stagger > :nth-child(2) { animation-delay: .05s } .stagger > :nth-child(3) { animation-delay: .1s } .stagger > :nth-child(4) { animation-delay: .15s }
+.stagger > :nth-child(5) { animation-delay: .2s } .stagger > :nth-child(6) { animation-delay: .25s } .stagger > :nth-child(n+7) { animation-delay: .3s }
+.bar-fill { transition: background-color .4s var(--ease-out), transform .4s var(--ease-spring); }
+.pin { transition: background-color var(--t), transform var(--t) var(--ease-spring); }
+.pin.on { transform: translate(-50%, -100%) scale(1.15); }
+
+/* scrolling: cards and sections rise into view; the header gains a shadow once the page moves */
+@supports (animation-timeline: view()) {
+  .lcard, main .card, main section, .steps li { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 38%; }
+  .top { animation: lift linear both; animation-timeline: scroll(root); animation-range: 0 80px; }
+}
+
+/* opacity only: a transform here would make position:fixed bars inside the page move with it */
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes step-fwd { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes step-back { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes pop-in { 0% { opacity: 0; transform: scale(.4); } 70% { opacity: 1; transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes hop { 0% { transform: translateY(0); } 40% { transform: translateY(-4px); } 100% { transform: translateY(0); } }
+@keyframes beat { 0% { transform: scale(1); } 30% { transform: scale(1.35); } 60% { transform: scale(.92); } 100% { transform: scale(1); } }
+@keyframes lift { to { box-shadow: 0 6px 20px rgba(18,26,43,.08); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+}

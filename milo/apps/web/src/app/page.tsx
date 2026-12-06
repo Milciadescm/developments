@@ -91,8 +91,8 @@ function Search() {
           </div>
           {err && <p className="err">No pudimos cargar los anuncios. {err}</p>}
           {items && !shown.length && <p className="sub" style={{ padding: '30px 0' }}>Nada coincide todavía. Prueba otro sector o quita un filtro.</p>}
-          {lux ? <div className="grid">{shown.map(l => <SelectCard key={l.id} l={l} />)}</div>
-            : <div className="grid">{shown.map(l => <ListingCard key={l.id} l={l} teaser={teasers[l.id]} onHover={setHover} />)}</div>}
+          {lux ? <div key={mode} className="grid swap">{shown.map(l => <SelectCard key={l.id} l={l} />)}</div>
+            : <div key={mode} className="grid swap">{shown.map(l => <ListingCard key={l.id} l={l} teaser={teasers[l.id]} onHover={setHover} />)}</div>}
           {IS_DEMO && <p className="sub small" style={{ margin: '18px 0', color: lux ? '#9AA3B8' : undefined }}>Demo para inversionistas: precios basados en anuncios públicos de dic. 2026. Fotos, metrajes no publicados y negocios son ilustrativos.</p>}
         </div>
         {!lux && <div className="mapbox" style={{ display: view === 'map' ? 'block' : 'none' }}>

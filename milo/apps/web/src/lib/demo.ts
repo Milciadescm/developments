@@ -74,7 +74,7 @@ const today = new Date().toISOString().slice(0, 10);
 const PROMOS: Record<string, Listing['promos']> = {
   'demo-h1': [{ code: 'launch_price', pct: 3, since: today }],
   'demo-h3': [{ code: 'closing_costs', pct: 2, since: today }],
-  'demo-h16': [{ code: 'new_listing', pct: 20, since: today }, { code: 'weekly', pct: 10, since: today }],
+  'demo-h15': [{ code: 'new_listing', pct: 20, since: today }, { code: 'weekly', pct: 10, since: today }],
   'demo-h7': [{ code: 'first_month', pct: 50, since: today }],
   'demo-bg1': [{ code: 'launch_price', pct: 5, since: today }],
 };
