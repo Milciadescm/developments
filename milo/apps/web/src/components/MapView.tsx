@@ -32,8 +32,8 @@ export default function MapView({ items, selected, onSelect }: { items: Listing[
     if (!mod || !m || !g) return;
     g.clearLayers();
     const pts = items.filter(i => i.lat != null && i.lng != null);
-    pts.forEach(i => {
-      const icon = mod.divIcon({ className: '', iconSize: [0, 0], html: `<span class="pin${i.id === selected ? ' on' : ''}">${short(i.price, i.currency)}</span>` });
+    pts.forEach((i, n) => {
+      const icon = mod.divIcon({ className: '', iconSize: [0, 0], html: `<span class="pin${i.id === selected ? ' on' : ''}${fit ? ' drop' : ''}" style="animation-delay:${Math.min(n, 20) * 40}ms">${short(i.price, i.currency)}</span>` });
       mod.marker([i.lat!, i.lng!], { icon, title: i.title, keyboard: true, zIndexOffset: i.id === selected ? 1000 : 0 })
         .on('click', () => onSelect?.(i.id)).addTo(g);
     });
@@ -43,5 +43,5 @@ export default function MapView({ items, selected, onSelect }: { items: Listing[
   useEffect(() => { draw(true); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [key]);
   useEffect(() => { draw(false); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [selected]);
 
-  return <div ref={box} role="application" aria-label="Mapa de resultados" style={{ position: 'absolute', inset: 0, background: '#F3F0EA' }} />;
+  return <div ref={box} role="application" aria-label="Mapa de resultados" className="mapcanvas" style={{ position: 'absolute', inset: 0 }} />;
 }

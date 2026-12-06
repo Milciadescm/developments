@@ -35,7 +35,7 @@ function Detail({ l }: { l: Listing }) {
           {l.demo && <span className="gl small" style={{ position: 'absolute', left: 14, bottom: 22, padding: '5px 10px', borderRadius: 12, fontWeight: 600 }}>Ejemplo ilustrativo</span>}
         </Photo>
       </div>
-      <div className="mosaic">{photos.slice(0, 5).map((p, i) => <Photo key={i} seed={l.id + i} src={p || undefined} height="100%" />)}</div>
+      <div className="mosaic">{photos.slice(0, 5).map((p, i) => <Photo key={i} seed={l.id + i} src={p || undefined} height="100%" label={l.title} />)}</div>
 
       <div className="cols">
         <div className="detail">

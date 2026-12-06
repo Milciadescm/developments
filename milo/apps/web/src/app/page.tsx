@@ -91,6 +91,7 @@ function Search() {
           </div>
           {err && <p className="err">No pudimos cargar los anuncios. {err}</p>}
           {items && !shown.length && <p className="sub" style={{ padding: '30px 0' }}>Nada coincide todavía. Prueba otro sector o quita un filtro.</p>}
+          {!items && <div className="grid" aria-hidden="true">{[0, 1, 2, 3].map(i => <div key={i} className="lcard skel"><div className="sk" style={{ height: 180 }} /><div className="body"><div className="sk" style={{ height: 22, width: '55%' }} /><div className="sk" style={{ height: 14, width: '75%' }} /><div className="sk" style={{ height: 14, width: '40%' }} /></div></div>)}</div>}
           {lux ? <div key={mode} className="grid swap">{shown.map(l => <SelectCard key={l.id} l={l} />)}</div>
             : <div key={mode} className="grid swap">{shown.map(l => <ListingCard key={l.id} l={l} teaser={teasers[l.id]} onHover={setHover} />)}</div>}
           {IS_DEMO && <p className="sub small" style={{ margin: '18px 0', color: lux ? '#9AA3B8' : undefined }}>Demo para inversionistas: precios basados en anuncios públicos de dic. 2026. Fotos, metrajes no publicados y negocios son ilustrativos.</p>}
@@ -109,7 +110,7 @@ function Search() {
 function SelectCard({ l }: { l: Listing }) {
   return (
     <Link href={'/l/' + l.id} className="lxc" style={{ display: 'block' }}>
-      <Photo seed={l.id} src={l.photos[0]} height={190} style={{ background: 'linear-gradient(180deg, #1B2340, #6B5A3A)' }}>
+      <Photo seed={l.id} src={l.photos[0]} height={190} label={l.title} mood="dusk">
         <span className="tag pill" style={{ background: 'rgba(14,19,32,.7)', color: '#E9D7A8', border: '1px solid rgba(200,168,103,.5)' }}>{l.select ? SEG[l.select] : 'Select'} · {l.kind === 'commercial_sale' ? 'Venta' : 'Alquiler'}</span>
       </Photo>
       <div style={{ padding: '14px 16px 16px', display: 'grid', gap: 10 }}>
