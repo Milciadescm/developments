@@ -51,6 +51,8 @@ string Sym = ""; bool halted = false; double RiskPct = RISKDEFAULT; long Magic =
 string SymA[MAXM]; double RiskA[MAXM]; long MagA[MAXM]; datetime DoneA[MAXM]; bool HaltA[MAXM]; int KeyA[MAXM]; int NM = 0;
 string GV(string k) { return BOTNAME + "_" + IntegerToString(Magic) + "_" + k; }
 bool Ours(long mg) { return mg == Magic; }
+// el freno se guarda por cuenta: un freno de otra cuenta (o de un arranque sin conexion) no bloquea esta
+string HaltKey() { return GV("halt_" + IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))); }
 
 //=============================================================== time: server -> New York
 datetime NthSunday(int year, int mon, int n)
@@ -161,6 +163,9 @@ void CloseOurs(string why)
 }
 bool Guard()
 {
+   // sin conexion o sin datos de la cuenta (saldo 0 al abrir MT5): no se evalua nada, no se frena
+   if(!TerminalInfoInteger(TERMINAL_CONNECTED) || AccountInfoInteger(ACCOUNT_LOGIN) == 0 || Bal() <= 0 || Eq() <= 0) return false;
+   if(!halted && GlobalVariableCheck(HaltKey()) && GlobalVariableGet(HaltKey()) > 0) halted = true;
    double hi = TrailOnEquity ? MathMax(Eq(), Bal()) : Bal();
    if(hi > Peak()) GlobalVariableSet(GV("peak"), hi);
    int key = GftDayKey();
@@ -175,7 +180,7 @@ bool Guard()
       lastKey = key; GlobalVariableSet(GV("day"), MathMax(Bal(), Eq())); GlobalVariableSet(GV("daybal"), Bal());
    }
    if(halted) return false;
-   if(Eq() - Floor() <= 0.5 / 100.0 * StartBalance) { CloseOurs("max-loss emergency line"); halted = true; GlobalVariableSet(GV("halt"), 1); Log("HALT", Sym, "0.5% from the firm's line"); return false; }
+   if(Eq() - Floor() <= 0.5 / 100.0 * StartBalance) { CloseOurs("max-loss emergency line"); halted = true; GlobalVariableSet(HaltKey(), 1); Log("HALT", Sym, StringFormat("0.5%% from the firm's line; equity=%.2f; line=%.2f", Eq(), Floor())); return false; }
    if(DayStart() - Eq() >= (DailyLossPct - 0.3) / 100.0 * StartBalance) { CloseOurs("daily emergency line"); return false; }
    return true;
 }
@@ -321,10 +326,10 @@ int OnInit()
    for(int i = 0; i < NM; i++)
    {
       Use(i);
-      halted = GlobalVariableCheck(GV("halt")) && GlobalVariableGet(GV("halt")) > 0;
+      halted = GlobalVariableCheck(HaltKey()) && GlobalVariableGet(HaltKey()) > 0;
       doneDay = (datetime)GlobalVariableGet(GV("done"));
       Keep(i);
-      Log("START", Sym, StringFormat("start=%.0f; risk=%.2f%%; magic=%I64d; server_offset_h=%.1f; version=2", StartBalance, RiskPct, Magic, ServerOffset() / 3600.0));
+      Log("START", Sym, StringFormat("start=%.0f; risk=%.2f%%; magic=%I64d; server_offset_h=%.1f; version=2.1", StartBalance, RiskPct, Magic, ServerOffset() / 3600.0));
    }
    EventSetTimer(5);
    return INIT_SUCCEEDED;
