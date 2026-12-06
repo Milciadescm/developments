@@ -39,8 +39,7 @@ async function main() {
     say('downloading the pmtiles tool');
     const tgz = join(dir, 'pmtiles.tgz');
     writeFileSync(tgz, Buffer.from(await (await fetch(TOOL)).arrayBuffer()));
-    execFileSync('tar', ['-xzf', tgz, '-C', dir]);
-    execFileSync('mv', [join(dir, 'go-pmtiles'), bin]);
+    execFileSync('tar', ['-xzf', tgz, '-C', dir, 'pmtiles']); // the release names its binary "pmtiles"
   }
   const src = await latestBuild(), out = join(dir, 'milo-rd.pmtiles');
   say('extracting the Dominican Republic from ' + src);
