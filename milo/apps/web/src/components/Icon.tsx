@@ -10,6 +10,11 @@ const P: Record<string, string> = {
   check: 'M5 12l5 5L20 7',
   lock: 'M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3',
   close: 'M6 6l12 12M18 6L6 18',
+  minus: 'M5 12h14',
+  chevron: 'M9 5l7 7-7 7',
+  locate: 'M12 2v3M12 19v3M2 12h3M19 12h3M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z',
+  expand: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+  layers: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
   spark: 'M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z',
 };
 export default function Icon({ name, size = 20, color = 'currentColor', fill = 'none', stroke = 2.2 }: { name: keyof typeof P | string; size?: number; color?: string; fill?: string; stroke?: number }) {

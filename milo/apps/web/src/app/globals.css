@@ -121,11 +121,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; line-heig
   .viewtoggle { display: none; }
 }
 
-/* leaflet price pins */
-.pin { transform: translate(-50%, -100%); white-space: nowrap; padding: 5px 10px; border-radius: 14px; background: var(--ink); color: #fff; font: 700 12px var(--font);
-  box-shadow: 0 4px 12px rgba(18,26,43,.25); border: 2px solid #fff; position: relative; }
-.pin.on { background: var(--red); z-index: 1000; }
-.leaflet-div-icon { background: transparent !important; border: 0 !important; }
 
 /* detail */
 .detail { display: grid; gap: 0; }
@@ -210,10 +205,8 @@ input[type=checkbox]:checked { animation: pop .3s var(--ease-spring); }
 .step-in { display: grid; gap: 16px; animation: step-fwd .36s var(--ease-out) both; }
 .step-in[data-dir='back'] { animation-name: step-back; }
 .swap { animation: rise .4s var(--ease-out) both; }
-.pin.drop { animation: pin-drop .5s var(--ease-spring) both; }
-.pin:hover { background: var(--blue); }
-@keyframes pin-drop { from { opacity: 0; transform: translate(-50%, -170%) scale(.6); } to { opacity: 1; transform: translate(-50%, -100%); } }
-.mapcanvas, .mapcanvas.leaflet-container { background: radial-gradient(circle at 30% 40%, rgba(31,79,216,.06), transparent 40%), repeating-linear-gradient(0deg, rgba(18,26,43,.035) 0 1px, transparent 1px 48px),
+
+.mapcanvas { background: radial-gradient(circle at 30% 40%, rgba(31,79,216,.06), transparent 40%), repeating-linear-gradient(0deg, rgba(18,26,43,.035) 0 1px, transparent 1px 48px),
   repeating-linear-gradient(90deg, rgba(18,26,43,.035) 0 1px, transparent 1px 48px), #F3F0EA; }
 .skel { pointer-events: none; }
 .sk { border-radius: 10px; background: linear-gradient(90deg, #EDF1F7 25%, #F8FAFD 50%, #EDF1F7 75%); background-size: 200% 100%; animation: shimmer-bg 1.3s linear infinite; }
@@ -224,8 +217,6 @@ input[type=checkbox]:checked { animation: pop .3s var(--ease-spring); }
 .stagger > :nth-child(2) { animation-delay: .05s } .stagger > :nth-child(3) { animation-delay: .1s } .stagger > :nth-child(4) { animation-delay: .15s }
 .stagger > :nth-child(5) { animation-delay: .2s } .stagger > :nth-child(6) { animation-delay: .25s } .stagger > :nth-child(n+7) { animation-delay: .3s }
 .bar-fill { transition: background-color .4s var(--ease-out), transform .4s var(--ease-spring); }
-.pin { transition: background-color var(--t), transform var(--t) var(--ease-spring); }
-.pin.on { transform: translate(-50%, -100%) scale(1.15); }
 
 /* scrolling: cards and sections rise into view; the header gains a shadow once the page moves */
 @supports (animation-timeline: view()) {
@@ -248,3 +239,68 @@ input[type=checkbox]:checked { animation: pop .3s var(--ease-spring); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Milo map (MapLibre): iOS-style glass controls, Google-style search-this-area ---------- */
+.mapwrap { position: absolute; inset: 0; overflow: hidden; }
+.mapcanvas, .mapwrap .mapcanvas.maplibregl-map { position: absolute; inset: 0; }
+.mapwrap .maplibregl-ctrl-attrib { font-size: 10px; background: rgba(255,255,255,.7); border-radius: 10px; }
+.mapwrap.dark .maplibregl-ctrl-attrib { background: rgba(30,33,39,.7); color: #9AA3B6; }
+.mapwrap.dark .maplibregl-ctrl-attrib a { color: #C9D1E0; }
+.pinwrap { cursor: pointer; }
+.pin { position: relative; display: block; white-space: nowrap; padding: 6px 11px; border: 0; border-radius: 16px; background: #fff; color: var(--ink);
+  font: 700 13px var(--font); box-shadow: 0 1px 2px rgba(18,26,43,.2), 0 6px 16px rgba(18,26,43,.18); cursor: pointer;
+  transition: transform .25s var(--ease-spring), background-color .2s, color .2s; transform-origin: 50% 100%; }
+.pin::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 0 0 3px 0; z-index: -1; }
+.pin.t-rent { color: var(--green-d); } .pin.t-short { color: #5B3FD0; } .pin.t-biz { color: #8A5A12; } .pin.t-com { color: #121A2B; }
+.pin:hover { transform: scale(1.08); }
+.pin.on { background: var(--blue); color: #fff; transform: scale(1.15); z-index: 2; }
+.pin.drop { animation: pin-drop .5s var(--ease-spring) both; }
+.pin-promo { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 5px; background: var(--red); border: 2px solid #fff; }
+@keyframes pin-drop { from { opacity: 0; transform: translateY(-26px) scale(.6); } to { opacity: 1; transform: none; } }
+.cluster { width: 44px; height: 44px; border-radius: 22px; border: 3px solid #fff; background: var(--blue); color: #fff; font: 700 15px var(--font);
+  box-shadow: 0 0 0 6px rgba(31,79,216,.18), 0 6px 16px rgba(18,26,43,.2); cursor: pointer; animation: pop-in .45s var(--ease-spring) both; transition: transform .2s var(--ease-spring); }
+.cluster:hover { transform: scale(1.08); }
+.me-dot { width: 18px; height: 18px; border-radius: 9px; background: #1F7AF2; border: 3px solid #fff; box-shadow: 0 0 0 0 rgba(31,122,242,.5); animation: me-pulse 2s infinite; }
+@keyframes me-pulse { 0% { box-shadow: 0 0 0 0 rgba(31,122,242,.45); } 100% { box-shadow: 0 0 0 18px rgba(31,122,242,0); } }
+
+.map-ctrls { position: absolute; right: 12px; top: 12px; display: grid; gap: 10px; justify-items: end; z-index: 3; }
+.map-stack { display: grid; border-radius: 14px; overflow: hidden; }
+.map-stack button, .map-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--ink); cursor: pointer;
+  transition: background-color .15s, transform .12s var(--ease-out); }
+.map-stack button + button { border-top: 1px solid rgba(18,26,43,.08); }
+.map-btn { border-radius: 14px; }
+.map-stack button:hover, .map-btn:hover { background: rgba(255,255,255,.6); }
+.map-stack button:active, .map-btn:active { transform: scale(.9); }
+.map-zoom { display: none; position: absolute; right: 12px; top: 170px; z-index: 3; }
+@media (min-width: 900px) { .map-zoom { display: grid; } }
+.mapwrap.dark .gl { background: rgba(40,44,52,.78); border-color: rgba(255,255,255,.08); }
+.mapwrap.dark .map-stack button, .mapwrap.dark .map-btn { color: #E8ECF3; }
+.map-area { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 3; display: inline-flex; gap: 6px; align-items: center; padding: 0 16px; min-height: 40px;
+  border-radius: 20px; color: var(--blue); font: 600 14px var(--font); cursor: pointer; animation: area-in .35s var(--ease-spring) both; }
+@keyframes area-in { from { opacity: 0; transform: translate(-50%, -12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.map-layers { position: absolute; right: 64px; top: 12px; z-index: 4; width: 230px; padding: 14px; border-radius: 18px; display: grid; gap: 10px; animation: pop-in .3s var(--ease-spring) both; transform-origin: top right; }
+.mapwrap.dark .map-layers { color: #E8ECF3; }
+.map-themes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.map-themes button { display: grid; gap: 6px; justify-items: center; padding: 6px; border: 2px solid transparent; border-radius: 14px; background: transparent; font: 600 13px var(--font); color: inherit; cursor: pointer; }
+.map-themes button[aria-pressed='true'] { border-color: var(--blue); }
+.swatch { width: 84px; height: 54px; border-radius: 10px; }
+.swatch.light { background: linear-gradient(135deg, #F4F2ED 55%, #A6D3F2 55%), #F4F2ED; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.swatch.dark { background: linear-gradient(135deg, #1E2127 55%, #0F2D47 55%); }
+.map-toast { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 3; padding: 8px 14px; border-radius: 14px; font-size: 13px; }
+
+/* iOS-style bottom sheet with the tapped listing */
+.map-sheet { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 4; padding: 8px 10px 10px; border-radius: 24px; background: rgba(255,255,255,.94);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 -2px 0 rgba(255,255,255,.6) inset, 0 16px 40px rgba(18,26,43,.25);
+  animation: sheet-up .42s var(--ease-spring) both; }
+/* desktop: preview card top-left, like desktop map apps */
+@media (min-width: 900px) { .map-sheet { left: 14px; right: auto; top: 14px; bottom: auto; width: 400px; animation-name: sheet-down; } .map-sheet .grab { display: none; } }
+@keyframes sheet-down { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: none; } }
+.map-sheet .grab { display: block; width: 38px; height: 5px; border-radius: 3px; background: #CDD3DE; margin: 0 auto 8px; }
+.map-sheet-x { position: absolute; right: 10px; top: 10px; width: 28px; height: 28px; border-radius: 14px; border: 0; background: #EEF1F6; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.map-sheet-body { display: flex; gap: 12px; align-items: center; width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; text-align: left; }
+.map-sheet-body > svg { flex: none; color: var(--mute); }
+@keyframes sheet-up { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+
+/* hide the list/map toggle while a listing preview is open on the map */
+.split:has(.map-sheet) ~ .viewtoggle { opacity: 0; pointer-events: none; transform: translate(-50%, 20px); }
+.viewtoggle { transition: opacity .2s, transform .25s var(--ease-out); }

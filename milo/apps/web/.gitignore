@@ -4,3 +4,7 @@ node_modules
 next-env.d.ts
 *.tsbuildinfo
 .impeccable/
+
+# map data: uploaded to Vercel Blob by scripts/sync-map.mjs, local copy only for testing
+public/maps/*.pmtiles
+public/map/maplibre-gl-worker.mjs

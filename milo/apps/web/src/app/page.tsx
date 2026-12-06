@@ -47,6 +47,11 @@ function Search() {
     else if (sort === 2) r = [...r].sort((a, b) => a.price - b.price);
     return r;
   }, [items, mode, flt, sort, teasers]);
+  // "Buscar en esta zona": the list keeps only what is inside the map's view; the pins stay.
+  const [area, setArea] = useState<[number, number, number, number] | null>(null);
+  useEffect(() => setArea(null), [mode, q]);
+  const listed = useMemo(() => !area ? shown : shown.filter(l => l.lng != null && l.lat != null
+    && l.lng >= area[0] && l.lng <= area[2] && l.lat >= area[1] && l.lat <= area[3]), [shown, area]);
 
   const setMode = (m: Mode) => router.replace(m === 'buy' ? '/' : '/?m=' + m, { scroll: false });
   const lux = mode === 'select';
@@ -86,19 +91,19 @@ function Search() {
       <div className="split">
         <div className="list" style={{ display: view === 'list' || lux ? 'block' : 'none' }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, margin: '14px 0' }}>
-            <h1 style={{ fontSize: 24 }}>{items ? shown.length + (mode === 'business' ? (shown.length === 1 ? ' negocio en venta' : ' negocios en venta') : shown.length === 1 ? ' resultado' : ' resultados') : 'Buscando…'}</h1>
+            <h1 style={{ fontSize: 24 }}>{items ? listed.length + (mode === 'business' ? (listed.length === 1 ? ' negocio en venta' : ' negocios en venta') : listed.length === 1 ? ' resultado' : ' resultados') : 'Buscando…'}</h1>
+            {area && <button className="chip on" onClick={() => setArea(null)} style={{ minHeight: 30, fontSize: 13 }}>En esta zona del mapa ✕</button>}
             {IS_DEMO && <span className="sub small" style={lux ? { color: '#9AA3B8' } : undefined}>Ejemplos ilustrativos</span>}
           </div>
           {err && <p className="err">No pudimos cargar los anuncios. {err}</p>}
-          {items && !shown.length && <p className="sub" style={{ padding: '30px 0' }}>Nada coincide todavía. Prueba otro sector o quita un filtro.</p>}
+          {items && !listed.length && <p className="sub" style={{ padding: '30px 0' }}>Nada coincide todavía. Prueba otro sector o quita un filtro.</p>}
           {!items && <div className="grid" aria-hidden="true">{[0, 1, 2, 3].map(i => <div key={i} className="lcard skel"><div className="sk" style={{ height: 180 }} /><div className="body"><div className="sk" style={{ height: 22, width: '55%' }} /><div className="sk" style={{ height: 14, width: '75%' }} /><div className="sk" style={{ height: 14, width: '40%' }} /></div></div>)}</div>}
-          {lux ? <div key={mode} className="grid swap">{shown.map(l => <SelectCard key={l.id} l={l} />)}</div>
-            : <div key={mode} className="grid swap">{shown.map(l => <ListingCard key={l.id} l={l} teaser={teasers[l.id]} onHover={setHover} />)}</div>}
+          {lux ? <div key={mode} className="grid swap">{listed.map(l => <SelectCard key={l.id} l={l} />)}</div>
+            : <div key={mode} className="grid swap">{listed.map(l => <ListingCard key={l.id} l={l} teaser={teasers[l.id]} onHover={setHover} />)}</div>}
           {IS_DEMO && <p className="sub small" style={{ margin: '18px 0', color: lux ? '#9AA3B8' : undefined }}>Demo para inversionistas: precios basados en anuncios públicos de dic. 2026. Fotos, metrajes no publicados y negocios son ilustrativos.</p>}
         </div>
         {!lux && <div className="mapbox" style={{ display: view === 'map' ? 'block' : 'none' }}>
-          <MapView items={shown} selected={hover} onSelect={id => router.push((mode === 'business' ? '/negocios/' : '/l/') + id)} />
-          <span className="gl small" style={{ position: 'absolute', left: 12, top: 12, zIndex: 500, padding: '6px 10px', borderRadius: 12 }}>Ubicación aproximada; la dirección exacta se comparte al confirmar la visita</span>
+          <MapView items={shown} selected={hover} fitKey={mode + '|' + q} onArea={setArea} onOpen={id => router.push((mode === 'business' ? '/negocios/' : '/l/') + id)} />
         </div>}
       </div>
       {!lux && <button className="viewtoggle gl" onClick={() => setView(view === 'map' ? 'list' : 'map')}>
