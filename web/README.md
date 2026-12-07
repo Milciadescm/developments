@@ -40,6 +40,9 @@ New sign-ups are investors. Administración changes role, cooperative and identi
 **Demo mode** is on unless `NEXT_PUBLIC_DEMO=0`: a striped banner says no real money moves, the login page lists the
 demo accounts (password shared separately, never in the repo), and payment details are placeholders.
 
+- `/app/tarjeta`: concept debit card (flip, freeze, controls). Demo, saved in the browser.
+- `/app/seguridad`: security center (score and checklist).
+
 ## Database
 
 Migrations live in `../supabase/migrations`. Tables are prefixed `cp_` because they share the Cuetoandco project

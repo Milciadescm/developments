@@ -62,6 +62,24 @@ from CoinGecko in the browser with a fixed fallback, and confirming a payment is
 To go live: a custodian bank or licensed payment provider for fiat, and a regulated crypto custodian or payment
 processor (with on-chain monitoring) for USDC, USDT and BTC.
 
+## Banking experience (investor)
+
+Modelled on the patterns of large retail-bank apps, in Coopropiña's own brand:
+
+1. **Home like a bank:** greeting, quick actions (Invertir, Estado, Tarjeta, Seguridad), "Mis cuentas" list (certificates, payouts due, debit card, payout account) and alerts for what needs doing.
+2. **Coopropiña debit card (concept):** a Visa-network debit card where each monthly payout lands instantly, so it can be spent without waiting for a bank transfer. The screen has flip, freeze, add to mobile wallet, controls (online, ATM, international, daily limit) and the payouts that would land on it. It is labelled CONCEPTO everywhere. "VISA" is plain text, not the network's logo.
+3. **Security center:** a protection score plus a checklist covering verified identity, 2-step verification, alerts, the payout account and trusted device, with "if something looks wrong" steps.
+
+To launch the card for real, Coopropiña needs:
+- an issuing bank or BIN sponsor;
+- a processor/program manager;
+- approval of the card program by the network;
+- KYC/AML on every cardholder;
+- PCI DSS (card data never touches our servers);
+- disclosures and fee schedule.
+
+In the demo, the card and security settings are saved only in the browser.
+
 ## Roles
 
 | Role | Can do |
