@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import VT from './VT';
 import Photo from './Photo';
 import Icon from './Icon';
+import { useLandUnit } from '@/lib/landUnit';
 import { facts, KIND_LABEL, money, short, unit } from '@/lib/format';
 import { useSession } from '@/lib/session';
 import { activePromos, launchPrice, promoLabel } from '@/lib/promos';
@@ -12,6 +13,7 @@ import type { Listing, Teaser } from '@/lib/types';
 const badgeClass = (b?: string) => !b ? '' : /inquilino|incluido|Super|Financia/.test(b) ? 'pill green' : /Bajó/.test(b) ? 'pill red' : 'pill';
 
 export default function ListingCard({ l, teaser, onHover }: { l: Listing; teaser?: Teaser | null; onHover?: (id: string | null) => void }) {
+  const lu = useLandUnit();
   const { favs, toggleFav } = useSession(), fav = favs.includes(l.id), biz = l.kind === 'business_sale';
   const href = biz ? '/negocios/' + l.id : '/l/' + l.id;
   const promo = activePromos(l)[0], lp = launchPrice(l);
@@ -46,7 +48,7 @@ export default function ListingCard({ l, teaser, onHover }: { l: Listing; teaser
           <span className="sub small">{teaser ? 'Ingresos ' + short(teaser.revenue) + ' · ' : ''}{String(l.attributes.employees ?? '—')} empleados · desde {String(l.attributes.established_year ?? '—')}</span>
         </> : <>
           <b style={{ fontFamily: 'var(--display)', fontSize: 22 }}>{lp && <span className="strike" style={{ fontSize: 15, marginRight: 6 }}>{money(l.price, l.currency)}</span>}{money(lp ?? l.price, l.currency)}<span className="sub" style={{ fontFamily: 'var(--font)', fontWeight: 500 }}>{unit(l.period)}</span></b>
-          <span style={{ fontSize: 15 }}>{facts(l) || KIND_LABEL[l.kind]}</span>
+          <span style={{ fontSize: 15 }}>{facts(l, lu) || KIND_LABEL[l.kind]}</span>
           <span className="sub">{l.title} · {l.sector}</span>
           {l.titleVerified && <span className="pill green" style={{ justifySelf: 'start' }}>✓ Título verificado</span>}
         </>}

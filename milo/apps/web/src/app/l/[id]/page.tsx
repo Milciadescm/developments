@@ -6,7 +6,9 @@ import Gallery from '@/components/Gallery';
 import Icon from '@/components/Icon';
 import { backend, listingStats, plain, track } from '@/lib/data';
 import { shareListing } from '@/lib/share';
-import { facts, KIND_LABEL, money, monthlyCost, perM2, unit } from '@/lib/format';
+import { facts, isLand, KIND_LABEL, landText, money, monthlyCost, perM2, TAREA_M2, unit } from '@/lib/format';
+import LandUnitToggle from '@/components/LandUnitToggle';
+import { useLandUnit } from '@/lib/landUnit';
 import { useSession } from '@/lib/session';
 import { activePromos, launchPrice, promoLabel } from '@/lib/promos';
 import type { Listing, ListingStats, LoiFinancing } from '@/lib/types';
@@ -24,7 +26,7 @@ export default function ListingPage() {
 
 function Detail({ l }: { l: Listing }) {
   const { favs, toggleFav } = useSession(), fav = favs.includes(l.id), sale = isSale(l);
-  const asked = launchPrice(l) ?? l.price;
+  const asked = launchPrice(l) ?? l.price, lu = useLandUnit();
   const land = /finca|solar|terreno/i.test(String(l.attributes.type || ''));
   const cost = sale && !land ? monthlyCost(l.currency === 'DOP' ? asked / 63 : asked) : null; // estimate in US$, ~RD$63 per dollar
   const href = '/l/' + l.id, share = () => shareListing(l.id, l.title, href);
@@ -76,8 +78,8 @@ function Detail({ l }: { l: Listing }) {
             </div>
             {launchPrice(l) && <span className="strike" style={{ fontSize: 18 }}>{money(l.price, l.currency)}</span>}
             <div style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 38, lineHeight: 1, overflowWrap: 'anywhere' }}>{money(launchPrice(l) ?? l.price, l.currency)}<span className="sub" style={{ fontSize: 16, fontFamily: 'var(--font)' }}>{unit(l.period)}</span></div>
-            {l.area && sale && <span className="sub">{perM2(asked / l.area, l.currency)}/m²</span>}
-            <div style={{ fontSize: 17 }}>{facts(l)}</div>
+            {l.area && sale && <span className="sub">{isLand(l.area) && lu === 'tareas' ? money(asked / l.area * TAREA_M2, l.currency) + '/tarea · ' : isLand(l.area) ? money(asked / l.area * 10000, l.currency) + '/ha · ' : ''}{perM2(asked / l.area, l.currency)}/m²</span>}
+            <div style={{ fontSize: 17, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>{facts(l, lu)}{l.area && isLand(l.area) ? <LandUnitToggle /> : null}</div>
             <h1 style={{ fontSize: 22, fontFamily: 'var(--font)', fontWeight: 600 }}>{l.title}</h1>
             <span className="sub">{l.sector}, {l.city} · ubicación aproximada</span>
             {stats && stats.views > 0 && <span className="sub small statline"><Icon name="eye" size={15} /> {stats.views.toLocaleString('es-DO')} {stats.views === 1 ? 'vista' : 'vistas'}
@@ -90,7 +92,7 @@ function Detail({ l }: { l: Listing }) {
           {l.description && <section><h2>Descripción</h2>{l.description.split('\n\n').map((para, i) => <p key={i} style={{ margin: i ? '12px 0 0' : 0 }}>{para}</p>)}</section>}
           <section id="detalles"><h2>Detalles</h2>{[
             ['Tipo', String(l.attributes.type || KIND_LABEL[l.kind])], ['Habitaciones', l.beds], ['Baños', l.baths], ['Área', l.area ? l.area.toLocaleString('en-US') + ' m²' : null],
-            ['Parqueos', l.parking], ...(l.area && l.area > 20000 ? [['Hectáreas', (l.area / 10000).toLocaleString('es-DO', { maximumFractionDigits: 1 }) + ' ha'], ['Acres', (l.area / 4046.86).toLocaleString('es-DO', { maximumFractionDigits: 1 })]] : []),
+            ['Parqueos', l.parking], ...(l.area && isLand(l.area) ? [[lu === 'ha' ? 'Hectáreas' : 'Tareas', landText(l.area, lu)], ['Acres', (l.area / 4046.86).toLocaleString('es-DO', { maximumFractionDigits: 1 })]] : []),
             ['Estado del título', l.titleVerified ? 'Verificado en el Registro de Títulos' : 'En verificación'],
           ].filter(r => r[1] != null && r[1] !== '').map(r => <div className="row" key={String(r[0])}><span className="sub" style={{ fontSize: 15 }}>{r[0]}</span><b>{String(r[1])}</b></div>)}</section>
 
@@ -113,7 +115,7 @@ function Detail({ l }: { l: Listing }) {
 
         <aside className="aside">
           <b style={{ fontFamily: 'var(--display)', fontSize: 30 }}>{money(launchPrice(l) ?? l.price, l.currency)}<span className="sub" style={{ fontSize: 15 }}>{unit(l.period)}</span></b>
-          <span className="sub" style={{ marginTop: -8 }}>{facts(l)}</span>
+          <span className="sub" style={{ marginTop: -8 }}>{facts(l, lu)}</span>
           <a className="btn block" href="#visita">Agendar visita</a>
           <a className="btn ghost block" href="#mensaje">Escribir</a>
           {sale && <a className="btn soft block" href="#carta">Enviar carta de intención</a>}
@@ -122,7 +124,7 @@ function Detail({ l }: { l: Listing }) {
       </div>
 
       <div className="actionbar gl">
-        <span style={{ flex: 1, display: 'grid', lineHeight: 1.2 }}><b style={{ fontSize: 17 }}>{money(launchPrice(l) ?? l.price, l.currency)}{unit(l.period)}</b><span className="sub small">{facts(l)}</span></span>
+        <span style={{ flex: 1, display: 'grid', lineHeight: 1.2 }}><b style={{ fontSize: 17 }}>{money(launchPrice(l) ?? l.price, l.currency)}{unit(l.period)}</b><span className="sub small">{facts(l, lu)}</span></span>
         <a className="btn" href="#visita">Agendar visita</a>
       </div>
     </div>

@@ -8,6 +8,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import type { GeoJSONSource, Map as MlMap, Marker } from 'maplibre-gl';
 import Icon from './Icon';
 import Photo from './Photo';
+import { useLandUnit } from '@/lib/landUnit';
 import { facts, KIND_LABEL, money, short, unit } from '@/lib/format';
 import { loadMapLibre, miloStyle, type MapTheme } from '@/lib/mapStyle';
 import { activePromos, launchPrice, promoLabel } from '@/lib/promos';
@@ -21,6 +22,7 @@ const tone = (l: Listing) => l.kind === 'business_sale' ? 'biz' : l.kind === 'sh
 export default function MapView({ items, selected, onOpen, onArea, fitKey }: {
   items: Listing[]; selected?: string | null; onOpen?: (id: string) => void; onArea?: (b: Bounds | null) => void; fitKey?: string;
 }) {
+  const lu = useLandUnit();
   const box = useRef<HTMLDivElement>(null), map = useRef<MlMap | null>(null), lib = useRef<typeof import('maplibre-gl') | null>(null);
   const markers = useRef(new Map<string, Marker>()), me = useRef<Marker | null>(null), firstFit = useRef(true);
   const [ready, setReady] = useState(false), [moved, setMoved] = useState(false), [pick, setPick] = useState<string | null>(null);
@@ -165,7 +167,7 @@ export default function MapView({ items, selected, onOpen, onArea, fitKey }: {
           <span style={{ display: 'grid', gap: 3, textAlign: 'left', minWidth: 0 }}>
             {promo && <span className="pill promo" style={{ justifySelf: 'start', fontSize: 11 }}>{promoLabel(promo, l)}</span>}
             <b style={{ fontSize: 19, fontFamily: 'var(--display)' }}>{lp && <span className="strike" style={{ fontSize: 13, marginRight: 6 }}>{money(l.price, l.currency)}</span>}{money(lp ?? l.price, l.currency)}<span className="sub" style={{ fontSize: 13, fontFamily: 'var(--font)' }}>{unit(l.period)}</span></b>
-            <span style={{ fontSize: 14 }}>{facts(l) || KIND_LABEL[l.kind]}</span>
+            <span style={{ fontSize: 14 }}>{facts(l, lu) || KIND_LABEL[l.kind]}</span>
             <span className="sub small" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{l.title} · {l.sector}</span>
           </span>
           <Icon name="chevron" size={18} />

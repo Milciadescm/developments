@@ -10,7 +10,7 @@ import Icon from '@/components/Icon';
 import ListingCard from '@/components/ListingCard';
 import Photo from '@/components/Photo';
 import { backend, plain } from '@/lib/data';
-import { perM2 } from '@/lib/format';
+import { isLand, perM2, TAREA_M2 } from '@/lib/format';
 import { useSession } from '@/lib/session';
 import { toast } from '@/lib/toast';
 import type { Currency, ListingPatch, MyListing } from '@/lib/types';
@@ -155,7 +155,7 @@ export default function Editar() {
             {homeish && <label className="field">Baños<input inputMode="decimal" value={f.baths} onChange={e => up({ baths: e.target.value.replace(/[^\d.]/g, '') })} /></label>}
             <label className="field">Parqueos<input inputMode="numeric" value={f.parking} onChange={e => up({ parking: e.target.value.replace(/\D/g, '') })} /></label>
           </div>
-          {num(f.area) && num(f.area)! > 20000 ? <span className="sub small">{(num(f.area)! / 10000).toLocaleString('es-DO', { maximumFractionDigits: 1 })} ha · {(num(f.area)! / 4046.86).toLocaleString('es-DO', { maximumFractionDigits: 1 })} acres</span> : null}
+          {num(f.area) && isLand(num(f.area)!) ? <span className="sub small">{Math.round(num(f.area)! / TAREA_M2).toLocaleString('es-DO')} tareas · {(num(f.area)! / 10000).toLocaleString('es-DO', { maximumFractionDigits: 1 })} ha · {(num(f.area)! / 4046.86).toLocaleString('es-DO', { maximumFractionDigits: 1 })} acres (1 tarea = 628.86 m²)</span> : null}
         </section>
 
         <section id="ubicacion" className="card ed-sec">

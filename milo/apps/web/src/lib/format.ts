@@ -4,9 +4,17 @@ export const money = (n: number, c: Currency = 'USD') => (c === 'DOP' ? 'RD$' : 
 /** Price per m²: cents when it is under 100 (land: US$3.90/m², not US$4). */
 export const perM2 = (n: number, c: Currency = 'USD') => n >= 100 ? money(n, c)
   : (c === 'DOP' ? 'RD$' : 'US$') + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-/** Area as people say it: m² for homes, hectares and acres for land over 2 ha. */
-export const areaText = (m2: number) => m2 > 20000
-  ? (m2 / 10000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' ha · ' + Math.round(m2 / 4046.86).toLocaleString('en-US') + ' acres'
+export const TAREA_M2 = 628.86;
+export type AreaUnit = 'tareas' | 'ha';
+/** Land is large when it is over 2 ha; then it is shown in tareas (or hectares) and acres. */
+export const isLand = (m2: number) => m2 > 20000;
+const n1 = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 1 });
+/** Area in the chosen land unit: "405 tareas" or "25.5 ha". */
+export const landText = (m2: number, u: AreaUnit = 'tareas') =>
+  u === 'ha' ? n1(m2 / 10000) + ' ha' : Math.round(m2 / TAREA_M2).toLocaleString('en-US') + ' tareas';
+/** Area as people say it: m² for homes; tareas or hectares, plus acres, for land over 2 ha. */
+export const areaText = (m2: number, u: AreaUnit = 'tareas') => isLand(m2)
+  ? landText(m2, u) + ' · ' + Math.round(m2 / 4046.86).toLocaleString('en-US') + ' acres'
   : m2.toLocaleString('en-US') + ' m²';
 
 export const short = (n: number, c: Currency = 'USD') => {
@@ -36,8 +44,8 @@ export const KIND_LABEL: Record<Kind, string> = {
   commercial_rent: 'Comercial · alquiler', business_sale: 'Negocio en venta', project: 'Proyecto',
 };
 
-export const facts = (l: Listing) =>
-  [l.beds != null ? l.beds + ' hab' : '', l.baths != null ? l.baths + ' baños' : '', l.area ? areaText(l.area) : '']
+export const facts = (l: Listing, u: AreaUnit = 'tareas') =>
+  [l.beds != null ? l.beds + ' hab' : '', l.baths != null ? l.baths + ' baños' : '', l.area ? areaText(l.area, u) : '']
     .filter(Boolean).join(' · ');
 
 /** Loan payment: amount, annual rate in %, months. Mirrors public.loan_payment. */

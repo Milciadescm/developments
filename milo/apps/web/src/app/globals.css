@@ -450,3 +450,8 @@ input[type=checkbox]:checked { animation: pop .3s var(--ease-spring); }
 }
 .dnav-sp { display: none; }
 @media (min-width: 900px) { .dnav-sp { display: block; flex: 1; } }
+/* Tareas / Hectáreas switch */
+.unitseg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--line, #E6E8EE); }
+.unitseg button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--sub, #5B6475); cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
+.unitseg button[aria-pressed='true'] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(16, 24, 40, .14); }
+@media (prefers-reduced-motion: reduce) { .unitseg button { transition: none; } }
