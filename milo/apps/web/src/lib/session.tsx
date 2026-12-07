@@ -1,6 +1,7 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { backend } from './data';
+import { backend, track } from './data';
+import { toast } from './toast';
 import type { User } from './types';
 
 type S = { user: User | null; ready: boolean; refresh: () => Promise<void>; favs: string[]; toggleFav: (id: string) => Promise<void> };
@@ -17,6 +18,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     if (!user) { location.href = '/entrar?next=' + encodeURIComponent(location.pathname); return; }
     const on = !favs.includes(id);
     setFavs(on ? [...favs, id] : favs.filter(x => x !== id));
+    track(id, on ? 'save' : 'unsave');
+    toast(on ? 'Guardado en tus favoritos' : 'Quitado de guardados', on ? { href: '/guardados', label: 'Ver' } : undefined);
     await backend.toggleFavorite(id, on);
   };
   return <Ctx.Provider value={{ user, ready, refresh, favs, toggleFav }}>{children}</Ctx.Provider>;

@@ -4,7 +4,7 @@ import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Icon from '@/components/Icon';
 import Photo from '@/components/Photo';
-import { backend, plain } from '@/lib/data';
+import { backend, plain, track } from '@/lib/data';
 import { money, payment, pnl, short, thousands } from '@/lib/format';
 import { useSession } from '@/lib/session';
 import { activePromos, launchPrice, promoLabel } from '@/lib/promos';
@@ -28,6 +28,7 @@ export default function BusinessPage() {
     backend.teaser(id).then(setT).catch(() => setT(null));
   }, [id]);
   useEffect(() => { backend.financials(id).then(setFin).catch(() => setFin(null)); }, [id, user]);
+  useEffect(() => { track(id, 'view'); }, [id]);
 
   if (l === undefined) return <p className="wrap sub">Cargando…</p>;
   if (!l) return <div className="wrap"><h1>Este negocio ya no está disponible</h1><p className="sub"><Link href="/?m=business">Ver otros negocios</Link></p></div>;

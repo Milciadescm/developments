@@ -1,14 +1,15 @@
 'use client';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Gallery from '@/components/Gallery';
 import Icon from '@/components/Icon';
-import Photo from '@/components/Photo';
-import { backend, plain } from '@/lib/data';
-import { facts, KIND_LABEL, money, monthlyCost, unit } from '@/lib/format';
+import { backend, listingStats, plain, track } from '@/lib/data';
+import { shareListing } from '@/lib/share';
+import { facts, KIND_LABEL, money, monthlyCost, perM2, unit } from '@/lib/format';
 import { useSession } from '@/lib/session';
 import { activePromos, launchPrice, promoLabel } from '@/lib/promos';
-import type { Listing, LoiFinancing } from '@/lib/types';
+import type { Listing, ListingStats, LoiFinancing } from '@/lib/types';
 
 const isSale = (l: Listing) => l.kind === 'sale' || l.kind === 'commercial_sale' || l.kind === 'project';
 
@@ -24,18 +25,45 @@ export default function ListingPage() {
 function Detail({ l }: { l: Listing }) {
   const { favs, toggleFav } = useSession(), fav = favs.includes(l.id), sale = isSale(l);
   const asked = launchPrice(l) ?? l.price;
-  const cost = sale ? monthlyCost(l.currency === 'DOP' ? asked / 63 : asked) : null; // estimate in US$, ~RD$63 per dollar
-  const photos = l.photos.length ? l.photos : Array(5).fill('');
+  const land = /finca|solar|terreno/i.test(String(l.attributes.type || ''));
+  const cost = sale && !land ? monthlyCost(l.currency === 'DOP' ? asked / 63 : asked) : null; // estimate in US$, ~RD$63 per dollar
+  const href = '/l/' + l.id, share = () => shareListing(l.id, l.title, href);
+  const [stats, setStats] = useState<ListingStats | null>(null), [pinned, setPinned] = useState(false), top = useRef<HTMLDivElement>(null);
+  useEffect(() => { track(l.id, 'view'); listingStats(l.id).then(setStats).catch(() => {}); }, [l.id]);
+  // The compact bar slides in once the photos scroll away (Airbnb's sticky section bar).
+  useEffect(() => {
+    const el = top.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => setPinned(!e.isIntersecting), { rootMargin: '-64px 0px 0px 0px' });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+  const saveBtn = (cls: string, label = true) => <button className={cls} aria-pressed={fav} aria-label={fav ? 'Quitar de guardados' : 'Guardar'} onClick={() => toggleFav(l.id)}>
+    <span className="heart-ic"><Icon name="heart" size={18} color={fav ? '#E8492A' : 'currentColor'} fill={fav ? '#E8492A' : 'none'} /></span>{label && (fav ? 'Guardado' : 'Guardar')}</button>;
+  const shareBtn = (cls: string, label = true) => <button className={cls} aria-label="Compartir" onClick={share}><Icon name="share" size={18} />{label && 'Compartir'}</button>;
   return (
     <div className="detail-wrap">
-      <div className="hero" style={{ position: 'relative' }}>
-        <Photo seed={l.id} src={l.photos[0]} height={300} label={l.title}>
-          <Link href="/" className="gl" aria-label="Volver a la búsqueda" style={{ position: 'absolute', top: 14, left: 14, width: 44, height: 44, borderRadius: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--ink)' }}><Icon name="back" /></Link>
-          <button className="heart gl" style={{ top: 14, right: 14, width: 44, height: 44, borderRadius: 22 }} aria-pressed={fav} aria-label="Guardar" onClick={() => toggleFav(l.id)}><Icon name="heart" color={fav ? '#E8492A' : '#121A2B'} fill={fav ? '#E8492A' : 'none'} /></button>
-          {l.demo && <span className="gl small" style={{ position: 'absolute', left: 14, bottom: 22, padding: '5px 10px', borderRadius: 12, fontWeight: 600 }}>Ejemplo ilustrativo</span>}
-        </Photo>
+      <nav className={'dnav gl' + (pinned ? ' on' : '')} aria-label="Secciones del anuncio" aria-hidden={!pinned}>
+        <Link href="/" className="dnav-ic" aria-label="Volver a la búsqueda" tabIndex={pinned ? 0 : -1}><Icon name="back" size={20} /></Link>
+        <span className="dnav-title">{l.title}</span>
+        <span className="dnav-links">{[['fotos', 'Fotos'], ['detalles', 'Detalles'], ...(cost ? [['costo', 'Costo mensual']] : []), ['visita', 'Visita'], ['mensaje', 'Mensaje']].map(([k, n]) =>
+          <a key={k} href={'#' + k} tabIndex={pinned ? 0 : -1}>{n}</a>)}</span>
+        <span className="dnav-sp" />
+        <b className="dnav-price">{money(asked, l.currency)}<span className="sub" style={{ fontWeight: 500 }}>{unit(l.period)}</span></b>
+        {shareBtn('dnav-ic', false)}{saveBtn('dnav-ic', false)}
+        <a className="btn dnav-cta" href="#visita" tabIndex={pinned ? 0 : -1}>Agendar visita</a>
+      </nav>
+
+      <div className="dhead">
+        <Link href="/" className="sub" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icon name="back" size={18} /> Búsqueda</Link>
+        <span style={{ flex: 1 }} />
+        {shareBtn('textbtn')}{saveBtn('textbtn')}
       </div>
-      <div className="mosaic">{photos.slice(0, 5).map((p, i) => <Photo key={i} seed={l.id + i} src={p || undefined} height="100%" label={l.title} />)}</div>
+      <div ref={top}>
+        <Gallery l={l}>
+          <Link href="/" className="gl gal-fab" aria-label="Volver a la búsqueda" style={{ left: 14 }}><Icon name="back" /></Link>
+          <span className="gal-fabs">{shareBtn('gl gal-fab', false)}{saveBtn('gl gal-fab heart', false)}</span>
+          {l.demo && <span className="gl small gal-note">Ejemplo ilustrativo</span>}
+        </Gallery>
+      </div>
 
       <div className="cols">
         <div className="detail">
@@ -48,17 +76,22 @@ function Detail({ l }: { l: Listing }) {
             </div>
             {launchPrice(l) && <span className="strike" style={{ fontSize: 18 }}>{money(l.price, l.currency)}</span>}
             <div style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 38, lineHeight: 1, overflowWrap: 'anywhere' }}>{money(launchPrice(l) ?? l.price, l.currency)}<span className="sub" style={{ fontSize: 16, fontFamily: 'var(--font)' }}>{unit(l.period)}</span></div>
-            {l.area && sale && <span className="sub">{money(asked / l.area, l.currency)}/m²</span>}
+            {l.area && sale && <span className="sub">{perM2(asked / l.area, l.currency)}/m²</span>}
             <div style={{ fontSize: 17 }}>{facts(l)}</div>
             <h1 style={{ fontSize: 22, fontFamily: 'var(--font)', fontWeight: 600 }}>{l.title}</h1>
             <span className="sub">{l.sector}, {l.city} · ubicación aproximada</span>
+            {stats && stats.views > 0 && <span className="sub small statline"><Icon name="eye" size={15} /> {stats.views.toLocaleString('es-DO')} {stats.views === 1 ? 'vista' : 'vistas'}
+              {stats.saves > 0 && <> · <Icon name="heart" size={14} /> {stats.saves} {stats.saves === 1 ? 'guardado' : 'guardados'}</>}</span>}
             {cost && <a href="#costo" className="btn soft" style={{ justifyContent: 'space-between', color: 'var(--ink)' }}><span>Pago est.: <b>{money(cost.total)}/mes</b></span><span style={{ color: 'var(--blue)' }}>Ver desglose</span></a>}
           </div>
 
-          {l.description && <section><h2>Descripción</h2><p style={{ margin: 0 }}>{l.description}</p></section>}
-          <section><h2>Detalles</h2>{[
+          {l.highlights?.length ? <section><h2>Lo más destacado</h2><ul className="highlights">{l.highlights.map(h =>
+            <li key={h}><span className="hl-dot"><Icon name="check" size={14} color="var(--green)" stroke={3} /></span>{h}</li>)}</ul></section> : null}
+          {l.description && <section><h2>Descripción</h2>{l.description.split('\n\n').map((para, i) => <p key={i} style={{ margin: i ? '12px 0 0' : 0 }}>{para}</p>)}</section>}
+          <section id="detalles"><h2>Detalles</h2>{[
             ['Tipo', String(l.attributes.type || KIND_LABEL[l.kind])], ['Habitaciones', l.beds], ['Baños', l.baths], ['Área', l.area ? l.area.toLocaleString('en-US') + ' m²' : null],
-            ['Parqueos', l.parking], ['Estado del título', l.titleVerified ? 'Verificado en el Registro de Títulos' : 'En verificación'],
+            ['Parqueos', l.parking], ...(l.area && l.area > 20000 ? [['Hectáreas', (l.area / 10000).toLocaleString('es-DO', { maximumFractionDigits: 1 }) + ' ha'], ['Acres', (l.area / 4046.86).toLocaleString('es-DO', { maximumFractionDigits: 1 })]] : []),
+            ['Estado del título', l.titleVerified ? 'Verificado en el Registro de Títulos' : 'En verificación'],
           ].filter(r => r[1] != null && r[1] !== '').map(r => <div className="row" key={String(r[0])}><span className="sub" style={{ fontSize: 15 }}>{r[0]}</span><b>{String(r[1])}</b></div>)}</section>
 
           {l.value ? <section><h2>Valor Estimado Milo</h2>
@@ -96,11 +129,11 @@ function Detail({ l }: { l: Listing }) {
   );
 }
 
-function useAction() {
+function useAction(id: string) {
   const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [done, setDone] = useState(false);
   const run = async (f: () => Promise<void>) => {
     setBusy(true); setErr('');
-    try { await f(); setDone(true); }
+    try { await f(); setDone(true); track(id, 'contact'); }
     catch (e) { const m = plain(e); if (/Entra a tu cuenta/.test(m)) location.href = '/entrar?next=' + encodeURIComponent(location.pathname); else setErr(m); }
     setBusy(false);
   };
@@ -109,7 +142,7 @@ function useAction() {
 
 function Tour({ l }: { l: Listing }) {
   const days = Array.from({ length: 6 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i + 1); return d; });
-  const [day, setDay] = useState(0), [slots, setSlots] = useState<number[]>([]), [video, setVideo] = useState(false), a = useAction();
+  const [day, setDay] = useState(0), [slots, setSlots] = useState<number[]>([]), [video, setVideo] = useState(false), a = useAction(l.id);
   const HOURS = [9, 11, 14, 16, 18];
   if (a.done) return <div className="okbox"><b>Solicitud enviada.</b> El anunciante confirma uno de tus horarios por el chat de Milo.</div>;
   return <div style={{ display: 'grid', gap: 10 }}>
@@ -126,7 +159,7 @@ function Tour({ l }: { l: Listing }) {
 }
 
 function Message({ l }: { l: Listing }) {
-  const [msg, setMsg] = useState(`Hola, me interesa "${l.title}". ¿Sigue disponible?`), [ok, setOk] = useState(false), a = useAction();
+  const [msg, setMsg] = useState(`Hola, me interesa "${l.title}". ¿Sigue disponible?`), [ok, setOk] = useState(false), a = useAction(l.id);
   if (a.done) return <div className="okbox"><b>Mensaje enviado.</b> Lo verás en tus conversaciones de Milo.</div>;
   return <div style={{ display: 'grid', gap: 10 }}>
     <label className="field">Tu mensaje<textarea value={msg} onChange={e => setMsg(e.target.value)} /></label>
@@ -140,7 +173,7 @@ function Message({ l }: { l: Listing }) {
 
 function Loi({ l }: { l: Listing }) {
   const [price, setPrice] = useState(String(Math.round(l.price * 0.95))), [fin, setFin] = useState<LoiFinancing>('bank_mortgage');
-  const [dd, setDd] = useState(30), [earn, setEarn] = useState(10), [cond, setCond] = useState(''), a = useAction();
+  const [dd, setDd] = useState(30), [earn, setEarn] = useState(10), [cond, setCond] = useState(''), a = useAction(l.id);
   if (a.done) return <div className="okbox"><b>Carta de intención enviada.</b> No es vinculante; el vendedor puede aceptar, rechazar o contraofertar.</div>;
   return <div style={{ display: 'grid', gap: 12 }}>
     <p className="sub" style={{ margin: 0 }}>Expresas tu interés de buena fe (bona fide) con precio y condiciones. No es una compra: la debida diligencia viene primero.</p>

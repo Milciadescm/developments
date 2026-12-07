@@ -1,4 +1,4 @@
-# Milo: pending items (as of 5 Dec 2026)
+# Milo: pending items (as of 7 Dec 2026)
 
 ## Needs your computer (planned for Sunday)
 
@@ -20,7 +20,10 @@
 - Review desk: listings now go live on submit, so the desk matters more: an admin screen to pause or approve listings, verify uploaded documents and set "Título verificado" (today done in the database).
 - Web app live test: run `apps/web` with the anon key against the live project (this cloud session cannot reach Supabase), then deploy to Vercel.
 - Map tiles for production: pick Mapbox or MapTiler and set `NEXT_PUBLIC_MAP_TILES` with Milo's key.
-- Live database has no listings yet; the web app shows demo listings only in demo mode.
+- Live database has no listings yet. The first real listing, the avocado farm in Paraíso, Barahona (US$995,000), lives in `apps/web/src/lib/showcase.ts` and shows in every mode. In demo mode, owner edits to it are kept only in that browser; move it into the database once the owner has an account.
+- Listing stats need `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the publishable key) on Vercel; without it views and saves are counted only in each browser.
+- Card-to-listing photo morph: wired (`VT.tsx`), but it does not fire yet because the listing page loads its data after navigation. Needs the listing data on first render.
+- Farm due diligence: title search, survey (mensura) and liens before the badge "Título verificado".
 - Property page: show the listing that was tapped (today it is one fixed sample, Piantini US$245k).
 - Partner panels (agent, lender, bank, commercial, business) still use the older login flow; align them with "customer first".
 - Real map in production: Apple MapKit on iPhone, Google Maps or Mapbox on the PC dashboard, each with Milo's own key.

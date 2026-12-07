@@ -280,3 +280,9 @@ The owner can change or remove them any time from `/cuenta/anuncio/<id>`.
 Stored in `listings.promotions` (`[{code, pct, since}]`), validated by `set_listing_promotions` against
 `promotion_types`; `since` is kept while a promotion stays on, so the 30-day window counts from launch.
 The web mirror is `src/lib/promos.ts`. Booking and closing flows still have to apply the discounts.
+
+## Listing stats and owner edits (Dec 2026)
+
+- `listing_events` (RLS on, no policies) records views, saves, unsaves, shares and contacts per listing reference (text, so showcase slugs work). A visitor is a random per-browser token; views, shares and contacts count once per visitor per day. Written only through `track_listing_event` and read through `listing_stats` (security definer, callable by anon).
+- Owners can edit a listing in any status (`/cuenta/anuncio/[id]/editar`), save drafts from the publish wizard and pause or resume. `guard_listing_review`: owners never set `review_status`; changing title, description, price, currency, sector or location on an approved listing sends it back to review while it stays live.
+- Showcase listings (`lib/showcase.ts`) are real owner listings kept in code until the owner has an account.

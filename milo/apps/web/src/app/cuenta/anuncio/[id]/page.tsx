@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import Icon from '@/components/Icon';
+import StatsCard from '@/components/StatsCard';
 import { backend, IS_DEMO, plain } from '@/lib/data';
 import { money, unit } from '@/lib/format';
 import { docsFor, feeFor, stepsFor, trackOf } from '@/lib/journey';
 import { useSession } from '@/lib/session';
+import { toast } from '@/lib/toast';
 import { promoLabel, promoTypesFor } from '@/lib/promos';
 import type { MyListing, Promo } from '@/lib/types';
 
@@ -29,6 +31,12 @@ export default function Seguimiento() {
     try { await backend.uploadListingDoc(l.id, type, f); await load(); } catch (e) { setErr(plain(e)); }
     setBusy('');
   };
+  const pause = async (on: boolean) => {
+    setBusy('pause'); setErr('');
+    try { await backend.setPaused(l.id, on); await load(); toast(on ? 'Anuncio pausado: ya no sale en la búsqueda' : 'Anuncio publicado de nuevo'); } catch (e) { setErr(plain(e)); }
+    setBusy('');
+  };
+  const canPause = l.review === 'in_review' || l.review === 'approved', draft = l.review === 'draft';
   const simulate = async () => { setBusy('sim'); await backend.simulateReview?.(l.id); await load(); setBusy(''); };
   const savePromos = async () => {
     if (!promos) return; setBusy('promos'); setErr('');
@@ -43,9 +51,19 @@ export default function Seguimiento() {
     <div className="wrap track" style={{ maxWidth: 1080 }}>
       <div style={{ gridArea: 'head', display: 'grid', gap: 8 }}>
         <Link href="/cuenta" className="sub small" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icon name="back" size={16} /> Mi cuenta</Link>
-        <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}><span className={REVIEW[l.review][1]}>{REVIEW[l.review][0]}</span>{l.titleVerified && <span className="pill green">✓ Título verificado</span>}</span>
+        <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          <span className={l.paused ? 'pill amber' : REVIEW[l.review][1]}>{l.paused ? 'Pausado por ti' : REVIEW[l.review][0]}</span>{l.titleVerified && <span className="pill green">✓ Título verificado</span>}</span>
         <h1 style={{ fontSize: 28 }}>{l.title}</h1>
         <span className="sub">{money(l.price, l.currency)}{unit(l.period)} · {[l.sector, l.city].filter(Boolean).join(', ')}</span>
+        <div className="owner-actions">
+          <Link className="btn" href={'/cuenta/anuncio/' + l.id + '/editar'}><Icon name="edit" size={18} color="#fff" />{draft ? 'Terminar y publicar' : 'Editar anuncio'}</Link>
+          {l.live && <Link className="btn soft" href={(t === 'business' ? '/negocios/' : '/l/') + l.id}><Icon name="eye" size={18} />Ver como comprador</Link>}
+          {canPause && <button className="btn ghost" disabled={busy === 'pause'} onClick={() => pause(!l.paused)}>
+            <Icon name={l.paused ? 'play' : 'pause'} size={18} />{busy === 'pause' ? 'Un momento…' : l.paused ? 'Volver a publicar' : 'Pausar'}</button>}
+        </div>
+        {draft && <div className="notice"><Icon name="lock" size={18} /> Borrador: solo tú lo ves. Edítalo las veces que quieras y publícalo cuando esté listo.</div>}
+        {l.review === 'changes_requested' && <div className="notice" style={{ background: '#FDECEA', color: '#8A2A17' }}>Milo pausó el anuncio{l.reviewNotes ? ': ' + l.reviewNotes : '.'} Corrígelo en el editor y envíalo de nuevo a revisión.</div>}
+        {!draft && <StatsCard id={l.id} />}
       </div>
 
       <section style={{ gridArea: 'steps' }}>
@@ -92,7 +110,6 @@ export default function Seguimiento() {
             </div>); })}
           {promos && <button className="btn" disabled={busy === 'promos'} onClick={savePromos}>{busy === 'promos' ? 'Guardando…' : 'Guardar promociones'}</button>}
         </div>
-        {l.live && <Link className="btn soft" href={(t === 'business' ? '/negocios/' : '/l/') + l.id}>Ver el anuncio como comprador</Link>}
         {IS_DEMO && <div className="card" style={{ padding: 16, display: 'grid', gap: 8, borderStyle: 'dashed' }}>
           <b>Modo demostración</b>
           <span className="sub small">Haz de revisor de Milo para ver los siguientes pasos. {l.review === 'approved' ? 'El segundo paso verifica los documentos que subiste.' : 'Tu anuncio ya está en la búsqueda; el primer paso marca la revisión como aprobada.'}</span>

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Icon from './Icon';
 import Logo from './Logo';
+import Toaster from './Toaster';
 import { useSession } from '@/lib/session';
 import { IS_DEMO } from '@/lib/data';
 
@@ -22,6 +23,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           : <Link className="btn soft" style={{ minHeight: 40 }} href="/entrar">Entrar</Link>}
       </header>
       <main>{children}</main>
+      <Toaster />
       <nav className="tabbar gl" aria-label="Secciones">
         {TABS.map(t => <Link key={t[0]} href={t[0]} aria-current={cur(t[0])}><Icon name={t[2]} size={22} />{t[1]}</Link>)}
       </nav>

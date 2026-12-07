@@ -1,5 +1,7 @@
 'use client';
 import Link from 'next/link';
+import { useRef, useState } from 'react';
+import VT from './VT';
 import Photo from './Photo';
 import Icon from './Icon';
 import { facts, KIND_LABEL, money, short, unit } from '@/lib/format';
@@ -13,9 +15,22 @@ export default function ListingCard({ l, teaser, onHover }: { l: Listing; teaser
   const { favs, toggleFav } = useSession(), fav = favs.includes(l.id), biz = l.kind === 'business_sale';
   const href = biz ? '/negocios/' + l.id : '/l/' + l.id;
   const promo = activePromos(l)[0], lp = launchPrice(l);
+  // Several photos: swipe them in the card, with dots (and arrows on hover with a mouse), as on Airbnb.
+  const pics = l.photos.length ? l.photos.slice(0, 6) : [''], strip = useRef<HTMLDivElement>(null), [at, setAt] = useState(0);
+  const go = (e: React.MouseEvent, d: number) => { e.preventDefault(); e.stopPropagation(); const s = strip.current; if (s) s.scrollBy({ left: d * s.clientWidth, behavior: 'smooth' }); };
+  const photo = (p: string) => <Photo seed={l.id} src={p || undefined} height={180} business={biz} label={l.title} />;
   return (
     <article className="lcard" onMouseEnter={() => onHover?.(l.id)} onMouseLeave={() => onHover?.(null)}>
-      <Photo seed={l.id} src={l.photos[0]} height={180} business={biz} label={l.title}>
+      <div className="cphoto">
+        <div className="cstrip" ref={strip} onScroll={e => { const t = e.currentTarget; setAt(Math.round(t.scrollLeft / t.clientWidth)); }}>
+          {pics.map((p, i) => <Link key={i} href={href} className="cslide" tabIndex={i ? -1 : 0} aria-label={i ? undefined : l.title}>
+            {i === 0 ? <VT name={'ph-' + l.id}>{photo(p)}</VT> : photo(p)}</Link>)}
+        </div>
+        {pics.length > 1 && <>
+          <span className="cdots" aria-hidden="true">{pics.map((_, i) => <i key={i} className={i === at ? 'on' : ''} />)}</span>
+          {at > 0 && <button className="carrow gl" style={{ left: 10 }} aria-label="Foto anterior" onClick={e => go(e, -1)}><Icon name="back" size={16} /></button>}
+          {at < pics.length - 1 && <button className="carrow gl" style={{ right: 10 }} aria-label="Foto siguiente" onClick={e => go(e, 1)}><Icon name="chevron" size={16} /></button>}
+        </>}
         <span className="tag" style={{ display: 'flex', gap: 6 }}>
           {biz && <span className="pill" style={{ background: 'rgba(255,255,255,.92)', color: 'var(--ink)' }}>{String(l.attributes.business_sector || 'Negocio')}</span>}
           {promo ? <span className="pill promo">{promoLabel(promo, l)}</span> : l.badge && <span className={badgeClass(l.badge)}>{l.badge}</span>}
@@ -23,7 +38,7 @@ export default function ListingCard({ l, teaser, onHover }: { l: Listing; teaser
         <button className="heart gl" aria-pressed={fav} aria-label={fav ? 'Quitar de guardados' : 'Guardar'} onClick={() => toggleFav(l.id)}>
           <Icon name="heart" size={18} color={fav ? '#E8492A' : '#121A2B'} fill={fav ? '#E8492A' : 'none'} />
         </button>
-      </Photo>
+      </div>
       <Link href={href} className="body" style={{ color: 'var(--ink)' }}>
         {biz ? <>
           <span style={{ display: 'grid' }}><b style={{ fontSize: 16, lineHeight: 1.25 }}>{l.title}</b><span className="sub">{l.sector}, {l.city}</span></span>

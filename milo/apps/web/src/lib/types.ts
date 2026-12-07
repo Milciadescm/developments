@@ -24,6 +24,7 @@ export interface Listing {
   photos: string[];          // public URLs; empty = Milo's drawn placeholder
   badge?: string;
   promos?: Promo[];
+  highlights?: string[];     // "Lo más destacado": short facts, one per line
   value?: number;            // Valor Estimado Milo
   select?: 'commercial' | 'free_zone' | 'hospitality';
   demo?: boolean;
@@ -59,6 +60,7 @@ export interface Promo { code: 'new_listing' | 'weekly' | 'monthly' | 'early_bir
 export interface MyListing extends Listing {
   review: 'draft' | 'in_review' | 'changes_requested' | 'approved';
   live: boolean;            // visible in search (listed on submit; paused if Milo asks for changes)
+  paused?: boolean;         // the owner paused it; resumes with one tap
   reviewNotes?: string;
   submittedAt?: string;
   capacity?: 'owner' | 'authorized_agent' | 'attorney_in_fact';
@@ -84,3 +86,14 @@ export interface Draft {
 }
 
 export type LoiFinancing = 'cash' | 'bank_mortgage' | 'private_loan';
+
+/** What an owner can change on a listing, in any state. */
+export type ListingPatch = Partial<Pick<Listing, 'title' | 'description' | 'price' | 'currency' | 'beds' | 'baths' | 'area' | 'parking'
+  | 'sector' | 'city' | 'lat' | 'lng' | 'highlights' | 'photos'>> & { type?: string };
+
+export type StatEvent = 'view' | 'save' | 'unsave' | 'share' | 'contact';
+export interface ListingStats {
+  views: number; visitors: number; saves: number; shares: number; contacts: number; views7d: number;
+  days: { day: string; views: number }[];
+  local?: boolean;          // counted in this browser only (stats service not configured)
+}

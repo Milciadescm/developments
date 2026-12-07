@@ -1,6 +1,13 @@
 import type { Currency, FinancialYear, Kind, Listing, Mode, Period } from './types';
 
 export const money = (n: number, c: Currency = 'USD') => (c === 'DOP' ? 'RD$' : 'US$') + Math.round(n).toLocaleString('en-US');
+/** Price per m²: cents when it is under 100 (land: US$3.90/m², not US$4). */
+export const perM2 = (n: number, c: Currency = 'USD') => n >= 100 ? money(n, c)
+  : (c === 'DOP' ? 'RD$' : 'US$') + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+/** Area as people say it: m² for homes, hectares and acres for land over 2 ha. */
+export const areaText = (m2: number) => m2 > 20000
+  ? (m2 / 10000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' ha · ' + Math.round(m2 / 4046.86).toLocaleString('en-US') + ' acres'
+  : m2.toLocaleString('en-US') + ' m²';
 
 export const short = (n: number, c: Currency = 'USD') => {
   const p = c === 'DOP' ? 'RD$' : 'US$';
@@ -30,7 +37,7 @@ export const KIND_LABEL: Record<Kind, string> = {
 };
 
 export const facts = (l: Listing) =>
-  [l.beds != null ? l.beds + ' hab' : '', l.baths != null ? l.baths + ' baños' : '', l.area ? l.area.toLocaleString('en-US') + ' m²' : '']
+  [l.beds != null ? l.beds + ' hab' : '', l.baths != null ? l.baths + ' baños' : '', l.area ? areaText(l.area) : '']
     .filter(Boolean).join(' · ');
 
 /** Loan payment: amount, annual rate in %, months. Mirrors public.loan_payment. */

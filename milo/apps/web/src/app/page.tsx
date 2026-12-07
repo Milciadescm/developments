@@ -93,7 +93,7 @@ function Search() {
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, margin: '14px 0' }}>
             <h1 style={{ fontSize: 24 }}>{items ? listed.length + (mode === 'business' ? (listed.length === 1 ? ' negocio en venta' : ' negocios en venta') : listed.length === 1 ? ' resultado' : ' resultados') : 'Buscando…'}</h1>
             {area && <button className="chip on" onClick={() => setArea(null)} style={{ minHeight: 30, fontSize: 13 }}>En esta zona del mapa ✕</button>}
-            {IS_DEMO && <span className="sub small" style={lux ? { color: '#9AA3B8' } : undefined}>Ejemplos ilustrativos</span>}
+            {IS_DEMO && <span className="sub small" style={lux ? { color: '#9AA3B8' } : undefined}>{listed.some(l => !l.demo) ? 'Incluye ejemplos ilustrativos' : 'Ejemplos ilustrativos'}</span>}
           </div>
           {err && <p className="err">No pudimos cargar los anuncios. {err}</p>}
           {items && !listed.length && <p className="sub" style={{ padding: '30px 0' }}>Nada coincide todavía. Prueba otro sector o quita un filtro.</p>}

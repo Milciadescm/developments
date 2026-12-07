@@ -9,7 +9,7 @@ import { stepsFor } from '@/lib/journey';
 import { useSession } from '@/lib/session';
 import type { MyListing, PartnerKind, PartnerStatus } from '@/lib/types';
 
-const REVIEW: Record<string, [string, string]> = { draft: ['Borrador', 'pill'], in_review: ['En revisión', 'pill amber'], changes_requested: ['Cambios pedidos', 'pill red'], approved: ['Publicado', 'pill green'] };
+const REVIEW: Record<string, [string, string]> = { draft: ['Borrador', 'pill'], in_review: ['Publicado · en revisión', 'pill green'], changes_requested: ['Cambios pedidos', 'pill red'], approved: ['Publicado', 'pill green'] };
 
 export default function Cuenta() {
   const { user, ready, refresh } = useSession();
@@ -32,7 +32,7 @@ export default function Cuenta() {
             <Link className="row" key={l.id} href={'/cuenta/anuncio/' + l.id} style={{ color: 'inherit' }}>
               <span style={{ display: 'grid', gap: 2, minWidth: 0 }}><span style={{ fontWeight: 600 }}>{l.title}</span><span className="sub small">{money(l.price, l.currency)}{unit(l.period)} · {l.sector}</span>
                 {next && <span className="small" style={{ color: 'var(--blue)', fontWeight: 600 }}>Siguiente: {next.title}</span>}</span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 6, flex: 'none' }}><span className={(REVIEW[l.review] || REVIEW.draft)[1]}>{(REVIEW[l.review] || REVIEW.draft)[0]}</span><span style={{ display: 'inline-flex', transform: 'rotate(180deg)' }}><Icon name="back" size={16} /></span></span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 6, flex: 'none' }}><span className={l.paused ? 'pill amber' : (REVIEW[l.review] || REVIEW.draft)[1]}>{l.paused ? 'Pausado' : (REVIEW[l.review] || REVIEW.draft)[0]}</span><span style={{ display: 'inline-flex', transform: 'rotate(180deg)' }}><Icon name="back" size={16} /></span></span>
             </Link>); })}
       </div>
 

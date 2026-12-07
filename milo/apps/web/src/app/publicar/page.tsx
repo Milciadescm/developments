@@ -24,6 +24,8 @@ const TYPES: Record<string, string[]> = {
   home: ['Apartamento', 'Casa', 'Villa', 'Penthouse', 'Estudio', 'Solar'], commercial: ['Local', 'Oficina', 'Nave', 'Solar', 'Edificio', 'Hotel'],
   business: ['Restaurante', 'Colmado', 'Ferretería', 'Farmacia', 'Gimnasio', 'Salón', 'Lavandería', 'Otro'],
 };
+// Review summary line → the step that edits it.
+const EDIT_STEP: Record<string, number> = { 'Propósito': 0, 'Publicas como': 0, 'Ubicación': 1, 'Título': 2, 'Fotos': 3, 'Precio': 4, 'Ingresos del año': 4, 'Flujo del dueño': 4, 'Promociones': 5 };
 const STEPS = ['Propósito', 'Ubicación', 'Descripción', 'Fotos', 'Términos', 'Promociones', 'Revisión'];
 
 const blank: Draft = { purpose: 'sale', commercialMode: 'sale', capacity: 'owner', title: '', description: '', sector: '', city: 'Santo Domingo', street: '', lat: 18.4765, lng: -69.935,
@@ -36,7 +38,8 @@ export default function Publicar() {
     min_term_months: 12, annual_increase: 'ipc', min_nights: 2, cancellation: 'moderate', cleaning_fee: 45, real_estate: 'leased', lease_years_left: 5, seller_financing: true,
     training_weeks: 4, inventory_included: true, reason_for_sale: '', power_of_attorney: '' });
   const [f, setF] = useState({ revenue: '', cogs: '', payroll: '', rent: '', other: '', owner: '', employees: '' });
-  const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [sent, setSent] = useState<string | null>(null), [promoKind, setPromoKind] = useState('');
+  const [busy, setBusy] = useState<'' | 'publish' | 'draft'>(''), [err, setErr] = useState(''), [sent, setSent] = useState<string | null>(null), [promoKind, setPromoKind] = useState('');
+  const [drafted, setDrafted] = useState(false);
   const up = (o: Partial<Draft>) => setD({ ...d, ...o });
   const [dir, setDir] = useState<'fwd' | 'back'>('fwd');
   const go = (n: number) => { setDir(n < step ? 'back' : 'fwd'); setStep(n); window.scrollTo({ top: 0, behavior: 'smooth' }); };
@@ -84,16 +87,33 @@ export default function Publicar() {
     up({ promos: pct === null ? d.promos.filter(x => x.code !== code) : [...d.promos.filter(x => x.code !== code), { code, pct }] });
 
   const submit = async () => {
-    setBusy(true); setErr('');
+    setBusy('publish'); setErr('');
     try {
       setSent(await backend.publish({ ...d, terms: terms(), financials: biz ? fy : null }));
     } catch (e) { setErr(plain(e)); }
-    setBusy(false);
+    setBusy('');
+  };
+  // Save what is there so far as a private draft; it is finished and published from the editor.
+  const saveDraft = async () => {
+    setBusy('draft'); setErr('');
+    try {
+      const id = await backend.saveDraft({ ...d, title: d.title.trim() || 'Borrador sin título', terms: terms(), financials: biz && fy.revenue > 0 ? fy : null });
+      setDrafted(true); setSent(id);
+    } catch (e) { setErr(plain(e)); }
+    setBusy('');
   };
 
   if (!ready) return <p className="wrap sub">Cargando…</p>;
   if (!user) return <div className="wrap" style={{ maxWidth: 560 }}><h1 style={{ fontSize: 30 }}>Publica tu propiedad o tu negocio</h1>
     <p className="sub">Necesitas una cuenta para publicar. Verificamos quién publica antes de mostrar el anuncio.</p><Link className="btn" href="/entrar?next=/publicar">Entrar o crear cuenta</Link></div>;
+
+  if (sent && drafted) return <div className="wrap" style={{ maxWidth: 620, display: 'grid', gap: 16, textAlign: 'center' }}>
+    <span className="pop-in" style={{ justifySelf: 'center', width: 76, height: 76, borderRadius: 38, background: 'var(--blue)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="check" size={38} color="#fff" stroke={3} /></span>
+    <h1>Borrador guardado</h1>
+    <p className="sub">Solo tú lo ves. Termínalo y publícalo cuando quieras desde Mi cuenta: puedes cambiar fotos, precio y textos las veces que haga falta.</p>
+    <Link className="btn" href={'/cuenta/anuncio/' + sent + '/editar'}>Seguir editando</Link>
+    <Link className="btn soft" href="/cuenta">Ir a Mi cuenta</Link>
+  </div>;
 
   if (sent) return <div className="wrap" style={{ maxWidth: 620, display: 'grid', gap: 16, textAlign: 'center' }}>
     <span className="pop-in" style={{ justifySelf: 'center', width: 76, height: 76, borderRadius: 38, background: 'var(--green)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="check" size={38} color="#fff" stroke={3} /></span>
@@ -229,7 +249,10 @@ export default function Publicar() {
       {step === 6 && <>
         <div className="card" style={{ padding: '6px 16px' }}>{[['Propósito', PURPOSES.find(x => x[0] === d.purpose)![1]], ['Publicas como', CAPS.find(c => c[0] === d.capacity)![1]], ['Título', d.title], ['Ubicación', [d.sector, d.city].join(', ')],
           ['Precio', money(d.price, d.currency)], ['Fotos', String(d.photos.length)], ['Promociones', d.promos.length ? d.promos.map(x => promoLabel(x, d)).join(' · ') : 'Ninguna'], ...(biz ? [['Ingresos del año', money(fy.revenue)], ['Flujo del dueño', money(p.sde)]] : [])].map(r =>
-          <div key={r[0]} className="row"><span className="sub" style={{ fontSize: 14 }}>{r[0]}</span><b style={{ textAlign: 'right' }}>{r[1]}</b></div>)}</div>
+          <div key={r[0]} className="row"><span className="sub" style={{ fontSize: 14 }}>{r[0]}</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}><b style={{ textAlign: 'right' }}>{r[1]}</b>
+              <button className="linkbtn" onClick={() => go(EDIT_STEP[r[0]] ?? 0)} aria-label={'Editar ' + r[0].toLowerCase()}>Editar</button></span></div>)}</div>
+        <p className="sub small" style={{ margin: 0 }}>¿Algo no está bien? Toca <b>Editar</b> en cualquier línea. Después de publicar también puedes cambiarlo todo desde Mi cuenta.</p>
         <label className="card" style={{ display: 'flex', gap: 12, padding: 14, alignItems: 'flex-start', fontSize: 14 }}>
           <input type="checkbox" checked={d.sworn} onChange={e => up({ sworn: e.target.checked })} style={{ width: 22, height: 22, flex: 'none', margin: 0 }} />
           <span><b>Declaración jurada.</b> Declaro de buena fe que {d.capacity === 'owner' ? (biz ? 'soy dueño del negocio o de sus acciones' : 'soy el titular del inmueble (justo título)') : d.capacity === 'authorized_agent' ? 'el propietario me autorizó por escrito' : 'actúo con poder vigente del propietario'}, que la información es veraz y que {biz ? 'informaré cualquier deuda, demanda laboral o reclamo fiscal.' : sale ? 'informaré cualquier carga, gravamen o litis sobre el inmueble.' : 'tengo derecho a arrendarlo.'}</span>
@@ -242,9 +265,10 @@ export default function Publicar() {
 
       <div className="gl wizbar" style={{ position: 'fixed', left: 12, right: 12, zIndex: 56, display: 'flex', gap: 10, alignItems: 'center', padding: 10, borderRadius: 28, maxWidth: 720, margin: '0 auto' }}>
         {step > 0 && <button className="btn soft" onClick={() => go(step - 1)}>Atrás</button>}
-        <span className="sub small" style={{ flex: 1 }}>{valid ? '' : hint}</span>
+        <span className={'small ' + (err && step !== 6 ? 'err' : 'sub')} style={{ flex: 1, margin: 0 }} role={err ? 'alert' : undefined}>{err && step !== 6 ? err : valid ? '' : hint}</span>
+        {step > 0 && <button className="btn ghost wiz-draft" disabled={!!busy} onClick={saveDraft}>{busy === 'draft' ? 'Guardando…' : 'Guardar borrador'}</button>}
         {step < STEPS.length - 1 ? <button className="btn" disabled={!valid} onClick={() => go(step + 1)}>Continuar</button>
-          : <button className="btn" disabled={!valid || busy} onClick={submit}>{busy ? 'Publicando…' : 'Publicar ahora'}</button>}
+          : <button className="btn" disabled={!valid || !!busy} onClick={submit}>{busy === 'publish' ? 'Publicando…' : 'Publicar ahora'}</button>}
       </div>
     </div>
   );
