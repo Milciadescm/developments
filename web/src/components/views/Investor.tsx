@@ -14,6 +14,7 @@ import { PayNow, RailPicker, allowedRails } from "../Rails";
 import { EarningsChart } from "../EarningsChart";
 import { Modal, Stagger, errMsg, item } from "../Modal";
 import { Tracker, type Step } from "../Tracker";
+import { Accounts, Hello } from "./Card";
 
 export function useInvestor() {
   const { data } = useApp();
@@ -72,10 +73,12 @@ export function InvestorHome() {
   const [paying, setPaying] = useState<Certificate | null>(null);
   return (
     <>
+      <Hello />
       <BalanceCard label="Saldo actual" usd={v.capital + v.upT} format={fmt.M}
         alt={empty ? "Aún no tiene certificados" : dest ? `Pagos a ${dest}` : "Agregue su cuenta de cobro en Perfil"}
         rows={[["Capital en certificados", fmt.M(v.capital)], ["Pagos próximos", fmt.M(v.upT)], ["Cobrado a la fecha", fmt.M(v.paid)]]}
         actions={[{ href: "/app/invertir", label: empty ? "Comprar mi primer certificado" : "Invertir", gold: true }, { href: "/app/estado", label: "Estado de cuenta" }]} />
+      <Accounts capital={v.capital} upcoming={v.upT} nextLabel={next ? `Próximo: ${mLong(next.month + "-15")}` : null} />
 
       {v.pending.length > 0 && (
         <section className="sec">

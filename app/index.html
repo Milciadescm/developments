@@ -215,6 +215,67 @@ dialog form{padding:24px;display:grid;gap:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bal{transform:none}}
 @media(max-width:600px){.hdr .seg{display:none}.brand small{display:none}.brand>div{font-size:15px}.card{padding:18px;border-radius:22px}.pgrid,.pnav{grid-template-columns:32px minmax(0,1fr) 66px}.pbars .gl{left:-32px;right:-66px}.paxis span{font-size:12px}.pbars{gap:6px}.pnav .ms button{font-size:14.5px}
 table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}.stack .acts{justify-content:flex-start}}
+/* banca: saludo, cuentas, acciones rápidas, tarjeta concepto, centro de seguridad */
+.hello{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.hello h1{font-size:clamp(26px,4vw,34px)}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 4px}
+.qa a,.qa button{display:grid;justify-items:center;gap:7px;padding:4px 0;text-decoration:none;color:var(--ink);font:700 13px/1.2 inherit;background:none;border:0;cursor:pointer;text-align:center}
+.qa i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--glass2);box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px var(--line),0 10px 22px -14px #0007;transition:transform .2s}
+.qa a:hover i,.qa button:hover i{transform:translateY(-2px)}
+.qa svg{width:24px;height:24px;stroke:var(--p);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.accts{display:grid;border-radius:22px;overflow:hidden;background:var(--glass);box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px var(--line),var(--sh)}
+.acct{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:14px 16px;text-decoration:none;color:inherit;border-top:1px solid var(--line)}
+.acct:first-child{border-top:0}.acct:hover{background:var(--soft)}
+.acct .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--on-p);background:linear-gradient(160deg,var(--p-hi),var(--p) 60%,var(--p-lo))}
+.acct .ic.gold{color:var(--on-acc);background:linear-gradient(160deg,var(--acc-hi),var(--acc) 60%,var(--acc-lo))}
+.acct .ic.ink{background:linear-gradient(160deg,#3a4540,#141a16)}
+.acct b{display:block}.acct .amt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.acct .chev{color:var(--mute);font-size:20px}
+.alertc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;border-radius:18px;background:var(--soft)}
+.alertc .dot{width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+/* tarjeta */
+.vcard-wrap{perspective:1200px;width:min(380px,100%);margin:6px auto 0}
+.vcard{position:relative;width:100%;aspect-ratio:1.586;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);cursor:pointer;border:0;padding:0;background:none;display:block}
+.vcard.back{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;color:#fff;text-align:left;
+ background:radial-gradient(120% 90% at 85% 0%,#2fb36a66,transparent 55%),radial-gradient(90% 80% at 0% 100%,#ffc91433,transparent 60%),linear-gradient(150deg,#0d8a44,#06401f 62%,#031c0e);
+ box-shadow:inset 0 1px 0 #ffffff55,inset 0 0 0 1px #ffffff1f,0 30px 50px -22px #052e17cc,0 8px 18px -10px #0008}
+.vface::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff2e 45%,transparent 60%);transform:translateX(-60%);animation:vsheen 5s ease-in-out infinite}
+@keyframes vsheen{0%,60%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+.vface .wm{position:absolute;right:-18px;top:-10px;width:62%;opacity:.12}
+.vf-top{position:absolute;left:22px;right:20px;top:18px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;letter-spacing:.01em}
+.vf-top small{display:block;font-weight:600;font-size:11px;opacity:.8}
+.concept{font:800 10.5px/1 Figtree,sans-serif;padding:5px 9px;border-radius:99px;color:#2a2000;background:#ffc914}
+.vchip{position:absolute;left:22px;top:38%;width:46px;height:35px;border-radius:7px;background:linear-gradient(135deg,#fff0a8,#e2b13a 45%,#a86f00);box-shadow:inset 0 0 0 1px #0003}
+.vchip::before{content:"";position:absolute;inset:8px 6px;border:1.5px solid #0000002e;border-radius:4px}
+.nfc{position:absolute;left:80px;top:40%;width:24px;height:30px;opacity:.85}
+.vnum{position:absolute;left:22px;bottom:50px;font:700 clamp(15px,4.6vw,20px)/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.08em;white-space:nowrap}
+.vname{position:absolute;left:22px;bottom:20px;font-size:12.5px;font-weight:700;letter-spacing:.04em;opacity:.95}
+.vname small{display:block;font-size:9.5px;opacity:.7;font-weight:600}
+.vbrand{position:absolute;right:20px;bottom:16px;text-align:right;font:italic 900 clamp(24px,7vw,30px)/1 Figtree,sans-serif;letter-spacing:-.02em}
+.vbrand small{display:block;font:700 9.5px/1.2 Figtree,sans-serif;font-style:normal;letter-spacing:.06em;opacity:.85}
+.vface.b{transform:rotateY(180deg)}
+.stripe{position:absolute;left:0;right:0;top:22px;height:42px;background:#0a0f0c}
+.sig{position:absolute;left:22px;right:90px;top:82px;height:34px;border-radius:5px;background:repeating-linear-gradient(-45deg,#fff,#fff 6px,#eef3ef 6px,#eef3ef 12px);color:#141a16;font:italic 700 13px/34px Figtree;padding:0 10px}
+.cvv{position:absolute;right:22px;top:82px;width:56px;height:34px;border-radius:5px;background:#fff;color:#141a16;font:800 14px/34px ui-monospace,monospace;text-align:center}
+.vlegal{position:absolute;left:22px;right:22px;bottom:16px;font-size:10.5px;line-height:1.35;opacity:.85}
+.frost{position:absolute;inset:0;border-radius:20px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#0b3a5c;background:linear-gradient(150deg,#e8f6ffd9,#bfe3ffcc);backdrop-filter:blur(3px);z-index:2;backface-visibility:hidden}
+.ctl{display:grid;border-radius:22px;overflow:hidden;background:var(--glass);box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px var(--line),var(--sh)}
+.ctl label,.ctl .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--line);font-weight:600;cursor:pointer}
+.ctl>:first-child{border-top:0}
+.ctl small{display:block;color:var(--mute);font-weight:500;font-size:13.5px}
+.sw{appearance:none;-webkit-appearance:none;width:50px!important;min-height:30px!important;height:30px;border-radius:99px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)!important;position:relative;cursor:pointer;transition:background .2s;margin:0;padding:0;border:0}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0004;transition:transform .2s}
+.sw:checked{background:var(--p)}.sw:checked::after{transform:translateX(20px)}
+.sscore{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.ring{--v:0;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--p) calc(var(--v)*1%),var(--soft) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--glass2)}
+.ring b{position:relative;font-size:24px;font-weight:800}
+.check{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
+.check:first-child{border-top:0}
+.check .st{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.check.ok .st{background:var(--p);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.vcard{transition:none}.vface::after{animation:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -264,9 +325,9 @@ const daysTo=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round((new D
 
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function seed(){
- const r=rng(42),S={v:3,cfgSel:'cp',prodx:{},cfg:{
-  cp:{name:'Coopropiña',mods:{invest:1,cycles:1,projects:1,permits:1,members:1},prods:['pina'],share:.6,wht:.08,minM2:5000,methods:{remitly:1,cheque:1,transfer:0}},
-  ap:{name:'Asopropimopla',mods:{invest:1,cycles:1,projects:1,permits:1,members:1},prods:['carne','leche'],share:.6,wht:.08,minM2:5000,methods:{remitly:1,cheque:1,transfer:0}}},made:CUR,cycles:[],certs:[],dist:[],pledges:[],projects:[],permits:[],renew:[],methods:{},coop:'cp',sel:'L1',seq:1001};
+ const r=rng(42),S={v:4,cfgSel:'cp',prodx:{},cfg:{
+  cp:{name:'Coopropiña',mods:{invest:1,cycles:1,projects:1,permits:1,members:1},prods:['pina'],share:.6,wht:.08,minM2:5000,methods:{local:1,intl:1,crypto:1}},
+  ap:{name:'Asopropimopla',mods:{invest:1,cycles:1,projects:1,permits:1,members:1},prods:['carne','leche'],share:.6,wht:.08,minM2:5000,methods:{local:1,intl:1,crypto:1}}},made:CUR,cycles:[],certs:[],dist:[],pledges:[],projects:[],permits:[],renew:[],methods:{},coop:'cp',sel:'L1',seq:1001};
  S.lots=LOTS0.map(l=>({...l}));LOTS=S.lots;
  LOTS.forEach(l=>MONTHS.forEach((m,i)=>{
   const mo=+m.slice(5),f=1+l.amp*Math.sin((mo-3)/12*2*Math.PI)+(r()-.5)*.16,units=Math.round(l.area*l.yield*f);
@@ -276,7 +337,7 @@ function seed(){
  const sold={L1:.7,L2:.45,L3:.75,L4:.65};
  LOTS.forEach(l=>{let left=l.area*sold[l.id]-S.certs.filter(c=>c.lot===l.id).reduce((a,c)=>a+c.m2,0);
   while(left>0){const m2=Math.min(left,Math.max(5000,Math.round(l.area*(.05+r()*.12)/5000)*5000)),o='INV-'+(1100+Math.floor(r()*800));
-   S.methods[o]=r()<.55?'remitly':'cheque';
+   S.methods[o]=r()<.5?'local':r()<.5?'intl':'crypto';
    S.certs.push({id:'C-'+S.seq++,lot:l.id,owner:o,m2,price:l.cert,mo:addM(MONTHS[0],Math.floor(r()*16)-8)});left-=m2}});
  S.projects=[
   {id:'P-01',coop:'cp',prod:'pina',title:'Finca Las Brisas: ampliación de 600.000 m² de piña MD-2',area:600000,goal:3600000,base:2140000,st:'open',permits:{env:true,land:true,water:true},desc:'Nuevo bloque de siembra junto a Finca La Esperanza, compartiendo su planta empacadora. Primera cosecha estimada 16 meses después de la siembra.',d:addM(CUR,-3)+'-02'},
@@ -297,12 +358,12 @@ function seed(){
 const KEY='coopropina-v2',PKEY='coopropina-v3-prefs';
 let S=null,P=null;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||S.v!==3||S.made!==CUR)S=seed();
+if(!S||S.v!==4||S.made!==CUR)S=seed();
 function syncData(){LOTS=S.lots;for(const k in COOPS)delete COOPS[k];for(const k in S.cfg)COOPS[k]=S.cfg[k].name;Object.assign(PRODUCTS,S.prodx||{})}
 syncData();
 const CFG=k=>S.cfg[k],SH=k=>S.cfg[k].share,WH=k=>S.cfg[k].wht,anyMod=m=>Object.values(S.cfg).some(c=>c.mods[m]);
 try{P=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
-P=Object.assign({seen:false,session:null,setup:false,method:'remitly',dest:'',curr:'DOP',rates:{DOP:63,CRC:505},brand:'gy'},P||{});
+P=Object.assign({seen:false,session:null,setup:false,method:'local',dest:'',card:{frozen:0,online:1,atm:1,intl:0,limit:1500,payouts:0,wallet:0},sec:{twofa:0,alerts:1,device:1},curr:'DOP',rates:{DOP:63,CRC:505},brand:'gy'},P||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
 
 /* moneda: pesos dominicanos, dólares o colones; saldos en millones (M) */
@@ -327,9 +388,10 @@ const avgNpm=l=>{const v=verified(l).slice(-3);return v.length?v.reduce((a,c)=>a
 const estYield=l=>avgNpm(l.id)*12/l.cert*SH(l.coop)*(1-WH(l.coop));
 const isDist=(l,m)=>S.dist.some(d=>d.l===l&&d.m===m);
 const eligible=(l,m)=>S.certs.filter(x=>x.lot===l&&x.mo<m);
-const METHOD={remitly:'Remitly',cheque:'cheque',transfer:'transferencia bancaria'};
+const METHOD={local:'transferencia local',intl:'transferencia internacional',crypto:'billetera cripto (USDC)'};
+if(!METHOD[P.method])P.method='local';P.card=Object.assign({frozen:0,online:1,atm:1,intl:0,limit:1500,payouts:0,wallet:0},P.card||{});P.sec=Object.assign({twofa:0,alerts:1,device:1},P.sec||{});
 const METHODS_ON=()=>Object.keys(METHOD).filter(k=>Object.values(S.cfg).some(c=>c.methods[k]));
-const method=o=>o===ME?P.method:(S.methods[o]||'cheque');
+const method=o=>o===ME?P.method:(S.methods[o]||'local');
 function payouts(){const out=[];S.dist.forEach(d=>{const c=cyc(d.l,d.m);if(!c)return;const p=Math.max(0,npm(c));
  eligible(d.l,d.m).forEach(x=>{const co=lot(d.l).coop,g=p*x.m2*SH(co);out.push({cert:x,m:d.m,lot:d.l,d:d.d,gross:g,wht:g*WH(co),net:g*(1-WH(co)),method:method(x.owner)})})});return out}
 function upItems(){const out=[],mine=S.certs.filter(c=>c.owner===ME);
@@ -346,7 +408,7 @@ const pill=([t,k])=>`<span class="pill ${k}">${t}</span>`;
 const prodChip=p=>`<span class="chip"><i style="background:${PRODUCTS[p].color}"></i>${esc(PRODUCTS[p].label)}</span>`;
 const PERMIT_KEYS={env:'ambiental',land:'uso de suelo',water:'agua'};
 const permitList=p=>Object.entries(PERMIT_KEYS).map(([k,t])=>p.permits[k]?`${t} ✓`:`<span style="color:var(--bad)">falta ${t}</span>`).join(' · ');
-const payStatus=x=>x.method==='remitly'?'Enviado por Remitly':x.method==='transfer'?'Transferencia enviada':daysTo(x.d)<-30?'Cheque cobrado':'Cheque emitido';
+const payStatus=x=>x.method==='crypto'?'USDC enviado':x.method==='intl'?'SWIFT enviado':'Transferencia local enviada';
 function ledger(){const L=[];
  S.certs.forEach(c=>{const l=lot(c.lot);L.push({d:c.mo+'-05',type:'Compra de certificado',from:c.owner,to:COOPS[l.coop],coop:l.coop,amt:c.m2*c.price,via:'Transferencia',ref:`${c.id} · ${num(c.m2)} m² · ${l.name}`})});
  payouts().forEach(p=>{const co=lot(p.lot).coop;
@@ -371,7 +433,7 @@ function balance(){const mine=S.certs.filter(c=>c.owner===ME),capital=mine.reduc
 /* acceso y primera vez */
 const SLIDES=[['Su dinero, sembrado en metros cuadrados','Certificados sobre piña, carne y leche de cooperativas como Asopropimopla.'],
  ['Cada ciclo, a la vista','Producción, ingresos y costos verificados antes de cada pago.'],
- ['Cobre en cheque o por Remitly','Su saldo en millones de pesos, dólares o colones.']];
+ ['Cobre en su banco o en cripto','Banco local, internacional o USDC. Su saldo en millones de pesos, dólares o colones.']];
 const stage=i=>i===0?`<div class="stage">${logo(200,'anim float')}</div>`
  :i===1?`<div class="stage"><div class="minibars">${[36,52,46,70,88].map((h,k)=>`<span class="bar ${k===4?'up':''}" style="height:${h}%;--i:${k};animation-delay:${.2+k*.08}s">${k===4?'<i class="u" style="flex:1"></i>':'<i class="d" style="flex:1"></i>'}</span>`).join('')}</div></div>`
  :`<div class="stage"><div class="bal minicard"><div class="top"><p class="lab">Saldo actual</p>${logo(34)}</div><p class="big">${M(balance().bal).replace(/ M$/,'')}<em> M</em></p></div></div>`;
@@ -389,23 +451,62 @@ function vLogin(){const role=authStep.role||'inv';return `<div class="auth"><div
   <label>Contraseña<input name="pw" type="password" autocomplete="current-password" required minlength="4"></label>
   <button class="btn block">Continuar</button></form>
  <p class="note" style="margin-top:16px">Prototipo: la contraseña no se valida ni se guarda.</p></div>`}
-const MDESC={remitly:'A su cuenta o billetera, en el país que elija.',cheque:'A su nombre, en oficina o por mensajería.',transfer:'A su cuenta bancaria local.'};
-const methodChoice=()=>{const on=METHODS_ON();if(!on.includes(P.method))P.method=on[0]||'cheque';return `<div class="choice">${on.map(k=>`<label><input type="radio" name="method" value="${k}" ${P.method===k?'checked':''}><span><b>${cap(METHOD[k])}</b><span class="muted small">${MDESC[k]}</span></span></label>`).join('')}</div>
-  <label>Beneficiario o cuenta de destino<input name="dest" required maxlength="80" placeholder="Nombre del beneficiario" value="${esc(P.dest)}"></label>`};
+const MDESC={local:'A su cuenta en un banco dominicano. Mismo día hábil.',intl:'A su banco en cualquier país, vía SWIFT. 1 a 3 días.',crypto:'USDC en Solana o Polygon: segundos y centavos de comisión.'};
+const methodChoice=()=>{const on=METHODS_ON();if(!on.includes(P.method))P.method=on[0]||'local';return `<div class="choice">${on.map(k=>`<label><input type="radio" name="method" value="${k}" ${P.method===k?'checked':''}><span><b>${cap(METHOD[k])}</b><span class="muted small">${MDESC[k]}</span></span></label>`).join('')}</div>
+  <label>Cuenta o dirección de billetera<input name="dest" required maxlength="80" placeholder="Banco y número de cuenta, o dirección USDC" value="${esc(P.dest)}"></label>`};
 function vSetup(){return `<div class="auth"><div style="margin:6px 0 18px">${logo(56,'anim')}</div><h1>¿Cómo desea recibir sus pagos?</h1>
  <form data-form="setup" style="display:grid;gap:18px;margin-top:22px">${methodChoice()}
   <div><p style="font-weight:600;font-size:14px;margin-bottom:6px">Moneda</p>${currSeg(1)}</div>
   <button class="btn block">Ver mi saldo</button></form></div>`}
 
 /* inversionista */
+const QI={plus:'M12 5v14M5 12h14',doc:'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',card:'M3 6h18v12H3zM3 10h18M7 15h4',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',snow:'M12 2v20M4 6l16 12M20 6L4 18',wallet:'M3 7h18v12H3zM16 13h2M3 7l3-3h12l3 3'};
+const qi=(d,t,href,act)=>href?`<a href="${href}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></i>${t}</a>`:`<button type="button" data-act="${act}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></i>${t}</button>`;
+const HOLDER=()=>{const n=(P.session?.email||'').split('@')[0].replace(/[._-]+/g,' ').trim();return n?n.replace(/\b\w/g,c=>c.toUpperCase()):'Titular'};
+function vHello(){const h=now.getHours(),hi=h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';
+ return `<div class="hello"><h1>${hi}, ${esc(HOLDER().split(' ')[0])}</h1></div><nav class="qa" aria-label="Acciones rápidas">${qi(QI.plus,'Invertir','#invertir')}${qi(QI.doc,'Proyectos','#proyectos')}${qi(QI.card,'Tarjeta','#tarjeta')}${qi(QI.shield,'Seguridad','#seguridad')}</nav>`}
+function vAccts(capital,upT){return `<section class="sec"><h2 style="margin-bottom:12px">Mis cuentas</h2><div class="accts">
+ <a class="acct" href="#ciclos"><span class="ic">CP</span><span><b>Certificados de producción</b><span class="muted small">Capital invertido</span></span><span class="amt">${M(capital)}</span><span class="chev">›</span></a>
+ <a class="acct" href="#inicio" data-act="noop"><span class="ic gold">$</span><span><b>Pagos por cobrar</b><span class="muted small">Próximo: 15 de ${mL(addM(CUR,1)).split(' de ')[0]}</span></span><span class="amt">${M(upT)}</span><span class="chev">›</span></a>
+ <a class="acct" href="#tarjeta"><span class="ic ink">4821</span><span><b>Tarjeta de débito Visa</b><span class="muted small">${P.card.frozen?'Congelada · concepto':'Concepto · próximamente'}</span></span><span class="amt">${M(0)}</span><span class="chev">›</span></a>
+ <a class="acct" href="#perfil"><span class="ic ink">⇄</span><span><b>Cuenta de cobro</b><span class="muted small">${cap(METHOD[P.method])}${P.dest?' · '+esc(P.dest):''}</span></span><span class="amt"></span><span class="chev">›</span></a></div>
+ ${P.sec.twofa?'':`<a class="alertc" href="#seguridad" style="margin-top:10px;text-decoration:none;color:inherit"><span class="dot"></span><span><b>Active la verificación en dos pasos</b><span class="muted small" style="display:block">Protege su cuenta aunque alguien sepa su contraseña.</span></span></a>`}</section>`}
+const vcard=()=>`<div class="vcard-wrap"><button type="button" class="vcard" data-act="flip" aria-label="Tarjeta de débito Coopropiña, concepto. Toque para girarla">
+ <div class="vface"><span class="wm" aria-hidden="true">${logo(240)}</span><div class="vf-top"><span>Coopropiña<small>Débito</small></span><span class="concept">CONCEPTO</span></div>
+ <span class="vchip" aria-hidden="true"></span><svg class="nfc" viewBox="0 0 24 30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9c3 3 3 9 0 12M11 6c5 5 5 13 0 18M16 3c7 7 7 17 0 24"/></svg>
+ <span class="vnum">•••• •••• •••• 4821</span><span class="vname"><small>TITULAR</small>${esc(HOLDER().toUpperCase())}</span><span class="vbrand">VISA<small>DEBIT</small></span>${P.card.frozen?'<span class="frost">❄ Congelada</span>':''}</div>
+ <div class="vface b"><span class="stripe"></span><span class="sig">${esc(HOLDER())}</span><span class="cvv">•••</span><span class="vlegal">Concepto de diseño, no es una tarjeta real. La emisión requiere un banco emisor aliado y la aprobación del programa de la red de tarjetas.</span></div></button></div>`;
+const cardSw=(k,t,n)=>`<label><span>${t}<small>${n}</small></span><input type="checkbox" class="sw" data-card="${k}" ${P.card[k]?'checked':''}></label>`;
+function vTarjeta(){const pays=payouts().filter(p=>p.cert.owner===ME).sort((a,b)=>a.d<b.d?1:-1).slice(0,3);
+ return `<h1>Tarjeta</h1><p class="muted" style="margin:6px 0 14px">Débito Visa Coopropiña: sus pagos mensuales, listos para usar.</p>${vcard()}
+ <p class="note" style="margin-top:10px">Toque la tarjeta para girarla. Concepto: aún no se emite.</p>
+ <nav class="qa" aria-label="Acciones de tarjeta">${qi(QI.snow,P.card.frozen?'Descongelar':'Congelar',null,'freeze')}${qi(QI.wallet,P.card.wallet?'En billetera':'A billetera',null,'wallet')}${qi(QI.doc,'Ciclos','#ciclos')}${qi(QI.shield,'Seguridad','#seguridad')}</nav>
+ <section class="sec"><h2 style="margin-bottom:12px">Controles</h2><div class="ctl">
+ ${cardSw('payouts','Recibir mis pagos en la tarjeta','Cada pago mensual se acredita al instante, sin esperar al banco.')}${cardSw('online','Compras en línea','Comercios por internet.')}${cardSw('atm','Retiros en cajero','Red de cajeros en el país.')}${cardSw('intl','Uso internacional','Compras y retiros fuera del país.')}
+ <div class="row"><span>Límite diario<small id="climl">${M(P.card.limit)} por día</small></span><input type="range" id="climit" min="100" max="10000" step="100" value="${P.card.limit}" aria-label="Límite diario" style="width:150px;border:0;padding:0;background:none;box-shadow:none;accent-color:var(--g2,#1a7a3c)"></div></div></section>
+ <section class="sec"><h2 style="margin-bottom:12px">Lo que llegaría a su tarjeta</h2><div class="accts">${pays.map(p=>`<div class="acct"><span class="ic gold">+</span><span><b>Pago mensual</b><span class="muted small">${lot(p.lot).name} · ${dL(p.d)}</span></span><span class="amt" style="color:var(--ok)">+${M(p.net)}</span><span></span></div>`).join('')||'<p class="empty" style="padding:16px">Sus pagos mensuales aparecerán aquí.</p>'}</div></section>
+ <section class="sec card"><h2>Cómo funcionaría</h2><ol class="muted" style="margin:10px 0 0;padding-left:20px;display:grid;gap:6px"><li>Un banco emisor aliado abre una cuenta de débito a su nombre, enlazada a ${BRAND}.</li><li>Cada pago mensual se acredita a esa cuenta al distribuirse el ciclo.</li><li>Usa la tarjeta física o virtual donde se acepte la red, o transfiere a su banco.</li></ol>
+ <p class="note" style="text-align:left;margin-top:12px">Requiere contrato con banco emisor y programa de la red de tarjetas, cumplimiento KYC/AML y PCI. Prototipo: los ajustes se guardan en este navegador.</p></section>`}
+function vSeguridad(){const it=[['Identidad verificada','Documento revisado por Administración',1,''],
+ ['Verificación en dos pasos','Código por SMS o app de autenticación al entrar',P.sec.twofa,`<input type="checkbox" class="sw" data-sec="twofa" ${P.sec.twofa?'checked':''} aria-label="Verificación en dos pasos">`],
+ ['Alertas de movimientos','Aviso por cada compra, pago y cambio de cuenta',P.sec.alerts,`<input type="checkbox" class="sw" data-sec="alerts" ${P.sec.alerts?'checked':''} aria-label="Alertas">`],
+ ['Cuenta de cobro registrada',P.dest?cap(METHOD[P.method])+' · '+esc(P.dest):'Agregue dónde recibir sus pagos',!!P.dest,P.dest?'':'<a class="btn sm ghost" href="#perfil">Agregar</a>'],
+ ['Dispositivo de confianza','Este navegador',P.sec.device,`<input type="checkbox" class="sw" data-sec="device" ${P.sec.device?'checked':''} aria-label="Dispositivo de confianza">`]];
+ const done=it.filter(x=>x[2]).length,pc=Math.round(done/it.length*100);
+ return `<h1>Seguridad</h1><p class="muted" style="margin:6px 0 16px">Proteja su cuenta y su dinero.</p>
+ <section class="card sscore"><div class="ring" style="--v:${pc}"><b>${done}/${it.length}</b></div><div><h2>${pc===100?'Su cuenta está protegida':'Complete su protección'}</h2><p class="muted small" style="margin-top:4px">${pc===100?'Todo en orden.':`Le faltan ${it.length-done} paso(s).`}</p></div></section>
+ <section class="sec ctl">${it.map(([t,n,ok,c])=>`<div class="check${ok?' ok':''}"><span class="st">${ok?'✓':''}</span><span><b>${t}</b><small class="muted" style="display:block">${n}</small></span>${c}</div>`).join('')}</section>
+ <section class="sec card"><h2>Si algo no se ve bien</h2><p class="muted" style="margin-top:6px">Congele su tarjeta y revise sus movimientos. ${BRAND} nunca le pedirá su contraseña ni códigos por teléfono, correo o chat.</p>
+ <div class="acts" style="justify-content:flex-start;margin-top:12px"><a class="btn" href="#tarjeta">Congelar tarjeta</a></div></section>`}
 let SELM=CUR;
 function vInicio(){
  const mine=S.certs.filter(c=>c.owner===ME),pays=payouts().filter(p=>p.cert.owner===ME),ups=upItems();
  const {capital,upT,bal}=balance(),yr=pays.filter(p=>p.d.slice(0,4)===CUR.slice(0,4)).reduce((a,p)=>a+p.net,0),other=P.curr==='USD'?'DOP':'USD';
- return `<section class="bal" id="bal"><div class="top"><p class="lab">Saldo actual</p>${logo(46)}</div>
+ return `${vHello()}<section class="bal" id="bal"><div class="top"><p class="lab">Saldo actual</p>${logo(46)}</div>
   <p class="big">${M(bal).replace(/ M$/,'')}<em> M</em></p><p class="alt">≈ ${M(bal,other)}</p>
   <dl><dt>Capital en certificados</dt><dd>${M(capital)}</dd><dt>Próximos pagos</dt><dd>${M(upT)}</dd><dt>Pagado en ${CUR.slice(0,4)}</dt><dd>${M(yr)}</dd></dl>
   <div class="acts"><a class="btn gold" href="#invertir">Invertir</a><a class="btn ghost" href="#perfil">Cobro: ${METHOD[P.method]}</a></div></section>
+ ${vAccts(capital,upT)}
  ${vPerf(pays,ups)}
  <section class="sec"><h2 style="margin-bottom:14px">Sus certificados</h2>
   <div class="grid">${mine.map(c=>{const l=lot(c.lot),r=pays.filter(p=>p.cert.id===c.id).reduce((a,p)=>a+p.net,0);return `<article class="card lot">${prodChip(l.prod)}<h3>${l.name}</h3>
@@ -514,7 +615,7 @@ function vGov(){
  const byM=k=>pays.filter(p=>p.method===k).reduce((a,p)=>a+p.net,0);
  return `<section><p class="muted" style="margin-bottom:6px">Administración · todas las empresas · al ${dL(TODAY)}</p>
   <h1>${M(sum(TYPES[0])+sum(TYPES[3]))} captados de inversionistas; ${pend.length+projs.length+pa.length} asuntos requieren decisión</h1>
-  <div class="kpis"><div class="kpi"><b>${M(sum(TYPES[0]))}</b><span>Compras de certificados</span></div><div class="kpi"><b>${M(sum(TYPES[3]))}</b><span>Apoyo a proyectos</span></div><div class="kpi"><b>${M(sum(TYPES[1]))}</b><span>Pagado a inversionistas</span></div><div class="kpi"><b>${M(sum(TYPES[2]))}</b><span>Impuesto retenido</span></div><div class="kpi"><b>${M(byM('remitly'))}</b><span>Pagado por Remitly</span></div><div class="kpi"><b>${M(byM('cheque'))}</b><span>Pagado en cheque</span></div></div></section>
+  <div class="kpis"><div class="kpi"><b>${M(sum(TYPES[0]))}</b><span>Compras de certificados</span></div><div class="kpi"><b>${M(sum(TYPES[3]))}</b><span>Apoyo a proyectos</span></div><div class="kpi"><b>${M(sum(TYPES[1]))}</b><span>Pagado a inversionistas</span></div><div class="kpi"><b>${M(sum(TYPES[2]))}</b><span>Impuesto retenido</span></div><div class="kpi"><b>${M(byM('local')+byM('intl'))}</b><span>Pagado por banco</span></div><div class="kpi"><b>${M(byM('crypto'))}</b><span>Pagado en USDC</span></div></div></section>
  <section class="sec"><h2 style="margin-bottom:14px">Requiere decisión</h2>
   <div class="card scroll"><table class="stack"><thead><tr><th>Asunto</th><th>Cooperativa</th><th>Detalle</th><th class="n">Acción</th></tr></thead><tbody>
   ${pend.map(c=>{const l=lot(c.lot);return `<tr><td><b>Reporte de ciclo</b><br><span class="small muted">${l.name} · ${mL(c.m)}</span></td><td>${COOPS[l.coop]}</td><td class="small">${num(c.units)} ${PRODUCTS[l.prod].unit} · ingresos ${M(c.rev)} · costos ${M(c.cost)} · ${UNIT(npm(c))}/m²<br><span class="muted">Promedio de 3 meses: ${UNIT(avgNpm(l.id))}/m²</span></td><td class="n"><div class="acts"><button class="btn sm" data-act="verify" data-l="${c.lot}" data-m="${c.m}">Verificar</button><button class="btn sm ghost" data-act="return" data-l="${c.lot}" data-m="${c.m}">Devolver</button></div></td></tr>`}).join('')}
@@ -528,7 +629,7 @@ function vGov(){
  <section class="sec"><div class="sechead"><h2>Libro de pagos</h2><button class="btn ghost sm" data-act="csv">Copiar como CSV</button></div>
   <div class="filters"><label>Empresa<select id="fco"><option value="">Todas</option>${Object.entries(COOPS).map(([k,n])=>`<option value="${k}" ${FL.coop===k?'selected':''}>${n}</option>`).join('')}</select></label>
    <label>Tipo<select id="fty"><option value="">Todos</option>${TYPES.map(t=>`<option ${FL.type===t?'selected':''}>${t}</option>`).join('')}</select></label>
-   <label>Buscar<input id="fq" type="search" placeholder="Inversionista, certificado, finca, Remitly…" value="${esc(FL.q)}"></label></div>
+   <label>Buscar<input id="fq" type="search" placeholder="Inversionista, certificado, finca, USDC…" value="${esc(FL.q)}"></label></div>
   <div class="card scroll" id="ledger"></div></section>
  <section class="sec"><h2 style="margin-bottom:14px">Registro de permisos</h2><div class="card scroll"><table class="stack"><thead><tr><th>Permiso</th><th>Titular</th><th>Emitido por</th><th class="n">Vence</th><th>Estado</th></tr></thead><tbody>
   ${[...S.permits].sort((a,b)=>a.exp<b.exp?-1:1).map(p=>`<tr><td><b>${p.type}</b><br><span class="small muted">${p.no}</span></td><td>${COOPS[p.coop]}${p.lot?' · '+lot(p.lot).name:''}</td><td>${p.auth}</td><td class="n">${dL(p.exp)}</td><td>${pill(permitStatus(p))}</td></tr>`).join('')}</tbody></table></div></section>`}
@@ -570,8 +671,8 @@ function drawCy(){const s=$('#cysvg');if(!s)return;const W=s.clientWidth,H=s.cli
  s.innerHTML=g}
 
 /* navegación */
-const ICONS={inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',invertir:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',ciclos:'<path d="M3 17l5-6 4 4 8-9"/><path d="M15 6h5v5"/>',proyectos:'<path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M12 7v6M9 10h6"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
-const INV={inicio:['Inicio',vInicio],invertir:['Invertir',vInvertir],ciclos:['Ciclos',vCiclos],proyectos:['Proyectos',vProyectos],perfil:['Perfil',vPerfil]};
+const ICONS={inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',invertir:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',ciclos:'<path d="M3 17l5-6 4 4 8-9"/><path d="M15 6h5v5"/>',tarjeta:'<path d="M3 6h18v12H3zM3 10h18M7 15h4"/>',proyectos:'<path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M12 7v6M9 10h6"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
+const INV={inicio:['Inicio',vInicio],invertir:['Invertir',vInvertir],tarjeta:['Tarjeta',vTarjeta],ciclos:['Ciclos',vCiclos],proyectos:['Proyectos',vProyectos],perfil:['Perfil',vPerfil]};
 const ROLE_LABEL={inv:'Inversionista',coop:'Cooperativa',gov:'Administración'};
 let first=true;
 function header(wide){const c=first?'anim':'';first=false;return `<header class="hdr"><div class="in" style="${wide?'':'max-width:760px'}"><div class="brand">${logo(40,c)}<div>${BRAND}<small>${ROLE_LABEL[P.session.role]}</small></div></div>
@@ -583,8 +684,8 @@ function render(){
  if(!P.session){authStep=authStep||{step:P.seen?'login':'welcome'};app.innerHTML=authStep.step==='welcome'?vWelcome():vLogin();bindSlides();return}
  if(P.session.role==='inv'&&!P.setup){app.innerHTML=vSetup();return}
  const h=location.hash.slice(1);
- if(P.session.role==='inv'){const ON={invertir:anyMod('invest'),ciclos:anyMod('cycles'),proyectos:anyMod('projects')},TABS=Object.entries(INV).filter(([k])=>ON[k]!==false),v=TABS.some(([k])=>k===h)?h:'inicio';
-  app.innerHTML=header()+`<main class="wrap">${INV[v][1]()}</main><nav class="tabs" aria-label="Secciones"><div class="in">${TABS.map(([k,[t]])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>${t}</a>`).join('')}</div></nav>`}
+ if(P.session.role==='inv'){const ON={invertir:anyMod('invest'),ciclos:anyMod('cycles'),proyectos:anyMod('projects')},TABS=Object.entries(INV).filter(([k])=>ON[k]!==false),v=TABS.some(([k])=>k===h)||h==='seguridad'?h:'inicio';
+  app.innerHTML=header()+`<main class="wrap">${v==='seguridad'?vSeguridad():INV[v][1]()}</main><nav class="tabs" aria-label="Secciones"><div class="in">${TABS.map(([k,[t]])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>${t}</a>`).join('')}</div></nav>`}
  else{app.innerHTML=header(1)+`<main class="wrap wide" style="padding-bottom:48px">${P.session.role==='gov'?vGov():vCoop()}<div class="foot">${settings()}<p>Emisor: ${ISSUER}. Prototipo con datos de ejemplo. <button class="btn ghost sm" data-act="reset">Restablecer datos</button></p></div></main>`;
   renderLedger();updRev()}
  const s=$('#cysvg');if(s){ro=new ResizeObserver(drawCy);ro.observe(s)}}
@@ -610,6 +711,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='sel'){S.sel=d.lot;save();render()}
  else if(a==='coop'){S.coop=d.c;save();render()}
  else if(a==='close')dlg.close();
+ else if(a==='flip')b.classList.toggle('back');
+ else if(a==='freeze'){P.card.frozen=P.card.frozen?0:1;save();render();toast(P.card.frozen?'Tarjeta congelada. Nadie puede usarla.':'Tarjeta activa de nuevo.')}
+ else if(a==='wallet'){P.card.wallet=P.card.wallet?0:1;save();render();toast(P.card.wallet?'Agregada a su billetera móvil (simulado).':'Quitada de su billetera móvil.')}
  else if(a==='cfgsel'){S.cfgSel=d.c;save();const sc=scrollY;render();scrollTo(0,sc)}
  else if(a==='addco')openDlg(`<form method="dialog" data-form="addco"><h2>Agregar empresa</h2><label>Nombre<input name="name" required maxlength="60"></label><p class="small muted">Empieza con todos los módulos activos; ajústelos después.</p><div class="acts"><button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn" value="ok">Agregar</button></div></form>`)
  else if(a==='rmprod'){const c=S.cfg[S.cfgSel];c.prods=c.prods.filter(x=>x!==d.p);save();const sc=scrollY;render();scrollTo(0,sc);toast('Producto quitado.')}
@@ -625,7 +729,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   <label>Monto (millones de ${sym()})<input name="amt" type="number" min="0.01" step="0.01" max="${+(conv(left)/1e6).toFixed(2)}" value="${+(Math.min(conv(left),conv(100000))/1e6).toFixed(2)}" required></label>
   <div class="acts"><button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn" value="ok">Confirmar aporte</button></div></form>`)}
  else if(a==='dist'){if(isDist(d.l,d.m))return;S.dist.push({l:d.l,m:d.m,d:TODAY});save();const ps=payouts().filter(p=>p.lot===d.l&&p.m===d.m);render();
-  toast(`Pagados ${M(ps.reduce((a,p)=>a+p.net,0))} a ${ps.length} titulares: ${ps.filter(p=>p.method==='remitly').length} por Remitly y ${ps.filter(p=>p.method==='cheque').length} en cheque.`)}
+  toast(`Pagados ${M(ps.reduce((a,p)=>a+p.net,0))} a ${ps.length} titulares: ${ps.filter(p=>p.method!=='crypto').length} por banco y ${ps.filter(p=>p.method==='crypto').length} en USDC.`)}
  else if(a==='resubmit'){cyc(d.l,d.m).st='reported';save();render();toast('Ciclo reenviado a verificación.')}
  else if(a==='verify'||a==='return'){cyc(d.l,d.m).st=a==='verify'?'verified':'returned';save();render();toast(a==='verify'?`${lot(d.l).name}, ${mL(d.m)}: verificado. La cooperativa ya puede pagar.`:'Devuelto a la cooperativa para corrección.')}
  else if(a==='approve'||a==='changes'||a==='presubmit'){const p=S.projects.find(x=>x.id===d.p);p.st=a==='approve'?(raised(p)>=p.goal?'funded':'open'):a==='changes'?'changes':'submitted';save();render();toast(a==='approve'?`${p.id} abierto a apoyo.`:a==='changes'?`Cambios solicitados en ${p.id}.`:`${p.id} reenviado a revisión.`)}
@@ -646,18 +750,20 @@ document.addEventListener('submit',e=>{const f=e.target,t=f.dataset.form;if(!t)r
   S.pledges.push({proj:p.id,owner:ME,amt,d:TODAY});if(raised(p)>=p.goal-0.5)p.st='funded';dlg.close();save();render();toast(`Gracias: ${M(amt)} aportados a ${p.id}.`)}
  else if(t==='cycle'){if(cyc(v.lot,v.m))return toast(`${lot(v.lot).name} ya tiene reporte de ${mL(v.m)}.`);const units=Math.round(+v.units),price=toUSD(+v.price);
   S.cycles.push({lot:v.lot,m:v.m,units,price,rev:Math.round(units*price),cost:Math.round(toUSD(+v.cost*1e6)),st:'reported'});save();render();toast('Reporte enviado a administración para verificación.')}
- else if(t==='addco'){const name=clean(v.name);if(!name)return;const k='e'+Date.now().toString(36);S.cfg[k]={name,mods:{invest:1,cycles:1,projects:1,permits:1,members:1},prods:[],share:.6,wht:.08,minM2:1000,methods:{remitly:1,cheque:1,transfer:1}};S.cfgSel=k;dlg.close();save();syncData();render();$('#config')?.scrollIntoView();toast(`${name} agregada.`)}
+ else if(t==='addco'){const name=clean(v.name);if(!name)return;const k='e'+Date.now().toString(36);S.cfg[k]={name,mods:{invest:1,cycles:1,projects:1,permits:1,members:1},prods:[],share:.6,wht:.08,minM2:1000,methods:{local:1,intl:1,crypto:1}};S.cfgSel=k;dlg.close();save();syncData();render();$('#config')?.scrollIntoView();toast(`${name} agregada.`)}
  else if(t==='addprod'){const c=S.cfg[S.cfgSel],label=clean(v.label),unit=clean(v.unit);if(!label||!unit)return;let k=Object.keys(PRODUCTS).find(x=>PRODUCTS[x].label.toLowerCase()===label.toLowerCase());
   if(!k){k='x'+Date.now().toString(36);S.prodx[k]={label,unit,color:PCOLORS[Object.keys(S.prodx).length%PCOLORS.length]};syncData()}if(!c.prods.includes(k))c.prods.push(k);save();const sc=scrollY;render();scrollTo(0,sc);toast(`${label} agregado a ${c.name}.`)}
  else if(t==='addlot'){const name=clean(v.name);if(!name)return;S.lots.push({id:'L'+Date.now().toString(36),name,coop:S.cfgSel,prod:v.prod,area:Math.round(+v.area),cert:toUSD(+v.cert),yield:+v.yield,price:toUSD(+v.price),cost:toUSD(+v.cost),amp:0});save();syncData();const sc=scrollY;render();scrollTo(0,sc);toast(`${name} agregada. Ya aparece en Invertir.`)}
  else if(t==='project'){const n=S.projects.length+1;S.projects.push({id:'P-'+pad(n),coop:S.coop,prod:v.prod,title:v.title.trim(),area:+v.area,goal:toUSD(+v.goal*1e6),base:0,st:'submitted',desc:v.desc.trim(),permits:{env:!!v.env,land:!!v.land,water:!!v.water},d:TODAY});save();render();toast('Proyecto presentado para revisión.')}
 });
 document.addEventListener('input',e=>{const id=e.target.id;
+ if(id==='climit'){P.card.limit=+e.target.value;save();$('#climl').textContent=M(P.card.limit)+' por día';return}
  if(id==='fco'||id==='fty'||id==='fq'){FL={coop:$('#fco').value,type:$('#fty').value,q:$('#fq').value,n:40};renderLedger()}
  else if(e.target.closest('form[data-form=buy]'))updBuy();
  else if(e.target.closest('form[data-form=cycle]')){if(e.target.name==='lot'){const l=lot(e.target.value),f=e.target.form;f.price.value=+conv(l.price).toFixed(3);$('#ulab').textContent=`Producción (${PRODUCTS[l.prod].unit})`}updRev()}
 });
 document.addEventListener('change',e=>{const tg=e.target;
+ if(tg.dataset.card||tg.dataset.sec){const o=tg.dataset.card?P.card:P.sec;o[tg.dataset.card||tg.dataset.sec]=tg.checked?1:0;save();const sc=scrollY;render();scrollTo(0,sc);return}
  if(tg.dataset.cfg){const c=S.cfg[S.cfgSel],path=tg.dataset.cfg.split('.');let val;
   if(tg.type==='checkbox')val=tg.checked?1:0;else if(path[0]==='name')val=clean(tg.value)||c.name;else{val=+tg.value;if(!(val>=0)||tg.value==='')return;if(path[0]==='share'||path[0]==='wht')val=Math.min(100,val)/100;if(path[0]==='minM2')val=Math.max(100,Math.round(val))}
   const old=path.length===2?c[path[0]][path[1]]:c[path[0]];if(path.length===2)c[path[0]][path[1]]=val;else c[path[0]]=val;

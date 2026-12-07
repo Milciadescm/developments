@@ -16,6 +16,7 @@ const I = {
   inbox: "M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z",
   users: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 7M22 21a7 7 0 0 0-4-6",
   list: "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",
+  card: "M3 6h18v12H3zM3 10h18M7 15h4",
   bank: "M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18",
 };
 
@@ -25,6 +26,7 @@ export function navFor(me: Profile, companies: Company[]): NavItem[] {
     return [
       { href: "/app", label: "Inicio", icon: I.home },
       ...(any("invest") ? [{ href: "/app/invertir", label: "Invertir", icon: I.plus }] : []),
+      { href: "/app/tarjeta", label: "Tarjeta", icon: I.card },
       ...(any("cycles") ? [{ href: "/app/ciclos", label: "Ciclos", icon: I.chart }] : []),
       ...(any("projects") ? [{ href: "/app/proyectos", label: "Proyectos", icon: I.sprout }] : []),
       { href: "/app/perfil", label: "Perfil", icon: I.user },
