@@ -36,7 +36,17 @@ export const SHOWCASE: Listing[] = [
       '10,000 aguacates en producción, fuera del precio',
     ],
     titleVerified: false,
-    photos: ['/listings/finca-aguacate-barahona/vista-al-mar.jpg', '/listings/finca-aguacate-barahona/cosecha.jpg'],
+    photos: [
+      '/listings/finca-aguacate-barahona/vista-al-mar.jpg',
+      '/listings/finca-aguacate-barahona/ubicacion-costa.jpg',
+      '/listings/finca-aguacate-barahona/cerro-y-mar.jpg',
+      '/listings/finca-aguacate-barahona/huerto-valle.jpg',
+      '/listings/finca-aguacate-barahona/aguacates.jpg',
+      '/listings/finca-aguacate-barahona/camino-interno.jpg',
+      '/listings/finca-aguacate-barahona/cosecha.jpg',
+      '/listings/finca-aguacate-barahona/campamento.jpg',
+      '/listings/finca-aguacate-barahona/acceso.jpg',
+    ],
     badge: 'Vista al mar',
   },
 ];
