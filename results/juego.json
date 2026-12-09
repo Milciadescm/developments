@@ -1,0 +1,269 @@
+{
+ "MANTENER US500": {
+  "final": 887,
+  "max_caida_pct": 18.7,
+  "apalancamiento_inicial": 0.98,
+  "apalancamiento_max": 0.99,
+  "tiempo_dentro_pct": 100,
+  "seis_meses": {
+   "peor": -2.6,
+   "p25": 4.8,
+   "mediana": 9.4,
+   "p75": 13.6,
+   "mejor": 22.3,
+   "media": 8.9
+  },
+  "crisis": -24.4
+ },
+ "TENDENCIA US500": {
+  "final": 724,
+  "max_caida_pct": 11.9,
+  "apalancamiento_inicial": 0.95,
+  "apalancamiento_max": 1.0,
+  "tiempo_dentro_pct": 71,
+  "seis_meses": {
+   "peor": -8.1,
+   "p25": 1.3,
+   "mediana": 4.7,
+   "p75": 8.6,
+   "mejor": 19.9,
+   "media": 5.2
+  },
+  "crisis": -9.5
+ },
+ "MANTENER XAUUSD": {
+  "final": 2591,
+  "max_caida_pct": 44.6,
+  "apalancamiento_inicial": 3.41,
+  "apalancamiento_max": 3.7,
+  "tiempo_dentro_pct": 100,
+  "seis_meses": {
+   "peor": -26.8,
+   "p25": 13.4,
+   "mediana": 30.6,
+   "p75": 39.3,
+   "mejor": 81.2,
+   "media": 26.2
+  },
+  "crisis": -102.2
+ },
+ "TENDENCIA XAUUSD": {
+  "final": 2499,
+  "max_caida_pct": 34.0,
+  "apalancamiento_inicial": 3.48,
+  "apalancamiento_max": 3.48,
+  "tiempo_dentro_pct": 63,
+  "seis_meses": {
+   "peor": -26.5,
+   "p25": 5.8,
+   "mediana": 26.4,
+   "p75": 38.5,
+   "mejor": 100.1,
+   "media": 24.9
+  },
+  "crisis": -41.7
+ },
+ "MANTENER XAGUSD": {
+  "final": 1870,
+  "max_caida_pct": 70.3,
+  "apalancamiento_inicial": 1.89,
+  "apalancamiento_max": 2.0,
+  "tiempo_dentro_pct": 100,
+  "seis_meses": {
+   "peor": -48.1,
+   "p25": -0.6,
+   "mediana": 26.4,
+   "p75": 39.3,
+   "mejor": 153.1,
+   "media": 26.3
+  },
+  "crisis": -85.2
+ },
+ "TENDENCIA XAGUSD": {
+  "final": 1615,
+  "max_caida_pct": 66.4,
+  "apalancamiento_inicial": 1.92,
+  "apalancamiento_max": 3.13,
+  "tiempo_dentro_pct": 59,
+  "seis_meses": {
+   "peor": -38.6,
+   "p25": -18.6,
+   "mediana": 7.6,
+   "p75": 42.7,
+   "mejor": 296.8,
+   "media": 30.0
+  },
+  "crisis": -34.6
+ },
+ "MANTENER BTCUSD": {
+  "final": 575,
+  "max_caida_pct": 60.1,
+  "apalancamiento_inicial": 0.78,
+  "apalancamiento_max": 0.92,
+  "tiempo_dentro_pct": 100,
+  "seis_meses": {
+   "peor": -38.5,
+   "p25": -15.4,
+   "mediana": 10.9,
+   "p75": 34.1,
+   "mejor": 48.7,
+   "media": 7.5
+  },
+  "crisis": -51.0
+ },
+ "TENDENCIA BTCUSD": {
+  "final": 379,
+  "max_caida_pct": 55.3,
+  "apalancamiento_inicial": 1.4,
+  "apalancamiento_max": 2.37,
+  "tiempo_dentro_pct": 48,
+  "seis_meses": {
+   "peor": -48.6,
+   "p25": -23.8,
+   "mediana": -4.3,
+   "p75": 22.9,
+   "mejor": 104.8,
+   "media": 2.8
+  },
+  "crisis": -36.4
+ },
+ "BOT V2 $500": {
+  "max_caida_pct": 21.4,
+  "seis_meses": {
+   "peor": -9.0,
+   "p25": -9.0,
+   "mediana": 22.8,
+   "p75": 96.0,
+   "mejor": 96.0,
+   "media": 22.8
+  },
+  "nota": "el bot solo tiene 10 % peor / mediana / 10 % mejor (10,000 caminos): peor y 25 % = 10 % peor; 75 % y mejor = 10 % mejor",
+  "crisis": -26.6
+ },
+ "matriz_6_meses_pct": {
+  "MANTENER US500": {
+   "peor": -2.6,
+   "p25": 4.8,
+   "mediana": 9.4,
+   "p75": 13.6,
+   "mejor": 22.3,
+   "crisis": -24.4
+  },
+  "TENDENCIA US500": {
+   "peor": -8.1,
+   "p25": 1.3,
+   "mediana": 4.7,
+   "p75": 8.6,
+   "mejor": 19.9,
+   "crisis": -9.5
+  },
+  "MANTENER XAUUSD": {
+   "peor": -26.8,
+   "p25": 13.4,
+   "mediana": 30.6,
+   "p75": 39.3,
+   "mejor": 81.2,
+   "crisis": -102.2
+  },
+  "TENDENCIA XAUUSD": {
+   "peor": -26.5,
+   "p25": 5.8,
+   "mediana": 26.4,
+   "p75": 38.5,
+   "mejor": 100.1,
+   "crisis": -41.7
+  },
+  "MANTENER XAGUSD": {
+   "peor": -48.1,
+   "p25": -0.6,
+   "mediana": 26.4,
+   "p75": 39.3,
+   "mejor": 153.1,
+   "crisis": -85.2
+  },
+  "TENDENCIA XAGUSD": {
+   "peor": -38.6,
+   "p25": -18.6,
+   "mediana": 7.6,
+   "p75": 42.7,
+   "mejor": 296.8,
+   "crisis": -34.6
+  },
+  "MANTENER BTCUSD": {
+   "peor": -38.5,
+   "p25": -15.4,
+   "mediana": 10.9,
+   "p75": 34.1,
+   "mejor": 48.7,
+   "crisis": -51.0
+  },
+  "TENDENCIA BTCUSD": {
+   "peor": -48.6,
+   "p25": -23.8,
+   "mediana": -4.3,
+   "p75": 22.9,
+   "mejor": 104.8,
+   "crisis": -36.4
+  },
+  "BOT V2 $500": {
+   "peor": -9.0,
+   "p25": -9.0,
+   "mediana": 22.8,
+   "p75": 96.0,
+   "mejor": 96.0,
+   "crisis": -26.6
+  }
+ },
+ "decision": {
+  "maximin": "TENDENCIA US500",
+  "valor_esperado": "TENDENCIA XAGUSD",
+  "minimo_arrepentimiento": "TENDENCIA XAGUSD",
+  "tabla": {
+   "MANTENER US500": {
+    "peor_caso": -24.4,
+    "media": 9.5,
+    "arrepentimiento_max": 274.5
+   },
+   "TENDENCIA US500": {
+    "peor_caso": -9.5,
+    "media": 5.3,
+    "arrepentimiento_max": 276.9
+   },
+   "MANTENER XAUUSD": {
+    "peor_caso": -102.2,
+    "media": 27.5,
+    "arrepentimiento_max": 215.6
+   },
+   "TENDENCIA XAUUSD": {
+    "peor_caso": -41.7,
+    "media": 28.9,
+    "arrepentimiento_max": 196.7
+   },
+   "MANTENER XAGUSD": {
+    "peor_caso": -85.2,
+    "media": 34.0,
+    "arrepentimiento_max": 143.7
+   },
+   "TENDENCIA XAGUSD": {
+    "peor_caso": -38.6,
+    "media": 58.0,
+    "arrepentimiento_max": 53.3
+   },
+   "MANTENER BTCUSD": {
+    "peor_caso": -51.0,
+    "media": 8.0,
+    "arrepentimiento_max": 248.1
+   },
+   "TENDENCIA BTCUSD": {
+    "peor_caso": -48.6,
+    "media": 10.2,
+    "arrepentimiento_max": 192.0
+   },
+   "BOT V2 $500": {
+    "peor_caso": -26.6,
+    "media": 39.4,
+    "arrepentimiento_max": 200.8
+   }
+  }
+ }
+}
