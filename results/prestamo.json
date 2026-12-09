@@ -1,0 +1,503 @@
+{
+ "prestamo": {
+  "abono $0 cada 4 meses": {
+   "cuota": 196.16,
+   "meses": 36,
+   "intereses_totales": 2061.91,
+   "total_pagado": 7061.91,
+   "por_cuatrimestre": [
+    {
+     "periodo": 1,
+     "cuotas": 784.66,
+     "intereses": 388.31,
+     "capital_en_cuotas": 396.35,
+     "abonos": 0.0,
+     "total_pagado": 784.66,
+     "saldo_final": 4603.65
+    },
+    {
+     "periodo": 2,
+     "cuotas": 784.66,
+     "intereses": 355.63,
+     "capital_en_cuotas": 429.02,
+     "abonos": 0.0,
+     "total_pagado": 784.66,
+     "saldo_final": 4174.63
+    },
+    {
+     "periodo": 3,
+     "cuotas": 784.66,
+     "intereses": 320.27,
+     "capital_en_cuotas": 464.39,
+     "abonos": 0.0,
+     "total_pagado": 784.66,
+     "saldo_final": 3710.24
+    },
+    {
+     "periodo": 4,
+     "cuotas": 784.66,
+     "intereses": 281.99,
+     "capital_en_cuotas": 502.67,
+     "abonos": 0.0,
+     "total_pagado": 784.66,
+     "saldo_final": 3207.57
+    },
+    {
+     "periodo": 5,
+     "cuotas": 784.66,
+     "intereses": 240.55,
+     "capital_en_cuotas": 544.11,
+     "abonos": 0.0,
+     "total_pagado": 784.66,
+     "saldo_final": 2663.46
+    },
+    {
+     "periodo": 6,
+     "cuotas": 784.66,
+     "intereses": 195.7,
+     "capital_en_cuotas": 588.96,
+     "abonos": 0.0,
+     "total_pagado": 784.66,
+     "saldo_final": 2074.5
+    },
+    {
+     "periodo": 7,
+     "cuotas": 784.66,
+     "intereses": 147.15,
+     "capital_en_cuotas": 637.51,
+     "abonos": 0.0,
+     "total_pagado": 784.66,
+     "saldo_final": 1437.0
+    },
+    {
+     "periodo": 8,
+     "cuotas": 784.66,
+     "intereses": 94.6,
+     "capital_en_cuotas": 690.06,
+     "abonos": 0.0,
+     "total_pagado": 784.66,
+     "saldo_final": 746.94
+    },
+    {
+     "periodo": 9,
+     "cuotas": 784.66,
+     "intereses": 37.72,
+     "capital_en_cuotas": 746.94,
+     "abonos": 0.0,
+     "total_pagado": 784.66,
+     "saldo_final": 0.0
+    }
+   ],
+   "por_año": [
+    {
+     "periodo": 1,
+     "cuotas": 2353.97,
+     "intereses": 1064.21,
+     "capital_en_cuotas": 1289.76,
+     "abonos": 0.0,
+     "total_pagado": 2353.97,
+     "saldo_final": 3710.24
+    },
+    {
+     "periodo": 2,
+     "cuotas": 2353.97,
+     "intereses": 718.24,
+     "capital_en_cuotas": 1635.73,
+     "abonos": 0.0,
+     "total_pagado": 2353.97,
+     "saldo_final": 2074.5
+    },
+    {
+     "periodo": 3,
+     "cuotas": 2353.97,
+     "intereses": 279.47,
+     "capital_en_cuotas": 2074.5,
+     "abonos": 0.0,
+     "total_pagado": 2353.97,
+     "saldo_final": 0.0
+    }
+   ]
+  },
+  "abono $300 cada 4 meses": {
+   "cuota": 196.16,
+   "meses": 24,
+   "intereses_totales": 1368.13,
+   "total_pagado": 6368.13,
+   "por_cuatrimestre": [
+    {
+     "periodo": 1,
+     "cuotas": 784.66,
+     "intereses": 388.31,
+     "capital_en_cuotas": 396.35,
+     "abonos": 300.0,
+     "total_pagado": 1084.66,
+     "saldo_final": 4303.65
+    },
+    {
+     "periodo": 2,
+     "cuotas": 784.66,
+     "intereses": 330.9,
+     "capital_en_cuotas": 453.75,
+     "abonos": 300.0,
+     "total_pagado": 1084.66,
+     "saldo_final": 3549.9
+    },
+    {
+     "periodo": 3,
+     "cuotas": 784.66,
+     "intereses": 268.77,
+     "capital_en_cuotas": 515.89,
+     "abonos": 300.0,
+     "total_pagado": 1084.66,
+     "saldo_final": 2734.01
+    },
+    {
+     "periodo": 4,
+     "cuotas": 784.66,
+     "intereses": 201.52,
+     "capital_en_cuotas": 583.14,
+     "abonos": 300.0,
+     "total_pagado": 1084.66,
+     "saldo_final": 1850.87
+    },
+    {
+     "periodo": 5,
+     "cuotas": 784.66,
+     "intereses": 128.72,
+     "capital_en_cuotas": 655.94,
+     "abonos": 300.0,
+     "total_pagado": 1084.66,
+     "saldo_final": 894.93
+    },
+    {
+     "periodo": 6,
+     "cuotas": 784.66,
+     "intereses": 49.92,
+     "capital_en_cuotas": 734.74,
+     "abonos": 160.18,
+     "total_pagado": 944.84,
+     "saldo_final": 0.0
+    }
+   ],
+   "por_año": [
+    {
+     "periodo": 1,
+     "cuotas": 2353.97,
+     "intereses": 987.98,
+     "capital_en_cuotas": 1365.99,
+     "abonos": 900.0,
+     "total_pagado": 3253.97,
+     "saldo_final": 2734.01
+    },
+    {
+     "periodo": 2,
+     "cuotas": 2353.97,
+     "intereses": 380.15,
+     "capital_en_cuotas": 1973.82,
+     "abonos": 760.18,
+     "total_pagado": 3114.16,
+     "saldo_final": 0.0
+    }
+   ]
+  },
+  "abono $500 cada 4 meses": {
+   "cuota": 196.16,
+   "meses": 20,
+   "intereses_totales": 1139.19,
+   "total_pagado": 6139.19,
+   "por_cuatrimestre": [
+    {
+     "periodo": 1,
+     "cuotas": 784.66,
+     "intereses": 388.31,
+     "capital_en_cuotas": 396.35,
+     "abonos": 500.0,
+     "total_pagado": 1284.66,
+     "saldo_final": 4103.65
+    },
+    {
+     "periodo": 2,
+     "cuotas": 784.66,
+     "intereses": 314.42,
+     "capital_en_cuotas": 470.24,
+     "abonos": 500.0,
+     "total_pagado": 1284.66,
+     "saldo_final": 3133.41
+    },
+    {
+     "periodo": 3,
+     "cuotas": 784.66,
+     "intereses": 234.44,
+     "capital_en_cuotas": 550.22,
+     "abonos": 500.0,
+     "total_pagado": 1284.66,
+     "saldo_final": 2083.19
+    },
+    {
+     "periodo": 4,
+     "cuotas": 784.66,
+     "intereses": 147.87,
+     "capital_en_cuotas": 636.79,
+     "abonos": 500.0,
+     "total_pagado": 1284.66,
+     "saldo_final": 946.4
+    },
+    {
+     "periodo": 5,
+     "cuotas": 784.66,
+     "intereses": 54.16,
+     "capital_en_cuotas": 730.5,
+     "abonos": 215.9,
+     "total_pagado": 1000.56,
+     "saldo_final": 0.0
+    }
+   ],
+   "por_año": [
+    {
+     "periodo": 1,
+     "cuotas": 2353.97,
+     "intereses": 937.16,
+     "capital_en_cuotas": 1416.81,
+     "abonos": 1500.0,
+     "total_pagado": 3853.97,
+     "saldo_final": 2083.19
+    },
+    {
+     "periodo": 2,
+     "cuotas": 1569.31,
+     "intereses": 202.03,
+     "capital_en_cuotas": 1367.29,
+     "abonos": 715.9,
+     "total_pagado": 2285.22,
+     "saldo_final": 0.0
+    }
+   ]
+  }
+ },
+ "cuenta_real_4000": {
+  "oro como 2024-26": {
+   "mes 4": {
+    "peor_p5": 3465,
+    "p10": 3630,
+    "mediana": 4599,
+    "p90": 7373,
+    "mejor_p95": 8596,
+    "en_perdida_pct": 25.0
+   },
+   "mes 8": {
+    "peor_p5": 3405,
+    "p10": 3713,
+    "mediana": 5839,
+    "p90": 11275,
+    "mejor_p95": 13577,
+    "en_perdida_pct": 15.3
+   },
+   "mes 12": {
+    "peor_p5": 3431,
+    "p10": 3867,
+    "mediana": 7955,
+    "p90": 16276,
+    "mejor_p95": 20547,
+    "en_perdida_pct": 11.6
+   },
+   "mes 24": {
+    "peor_p5": 3918,
+    "p10": 5138,
+    "mediana": 17033,
+    "p90": 43577,
+    "mejor_p95": 57067,
+    "en_perdida_pct": 5.4
+   },
+   "mes 36": {
+    "peor_p5": 5442,
+    "p10": 9876,
+    "mediana": 35151,
+    "p90": 110377,
+    "mejor_p95": 150662,
+    "en_perdida_pct": 2.6
+   },
+   "mes 48": {
+    "peor_p5": 10429,
+    "p10": 17987,
+    "mediana": 70869,
+    "p90": 251489,
+    "mejor_p95": 383407,
+    "en_perdida_pct": 1.3
+   },
+   "mes 60": {
+    "peor_p5": 19344,
+    "p10": 31745,
+    "mediana": 138940,
+    "p90": 578537,
+    "mejor_p95": 888930,
+    "en_perdida_pct": 0.6
+   }
+  },
+  "oro 20 años": {
+   "mes 4": {
+    "peor_p5": 3465,
+    "p10": 3630,
+    "mediana": 4593,
+    "p90": 6907,
+    "mejor_p95": 7967,
+    "en_perdida_pct": 25.0
+   },
+   "mes 8": {
+    "peor_p5": 3405,
+    "p10": 3713,
+    "mediana": 5535,
+    "p90": 9682,
+    "mejor_p95": 11721,
+    "en_perdida_pct": 15.4
+   },
+   "mes 12": {
+    "peor_p5": 3431,
+    "p10": 3861,
+    "mediana": 6743,
+    "p90": 13142,
+    "mejor_p95": 16365,
+    "en_perdida_pct": 11.7
+   },
+   "mes 24": {
+    "peor_p5": 3911,
+    "p10": 4743,
+    "mediana": 11488,
+    "p90": 29817,
+    "mejor_p95": 38074,
+    "en_perdida_pct": 5.6
+   },
+   "mes 36": {
+    "peor_p5": 4677,
+    "p10": 6134,
+    "mediana": 19489,
+    "p90": 61759,
+    "mejor_p95": 88125,
+    "en_perdida_pct": 2.7
+   },
+   "mes 48": {
+    "peor_p5": 5912,
+    "p10": 8474,
+    "mediana": 31808,
+    "p90": 122506,
+    "mejor_p95": 183487,
+    "en_perdida_pct": 1.3
+   },
+   "mes 60": {
+    "peor_p5": 7774,
+    "p10": 11760,
+    "mediana": 51331,
+    "p90": 227776,
+    "mejor_p95": 365817,
+    "en_perdida_pct": 0.6
+   }
+  },
+  "sin oro": {
+   "mes 4": {
+    "peor_p5": 3457,
+    "p10": 3659,
+    "mediana": 4578,
+    "p90": 6894,
+    "mejor_p95": 7870,
+    "en_perdida_pct": 24.1
+   },
+   "mes 8": {
+    "peor_p5": 3404,
+    "p10": 3740,
+    "mediana": 5488,
+    "p90": 9649,
+    "mejor_p95": 11622,
+    "en_perdida_pct": 15.3
+   },
+   "mes 12": {
+    "peor_p5": 3487,
+    "p10": 3874,
+    "mediana": 6598,
+    "p90": 12758,
+    "mejor_p95": 15404,
+    "en_perdida_pct": 11.6
+   },
+   "mes 24": {
+    "peor_p5": 3889,
+    "p10": 4790,
+    "mediana": 10927,
+    "p90": 27134,
+    "mejor_p95": 36550,
+    "en_perdida_pct": 5.7
+   },
+   "mes 36": {
+    "peor_p5": 4822,
+    "p10": 6253,
+    "mediana": 17680,
+    "p90": 57347,
+    "mejor_p95": 80576,
+    "en_perdida_pct": 2.7
+   },
+   "mes 48": {
+    "peor_p5": 6255,
+    "p10": 8662,
+    "mediana": 29282,
+    "p90": 110858,
+    "mejor_p95": 170066,
+    "en_perdida_pct": 1.2
+   },
+   "mes 60": {
+    "peor_p5": 8204,
+    "p10": 11811,
+    "mediana": 47512,
+    "p90": 210773,
+    "mejor_p95": 320297,
+    "en_perdida_pct": 0.5
+   }
+  }
+ },
+ "gft_1_cuenta": {
+  "3 meses": {
+   "mediana": 0,
+   "p10": 0,
+   "peor": 0,
+   "mejor": 0,
+   "arranques": 25,
+   "neto_mediana": -760,
+   "sin_pago_pct": 100,
+   "quemadas_pct": 0,
+   "pagos_mediana": 0.0,
+   "recupera_fee_pct": 0
+  },
+  "6 meses": {
+   "mediana": 1144,
+   "p10": 0,
+   "peor": 0,
+   "mejor": 6904,
+   "arranques": 22,
+   "neto_mediana": 384,
+   "sin_pago_pct": 45,
+   "quemadas_pct": 0,
+   "pagos_mediana": 1.0,
+   "recupera_fee_pct": 50
+  },
+  "9 meses": {
+   "mediana": 3973,
+   "p10": 0,
+   "peor": 0,
+   "mejor": 6904,
+   "arranques": 19,
+   "neto_mediana": 3213,
+   "sin_pago_pct": 16,
+   "quemadas_pct": 0,
+   "pagos_mediana": 1.0,
+   "recupera_fee_pct": 79
+  },
+  "12 meses": {
+   "mediana": 6654,
+   "p10": 4746,
+   "peor": 3973,
+   "mejor": 9768,
+   "arranques": 16,
+   "neto_mediana": 5894,
+   "sin_pago_pct": 0,
+   "quemadas_pct": 0,
+   "pagos_mediana": 2.0,
+   "recupera_fee_pct": 100
+  }
+ }
+}
