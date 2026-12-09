@@ -19,6 +19,11 @@ El bot cambia solo si una regla nueva supera a la mejor actual en los cuatro con
 4. Peor caída en una cuenta de $100K < 5 % (línea de la firma 6 %).
 Todo lo que falle se registra como rechazado u opcional y queda fuera del preset por defecto.
 
+## Pips en todo (regla del 9 dic 2026)
+Toda prueba, ejemplo y operación se reporta también en pips, por mercado: stop, objetivo y resultado (`fibfvg/pips.py`).
+Oro 1 pip = 0.10 ($10 por lote), plata 0.01 ($50 por lote), BTC 1.0 ($1), US500 y NAS100 0.1 ($0.10). Nunca se suman pips de
+mercados distintos. El lotaje será la siguiente medida (lote = riesgo en $ / (stop en pips x valor del pip)).
+
 ## Dos carteras (decisión del 26 nov 2026)
 - **Cueto & Co. Prop**: SIEMPRE Goat Funded Trader (GFT), única firma de fondeo. Cuenta Instant Premium $100K a $760 (precio
   confirmado), pagos cada 14 días (comprobado). Reglas: 6 % trailing, 3 % diario, 1 % flotante, sin VPS/VPN, sin HFT.

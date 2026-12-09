@@ -9,7 +9,8 @@
     "m1": 0.21,
     "m2": 0.368,
     "caida": 7.0,
-    "dias_media": 22.2
+    "dias_media": 22.2,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 65,
@@ -19,7 +20,8 @@
     "m1": 0.07,
     "m2": 0.319,
     "caida": 7.0,
-    "dias_media": 17.0
+    "dias_media": 17.0,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 2.18
   },
@@ -32,7 +34,8 @@
     "m1": 0.602,
     "m2": -0.065,
     "caida": 4.8,
-    "dias_media": 26.9
+    "dias_media": 26.9,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 40,
@@ -42,7 +45,8 @@
     "m1": 0.33,
     "m2": 0.049,
     "caida": 4.5,
-    "dias_media": 19.3
+    "dias_media": 19.3,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 2.435
   },
@@ -55,7 +59,8 @@
     "m1": -0.412,
     "m2": 1.072,
     "caida": 6.0,
-    "dias_media": 14.6
+    "dias_media": 14.6,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 25,
@@ -65,7 +70,8 @@
     "m1": -0.344,
     "m2": 0.756,
     "caida": 5.7,
-    "dias_media": 13.5
+    "dias_media": 13.5,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 1.88
   },
@@ -78,7 +84,15 @@
     "m1": 0.524,
     "m2": 0.742,
     "caida": 2.4,
-    "dias_media": 33.7
+    "dias_media": 33.7,
+    "stop_pips_mediana": 1103,
+    "pips_media": 1302.7,
+    "pips_ganadora_media": 3384,
+    "pips_perdedora_media": -779,
+    "pips_total": 18238,
+    "objetivo_pips_mediana": 2473,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 14,
@@ -88,7 +102,15 @@
     "m1": 0.169,
     "m2": 0.744,
     "caida": 2.4,
-    "dias_media": 19.5
+    "dias_media": 19.5,
+    "stop_pips_mediana": 1103,
+    "pips_media": 1118.7,
+    "pips_ganadora_media": 3016,
+    "pips_perdedora_media": -779,
+    "pips_total": 15662,
+    "objetivo_pips_mediana": 2206,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 2.895
   },
@@ -101,7 +123,15 @@
     "m1": 1.139,
     "m2": 0.428,
     "caida": 1.6,
-    "dias_media": 44.0
+    "dias_media": 44.0,
+    "stop_pips_mediana": 1032,
+    "pips_media": 1055.3,
+    "pips_ganadora_media": 2636,
+    "pips_perdedora_media": -921,
+    "pips_total": 9498,
+    "objetivo_pips_mediana": 2012,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 9,
@@ -111,7 +141,15 @@
     "m1": 0.644,
     "m2": 0.431,
     "caida": 1.6,
-    "dias_media": 21.9
+    "dias_media": 21.9,
+    "stop_pips_mediana": 1032,
+    "pips_media": 804.4,
+    "pips_ganadora_media": 2185,
+    "pips_perdedora_media": -921,
+    "pips_total": 7240,
+    "objetivo_pips_mediana": 2064,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 3.04
   },
@@ -124,7 +162,15 @@
     "m1": -1.016,
     "m2": 1.161,
     "caida": 1.5,
-    "dias_media": 15.2
+    "dias_media": 15.2,
+    "stop_pips_mediana": 2035,
+    "pips_media": 1748.0,
+    "pips_ganadora_media": 5254,
+    "pips_perdedora_media": -589,
+    "pips_total": 8740,
+    "objetivo_pips_mediana": 2933,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 5,
@@ -134,7 +180,15 @@
     "m1": -1.016,
     "m2": 1.162,
     "caida": 1.5,
-    "dias_media": 15.2
+    "dias_media": 15.2,
+    "stop_pips_mediana": 2035,
+    "pips_media": 1684.5,
+    "pips_ganadora_media": 5095,
+    "pips_perdedora_media": -589,
+    "pips_total": 8423,
+    "objetivo_pips_mediana": 4069,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 1.68
   },
@@ -147,7 +201,15 @@
     "m1": -0.5,
     "m2": -0.677,
     "caida": 6.0,
-    "dias_media": 19.9
+    "dias_media": 19.9,
+    "stop_pips_mediana": 130,
+    "pips_media": -141.4,
+    "pips_ganadora_media": 189,
+    "pips_perdedora_media": -224,
+    "pips_total": -2121,
+    "objetivo_pips_mediana": 286,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 15,
@@ -157,7 +219,15 @@
     "m1": -0.583,
     "m2": -0.677,
     "caida": 6.8,
-    "dias_media": 19.5
+    "dias_media": 19.5,
+    "stop_pips_mediana": 130,
+    "pips_media": -149.5,
+    "pips_ganadora_media": 149,
+    "pips_perdedora_media": -224,
+    "pips_total": -2242,
+    "objetivo_pips_mediana": 259,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 2.18
   },
@@ -170,7 +240,15 @@
     "m1": -0.619,
     "m2": -1.023,
     "caida": 4.5,
-    "dias_media": 24.2
+    "dias_media": 24.2,
+    "stop_pips_mediana": 130,
+    "pips_media": -96.9,
+    "pips_ganadora_media": 363,
+    "pips_perdedora_media": -154,
+    "pips_total": -872,
+    "objetivo_pips_mediana": 222,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 9,
@@ -180,7 +258,15 @@
     "m1": -0.716,
     "m2": -1.023,
     "caida": 5.1,
-    "dias_media": 23.6
+    "dias_media": 23.6,
+    "stop_pips_mediana": 130,
+    "pips_media": -108.4,
+    "pips_ganadora_media": 259,
+    "pips_perdedora_media": -154,
+    "pips_total": -976,
+    "objetivo_pips_mediana": 259,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 2.18
   },
@@ -193,7 +279,15 @@
     "m1": -0.263,
     "m2": -0.504,
     "caida": 2.4,
-    "dias_media": 13.5
+    "dias_media": 13.5,
+    "stop_pips_mediana": 135,
+    "pips_media": -208.2,
+    "pips_ganadora_media": 102,
+    "pips_perdedora_media": -363,
+    "pips_total": -1249,
+    "objetivo_pips_mediana": 318,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 6,
@@ -203,7 +297,15 @@
     "m1": -0.315,
     "m2": -0.504,
     "caida": 2.4,
-    "dias_media": 13.5
+    "dias_media": 13.5,
+    "stop_pips_mediana": 135,
+    "pips_media": -211.1,
+    "pips_ganadora_media": 94,
+    "pips_perdedora_media": -363,
+    "pips_total": -1266,
+    "objetivo_pips_mediana": 269,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 1.825
   },
@@ -216,7 +318,15 @@
     "m1": -0.756,
     "m2": 0.081,
     "caida": 5.3,
-    "dias_media": 10.1
+    "dias_media": 10.1,
+    "stop_pips_mediana": 1038,
+    "pips_media": -338.2,
+    "pips_ganadora_media": 2716,
+    "pips_perdedora_media": -1017,
+    "pips_total": -3720,
+    "objetivo_pips_mediana": 2927,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 11,
@@ -226,7 +336,15 @@
     "m1": -0.326,
     "m2": 0.081,
     "caida": 4.8,
-    "dias_media": 9.7
+    "dias_media": 9.7,
+    "stop_pips_mediana": 1038,
+    "pips_media": 188.6,
+    "pips_ganadora_media": 3146,
+    "pips_perdedora_media": -920,
+    "pips_total": 2075,
+    "objetivo_pips_mediana": 2076,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 2.15
   },
@@ -239,7 +357,15 @@
     "m1": -0.447,
     "m2": 0.153,
     "caida": 2.4,
-    "dias_media": 9.7
+    "dias_media": 9.7,
+    "stop_pips_mediana": 987,
+    "pips_media": 213.2,
+    "pips_ganadora_media": 2716,
+    "pips_perdedora_media": -1038,
+    "pips_total": 1279,
+    "objetivo_pips_mediana": 2628,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 6,
@@ -249,7 +375,15 @@
     "m1": -0.348,
     "m2": 0.153,
     "caida": 2.4,
-    "dias_media": 10.8
+    "dias_media": 10.8,
+    "stop_pips_mediana": 987,
+    "pips_media": 284.2,
+    "pips_ganadora_media": 2929,
+    "pips_perdedora_media": -1038,
+    "pips_total": 1705,
+    "objetivo_pips_mediana": 1974,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 2.685
   },
@@ -262,7 +396,15 @@
     "m1": -1.066,
     "m2": -0.062,
     "caida": 3.2,
-    "dias_media": 10.6
+    "dias_media": 10.6,
+    "stop_pips_mediana": 1404,
+    "pips_media": -1000.0,
+    "pips_ganadora_media": null,
+    "pips_perdedora_media": -1000,
+    "pips_total": -5000,
+    "objetivo_pips_mediana": 3025,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 5,
@@ -272,7 +414,15 @@
     "m1": -0.304,
     "m2": -0.062,
     "caida": 2.4,
-    "dias_media": 8.4
+    "dias_media": 8.4,
+    "stop_pips_mediana": 1404,
+    "pips_media": 73.9,
+    "pips_ganadora_media": 3580,
+    "pips_perdedora_media": -802,
+    "pips_total": 370,
+    "objetivo_pips_mediana": 2808,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 2.01
   },
@@ -285,7 +435,15 @@
     "m1": 0.375,
     "m2": 0.13,
     "caida": 2.4,
-    "dias_media": 18.5
+    "dias_media": 18.5,
+    "stop_pips_mediana": 6302,
+    "pips_media": 1943.0,
+    "pips_ganadora_media": 10477,
+    "pips_perdedora_media": -6591,
+    "pips_total": 27203,
+    "objetivo_pips_mediana": 9752,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "fijo_2R": {
     "n": 14,
@@ -295,7 +453,15 @@
     "m1": 0.417,
     "m2": 0.454,
     "caida": 2.4,
-    "dias_media": 18.4
+    "dias_media": 18.4,
+    "stop_pips_mediana": 6302,
+    "pips_media": 2944.4,
+    "pips_ganadora_media": 12480,
+    "pips_perdedora_media": -6591,
+    "pips_total": 41222,
+    "objetivo_pips_mediana": 12604,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "cuerda_R_mediana": 1.77
   },
@@ -308,7 +474,15 @@
     "m1": 1.05,
     "m2": 0.13,
     "caida": 1.6,
-    "dias_media": 22.9
+    "dias_media": 22.9,
+    "stop_pips_mediana": 6165,
+    "pips_media": 5166.5,
+    "pips_ganadora_media": 10740,
+    "pips_perdedora_media": -5980,
+    "pips_total": 46498,
+    "objetivo_pips_mediana": 10558,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "fijo_2R": {
     "n": 9,
@@ -318,7 +492,15 @@
     "m1": 1.033,
     "m2": 0.454,
     "caida": 1.6,
-    "dias_media": 22.4
+    "dias_media": 22.4,
+    "stop_pips_mediana": 6165,
+    "pips_media": 6266.4,
+    "pips_ganadora_media": 12390,
+    "pips_perdedora_media": -5980,
+    "pips_total": 56398,
+    "objetivo_pips_mediana": 12330,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "cuerda_R_mediana": 1.83
   },
@@ -331,7 +513,15 @@
     "m1": -0.569,
     "m2": null,
     "caida": 2.1,
-    "dias_media": 10.6
+    "dias_media": 10.6,
+    "stop_pips_mediana": 6510,
+    "pips_media": -3859.1,
+    "pips_ganadora_media": 8900,
+    "pips_perdedora_media": -7049,
+    "pips_total": -19296,
+    "objetivo_pips_mediana": 8900,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "fijo_2R": {
     "n": 5,
@@ -341,7 +531,15 @@
     "m1": -0.445,
     "m2": null,
     "caida": 1.7,
-    "dias_media": 11.2
+    "dias_media": 11.2,
+    "stop_pips_mediana": 6510,
+    "pips_media": -3035.2,
+    "pips_ganadora_media": 13020,
+    "pips_perdedora_media": -7049,
+    "pips_total": -15176,
+    "objetivo_pips_mediana": 13020,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "cuerda_R_mediana": 1.59
   },
@@ -354,7 +552,15 @@
     "m1": 2.625,
     "m2": 0.676,
     "caida": 0.8,
-    "dias_media": 27.3
+    "dias_media": 27.3,
+    "stop_pips_mediana": 5066,
+    "pips_media": 9862.6,
+    "pips_ganadora_media": 17924,
+    "pips_perdedora_media": -4245,
+    "pips_total": 108488,
+    "objetivo_pips_mediana": 17382,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 11,
@@ -364,7 +570,15 @@
     "m1": 1.295,
     "m2": 0.393,
     "caida": 0.8,
-    "dias_media": 16.1
+    "dias_media": 16.1,
+    "stop_pips_mediana": 5066,
+    "pips_media": 5349.0,
+    "pips_ganadora_media": 10831,
+    "pips_perdedora_media": -4245,
+    "pips_total": 58839,
+    "objetivo_pips_mediana": 10132,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 4.3
   },
@@ -377,7 +591,15 @@
     "m1": 3.313,
     "m2": -0.525,
     "caida": 1.6,
-    "dias_media": 28.4
+    "dias_media": 28.4,
+    "stop_pips_mediana": 4376,
+    "pips_media": 7537.5,
+    "pips_ganadora_media": 16169,
+    "pips_perdedora_media": -3971,
+    "pips_total": 52762,
+    "objetivo_pips_mediana": 21977,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 7,
@@ -387,7 +609,15 @@
     "m1": 1.86,
     "m2": -0.318,
     "caida": 1.6,
-    "dias_media": 13.6
+    "dias_media": 13.6,
+    "stop_pips_mediana": 4376,
+    "pips_media": 3787.5,
+    "pips_ganadora_media": 9606,
+    "pips_perdedora_media": -3971,
+    "pips_total": 26512,
+    "objetivo_pips_mediana": 8753,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 4.3
   },
@@ -400,7 +630,15 @@
     "m1": 1.594,
     "m2": 3.08,
     "caida": 0.8,
-    "dias_media": 25.2
+    "dias_media": 25.2,
+    "stop_pips_mediana": 5528,
+    "pips_media": 13931.5,
+    "pips_ganadora_media": 20264,
+    "pips_perdedora_media": -5066,
+    "pips_total": 55726,
+    "objetivo_pips_mediana": 16264,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 4,
@@ -410,7 +648,15 @@
     "m1": 0.446,
     "m2": 1.816,
     "caida": 0.8,
-    "dias_media": 20.5
+    "dias_media": 20.5,
+    "stop_pips_mediana": 5528,
+    "pips_media": 8081.7,
+    "pips_ganadora_media": 12464,
+    "pips_perdedora_media": -5066,
+    "pips_total": 32327,
+    "objetivo_pips_mediana": 11057,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 3.285
   }
@@ -425,7 +671,8 @@
     "m1": 0.427,
     "m2": 0.681,
     "caida": 3.4,
-    "dias_media": 29.3
+    "dias_media": 29.3,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 36,
@@ -435,7 +682,8 @@
     "m1": 0.062,
     "m2": 0.359,
     "caida": 3.6,
-    "dias_media": 18.8
+    "dias_media": 18.8,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 3.15
   },
@@ -448,7 +696,8 @@
     "m1": 0.825,
     "m2": 0.035,
     "caida": 3.9,
-    "dias_media": 34.1
+    "dias_media": 34.1,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 24,
@@ -458,7 +707,8 @@
     "m1": 0.198,
     "m2": 0.002,
     "caida": 3.9,
-    "dias_media": 19.6
+    "dias_media": 19.6,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 3.44
   },
@@ -471,7 +721,8 @@
     "m1": -0.21,
     "m2": 3.267,
     "caida": 3.2,
-    "dias_media": 19.6
+    "dias_media": 19.6,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 12,
@@ -481,7 +732,8 @@
     "m1": -0.156,
     "m2": 1.787,
     "caida": 3.2,
-    "dias_media": 17.1
+    "dias_media": 17.1,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 2.5949999999999998
   },
@@ -494,7 +746,15 @@
     "m1": 1.161,
     "m2": 0.723,
     "caida": 1.5,
-    "dias_media": 47.1
+    "dias_media": 47.1,
+    "stop_pips_mediana": 1032,
+    "pips_media": 1671.0,
+    "pips_ganadora_media": 3702,
+    "pips_perdedora_media": -868,
+    "pips_total": 15039,
+    "objetivo_pips_mediana": 3324,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 9,
@@ -504,7 +764,15 @@
     "m1": 0.665,
     "m2": 0.417,
     "caida": 1.5,
-    "dias_media": 24.1
+    "dias_media": 24.1,
+    "stop_pips_mediana": 1032,
+    "pips_media": 1136.8,
+    "pips_ganadora_media": 2740,
+    "pips_perdedora_media": -868,
+    "pips_total": 10231,
+    "objetivo_pips_mediana": 2064,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 3.3
   },
@@ -517,7 +785,15 @@
     "m1": 1.704,
     "m2": 0.239,
     "caida": 1.6,
-    "dias_media": 51.6
+    "dias_media": 51.6,
+    "stop_pips_mediana": 1032,
+    "pips_media": 1175.3,
+    "pips_ganadora_media": 2857,
+    "pips_perdedora_media": -1067,
+    "pips_total": 8227,
+    "objetivo_pips_mediana": 3324,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 7,
@@ -527,7 +803,15 @@
     "m1": 1.084,
     "m2": -0.065,
     "caida": 1.6,
-    "dias_media": 22.0
+    "dias_media": 22.0,
+    "stop_pips_mediana": 1032,
+    "pips_media": 625.5,
+    "pips_ganadora_media": 1895,
+    "pips_perdedora_media": -1067,
+    "pips_total": 4379,
+    "objetivo_pips_mediana": 2064,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 3.57
   },
@@ -540,7 +824,15 @@
     "m1": -1.013,
     "m2": 2.177,
     "caida": 0.8,
-    "dias_media": 31.5
+    "dias_media": 31.5,
+    "stop_pips_mediana": 1665,
+    "pips_media": 3406.1,
+    "pips_ganadora_media": 7081,
+    "pips_perdedora_media": -269,
+    "pips_total": 6812,
+    "objetivo_pips_mediana": 3984,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 2,
@@ -550,7 +842,15 @@
     "m1": -1.013,
     "m2": 1.863,
     "caida": 0.8,
-    "dias_media": 31.5
+    "dias_media": 31.5,
+    "stop_pips_mediana": 1665,
+    "pips_media": 2926.2,
+    "pips_ganadora_media": 6121,
+    "pips_perdedora_media": -269,
+    "pips_total": 5852,
+    "objetivo_pips_mediana": 3330,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 2.8049999999999997
   },
@@ -563,7 +863,15 @@
     "m1": -0.109,
     "m2": -1.023,
     "caida": 3.2,
-    "dias_media": 28.2
+    "dias_media": 28.2,
+    "stop_pips_mediana": 135,
+    "pips_media": -57.4,
+    "pips_ganadora_media": 272,
+    "pips_perdedora_media": -167,
+    "pips_total": -460,
+    "objetivo_pips_mediana": 346,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 8,
@@ -573,7 +881,15 @@
     "m1": -0.251,
     "m2": -1.023,
     "caida": 3.2,
-    "dias_media": 27.5
+    "dias_media": 27.5,
+    "stop_pips_mediana": 135,
+    "pips_media": -72.5,
+    "pips_ganadora_media": 212,
+    "pips_perdedora_media": -167,
+    "pips_total": -580,
+    "objetivo_pips_mediana": 271,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 2.4450000000000003
   },
@@ -586,7 +902,15 @@
     "m1": -0.19,
     "m2": -1.023,
     "caida": 2.4,
-    "dias_media": 38.8
+    "dias_media": 38.8,
+    "stop_pips_mediana": 141,
+    "pips_media": -80.8,
+    "pips_ganadora_media": 363,
+    "pips_perdedora_media": -192,
+    "pips_total": -404,
+    "objetivo_pips_mediana": 358,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 5,
@@ -596,7 +920,15 @@
     "m1": -0.385,
     "m2": -1.023,
     "caida": 2.4,
-    "dias_media": 37.6
+    "dias_media": 37.6,
+    "stop_pips_mediana": 141,
+    "pips_media": -101.4,
+    "pips_ganadora_media": 259,
+    "pips_perdedora_media": -192,
+    "pips_total": -507,
+    "objetivo_pips_mediana": 282,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 2.45
   },
@@ -609,7 +941,15 @@
     "m1": -0.002,
     "m2": null,
     "caida": 0.8,
-    "dias_media": 10.7
+    "dias_media": 10.7,
+    "stop_pips_mediana": 94,
+    "pips_media": -18.6,
+    "pips_ganadora_media": 181,
+    "pips_perdedora_media": -119,
+    "pips_total": -56,
+    "objetivo_pips_mediana": 286,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 3,
@@ -619,7 +959,15 @@
     "m1": -0.072,
     "m2": null,
     "caida": 0.8,
-    "dias_media": 10.7
+    "dias_media": 10.7,
+    "stop_pips_mediana": 94,
+    "pips_media": -24.4,
+    "pips_ganadora_media": 164,
+    "pips_perdedora_media": -119,
+    "pips_total": -73,
+    "objetivo_pips_mediana": 188,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 2.44
   },
@@ -632,7 +980,15 @@
     "m1": -1.071,
     "m2": 1.331,
     "caida": 4.8,
-    "dias_media": 11.1
+    "dias_media": 11.1,
+    "stop_pips_mediana": 1038,
+    "pips_media": -419.0,
+    "pips_ganadora_media": 3985,
+    "pips_perdedora_media": -1153,
+    "pips_total": -2933,
+    "objetivo_pips_mediana": 3025,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 7,
@@ -642,7 +998,15 @@
     "m1": -0.564,
     "m2": 1.331,
     "caida": 4.0,
-    "dias_media": 9.6
+    "dias_media": 9.6,
+    "stop_pips_mediana": 1038,
+    "pips_media": 348.1,
+    "pips_ganadora_media": 3782,
+    "pips_perdedora_media": -1026,
+    "pips_total": 2436,
+    "objetivo_pips_mediana": 2076,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 3.13
   },
@@ -655,7 +1019,15 @@
     "m1": -1.074,
     "m2": 1.331,
     "caida": 2.4,
-    "dias_media": 10.8
+    "dias_media": 10.8,
+    "stop_pips_mediana": 987,
+    "pips_media": 288.1,
+    "pips_ganadora_media": 3985,
+    "pips_perdedora_media": -944,
+    "pips_total": 1152,
+    "objetivo_pips_mediana": 3328,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 4,
@@ -665,7 +1037,15 @@
     "m1": -1.074,
     "m2": 1.331,
     "caida": 2.4,
-    "dias_media": 10.8
+    "dias_media": 10.8,
+    "stop_pips_mediana": 987,
+    "pips_media": 288.1,
+    "pips_ganadora_media": 3985,
+    "pips_perdedora_media": -944,
+    "pips_total": 1152,
+    "objetivo_pips_mediana": 1974,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 3.2199999999999998
   },
@@ -678,7 +1058,15 @@
     "m1": -1.069,
     "m2": null,
     "caida": 2.4,
-    "dias_media": 11.7
+    "dias_media": 11.7,
+    "stop_pips_mediana": 1404,
+    "pips_media": -1361.8,
+    "pips_ganadora_media": null,
+    "pips_perdedora_media": -1362,
+    "pips_total": -4085,
+    "objetivo_pips_mediana": 3025,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 3,
@@ -688,7 +1076,15 @@
     "m1": -0.053,
     "m2": null,
     "caida": 1.6,
-    "dias_media": 8.0
+    "dias_media": 8.0,
+    "stop_pips_mediana": 1404,
+    "pips_media": 428.0,
+    "pips_ganadora_media": 3580,
+    "pips_perdedora_media": -1148,
+    "pips_total": 1284,
+    "objetivo_pips_mediana": 2808,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 2.15
   },
@@ -701,7 +1097,15 @@
     "m1": 0.112,
     "m2": 1.313,
     "caida": 1.6,
-    "dias_media": 15.0
+    "dias_media": 15.0,
+    "stop_pips_mediana": 5213,
+    "pips_media": 2864.5,
+    "pips_ganadora_media": 15782,
+    "pips_perdedora_media": -5747,
+    "pips_total": 14322,
+    "objetivo_pips_mediana": 16511,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "fijo_2R": {
     "n": 5,
@@ -711,7 +1115,15 @@
     "m1": -0.306,
     "m2": 1.962,
     "caida": 1.6,
-    "dias_media": 11.6
+    "dias_media": 11.6,
+    "stop_pips_mediana": 5213,
+    "pips_media": 3035.3,
+    "pips_ganadora_media": 16209,
+    "pips_perdedora_media": -5747,
+    "pips_total": 15177,
+    "objetivo_pips_mediana": 10426,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "cuerda_R_mediana": 3.17
   },
@@ -724,7 +1136,15 @@
     "m1": 0.504,
     "m2": 1.313,
     "caida": 0.8,
-    "dias_media": 13.5
+    "dias_media": 13.5,
+    "stop_pips_mediana": 4601,
+    "pips_media": 5842.0,
+    "pips_ganadora_media": 15782,
+    "pips_perdedora_media": -4098,
+    "pips_total": 23368,
+    "objetivo_pips_mediana": 15761,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "fijo_2R": {
     "n": 4,
@@ -734,7 +1154,15 @@
     "m1": -0.053,
     "m2": 1.962,
     "caida": 0.8,
-    "dias_media": 9.2
+    "dias_media": 9.2,
+    "stop_pips_mediana": 4601,
+    "pips_media": 6055.6,
+    "pips_ganadora_media": 16209,
+    "pips_perdedora_media": -4098,
+    "pips_total": 24222,
+    "objetivo_pips_mediana": 9201,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "cuerda_R_mediana": 3.465
   },
@@ -758,7 +1186,15 @@
     "m1": 3.011,
     "m2": 0.767,
     "caida": 0.8,
-    "dias_media": 35.9
+    "dias_media": 35.9,
+    "stop_pips_mediana": 5453,
+    "pips_media": 12189.6,
+    "pips_ganadora_media": 24775,
+    "pips_perdedora_media": -4590,
+    "pips_total": 85327,
+    "objetivo_pips_mediana": 23428,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 7,
@@ -768,7 +1204,15 @@
     "m1": 1.161,
     "m2": -0.116,
     "caida": 0.8,
-    "dias_media": 16.3
+    "dias_media": 16.3,
+    "stop_pips_mediana": 5453,
+    "pips_media": 4031.6,
+    "pips_ganadora_media": 10498,
+    "pips_perdedora_media": -4590,
+    "pips_total": 28221,
+    "objetivo_pips_mediana": 10905,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 4.72
   },
@@ -781,7 +1225,15 @@
     "m1": 4.428,
     "m2": -1.029,
     "caida": 1.5,
-    "dias_media": 41.8
+    "dias_media": 41.8,
+    "stop_pips_mediana": 5771,
+    "pips_media": 11745.7,
+    "pips_ganadora_media": 27844,
+    "pips_perdedora_media": -4353,
+    "pips_total": 46983,
+    "objetivo_pips_mediana": 27844,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 4,
@@ -791,7 +1243,15 @@
     "m1": 1.876,
     "m2": -1.029,
     "caida": 1.5,
-    "dias_media": 12.2
+    "dias_media": 12.2,
+    "stop_pips_mediana": 5771,
+    "pips_media": 3595.1,
+    "pips_ganadora_media": 11543,
+    "pips_perdedora_media": -4353,
+    "pips_total": 14380,
+    "objetivo_pips_mediana": 11543,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 5.3149999999999995
   },
@@ -804,7 +1264,15 @@
     "m1": 1.594,
     "m2": 4.358,
     "caida": 0.8,
-    "dias_media": 28.0
+    "dias_media": 28.0,
+    "stop_pips_mediana": 5066,
+    "pips_media": 12781.4,
+    "pips_ganadora_media": 21705,
+    "pips_perdedora_media": -5066,
+    "pips_total": 38344,
+    "objetivo_pips_mediana": 15146,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 3,
@@ -814,7 +1282,15 @@
     "m1": 0.446,
     "m2": 1.71,
     "caida": 0.8,
-    "dias_media": 21.7
+    "dias_media": 21.7,
+    "stop_pips_mediana": 5066,
+    "pips_media": 4613.6,
+    "pips_ganadora_media": 9453,
+    "pips_perdedora_media": -5066,
+    "pips_total": 13841,
+    "objetivo_pips_mediana": 10132,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 4.37
   }
@@ -829,7 +1305,8 @@
     "m1": 0.264,
     "m2": 0.594,
     "caida": 3.2,
-    "dias_media": 31.0
+    "dias_media": 31.0,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 32,
@@ -839,7 +1316,8 @@
     "m1": 0.218,
     "m2": 0.588,
     "caida": 3.2,
-    "dias_media": 39.9
+    "dias_media": 39.9,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 1.54
   },
@@ -852,7 +1330,8 @@
     "m1": 0.652,
     "m2": -0.09,
     "caida": 3.1,
-    "dias_media": 38.0
+    "dias_media": 38.0,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 21,
@@ -862,7 +1341,8 @@
     "m1": 0.774,
     "m2": 0.395,
     "caida": 1.7,
-    "dias_media": 40.2
+    "dias_media": 40.2,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 1.71
   },
@@ -875,7 +1355,8 @@
     "m1": -0.64,
     "m2": 1.552,
     "caida": 2.9,
-    "dias_media": 17.6
+    "dias_media": 17.6,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 11,
@@ -885,7 +1366,8 @@
     "m1": -1.08,
     "m2": 0.858,
     "caida": 4.9,
-    "dias_media": 39.3
+    "dias_media": 39.3,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 1.4
   },
@@ -898,7 +1380,15 @@
     "m1": 0.826,
     "m2": 0.579,
     "caida": 0.8,
-    "dias_media": 54.2
+    "dias_media": 54.2,
+    "stop_pips_mediana": 1448,
+    "pips_media": 1541.7,
+    "pips_ganadora_media": 2631,
+    "pips_perdedora_media": -1727,
+    "pips_total": 12333,
+    "objetivo_pips_mediana": 2612,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 8,
@@ -908,7 +1398,15 @@
     "m1": 1.192,
     "m2": 0.897,
     "caida": 0.9,
-    "dias_media": 63.5
+    "dias_media": 63.5,
+    "stop_pips_mediana": 1448,
+    "pips_media": 2312.2,
+    "pips_ganadora_media": 3579,
+    "pips_perdedora_media": -1487,
+    "pips_total": 18498,
+    "objetivo_pips_mediana": 2897,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 1.605
   },
@@ -921,7 +1419,15 @@
     "m1": 1.287,
     "m2": 0.226,
     "caida": 0.8,
-    "dias_media": 70.7
+    "dias_media": 70.7,
+    "stop_pips_mediana": 1448,
+    "pips_media": 1542.7,
+    "pips_ganadora_media": 2472,
+    "pips_perdedora_media": -3104,
+    "pips_total": 9256,
+    "objetivo_pips_mediana": 2612,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 6,
@@ -931,7 +1437,15 @@
     "m1": 1.745,
     "m2": 1.922,
     "caida": 0.0,
-    "dias_media": 73.3
+    "dias_media": 73.3,
+    "stop_pips_mediana": 1448,
+    "pips_media": 3578.8,
+    "pips_ganadora_media": 3579,
+    "pips_perdedora_media": null,
+    "pips_total": 21473,
+    "objetivo_pips_mediana": 2897,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 1.605
   },
@@ -944,7 +1458,15 @@
     "m1": -1.017,
     "m2": 1.283,
     "caida": 0.8,
-    "dias_media": 5.0
+    "dias_media": 5.0,
+    "stop_pips_mediana": 1487,
+    "pips_media": 1538.6,
+    "pips_ganadora_media": 3427,
+    "pips_perdedora_media": -350,
+    "pips_total": 3077,
+    "objetivo_pips_mediana": 2086,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 2,
@@ -954,7 +1476,15 @@
     "m1": -1.017,
     "m2": -1.154,
     "caida": 1.6,
-    "dias_media": 34.0
+    "dias_media": 34.0,
+    "stop_pips_mediana": 1487,
+    "pips_media": -1487.5,
+    "pips_ganadora_media": null,
+    "pips_perdedora_media": -1487,
+    "pips_total": -2975,
+    "objetivo_pips_mediana": 2975,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 1.72
   },
@@ -967,7 +1497,15 @@
     "m1": -0.158,
     "m2": -0.01,
     "caida": 1.6,
-    "dias_media": 16.2
+    "dias_media": 16.2,
+    "stop_pips_mediana": 212,
+    "pips_media": 108.2,
+    "pips_ganadora_media": 650,
+    "pips_perdedora_media": -253,
+    "pips_total": 541,
+    "objetivo_pips_mediana": 363,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 5,
@@ -977,7 +1515,15 @@
     "m1": -0.063,
     "m2": 0.417,
     "caida": 1.6,
-    "dias_media": 42.0
+    "dias_media": 42.0,
+    "stop_pips_mediana": 212,
+    "pips_media": 303.2,
+    "pips_ganadora_media": 1137,
+    "pips_perdedora_media": -253,
+    "pips_total": 1516,
+    "objetivo_pips_mediana": 423,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 1.1
   },
@@ -990,7 +1536,15 @@
     "m1": 0.285,
     "m2": -1.02,
     "caida": 0.8,
-    "dias_media": 21.7
+    "dias_media": 21.7,
+    "stop_pips_mediana": 212,
+    "pips_media": -85.3,
+    "pips_ganadora_media": 363,
+    "pips_perdedora_media": -309,
+    "pips_total": -256,
+    "objetivo_pips_mediana": 363,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 3,
@@ -1000,7 +1554,15 @@
     "m1": 0.427,
     "m2": -1.02,
     "caida": 0.8,
-    "dias_media": 22.0
+    "dias_media": 22.0,
+    "stop_pips_mediana": 212,
+    "pips_media": -65.1,
+    "pips_ganadora_media": 423,
+    "pips_perdedora_media": -309,
+    "pips_total": -195,
+    "objetivo_pips_mediana": 423,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 1.71
   },
@@ -1013,7 +1575,15 @@
     "m1": -1.042,
     "m2": 1.0,
     "caida": 0.8,
-    "dias_media": 8.0
+    "dias_media": 8.0,
+    "stop_pips_mediana": 533,
+    "pips_media": 398.5,
+    "pips_ganadora_media": 937,
+    "pips_perdedora_media": -140,
+    "pips_total": 797,
+    "objetivo_pips_mediana": 545,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 2,
@@ -1023,7 +1593,15 @@
     "m1": -1.042,
     "m2": 1.854,
     "caida": 0.8,
-    "dias_media": 72.0
+    "dias_media": 72.0,
+    "stop_pips_mediana": 533,
+    "pips_media": 855.6,
+    "pips_ganadora_media": 1851,
+    "pips_perdedora_media": -140,
+    "pips_total": 1711,
+    "objetivo_pips_mediana": 1065,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 1.0550000000000002
   },
@@ -1036,7 +1614,15 @@
     "m1": -0.534,
     "m2": 0.435,
     "caida": 1.6,
-    "dias_media": 18.7
+    "dias_media": 18.7,
+    "stop_pips_mediana": 2541,
+    "pips_media": -174.7,
+    "pips_ganadora_media": 2755,
+    "pips_perdedora_media": -1640,
+    "pips_total": -1048,
+    "objetivo_pips_mediana": 3888,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 6,
@@ -1046,7 +1632,15 @@
     "m1": -0.361,
     "m2": 0.435,
     "caida": 1.6,
-    "dias_media": 23.3
+    "dias_media": 23.3,
+    "stop_pips_mediana": 2541,
+    "pips_media": 79.7,
+    "pips_ganadora_media": 3518,
+    "pips_perdedora_media": -1640,
+    "pips_total": 478,
+    "objetivo_pips_mediana": 5081,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 1.7650000000000001
   },
@@ -1059,7 +1653,15 @@
     "m1": -0.354,
     "m2": 0.924,
     "caida": 0.9,
-    "dias_media": 17.2
+    "dias_media": 17.2,
+    "stop_pips_mediana": 2105,
+    "pips_media": 573.3,
+    "pips_ganadora_media": 2755,
+    "pips_perdedora_media": -1609,
+    "pips_total": 2293,
+    "objetivo_pips_mediana": 3328,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 4,
@@ -1069,7 +1671,15 @@
     "m1": -0.124,
     "m2": 0.924,
     "caida": 0.9,
-    "dias_media": 24.2
+    "dias_media": 24.2,
+    "stop_pips_mediana": 2105,
+    "pips_media": 954.9,
+    "pips_ganadora_media": 3518,
+    "pips_perdedora_media": -1609,
+    "pips_total": 3820,
+    "objetivo_pips_mediana": 4209,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 1.9700000000000002
   },
@@ -1082,7 +1692,15 @@
     "m1": -1.075,
     "m2": -0.055,
     "caida": 0.8,
-    "dias_media": 21.5
+    "dias_media": 21.5,
+    "stop_pips_mediana": 3052,
+    "pips_media": -1670.6,
+    "pips_ganadora_media": null,
+    "pips_perdedora_media": -1671,
+    "pips_total": -3341,
+    "objetivo_pips_mediana": 5458,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 2,
@@ -1092,7 +1710,15 @@
     "m1": -1.075,
     "m2": -0.055,
     "caida": 0.8,
-    "dias_media": 21.5
+    "dias_media": 21.5,
+    "stop_pips_mediana": 3052,
+    "pips_media": -1670.6,
+    "pips_ganadora_media": null,
+    "pips_perdedora_media": -1671,
+    "pips_total": -3341,
+    "objetivo_pips_mediana": 6104,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 1.7650000000000001
   },
@@ -1105,7 +1731,15 @@
     "m1": -0.142,
     "m2": 1.045,
     "caida": 3.2,
-    "dias_media": 29.6
+    "dias_media": 29.6,
+    "stop_pips_mediana": 10805,
+    "pips_media": -657.5,
+    "pips_ganadora_media": 14008,
+    "pips_perdedora_media": -11656,
+    "pips_total": -4602,
+    "objetivo_pips_mediana": 15012,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "fijo_2R": {
     "n": 7,
@@ -1115,7 +1749,15 @@
     "m1": -0.09,
     "m2": 1.045,
     "caida": 3.2,
-    "dias_media": 33.6
+    "dias_media": 33.6,
+    "stop_pips_mediana": 10805,
+    "pips_media": 14.7,
+    "pips_ganadora_media": 15576,
+    "pips_perdedora_media": -11656,
+    "pips_total": 103,
+    "objetivo_pips_mediana": 21610,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "cuerda_R_mediana": 1.44
   },
@@ -1128,7 +1770,15 @@
     "m1": 0.305,
     "m2": 1.045,
     "caida": 1.6,
-    "dias_media": 33.4
+    "dias_media": 33.4,
+    "stop_pips_mediana": 9752,
+    "pips_media": 4712.2,
+    "pips_ganadora_media": 14008,
+    "pips_perdedora_media": -9231,
+    "pips_total": 23561,
+    "objetivo_pips_mediana": 15012,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "fijo_2R": {
     "n": 5,
@@ -1138,7 +1788,15 @@
     "m1": 0.382,
     "m2": 1.045,
     "caida": 1.6,
-    "dias_media": 39.0
+    "dias_media": 39.0,
+    "stop_pips_mediana": 9752,
+    "pips_media": 5653.2,
+    "pips_ganadora_media": 15576,
+    "pips_perdedora_media": -9231,
+    "pips_total": 28266,
+    "objetivo_pips_mediana": 19505,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "cuerda_R_mediana": 1.53
   },
@@ -1151,7 +1809,15 @@
     "m1": -1.034,
     "m2": null,
     "caida": 1.6,
-    "dias_media": 20.0
+    "dias_media": 20.0,
+    "stop_pips_mediana": 14082,
+    "pips_media": -14081.6,
+    "pips_ganadora_media": null,
+    "pips_perdedora_media": -14082,
+    "pips_total": -28163,
+    "objetivo_pips_mediana": 19130,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "fijo_2R": {
     "n": 2,
@@ -1161,7 +1827,15 @@
     "m1": -1.034,
     "m2": null,
     "caida": 1.6,
-    "dias_media": 20.0
+    "dias_media": 20.0,
+    "stop_pips_mediana": 14082,
+    "pips_media": -14081.6,
+    "pips_ganadora_media": null,
+    "pips_perdedora_media": -14082,
+    "pips_total": -28163,
+    "objetivo_pips_mediana": 28163,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "cuerda_R_mediana": 1.33
   },
@@ -1174,7 +1848,15 @@
     "m1": 2.304,
     "m2": 0.875,
     "caida": 0.8,
-    "dias_media": 26.3
+    "dias_media": 26.3,
+    "stop_pips_mediana": 8203,
+    "pips_media": 13511.0,
+    "pips_ganadora_media": 22707,
+    "pips_perdedora_media": -4882,
+    "pips_total": 81066,
+    "objetivo_pips_mediana": 24382,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 6,
@@ -1184,7 +1866,15 @@
     "m1": 0.283,
     "m2": 0.403,
     "caida": 1.0,
-    "dias_media": 30.7
+    "dias_media": 30.7,
+    "stop_pips_mediana": 8203,
+    "pips_media": 6634.0,
+    "pips_ganadora_media": 19605,
+    "pips_perdedora_media": -6337,
+    "pips_total": 39804,
+    "objetivo_pips_mediana": 16407,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 4.109999999999999
   },
@@ -1197,7 +1887,15 @@
     "m1": 3.248,
     "m2": -1.016,
     "caida": 1.5,
-    "dias_media": 24.3
+    "dias_media": 24.3,
+    "stop_pips_mediana": 7182,
+    "pips_media": 7499.1,
+    "pips_ganadora_media": 32261,
+    "pips_perdedora_media": -4882,
+    "pips_total": 22497,
+    "objetivo_pips_mediana": 32261,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 3,
@@ -1207,7 +1905,15 @@
     "m1": 1.841,
     "m2": -1.016,
     "caida": 1.5,
-    "dias_media": 15.7
+    "dias_media": 15.7,
+    "stop_pips_mediana": 7182,
+    "pips_media": 2895.5,
+    "pips_ganadora_media": 18450,
+    "pips_perdedora_media": -4882,
+    "pips_total": 8687,
+    "objetivo_pips_mediana": 14363,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 5.23
   },
@@ -1220,7 +1926,15 @@
     "m1": 1.361,
     "m2": 2.766,
     "caida": 0.0,
-    "dias_media": 28.3
+    "dias_media": 28.3,
+    "stop_pips_mediana": 9248,
+    "pips_media": 19523.0,
+    "pips_ganadora_media": 19523,
+    "pips_perdedora_media": null,
+    "pips_total": 58569,
+    "objetivo_pips_mediana": 17382,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 3,
@@ -1230,7 +1944,15 @@
     "m1": -1.275,
     "m2": 1.823,
     "caida": 1.0,
-    "dias_media": 45.7
+    "dias_media": 45.7,
+    "stop_pips_mediana": 9248,
+    "pips_media": 10372.4,
+    "pips_ganadora_media": 20183,
+    "pips_perdedora_media": -9248,
+    "pips_total": 31117,
+    "objetivo_pips_mediana": 18496,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 1.4
   }
@@ -1245,7 +1967,8 @@
     "m1": 0.45,
     "m2": 0.311,
     "caida": 2.4,
-    "dias_media": 24.9
+    "dias_media": 24.9,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 12,
@@ -1255,7 +1978,8 @@
     "m1": 0.101,
     "m2": 0.368,
     "caida": 1.6,
-    "dias_media": 19.7
+    "dias_media": 19.7,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 3.74
   },
@@ -1268,7 +1992,8 @@
     "m1": 1.447,
     "m2": -0.364,
     "caida": 3.1,
-    "dias_media": 22.9
+    "dias_media": 22.9,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 9,
@@ -1278,7 +2003,8 @@
     "m1": 0.866,
     "m2": 0.144,
     "caida": 1.5,
-    "dias_media": 17.2
+    "dias_media": 17.2,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 3.98
   },
@@ -1291,7 +2017,8 @@
     "m1": -1.046,
     "m2": 4.358,
     "caida": 1.6,
-    "dias_media": 31.0
+    "dias_media": 31.0,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 3,
@@ -1301,7 +2028,8 @@
     "m1": -1.046,
     "m2": 1.71,
     "caida": 1.6,
-    "dias_media": 27.0
+    "dias_media": 27.0,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 2.13
   },
@@ -1314,7 +2042,15 @@
     "m1": -1.017,
     "m2": -1.102,
     "caida": 1.6,
-    "dias_media": 25.0
+    "dias_media": 25.0,
+    "stop_pips_mediana": 1727,
+    "pips_media": -1726.8,
+    "pips_ganadora_media": null,
+    "pips_perdedora_media": -1727,
+    "pips_total": -3454,
+    "objetivo_pips_mediana": 5150,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 2,
@@ -1324,7 +2060,15 @@
     "m1": -1.017,
     "m2": 1.948,
     "caida": 0.8,
-    "dias_media": 13.0
+    "dias_media": 13.0,
+    "stop_pips_mediana": 1727,
+    "pips_media": 2929.2,
+    "pips_ganadora_media": 6208,
+    "pips_perdedora_media": -350,
+    "pips_total": 5858,
+    "objetivo_pips_mediana": 3454,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 2.605
   },
@@ -1381,7 +2125,15 @@
     "m1": -1.112,
     "m2": 0.924,
     "caida": 1.7,
-    "dias_media": 23.0
+    "dias_media": 23.0,
+    "stop_pips_mediana": 3291,
+    "pips_media": -353.1,
+    "pips_ganadora_media": 3181,
+    "pips_perdedora_media": -2120,
+    "pips_total": -1059,
+    "objetivo_pips_mediana": 6869,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 3,
@@ -1391,7 +2143,15 @@
     "m1": -1.112,
     "m2": 0.924,
     "caida": 1.7,
-    "dias_media": 23.0
+    "dias_media": 23.0,
+    "stop_pips_mediana": 3291,
+    "pips_media": -353.1,
+    "pips_ganadora_media": 3181,
+    "pips_perdedora_media": -2120,
+    "pips_total": -1059,
+    "objetivo_pips_mediana": 6581,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 2.66
   },
@@ -1404,7 +2164,15 @@
     "m1": -1.15,
     "m2": 0.924,
     "caida": 0.9,
-    "dias_media": 18.5
+    "dias_media": 18.5,
+    "stop_pips_mediana": 2113,
+    "pips_media": 1122.5,
+    "pips_ganadora_media": 3181,
+    "pips_perdedora_media": -936,
+    "pips_total": 2245,
+    "objetivo_pips_mediana": 6236,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 2,
@@ -1414,7 +2182,15 @@
     "m1": -1.15,
     "m2": 0.924,
     "caida": 0.9,
-    "dias_media": 18.5
+    "dias_media": 18.5,
+    "stop_pips_mediana": 2113,
+    "pips_media": 1122.5,
+    "pips_ganadora_media": 3181,
+    "pips_perdedora_media": -936,
+    "pips_total": 2245,
+    "objetivo_pips_mediana": 4227,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 3.3200000000000003
   },
@@ -1438,7 +2214,15 @@
     "m1": 2.244,
     "m2": 1.045,
     "caida": 0.0,
-    "dias_media": 20.0
+    "dias_media": 20.0,
+    "stop_pips_mediana": 9855,
+    "pips_media": 14705.9,
+    "pips_ganadora_media": 14706,
+    "pips_perdedora_media": null,
+    "pips_total": 29412,
+    "objetivo_pips_mediana": 37121,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "fijo_2R": {
     "n": 2,
@@ -1448,7 +2232,15 @@
     "m1": 1.906,
     "m2": 1.045,
     "caida": 0.0,
-    "dias_media": 19.5
+    "dias_media": 19.5,
+    "stop_pips_mediana": 9855,
+    "pips_media": 13611.5,
+    "pips_ganadora_media": 13611,
+    "pips_perdedora_media": null,
+    "pips_total": 27223,
+    "objetivo_pips_mediana": 19709,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "cuerda_R_mediana": 3.395
   },
@@ -1461,7 +2253,15 @@
     "m1": 2.244,
     "m2": 1.045,
     "caida": 0.0,
-    "dias_media": 20.0
+    "dias_media": 20.0,
+    "stop_pips_mediana": 9855,
+    "pips_media": 14705.9,
+    "pips_ganadora_media": 14706,
+    "pips_perdedora_media": null,
+    "pips_total": 29412,
+    "objetivo_pips_mediana": 37121,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "fijo_2R": {
     "n": 2,
@@ -1471,7 +2271,15 @@
     "m1": 1.906,
     "m2": 1.045,
     "caida": 0.0,
-    "dias_media": 19.5
+    "dias_media": 19.5,
+    "stop_pips_mediana": 9855,
+    "pips_media": 13611.5,
+    "pips_ganadora_media": 13611,
+    "pips_perdedora_media": null,
+    "pips_total": 27223,
+    "objetivo_pips_mediana": 19709,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "cuerda_R_mediana": 3.395
   },
@@ -1484,7 +2292,15 @@
     "m1": 3.248,
     "m2": 0.775,
     "caida": 0.8,
-    "dias_media": 33.2
+    "dias_media": 33.2,
+    "stop_pips_mediana": 6586,
+    "pips_media": 12690.3,
+    "pips_ganadora_media": 30262,
+    "pips_perdedora_media": -4882,
+    "pips_total": 50761,
+    "objetivo_pips_mediana": 30262,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 4,
@@ -1494,7 +2310,15 @@
     "m1": 1.841,
     "m2": -0.107,
     "caida": 0.8,
-    "dias_media": 23.8
+    "dias_media": 23.8,
+    "stop_pips_mediana": 6586,
+    "pips_media": 5167.0,
+    "pips_ganadora_media": 15216,
+    "pips_perdedora_media": -4882,
+    "pips_total": 20668,
+    "objetivo_pips_mediana": 13172,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 4.975
   },
@@ -1507,7 +2331,15 @@
     "m1": 3.248,
     "m2": -1.016,
     "caida": 1.5,
-    "dias_media": 24.3
+    "dias_media": 24.3,
+    "stop_pips_mediana": 7182,
+    "pips_media": 7499.1,
+    "pips_ganadora_media": 32261,
+    "pips_perdedora_media": -4882,
+    "pips_total": 22497,
+    "objetivo_pips_mediana": 32261,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 3,
@@ -1517,7 +2349,15 @@
     "m1": 1.841,
     "m2": -1.016,
     "caida": 1.5,
-    "dias_media": 15.7
+    "dias_media": 15.7,
+    "stop_pips_mediana": 7182,
+    "pips_media": 2895.5,
+    "pips_ganadora_media": 18450,
+    "pips_perdedora_media": -4882,
+    "pips_total": 8687,
+    "objetivo_pips_mediana": 14363,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 5.23
   },
@@ -1543,7 +2383,8 @@
     "m1": 0.362,
     "m2": 0.183,
     "caida": 1.6,
-    "dias_media": 37.0
+    "dias_media": 37.0,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 24,
@@ -1553,7 +2394,8 @@
     "m1": 0.588,
     "m2": 0.559,
     "caida": 1.6,
-    "dias_media": 40.4
+    "dias_media": 40.4,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 1.5350000000000001
   },
@@ -1566,7 +2408,8 @@
     "m1": 0.932,
     "m2": -0.237,
     "caida": 3.1,
-    "dias_media": 42.5
+    "dias_media": 42.5,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 17,
@@ -1576,7 +2419,8 @@
     "m1": 1.249,
     "m2": 0.262,
     "caida": 1.5,
-    "dias_media": 47.1
+    "dias_media": 47.1,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 1.71
   },
@@ -1589,7 +2433,8 @@
     "m1": -1.064,
     "m2": 1.162,
     "caida": 3.2,
-    "dias_media": 23.6
+    "dias_media": 23.6,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 7,
@@ -1599,7 +2444,8 @@
     "m1": -1.064,
     "m2": 1.252,
     "caida": 3.2,
-    "dias_media": 24.1
+    "dias_media": 24.1,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 1.45
   },
@@ -1612,7 +2458,15 @@
     "m1": 0.6,
     "m2": 0.182,
     "caida": 0.8,
-    "dias_media": 64.7
+    "dias_media": 64.7,
+    "stop_pips_mediana": 1900,
+    "pips_media": 1186.6,
+    "pips_ganadora_media": 2853,
+    "pips_perdedora_media": -2147,
+    "pips_total": 7119,
+    "objetivo_pips_mediana": 2612,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 6,
@@ -1622,7 +2476,15 @@
     "m1": 1.061,
     "m2": 1.927,
     "caida": 0.8,
-    "dias_media": 66.0
+    "dias_media": 66.0,
+    "stop_pips_mediana": 1900,
+    "pips_media": 3821.0,
+    "pips_ganadora_media": 4688,
+    "pips_perdedora_media": -513,
+    "pips_total": 22926,
+    "objetivo_pips_mediana": 3800,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 1.42
   },
@@ -1635,7 +2497,15 @@
     "m1": 1.146,
     "m2": 0.182,
     "caida": 0.8,
-    "dias_media": 76.4
+    "dias_media": 76.4,
+    "stop_pips_mediana": 2392,
+    "pips_media": 1526.5,
+    "pips_ganadora_media": 2853,
+    "pips_perdedora_media": -3781,
+    "pips_total": 7632,
+    "objetivo_pips_mediana": 3324,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 5,
@@ -1645,7 +2515,15 @@
     "m1": 1.76,
     "m2": 1.927,
     "caida": 0.0,
-    "dias_media": 78.0
+    "dias_media": 78.0,
+    "stop_pips_mediana": 2392,
+    "pips_media": 4687.7,
+    "pips_ganadora_media": 4688,
+    "pips_perdedora_media": null,
+    "pips_total": 23439,
+    "objetivo_pips_mediana": 4783,
+    "valor_pip_1_lote": 10.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 1.39
   },
@@ -1669,7 +2547,15 @@
     "m1": 0.289,
     "m2": -1.031,
     "caida": 0.8,
-    "dias_media": 24.3
+    "dias_media": 24.3,
+    "stop_pips_mediana": 212,
+    "pips_media": -162.0,
+    "pips_ganadora_media": 363,
+    "pips_perdedora_media": -424,
+    "pips_total": -486,
+    "objetivo_pips_mediana": 363,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 3,
@@ -1679,7 +2565,15 @@
     "m1": 0.433,
     "m2": -1.031,
     "caida": 0.8,
-    "dias_media": 24.7
+    "dias_media": 24.7,
+    "stop_pips_mediana": 212,
+    "pips_media": -141.6,
+    "pips_ganadora_media": 424,
+    "pips_perdedora_media": -424,
+    "pips_total": -425,
+    "objetivo_pips_mediana": 424,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 1.71
   },
@@ -1692,7 +2586,15 @@
     "m1": 1.671,
     "m2": -1.031,
     "caida": 0.8,
-    "dias_media": 19.0
+    "dias_media": 19.0,
+    "stop_pips_mediana": 454,
+    "pips_media": -167.0,
+    "pips_ganadora_media": 363,
+    "pips_perdedora_media": -697,
+    "pips_total": -334,
+    "objetivo_pips_mediana": 3540,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "fijo_2R": {
     "n": 2,
@@ -1702,7 +2604,15 @@
     "m1": 1.958,
     "m2": -1.031,
     "caida": 0.8,
-    "dias_media": 19.5
+    "dias_media": 19.5,
+    "stop_pips_mediana": 454,
+    "pips_media": -136.3,
+    "pips_ganadora_media": 424,
+    "pips_perdedora_media": -697,
+    "pips_total": -273,
+    "objetivo_pips_mediana": 909,
+    "valor_pip_1_lote": 50.0,
+    "spread_pips": 3.5
    },
    "cuerda_R_mediana": 5.675000000000001
   },
@@ -1726,7 +2636,15 @@
     "m1": -0.172,
     "m2": 0.32,
     "caida": 1.6,
-    "dias_media": 25.2
+    "dias_media": 25.2,
+    "stop_pips_mediana": 2800,
+    "pips_media": 145.1,
+    "pips_ganadora_media": 3174,
+    "pips_perdedora_media": -1874,
+    "pips_total": 725,
+    "objetivo_pips_mediana": 4048,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 5,
@@ -1736,7 +2654,15 @@
     "m1": -0.095,
     "m2": 0.32,
     "caida": 1.6,
-    "dias_media": 26.2
+    "dias_media": 26.2,
+    "stop_pips_mediana": 2800,
+    "pips_media": 249.5,
+    "pips_ganadora_media": 3435,
+    "pips_perdedora_media": -1874,
+    "pips_total": 1247,
+    "objetivo_pips_mediana": 5600,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 1.75
   },
@@ -1749,7 +2675,15 @@
     "m1": 0.279,
     "m2": 0.694,
     "caida": 0.8,
-    "dias_media": 27.7
+    "dias_media": 27.7,
+    "stop_pips_mediana": 2281,
+    "pips_media": 1355.5,
+    "pips_ganadora_media": 3174,
+    "pips_perdedora_media": -2281,
+    "pips_total": 4067,
+    "objetivo_pips_mediana": 3728,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 3,
@@ -1759,7 +2693,15 @@
     "m1": 0.395,
     "m2": 0.694,
     "caida": 0.8,
-    "dias_media": 29.3
+    "dias_media": 29.3,
+    "stop_pips_mediana": 2281,
+    "pips_media": 1529.6,
+    "pips_ganadora_media": 3435,
+    "pips_perdedora_media": -2281,
+    "pips_total": 4589,
+    "objetivo_pips_mediana": 4563,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 1.75
   },
@@ -1772,7 +2714,15 @@
     "m1": -1.075,
     "m2": -0.055,
     "caida": 0.8,
-    "dias_media": 21.5
+    "dias_media": 21.5,
+    "stop_pips_mediana": 3052,
+    "pips_media": -1670.6,
+    "pips_ganadora_media": null,
+    "pips_perdedora_media": -1671,
+    "pips_total": -3341,
+    "objetivo_pips_mediana": 5458,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 2,
@@ -1782,7 +2732,15 @@
     "m1": -1.075,
     "m2": -0.055,
     "caida": 0.8,
-    "dias_media": 21.5
+    "dias_media": 21.5,
+    "stop_pips_mediana": 3052,
+    "pips_media": -1670.6,
+    "pips_ganadora_media": null,
+    "pips_perdedora_media": -1671,
+    "pips_total": -3341,
+    "objetivo_pips_mediana": 6104,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 1.7650000000000001
   },
@@ -1795,7 +2753,15 @@
     "m1": -0.036,
     "m2": 0.355,
     "caida": 1.6,
-    "dias_media": 34.8
+    "dias_media": 34.8,
+    "stop_pips_mediana": 14595,
+    "pips_media": 1249.1,
+    "pips_ganadora_media": 11418,
+    "pips_perdedora_media": -14004,
+    "pips_total": 6246,
+    "objetivo_pips_mediana": 16511,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "fijo_2R": {
     "n": 5,
@@ -1805,7 +2771,15 @@
     "m1": 0.397,
     "m2": 0.355,
     "caida": 1.6,
-    "dias_media": 50.0
+    "dias_media": 50.0,
+    "stop_pips_mediana": 14595,
+    "pips_media": 6109.0,
+    "pips_ganadora_media": 19518,
+    "pips_perdedora_media": -14004,
+    "pips_total": 30545,
+    "objetivo_pips_mediana": 29191,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "cuerda_R_mediana": 1.44
   },
@@ -1818,7 +2792,15 @@
     "m1": 0.302,
     "m2": 0.355,
     "caida": 0.8,
-    "dias_media": 35.2
+    "dias_media": 35.2,
+    "stop_pips_mediana": 12981,
+    "pips_media": 5862.2,
+    "pips_ganadora_media": 11418,
+    "pips_perdedora_media": -10805,
+    "pips_total": 23449,
+    "objetivo_pips_mediana": 15761,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "fijo_2R": {
     "n": 4,
@@ -1828,7 +2810,15 @@
     "m1": 0.88,
     "m2": 0.355,
     "caida": 0.8,
-    "dias_media": 54.2
+    "dias_media": 54.2,
+    "stop_pips_mediana": 12981,
+    "pips_media": 11937.1,
+    "pips_ganadora_media": 19518,
+    "pips_perdedora_media": -10805,
+    "pips_total": 47748,
+    "objetivo_pips_mediana": 25961,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 20.0
    },
    "cuerda_R_mediana": 1.32
   },
@@ -1852,7 +2842,15 @@
     "m1": 2.752,
     "m2": 0.375,
     "caida": 0.8,
-    "dias_media": 25.4
+    "dias_media": 25.4,
+    "stop_pips_mediana": 10887,
+    "pips_media": 10882.2,
+    "pips_ganadora_media": 23600,
+    "pips_perdedora_media": -8194,
+    "pips_total": 54411,
+    "objetivo_pips_mediana": 21156,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 5,
@@ -1862,7 +2860,15 @@
     "m1": 1.827,
     "m2": 0.443,
     "caida": 0.8,
-    "dias_media": 23.6
+    "dias_media": 23.6,
+    "stop_pips_mediana": 10887,
+    "pips_media": 10146.2,
+    "pips_ganadora_media": 22373,
+    "pips_perdedora_media": -8194,
+    "pips_total": 50731,
+    "objetivo_pips_mediana": 21774,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 2.49
   },
@@ -1875,7 +2881,15 @@
     "m1": 2.752,
     "m2": -1.021,
     "caida": 1.5,
-    "dias_media": 26.3
+    "dias_media": 26.3,
+    "stop_pips_mediana": 10887,
+    "pips_media": 5290.9,
+    "pips_ganadora_media": 32261,
+    "pips_perdedora_media": -8194,
+    "pips_total": 15873,
+    "objetivo_pips_mediana": 28341,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 3,
@@ -1885,7 +2899,15 @@
     "m1": 1.827,
     "m2": -1.021,
     "caida": 1.5,
-    "dias_media": 22.0
+    "dias_media": 22.0,
+    "stop_pips_mediana": 10887,
+    "pips_media": 1795.3,
+    "pips_ganadora_media": 21774,
+    "pips_perdedora_media": -8194,
+    "pips_total": 5386,
+    "objetivo_pips_mediana": 21774,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 2.96
   },
@@ -1898,7 +2920,15 @@
     "m1": null,
     "m2": 1.771,
     "caida": 0.0,
-    "dias_media": 24.0
+    "dias_media": 24.0,
+    "stop_pips_mediana": 11336,
+    "pips_media": 19269.1,
+    "pips_ganadora_media": 19269,
+    "pips_perdedora_media": null,
+    "pips_total": 38538,
+    "objetivo_pips_mediana": 19269,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 2,
@@ -1908,7 +2938,15 @@
     "m1": null,
     "m2": 1.906,
     "caida": 0.0,
-    "dias_media": 26.0
+    "dias_media": 26.0,
+    "stop_pips_mediana": 11336,
+    "pips_media": 22672.5,
+    "pips_ganadora_media": 22673,
+    "pips_perdedora_media": null,
+    "pips_total": 45345,
+    "objetivo_pips_mediana": 22673,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 1.855
   }
@@ -1923,7 +2961,8 @@
     "m1": 0.839,
     "m2": -0.105,
     "caida": 2.4,
-    "dias_media": 27.0
+    "dias_media": 27.0,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 9,
@@ -1933,7 +2972,8 @@
     "m1": 0.376,
     "m2": 0.258,
     "caida": 1.6,
-    "dias_media": 23.1
+    "dias_media": 23.1,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 2.53
   },
@@ -1946,7 +2986,8 @@
     "m1": 2.752,
     "m2": -0.518,
     "caida": 3.1,
-    "dias_media": 25.7
+    "dias_media": 25.7,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 7,
@@ -1956,7 +2997,8 @@
     "m1": 1.827,
     "m2": -0.012,
     "caida": 1.5,
-    "dias_media": 20.9
+    "dias_media": 20.9,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 2.96
   },
@@ -1969,7 +3011,8 @@
     "m1": -1.075,
     "m2": 2.368,
     "caida": 0.8,
-    "dias_media": 31.5
+    "dias_media": 31.5,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "fijo_2R": {
     "n": 2,
@@ -1979,7 +3022,8 @@
     "m1": -1.075,
     "m2": 1.878,
     "caida": 0.8,
-    "dias_media": 31.0
+    "dias_media": 31.0,
+    "pips": "ver por mercado (un pip vale distinto en cada mercado)"
    },
    "cuerda_R_mediana": 2.285
   },
@@ -2036,7 +3080,15 @@
     "m1": -1.075,
     "m2": 0.694,
     "caida": 0.8,
-    "dias_media": 23.0
+    "dias_media": 23.0,
+    "stop_pips_mediana": 3438,
+    "pips_media": -342.1,
+    "pips_ganadora_media": 2620,
+    "pips_perdedora_media": -3304,
+    "pips_total": -684,
+    "objetivo_pips_mediana": 7526,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "fijo_2R": {
     "n": 2,
@@ -2046,7 +3098,15 @@
     "m1": -1.075,
     "m2": 0.694,
     "caida": 0.8,
-    "dias_media": 23.0
+    "dias_media": 23.0,
+    "stop_pips_mediana": 3438,
+    "pips_media": -342.1,
+    "pips_ganadora_media": 2620,
+    "pips_perdedora_media": -3304,
+    "pips_total": -684,
+    "objetivo_pips_mediana": 6875,
+    "valor_pip_1_lote": 0.1,
+    "spread_pips": 7.0
    },
    "cuerda_R_mediana": 2.185
   },
@@ -2103,7 +3163,15 @@
     "m1": 2.752,
     "m2": 0.109,
     "caida": 0.8,
-    "dias_media": 27.5
+    "dias_media": 27.5,
+    "stop_pips_mediana": 9684,
+    "pips_media": 9257.2,
+    "pips_ganadora_media": 26708,
+    "pips_perdedora_media": -8194,
+    "pips_total": 37029,
+    "objetivo_pips_mediana": 24748,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 4,
@@ -2113,7 +3181,15 @@
     "m1": 1.827,
     "m2": -0.055,
     "caida": 0.8,
-    "dias_media": 24.0
+    "dias_media": 24.0,
+    "stop_pips_mediana": 9684,
+    "pips_media": 5586.7,
+    "pips_ganadora_media": 19368,
+    "pips_perdedora_media": -8194,
+    "pips_total": 22347,
+    "objetivo_pips_mediana": 19368,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 2.725
   },
@@ -2126,7 +3202,15 @@
     "m1": 2.752,
     "m2": -1.021,
     "caida": 1.5,
-    "dias_media": 26.3
+    "dias_media": 26.3,
+    "stop_pips_mediana": 10887,
+    "pips_media": 5290.9,
+    "pips_ganadora_media": 32261,
+    "pips_perdedora_media": -8194,
+    "pips_total": 15873,
+    "objetivo_pips_mediana": 28341,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "fijo_2R": {
     "n": 3,
@@ -2136,7 +3220,15 @@
     "m1": 1.827,
     "m2": -1.021,
     "caida": 1.5,
-    "dias_media": 22.0
+    "dias_media": 22.0,
+    "stop_pips_mediana": 10887,
+    "pips_media": 1795.3,
+    "pips_ganadora_media": 21774,
+    "pips_perdedora_media": -8194,
+    "pips_total": 5386,
+    "objetivo_pips_mediana": 21774,
+    "valor_pip_1_lote": 1.0,
+    "spread_pips": 40.0
    },
    "cuerda_R_mediana": 2.96
   },

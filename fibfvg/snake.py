@@ -17,6 +17,7 @@ import bisect, json
 import numpy as np, pandas as pd
 from .config import SYMBOLS
 from .swaps import RATE
+from .pips import PIP, pipstat
 SYMS = ("XAUUSD", "XAGUSD", "US500", "NAS100", "BTCUSD"); SPLIT = pd.Timestamp("2025-08-19")
 AGG = dict(Open="first", High="max", Low="min", Close="last"); WAIT = 30
 
@@ -74,7 +75,7 @@ def run(x, s, evs):
             for i in range(j + 1, min(n, j + 1 + WAIT)):
                 if side * (ev["ext"] - (H[i] if side == 1 else L[i])) < 0 and ent is None: break   # se fue sin volver
                 if (L[i] <= e) if side == 1 else (H[i] >= e): ent = i; break
-            r = dict(sym=s, zona=zn, side=side, t=T[j], volvio=ent is not None, velas_a_volver=(ent - j) if ent else None)
+            r = dict(sym=s, zona=zn, side=side, t=T[j], stop_pips=risk / PIP[s], volvio=ent is not None, velas_a_volver=(ent - j) if ent else None)
             if ent is None: rows.append(r); continue
             for lab, tgt in (("1R", 1), ("2R", 2), ("3R", 3), ("cuerda", None)):
                 for cap in (6, 30):
@@ -86,6 +87,7 @@ def run(x, s, evs):
                     if px is None: ex = min(n - 1, ent + cap - 1); px = C[ex]
                     days = max(0, (T[ex].normalize() - T[ent].normalize()).days)
                     r[f"{lab}_{cap}"] = (side * (px - e) - sp - e * RATE[s] * days / 365) / risk
+                    r[f"pips_{lab}_{cap}"] = side * (px - e) / PIP[s]; r[f"obj_pips_{lab}_{cap}"] = side * (tp - e) / PIP[s]
                     if lab == "cuerda" and cap == 30: r["velas_cuerda"] = (ex - ent + 1) if px == tp else None
             rows.append(r)
     return rows
@@ -115,7 +117,7 @@ def main():
                 res[key] = dict(eventos=len(z), volvio_pct=round(z.volvio.mean() * 100), velas_a_volver=dict(media=round(v.mean(), 1), mediana=float(v.median()), min=int(v.min()), max=int(v.max())) if len(v) else None,
                                 cuerda_pct=round(e.velas_cuerda.notna().mean() * 100) if len(e) else None,
                                 velas_a_cuerda=dict(media=round(e.velas_cuerda.mean(), 1), mediana=float(e.velas_cuerda.median()), min=int(e.velas_cuerda.min()), max=int(e.velas_cuerda.max())) if e.velas_cuerda.notna().any() else None,
-                                **{c: stat(e[c].values, e.t) for c in cols})
+                                **{c: stat(e[c].values, e.t) | pipstat(e, c) for c in cols})
     json.dump(res, open("results/snake.json", "w"), indent=1, ensure_ascii=False, default=float)
     for k, v in res.items():
         best = max(((c, v[c]) for c in cols if v[c].get("n", 0) >= 10), key=lambda q: q[1]["R"], default=None)

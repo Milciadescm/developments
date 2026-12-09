@@ -10,6 +10,7 @@ import json
 import numpy as np, pandas as pd
 from .config import SYMBOLS
 from .swaps import RATE
+from .pips import PIP, pipstat
 SYMS = ("XAUUSD", "XAGUSD", "US500", "NAS100", "BTCUSD"); AGG = dict(Open="first", High="max", Low="min", Close="last")
 SPLIT = pd.Timestamp("2025-08-19"); HZ = 250
 
@@ -40,7 +41,7 @@ def trades(x, s, LB, K):
             risk = side * (e - mid)
             if risk <= 0: continue
             r = dict(sym=s, side=side, t=T[ent], ruptura=str(T[j].date()), entrada=round(e, 2), stop=round(mid, 2), cuerda_precio=round(ext, 2),
-                     cuerda_R=round(side * (ext - e) / risk, 2), dias_corriendo=ent - j)
+                     cuerda_R=round(side * (ext - e) / risk, 2), dias_corriendo=ent - j, stop_pips=risk / PIP[s])
             for lab in ("cuerda", "2R"):
                 tp = ext if lab == "cuerda" else e + side * 2 * risk; px = None
                 for i in range(ent, min(n, ent + HZ)):
@@ -49,6 +50,7 @@ def trades(x, s, LB, K):
                 if px is None: ex = min(n - 1, ent + HZ - 1); px = C[ex]
                 days = (T[ex] - T[ent]).days
                 r[lab] = (side * (px - e) - sp - e * RATE[s] * days / 365) / risk; r[f"dias_{lab}"] = days
+                r[f"pips_{lab}"] = side * (px - e) / PIP[s]; r[f"obj_pips_{lab}"] = side * (tp - e) / PIP[s]
             out.append(r)
     return out
 
@@ -60,7 +62,7 @@ def stat(z, col):
     a, b = r[t < np.datetime64(SPLIT)], r[t >= np.datetime64(SPLIT)]
     return dict(n=len(r), R=round(r.mean(), 3), t=round(r.mean() / (r.std(ddof=1) / np.sqrt(len(r))), 2) if r.std() > 0 else None,
                 gana=round((r > 0).mean() * 100), m1=round(a.mean(), 3) if len(a) else None, m2=round(b.mean(), 3) if len(b) else None,
-                caida=round(dd, 1), dias_media=round(float(z[f"dias_{col}"].mean()), 1))
+                caida=round(dd, 1), dias_media=round(float(z[f"dias_{col}"].mean()), 1)) | pipstat(z, col)
 
 
 def main():

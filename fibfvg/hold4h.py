@@ -9,6 +9,7 @@ import json
 import numpy as np, pandas as pd
 from .config import SYMBOLS
 from .swaps import RATE
+from .pips import PIP
 SYMS = ("XAUUSD", "XAGUSD", "US500", "NAS100", "BTCUSD"); SPLIT = pd.Timestamp("2025-08-19")
 AGG = dict(Open="first", High="max", Low="min", Close="last"); NMAX = 60; B = 16
 
@@ -41,13 +42,13 @@ def main():
                 hh, ll, cc, tt = H[seg], L[seg], C[seg], T[seg]
                 hit = np.where((hh >= stop) if side < 0 else (ll <= stop))[0]; i_s = hit[0] if len(hit) else 10**9
                 fav = np.maximum.accumulate((e - ll) if side < 0 else (hh - e)) / A
-                row = dict(sym=s, t=t0, side=side, f=fname)
+                row = dict(sym=s, t=t0, side=side, f=fname, stop_pips=A / PIP[s])
                 for n in range(1, NMAX + 1):
                     j = n * B - 1
                     if i_s <= j: px, te = stop, tt[i_s]
                     else: px, te = cc[j], tt[j]
                     days = (te.normalize() - t0.normalize()).days + (1 if te.hour >= 17 else 0)
-                    row[n] = (side * (px - e) - sp - e * RATE[s] * days / 365) / A
+                    row[n] = (side * (px - e) - sp - e * RATE[s] * days / 365) / A; row[f"p{n}"] = side * (px - e) / PIP[s]
                 live = min(i_s, NMAX * B) if i_s < 10**9 else NMAX * B            # velas antes del stop
                 f2 = fav[:live] if live > 0 else fav[:1]
                 row["mfe"] = float(f2.max()); row["mfe_vela"] = int(np.argmax(f2) // B + 1)
@@ -68,14 +69,15 @@ def main():
     for fname in ("F2", "F3"):
         for scope in ("TODOS",) + SYMS:
             z = df[df.f == fname] if scope == "TODOS" else df[(df.f == fname) & (df.sym == scope)]
-            per = {n: stat(z[n].values, z.t) for n in range(1, NMAX + 1)}
+            per = {n: stat(z[n].values, z.t) | dict(pips_media=round(float(z[f"p{n}"].mean()), 1), pips_total=round(float(z[f"p{n}"].sum()))) for n in range(1, NMAX + 1)}
             ok = [n for n in per if per[n]["m1"] > 0 and per[n]["m2"] > 0]
             best = max(per, key=lambda n: per[n]["media"])
             bestok = max(ok, key=lambda n: per[n]["media"]) if ok else None
             key = f"{fname} | {scope}"
             res[key] = dict(por_velas={n: per[n] for n in (1, 2, 3, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60)}, mejor=best, mejor_ambas_mitades=bestok,
                             mejor_stats=per[best], mfe_vela=desc(z.mfe_vela), mfe_R=dict(media=round(z.mfe.mean(), 2), mediana=round(z.mfe.median(), 2)),
-                            stop_vela=desc(z.stop_vela), velas_a_1_2R=desc(z["t1.2"]), velas_a_2_75R=desc(z["t2.75"]), velas_a_4_9R=desc(z["t4.9"]))
+                            stop_vela=desc(z.stop_vela), velas_a_1_2R=desc(z["t1.2"]), velas_a_2_75R=desc(z["t2.75"]), velas_a_4_9R=desc(z["t4.9"]), stop_pips_mediana=round(float(z.stop_pips.median())),
+                            objetivos_pips_mediana={k: round(float(z.stop_pips.median()) * k) for k in (1.2, 2.75, 4.9)})
             print(f"\n### {key} (n={len(z)})  mejor N={best} {per[best]} | mejor con ambas mitades +: {bestok} {per[bestok] if bestok else ''}")
             for n in (1, 3, 6, 12, 18, 24, 30, 42, 60):
                 p = per[n]; print(f"   N={n:2d}: media {p['media']:+.3f} mediana {p['mediana']:+.3f} max {p['max']:+.2f} min {p['min']:+.2f} t {p['t']:+.2f} gana {p['gana']}% mitades {p['m1']:+.3f}/{p['m2']:+.3f} caída {p['caida']}%")

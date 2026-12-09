@@ -9,6 +9,7 @@ import json
 import numpy as np, pandas as pd
 from .config import SYMBOLS
 from .swaps import RATE
+from .pips import PIP, pipstat
 SYMS = ("XAUUSD", "XAGUSD", "US500", "NAS100", "BTCUSD"); SPLIT = pd.Timestamp("2025-08-19")
 AGG = dict(Open="first", High="max", Low="min", Close="last")
 
@@ -52,6 +53,7 @@ def main():
                 days = max(0, (te - t2[0]).days + (1 if te.hour >= 17 > t2[0].hour or te.normalize() > t2[0].normalize() else 0))
                 swap = e * RATE[s] * days / 365
                 row[name] = (side * (px - e) - sp - swap) / A
+                row["pips_" + name] = side * (px - e) / PIP[s]; row["obj_pips_" + name] = k * A / PIP[s]; row["stop_pips"] = A / PIP[s]
                 row["dias_" + name] = (te - t2[0]).total_seconds() / 86400
             rows.append(row)
     df = pd.DataFrame(rows).sort_values("t")
@@ -62,7 +64,7 @@ def main():
         eq = np.cumsum(r * 0.75); dd_ = float(np.max(np.maximum.accumulate(np.r_[0, eq])[1:] - eq))
         return dict(n=len(r), R=round(r.mean(), 3), t=round(r.mean() / (r.std(ddof=1) / np.sqrt(len(r))), 2), gana=round((r > 0).mean() * 100),
                     m1=round(z[z.t < SPLIT][k].mean(), 3), m2=round(z[z.t >= SPLIT][k].mean(), 3), caida=round(dd_, 1),
-                    dias=round(z["dias_" + k].mean(), 1), ventas=int((z.side < 0).sum()), compras=int((z.side > 0).sum()))
+                    dias=round(z["dias_" + k].mean(), 1), ventas=int((z.side < 0).sum()), compras=int((z.side > 0).sum())) | pipstat(z, k)
     res = {}
     filt = {"F0 sin filtro": df.index == df.index, "F1 semana anterior": df.f1, "F2 media 10 semanas": df.f2, "F3 mes anterior": df.f3}
     for k in ("4.9R", "2.75R"):

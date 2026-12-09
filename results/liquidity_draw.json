@@ -52,6 +52,7 @@
    "m1": 0.585,
    "m2": -0.614,
    "caida": 55.5,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)",
    "RR_mediana": 4.28
   },
   "TODOS | toma y vuelta | ventas": {
@@ -62,6 +63,7 @@
    "m1": -0.689,
    "m2": 0.167,
    "caida": 101.6,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)",
    "RR_mediana": 6.14
   },
   "TODOS | toma y sigue | compras": {
@@ -72,6 +74,7 @@
    "m1": -0.017,
    "m2": -0.204,
    "caida": 15.1,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)",
    "RR_mediana": 0.95
   },
   "TODOS | toma y sigue | ventas": {
@@ -82,6 +85,7 @@
    "m1": -0.224,
    "m2": -0.13,
    "caida": 31.4,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)",
    "RR_mediana": 1.13
   },
   "XAUUSD | toma y vuelta | compras": {
@@ -92,6 +96,14 @@
    "m1": 1.074,
    "m2": -0.524,
    "caida": 7.6,
+   "stop_pips_mediana": 222,
+   "pips_media": -4.9,
+   "pips_ganadora_media": 1595,
+   "pips_perdedora_media": -405,
+   "pips_total": -147,
+   "objetivo_pips_mediana": 2047,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5,
    "RR_mediana": 5.26
   },
   "XAUUSD | toma y vuelta | ventas": {
@@ -102,6 +114,14 @@
    "m1": -0.731,
    "m2": 0.378,
    "caida": 19.3,
+   "stop_pips_mediana": 150,
+   "pips_media": 43.5,
+   "pips_ganadora_media": 1586,
+   "pips_perdedora_media": -232,
+   "pips_total": 1436,
+   "objetivo_pips_mediana": 1080,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5,
    "RR_mediana": 7.15
   },
   "XAUUSD | toma y sigue | compras": {
@@ -112,6 +132,14 @@
    "m1": -0.014,
    "m2": -0.157,
    "caida": 5.5,
+   "stop_pips_mediana": 418,
+   "pips_media": -22.5,
+   "pips_ganadora_media": 549,
+   "pips_perdedora_media": -622,
+   "pips_total": -923,
+   "objetivo_pips_mediana": 487,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5,
    "RR_mediana": 1.1
   },
   "XAUUSD | toma y sigue | ventas": {
@@ -122,6 +150,14 @@
    "m1": -0.501,
    "m2": -0.208,
    "caida": 13.5,
+   "stop_pips_mediana": 526,
+   "pips_media": -173.4,
+   "pips_ganadora_media": 630,
+   "pips_perdedora_media": -633,
+   "pips_total": -7629,
+   "objetivo_pips_mediana": 616,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5,
    "RR_mediana": 1.31
   },
   "XAGUSD | toma y vuelta | compras": {
@@ -132,6 +168,14 @@
    "m1": 0.572,
    "m2": -0.678,
    "caida": 12.1,
+   "stop_pips_mediana": 68,
+   "pips_media": -43.0,
+   "pips_ganadora_media": 189,
+   "pips_perdedora_media": -141,
+   "pips_total": -2022,
+   "objetivo_pips_mediana": 247,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5,
    "RR_mediana": 4.02
   },
   "XAGUSD | toma y vuelta | ventas": {
@@ -142,6 +186,14 @@
    "m1": -0.406,
    "m2": 0.924,
    "caida": 14.7,
+   "stop_pips_mediana": 34,
+   "pips_media": 99.0,
+   "pips_ganadora_media": 501,
+   "pips_perdedora_media": -43,
+   "pips_total": 4554,
+   "objetivo_pips_mediana": 186,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5,
    "RR_mediana": 4.65
   },
   "XAGUSD | toma y sigue | compras": {
@@ -152,6 +204,14 @@
    "m1": -0.253,
    "m2": -0.15,
    "caida": 9.5,
+   "stop_pips_mediana": 104,
+   "pips_media": -39.4,
+   "pips_ganadora_media": 104,
+   "pips_perdedora_media": -205,
+   "pips_total": -1696,
+   "objetivo_pips_mediana": 68,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5,
    "RR_mediana": 0.69
   },
   "XAGUSD | toma y sigue | ventas": {
@@ -162,6 +222,14 @@
    "m1": -0.217,
    "m2": 0.322,
    "caida": 7.7,
+   "stop_pips_mediana": 113,
+   "pips_media": 42.8,
+   "pips_ganadora_media": 199,
+   "pips_perdedora_media": -114,
+   "pips_total": 1625,
+   "objetivo_pips_mediana": 123,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5,
    "RR_mediana": 1.13
   },
   "US500 | toma y vuelta | compras": {
@@ -172,6 +240,14 @@
    "m1": 0.706,
    "m2": -0.827,
    "caida": 8.7,
+   "stop_pips_mediana": 341,
+   "pips_media": 84.6,
+   "pips_ganadora_media": 2361,
+   "pips_perdedora_media": -536,
+   "pips_total": 3554,
+   "objetivo_pips_mediana": 1757,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0,
    "RR_mediana": 4.99
   },
   "US500 | toma y vuelta | ventas": {
@@ -182,6 +258,14 @@
    "m1": -0.934,
    "m2": 2.398,
    "caida": 30.2,
+   "stop_pips_mediana": 215,
+   "pips_media": -80.5,
+   "pips_ganadora_media": 1073,
+   "pips_perdedora_media": -268,
+   "pips_total": -4024,
+   "objetivo_pips_mediana": 1566,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0,
    "RR_mediana": 6.76
   },
   "US500 | toma y sigue | compras": {
@@ -192,6 +276,14 @@
    "m1": 0.115,
    "m2": -0.033,
    "caida": 2.7,
+   "stop_pips_mediana": 705,
+   "pips_media": 274.1,
+   "pips_ganadora_media": 873,
+   "pips_perdedora_media": -684,
+   "pips_total": 7126,
+   "objetivo_pips_mediana": 622,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0,
    "RR_mediana": 0.84
   },
   "US500 | toma y sigue | ventas": {
@@ -202,6 +294,14 @@
    "m1": -0.054,
    "m2": -0.544,
    "caida": 9.7,
+   "stop_pips_mediana": 987,
+   "pips_media": -341.6,
+   "pips_ganadora_media": 728,
+   "pips_perdedora_media": -1069,
+   "pips_total": -14346,
+   "objetivo_pips_mediana": 794,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0,
    "RR_mediana": 0.91
   },
   "NAS100 | toma y vuelta | compras": {
@@ -212,6 +312,14 @@
    "m1": 0.683,
    "m2": -0.808,
    "caida": 14.6,
+   "stop_pips_mediana": 2112,
+   "pips_media": -198.7,
+   "pips_ganadora_media": 9996,
+   "pips_perdedora_media": -2820,
+   "pips_total": -8742,
+   "objetivo_pips_mediana": 8396,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0,
    "RR_mediana": 3.94
   },
   "NAS100 | toma y vuelta | ventas": {
@@ -222,6 +330,14 @@
    "m1": -0.784,
    "m2": -0.879,
    "caida": 34.7,
+   "stop_pips_mediana": 1298,
+   "pips_media": -1058.5,
+   "pips_ganadora_media": 5092,
+   "pips_perdedora_media": -1674,
+   "pips_total": -58218,
+   "objetivo_pips_mediana": 8623,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0,
    "RR_mediana": 6.45
   },
   "NAS100 | toma y sigue | compras": {
@@ -232,6 +348,14 @@
    "m1": 0.15,
    "m2": -0.2,
    "caida": 3.0,
+   "stop_pips_mediana": 3463,
+   "pips_media": 402.8,
+   "pips_ganadora_media": 2556,
+   "pips_perdedora_media": -3317,
+   "pips_total": 12083,
+   "objetivo_pips_mediana": 2739,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0,
    "RR_mediana": 1.0
   },
   "NAS100 | toma y sigue | ventas": {
@@ -242,6 +366,14 @@
    "m1": -0.253,
    "m2": 0.012,
    "caida": 5.6,
+   "stop_pips_mediana": 4666,
+   "pips_media": -798.6,
+   "pips_ganadora_media": 4661,
+   "pips_perdedora_media": -5478,
+   "pips_total": -31147,
+   "objetivo_pips_mediana": 4004,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0,
    "RR_mediana": 0.92
   },
   "BTCUSD | toma y vuelta | compras": {
@@ -252,6 +384,14 @@
    "m1": -0.014,
    "m2": -0.457,
    "caida": 16.5,
+   "stop_pips_mediana": 1352,
+   "pips_media": -71.2,
+   "pips_ganadora_media": 6179,
+   "pips_perdedora_media": -1800,
+   "pips_total": -4275,
+   "objetivo_pips_mediana": 7202,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0,
    "RR_mediana": 4.13
   },
   "BTCUSD | toma y vuelta | ventas": {
@@ -262,6 +402,14 @@
    "m1": -0.589,
    "m2": -0.915,
    "caida": 31.0,
+   "stop_pips_mediana": 1504,
+   "pips_media": -700.2,
+   "pips_ganadora_media": 7355,
+   "pips_perdedora_media": -1616,
+   "pips_total": -34309,
+   "objetivo_pips_mediana": 6987,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0,
    "RR_mediana": 4.64
   },
   "BTCUSD | toma y sigue | compras": {
@@ -272,6 +420,14 @@
    "m1": 0.005,
    "m2": -0.34,
    "caida": 7.2,
+   "stop_pips_mediana": 2949,
+   "pips_media": -432.9,
+   "pips_ganadora_media": 2628,
+   "pips_perdedora_media": -3341,
+   "pips_total": -16884,
+   "objetivo_pips_mediana": 3550,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0,
    "RR_mediana": 1.23
   },
   "BTCUSD | toma y sigue | ventas": {
@@ -282,6 +438,14 @@
    "m1": 0.058,
    "m2": 0.006,
    "caida": 6.2,
+   "stop_pips_mediana": 3178,
+   "pips_media": -400.3,
+   "pips_ganadora_media": 2695,
+   "pips_perdedora_media": -4012,
+   "pips_total": -15613,
+   "objetivo_pips_mediana": 3858,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0,
    "RR_mediana": 1.11
   }
  }

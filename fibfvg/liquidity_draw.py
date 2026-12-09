@@ -12,6 +12,7 @@ import json
 import numpy as np, pandas as pd
 from .config import SYMBOLS
 from .swaps import RATE
+from .pips import PIP, pipstat
 from .second_return import daily, SYMS
 SPLIT = np.datetime64("2025-08-19"); HZ = 60
 
@@ -48,7 +49,7 @@ def main():
                 if (H[i] >= tp) if side == 1 else (L[i] <= tp): px, ex = tp, i; break
             if px is None: ex = min(n - 1, j + HZ - 1); px = C[ex]
             days = int((T[ex] - T[j]) / np.timedelta64(1, "D"))
-            return (side * (px - e) - sp - e * RATE[s] * days / 365) / risk, side * (tp - e) / risk
+            return (side * (px - e) - sp - e * RATE[s] * days / 365) / risk, side * (tp - e) / risk, side * (px - e) / PIP[s], risk / PIP[s], side * (tp - e) / PIP[s]
 
         for j in range(30, n - 1):
             bsl = alive(j, sh, H, True); ssl = alive(j, sl, L, False)
@@ -71,12 +72,12 @@ def main():
                     opp = [p for p in (ssl if up else bsl) if (p < C[j] if up else p > C[j])]
                     if opp:
                         tp = max(opp) if up else min(opp); r = run(j, -side, C[j], H[j] if up else L[j], tp)
-                        if r: trades.append(dict(sym=s, t=T[j], tipo="toma y vuelta", side=-side, R=r[0], RR=r[1]))
+                        if r: trades.append(dict(sym=s, t=T[j], tipo="toma y vuelta", side=-side, R=r[0], RR=r[1], pips_R=r[2], stop_pips=r[3], obj_pips_R=r[4]))
                 else:                                                # toma y sigue
                     nxt = [p for p in levels if (p > C[j] if up else p < C[j])]
                     if nxt:
                         tp = min(nxt) if up else max(nxt); r = run(j, side, C[j], L[j] if up else H[j], tp)
-                        if r: trades.append(dict(sym=s, t=T[j], tipo="toma y sigue", side=side, R=r[0], RR=r[1]))
+                        if r: trades.append(dict(sym=s, t=T[j], tipo="toma y sigue", side=side, R=r[0], RR=r[1], pips_R=r[2], stop_pips=r[3], obj_pips_R=r[4]))
     a = pd.DataFrame(A); df = pd.DataFrame(trades).sort_values("t"); res = {"atraccion": {}, "operaciones": {}}
     for scope in ("TODOS",) + SYMS:
         z = a if scope == "TODOS" else a[a.sym == scope]
@@ -87,7 +88,7 @@ def main():
         for tipo in ("toma y vuelta", "toma y sigue"):
             for side, sn in ((1, "compras"), (-1, "ventas")):
                 w = df[(df.tipo == tipo) & (df.side == side)] if scope == "TODOS" else df[(df.tipo == tipo) & (df.side == side) & (df.sym == scope)]
-                if len(w): res["operaciones"][f"{scope} | {tipo} | {sn}"] = stat(w.R, w.t) | dict(RR_mediana=round(float(w.RR.median()), 2))
+                if len(w): res["operaciones"][f"{scope} | {tipo} | {sn}"] = stat(w.R, w.t) | pipstat(w, "R") | dict(RR_mediana=round(float(w.RR.median()), 2))
     json.dump(res, open("results/liquidity_draw.json", "w"), indent=1, ensure_ascii=False, default=float)
     for k, v in res["atraccion"].items(): print("ATRACCIÓN", k, v)
     for k, v in res["operaciones"].items(): print(k, v)

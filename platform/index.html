@@ -141,7 +141,7 @@ td.r{text-align:right}
       <div style="display:flex;gap:8px;margin-top:10px"><button class="btn primary" type="submit" id="jsave">Guardar</button><button class="btn" type="button" id="jcancel" hidden>Cancelar edición</button></div>
       <p class="note" id="jmsg"></p>
     </form>
-    <div class="card scroll"><table><thead><tr><th>Abierta</th><th>Libro</th><th>Mercado</th><th>Lado</th><th class="r">Lotes</th><th class="r">Entrada</th><th class="r">Stop</th><th class="r">Salida</th><th class="r">R</th><th class="r">$</th><th></th></tr></thead><tbody id="jt"><tr><td colspan="11" class="note">Cargando…</td></tr></tbody></table></div>
+    <div class="card scroll"><table><thead><tr><th>Abierta</th><th>Libro</th><th>Mercado</th><th>Lado</th><th class="r">Lotes</th><th class="r">Entrada</th><th class="r">Stop</th><th class="r">Salida</th><th class="r">Pips</th><th class="r">R</th><th class="r">$</th><th></th></tr></thead><tbody id="jt"><tr><td colspan="12" class="note">Cargando…</td></tr></tbody></table></div>
   </div>
 </section>
 
@@ -167,6 +167,7 @@ const SYMS=[["XAUUSD","Oro"],["XAGUSD","Plata"],["US500","S&P 500"],["NAS100","N
 const TFS=[["M15",900],["H1",3600],["H4",14400],["D",86400],["W",604800]];
 const DIG={XAUUSD:2,XAGUSD:3,US500:1,NAS100:1,BTCUSD:1};
 const CONTRACT={XAUUSD:100,XAGUSD:5000};
+const PIP={XAUUSD:0.1,XAGUSD:0.01,BTCUSD:1,US500:0.1,NAS100:0.1}; /* convención de la casa: fibfvg/pips.py */
 const COLORS=["#46c6f0","#f5b142","#ff5a4a","#2fc58a","#c58cff","#e9edf0"];
 const INDS=[
  ["kz","Killzones (NY)","Asia 20–00 · Londres 02–05 · NY AM 09:30–11 · NY PM 13:30–16. Solo M15 y H1.","mid","Prop24 usa 08–18 NY"],
@@ -329,11 +330,11 @@ const h=location.hash.slice(1);if(["journal","bots"].includes(h))view(h);
 $("j_sym").innerHTML=SYMS.map(s=>"<option value='"+s[0]+"'>"+s[0]+"</option>").join("");
 let trades=[],editId=null;
 const num=id=>{const v=$(id).value;return v===""?null:+v};
-function calc(t){const dir=t.side==="sell"?-1:1,risk=Math.abs(t.entry-t.sl);const r=t.exit!=null&&risk?dir*(t.exit-t.entry)/risk:null;const cs=CONTRACT[t.sym];
-  return{r,riskUsd:cs?risk*t.lots*cs:null,pnl:cs&&t.exit!=null?dir*(t.exit-t.entry)*t.lots*cs:null,rr:t.tp!=null&&risk?Math.abs(t.tp-t.entry)/risk:null}}
+function calc(t){const dir=t.side==="sell"?-1:1,risk=Math.abs(t.entry-t.sl);const r=t.exit!=null&&risk?dir*(t.exit-t.entry)/risk:null;const cs=CONTRACT[t.sym],pp=PIP[t.sym];
+  return{stopPips:pp?risk/pp:null,tpPips:pp&&t.tp!=null?Math.abs(t.tp-t.entry)/pp:null,resPips:pp&&t.exit!=null?dir*(t.exit-t.entry)/pp:null,r,riskUsd:cs?risk*t.lots*cs:null,pnl:cs&&t.exit!=null?dir*(t.exit-t.entry)*t.lots*cs:null,rr:t.tp!=null&&risk?Math.abs(t.tp-t.entry)/risk:null}}
 function formTrade(){return{book:$("j_book").value,sym:$("j_sym").value,side:$("j_side").value,lots:num("j_lots"),entry:num("j_entry"),sl:num("j_sl"),tp:num("j_tp"),exit:num("j_exit"),opened:$("j_open").value,closed:$("j_close").value,note:$("j_note").value.trim()}}
 $("jf").addEventListener("input",()=>{const t=formTrade();if(t.entry==null||t.sl==null||!t.lots){$("jcalc").textContent="";return}const c=calc(t);
-  $("jcalc").textContent=(c.riskUsd!=null?"Riesgo $"+c.riskUsd.toFixed(2)+" ("+(c.riskUsd/1000).toFixed(2)+" % de 100K)":"Riesgo: escribe el $ en la nota (contrato no definido)")+(c.rr!=null?" · RR "+c.rr.toFixed(2):"")+(c.r!=null?" · Resultado "+c.r.toFixed(2)+"R":"")});
+  $("jcalc").textContent="Stop "+Math.round(c.stopPips)+" pips"+(c.tpPips!=null?" · Objetivo "+Math.round(c.tpPips)+" pips":"")+(c.resPips!=null?" · Resultado "+Math.round(c.resPips)+" pips":"")+" · "+(c.riskUsd!=null?"Riesgo $"+c.riskUsd.toFixed(2)+" ("+(c.riskUsd/1000).toFixed(2)+" % de 100K)":"Riesgo: escribe el $ en la nota (contrato no definido)")+(c.rr!=null?" · RR "+c.rr.toFixed(2):"")+(c.r!=null?" · Resultado "+c.r.toFixed(2)+"R":"")});
 $("jf").addEventListener("submit",async e=>{e.preventDefault();const t=formTrade();if(!t.opened){const d=new Date(),p=n=>String(n).padStart(2,"0");t.opened=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes())}
   t.saved=new Date().toISOString();if(!db){$("jmsg").textContent="Sin conexión a la base de datos: no se guardó.";return}
   try{if(editId)await db.doc("journal/"+editId).set(t);else await db.collection("journal").add(t);$("jmsg").textContent="Guardado.";resetForm()}catch(err){$("jmsg").textContent="No se pudo guardar ("+esc(err.code||"error")+")."}});
@@ -343,7 +344,7 @@ $("jt").addEventListener("click",e=>{const b=e.target.closest("button[data-e]");
   ["book","sym","side","lots","entry","sl","tp","exit","note"].forEach(k=>$("j_"+k).value=t[k]??"");$("j_open").value=t.opened||"";$("j_close").value=t.closed||"";$("jfTitle").textContent="Editar operación";$("jcancel").hidden=false;$("jf").scrollIntoView({behavior:"smooth"})});
 function renderJournal(){
   const rows=trades.slice().sort((a,b)=>(b.opened||"").localeCompare(a.opened||""));
-  $("jt").innerHTML=rows.length?rows.map(t=>{const c=calc(t);return"<tr><td>"+esc((t.opened||"").replace("T"," "))+"</td><td><span class='pill'>"+esc(t.book)+"</span></td><td>"+esc(t.sym)+"</td><td class='"+(t.side==="sell"?"neg":"pos")+"'>"+(t.side==="sell"?"Venta":"Compra")+"</td><td class='r'>"+esc(t.lots)+"</td><td class='r'>"+fmt(t.entry,t.sym)+"</td><td class='r'>"+fmt(t.sl,t.sym)+"</td><td class='r'>"+(t.exit!=null?fmt(t.exit,t.sym):"abierta")+"</td><td class='r "+(c.r>0?"pos":c.r<0?"neg":"")+"'>"+(c.r!=null?c.r.toFixed(2):"—")+"</td><td class='r'>"+(c.pnl!=null?c.pnl.toFixed(0):"—")+"</td><td><button class='btn' data-e='"+esc(t.id)+"'>Editar</button></td></tr>"}).join(""):"<tr><td colspan='11' class='note'>Todavía no hay operaciones. Registra la primera con el formulario.</td></tr>";
+  $("jt").innerHTML=rows.length?rows.map(t=>{const c=calc(t);return"<tr><td>"+esc((t.opened||"").replace("T"," "))+"</td><td><span class='pill'>"+esc(t.book)+"</span></td><td>"+esc(t.sym)+"</td><td class='"+(t.side==="sell"?"neg":"pos")+"'>"+(t.side==="sell"?"Venta":"Compra")+"</td><td class='r'>"+esc(t.lots)+"</td><td class='r'>"+fmt(t.entry,t.sym)+"</td><td class='r'>"+fmt(t.sl,t.sym)+"</td><td class='r'>"+(t.exit!=null?fmt(t.exit,t.sym):"abierta")+"</td><td class='r'>"+(c.resPips!=null?Math.round(c.resPips):"stop "+Math.round(c.stopPips))+"</td><td class='r "+(c.r>0?"pos":c.r<0?"neg":"")+"'>"+(c.r!=null?c.r.toFixed(2):"—")+"</td><td class='r'>"+(c.pnl!=null?c.pnl.toFixed(0):"—")+"</td><td><button class='btn' data-e='"+esc(t.id)+"'>Editar</button></td></tr>"}).join(""):"<tr><td colspan='12' class='note'>Todavía no hay operaciones. Registra la primera con el formulario.</td></tr>";
   const closed=trades.map(t=>calc(t).r).filter(r=>r!=null),n=closed.length,sum=closed.reduce((a,b)=>a+b,0),wins=closed.filter(r=>r>0).length;
   const m=n?sum/n:0,sd=n>1?Math.sqrt(closed.reduce((a,b)=>a+(b-m)**2,0)/(n-1)):0,tt=n>1&&sd?m/(sd/Math.sqrt(n)):null;
   $("jk").innerHTML=[[trades.length,"operaciones"],[trades.length-n,"abiertas"],[n?(sum>=0?"+":"")+sum.toFixed(2)+"R":"—","R total cerradas"],[n?(m>=0?"+":"")+m.toFixed(2)+"R":"—","R por operación"],[n?Math.round(wins/n*100)+" %":"—","ganadoras"],[tt!=null?tt.toFixed(2):"—","estadístico t (meta ≥ 2)"]].map(k=>"<div class='kpi'><b>"+esc(k[0])+"</b><span>"+k[1]+"</span></div>").join("")}
@@ -352,10 +353,10 @@ function renderBots(d){const b=(d&&d.bots)||[];$("botsAsOf").textContent=d&&d.ac
 
 /* ---------- boot ---------- */
 theme();load();renderJournal();
-(async()=>{const timer=setTimeout(()=>{if(!db){$("jt").innerHTML="<tr><td colspan='11' class='note'>Base de datos no disponible en esta vista.</td></tr>";renderBots(null)}},10000);
+(async()=>{const timer=setTimeout(()=>{if(!db){$("jt").innerHTML="<tr><td colspan='12' class='note'>Base de datos no disponible en esta vista.</td></tr>";renderBots(null)}},10000);
   try{db=await claude.use("db")}catch(e){db=null}
-  if(!db){clearTimeout(timer);$("jt").innerHTML="<tr><td colspan='11' class='note'>Base de datos no disponible: abre la página en claude.ai con tu cuenta.</td></tr>";renderBots(null);return}
-  db.collection("journal").onSnapshot(s=>{clearTimeout(timer);trades=s.docs.map(d=>({id:d.id,...d.data()}));renderJournal()},()=>{$("jt").innerHTML="<tr><td colspan='11' class='note'>No se pudo leer el diario.</td></tr>"});
+  if(!db){clearTimeout(timer);$("jt").innerHTML="<tr><td colspan='12' class='note'>Base de datos no disponible: abre la página en claude.ai con tu cuenta.</td></tr>";renderBots(null);return}
+  db.collection("journal").onSnapshot(s=>{clearTimeout(timer);trades=s.docs.map(d=>({id:d.id,...d.data()}));renderJournal()},()=>{$("jt").innerHTML="<tr><td colspan='12' class='note'>No se pudo leer el diario.</td></tr>"});
   db.doc("bots/estado").onSnapshot(s=>renderBots(s.exists?s.data():null),()=>renderBots(null));
   loadDrawings()})();
 }

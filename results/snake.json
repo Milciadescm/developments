@@ -22,7 +22,8 @@
    "gana": 46,
    "m1": 0.027,
    "m2": -0.13,
-   "caida": 7.7
+   "caida": 7.7,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "1R_30": {
    "n": 114,
@@ -31,7 +32,8 @@
    "gana": 54,
    "m1": 0.103,
    "m2": -0.037,
-   "caida": 6.4
+   "caida": 6.4,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "2R_6": {
    "n": 114,
@@ -40,7 +42,8 @@
    "gana": 46,
    "m1": 0.096,
    "m2": -0.163,
-   "caida": 6.3
+   "caida": 6.3,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "2R_30": {
    "n": 114,
@@ -49,7 +52,8 @@
    "gana": 48,
    "m1": 0.195,
    "m2": -0.096,
-   "caida": 6.3
+   "caida": 6.3,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "3R_6": {
    "n": 114,
@@ -58,7 +62,8 @@
    "gana": 46,
    "m1": 0.079,
    "m2": -0.139,
-   "caida": 6.6
+   "caida": 6.6,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "3R_30": {
    "n": 114,
@@ -67,7 +72,8 @@
    "gana": 47,
    "m1": 0.238,
    "m2": -0.038,
-   "caida": 6.0
+   "caida": 6.0,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "cuerda_6": {
    "n": 114,
@@ -76,7 +82,8 @@
    "gana": 51,
    "m1": 0.015,
    "m2": -0.14,
-   "caida": 8.3
+   "caida": 8.3,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "cuerda_30": {
    "n": 114,
@@ -85,7 +92,8 @@
    "gana": 73,
    "m1": 0.128,
    "m2": -0.063,
-   "caida": 4.1
+   "caida": 4.1,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   }
  },
  "TODOS | compras | OB": {
@@ -111,7 +119,8 @@
    "gana": 39,
    "m1": -0.128,
    "m2": -0.098,
-   "caida": 15.2
+   "caida": 15.2,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "1R_30": {
    "n": 159,
@@ -120,7 +129,8 @@
    "gana": 43,
    "m1": -0.145,
    "m2": -0.139,
-   "caida": 18.3
+   "caida": 18.3,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "2R_6": {
    "n": 159,
@@ -129,7 +139,8 @@
    "gana": 36,
    "m1": -0.159,
    "m2": -0.147,
-   "caida": 19.6
+   "caida": 19.6,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "2R_30": {
    "n": 159,
@@ -138,7 +149,8 @@
    "gana": 36,
    "m1": -0.16,
    "m2": -0.067,
-   "caida": 18.7
+   "caida": 18.7,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "3R_6": {
    "n": 159,
@@ -147,7 +159,8 @@
    "gana": 35,
    "m1": -0.153,
    "m2": -0.162,
-   "caida": 19.9
+   "caida": 19.9,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "3R_30": {
    "n": 159,
@@ -156,7 +169,8 @@
    "gana": 36,
    "m1": -0.087,
    "m2": -0.02,
-   "caida": 14.2
+   "caida": 14.2,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "cuerda_6": {
    "n": 159,
@@ -165,7 +179,8 @@
    "gana": 45,
    "m1": -0.176,
    "m2": -0.137,
-   "caida": 20.0
+   "caida": 20.0,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "cuerda_30": {
    "n": 159,
@@ -174,7 +189,8 @@
    "gana": 57,
    "m1": -0.181,
    "m2": -0.07,
-   "caida": 17.5
+   "caida": 17.5,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   }
  },
  "TODOS | compras | SB": {
@@ -200,7 +216,8 @@
    "gana": 50,
    "m1": -0.116,
    "m2": 0.241,
-   "caida": 3.0
+   "caida": 3.0,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "1R_30": {
    "n": 22,
@@ -209,7 +226,8 @@
    "gana": 41,
    "m1": -0.31,
    "m2": -0.089,
-   "caida": 3.8
+   "caida": 3.8,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "2R_6": {
    "n": 22,
@@ -218,7 +236,8 @@
    "gana": 45,
    "m1": -0.155,
    "m2": 0.141,
-   "caida": 3.2
+   "caida": 3.2,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "2R_30": {
    "n": 22,
@@ -227,7 +246,8 @@
    "gana": 36,
    "m1": -0.41,
    "m2": 0.127,
-   "caida": 4.8
+   "caida": 4.8,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "3R_6": {
    "n": 22,
@@ -236,7 +256,8 @@
    "gana": 45,
    "m1": -0.155,
    "m2": 0.141,
-   "caida": 3.2
+   "caida": 3.2,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "3R_30": {
    "n": 22,
@@ -245,7 +266,8 @@
    "gana": 32,
    "m1": -0.646,
    "m2": 0.064,
-   "caida": 7.1
+   "caida": 7.1,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "cuerda_6": {
    "n": 22,
@@ -254,7 +276,8 @@
    "gana": 50,
    "m1": -0.179,
    "m2": 0.232,
-   "caida": 3.0
+   "caida": 3.0,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "cuerda_30": {
    "n": 22,
@@ -263,7 +286,8 @@
    "gana": 55,
    "m1": -0.34,
    "m2": 0.127,
-   "caida": 4.1
+   "caida": 4.1,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   }
  },
  "TODOS | ventas | FVG": {
@@ -289,7 +313,8 @@
    "gana": 36,
    "m1": -0.188,
    "m2": -0.328,
-   "caida": 22.2
+   "caida": 22.2,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "1R_30": {
    "n": 126,
@@ -298,7 +323,8 @@
    "gana": 37,
    "m1": -0.267,
    "m2": -0.326,
-   "caida": 29.6
+   "caida": 29.6,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "2R_6": {
    "n": 126,
@@ -307,7 +333,8 @@
    "gana": 33,
    "m1": -0.154,
    "m2": -0.309,
-   "caida": 19.3
+   "caida": 19.3,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "2R_30": {
    "n": 126,
@@ -316,7 +343,8 @@
    "gana": 30,
    "m1": -0.186,
    "m2": -0.252,
-   "caida": 23.9
+   "caida": 23.9,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "3R_6": {
    "n": 126,
@@ -325,7 +353,8 @@
    "gana": 33,
    "m1": -0.126,
    "m2": -0.309,
-   "caida": 17.4
+   "caida": 17.4,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "3R_30": {
    "n": 126,
@@ -334,7 +363,8 @@
    "gana": 29,
    "m1": -0.164,
    "m2": -0.252,
-   "caida": 24.5
+   "caida": 24.5,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "cuerda_6": {
    "n": 126,
@@ -343,7 +373,8 @@
    "gana": 37,
    "m1": -0.21,
    "m2": -0.364,
-   "caida": 24.3
+   "caida": 24.3,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "cuerda_30": {
    "n": 126,
@@ -352,7 +383,8 @@
    "gana": 44,
    "m1": -0.325,
    "m2": -0.287,
-   "caida": 32.8
+   "caida": 32.8,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   }
  },
  "TODOS | ventas | OB": {
@@ -378,7 +410,8 @@
    "gana": 33,
    "m1": -0.193,
    "m2": -0.349,
-   "caida": 39.1
+   "caida": 39.1,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "1R_30": {
    "n": 209,
@@ -387,7 +420,8 @@
    "gana": 37,
    "m1": -0.24,
    "m2": -0.423,
-   "caida": 49.2
+   "caida": 49.2,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "2R_6": {
    "n": 209,
@@ -396,7 +430,8 @@
    "gana": 29,
    "m1": -0.246,
    "m2": -0.345,
-   "caida": 44.2
+   "caida": 44.2,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "2R_30": {
    "n": 209,
@@ -405,7 +440,8 @@
    "gana": 30,
    "m1": -0.227,
    "m2": -0.334,
-   "caida": 44.8
+   "caida": 44.8,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "3R_6": {
    "n": 209,
@@ -414,7 +450,8 @@
    "gana": 29,
    "m1": -0.235,
    "m2": -0.325,
-   "caida": 42.1
+   "caida": 42.1,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "3R_30": {
    "n": 209,
@@ -423,7 +460,8 @@
    "gana": 28,
    "m1": -0.226,
    "m2": -0.393,
-   "caida": 47.4
+   "caida": 47.4,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "cuerda_6": {
    "n": 209,
@@ -432,7 +470,8 @@
    "gana": 37,
    "m1": -0.19,
    "m2": -0.253,
-   "caida": 33.9
+   "caida": 33.9,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "cuerda_30": {
    "n": 209,
@@ -441,7 +480,8 @@
    "gana": 38,
    "m1": -0.26,
    "m2": -0.267,
-   "caida": 44.6
+   "caida": 44.6,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   }
  },
  "TODOS | ventas | SB": {
@@ -467,7 +507,8 @@
    "gana": 44,
    "m1": -0.182,
    "m2": -0.141,
-   "caida": 2.4
+   "caida": 2.4,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "1R_30": {
    "n": 16,
@@ -476,7 +517,8 @@
    "gana": 38,
    "m1": -0.251,
    "m2": -0.384,
-   "caida": 3.3
+   "caida": 3.3,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "2R_6": {
    "n": 16,
@@ -485,7 +527,8 @@
    "gana": 44,
    "m1": -0.036,
    "m2": -0.141,
-   "caida": 2.3
+   "caida": 2.3,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "2R_30": {
    "n": 16,
@@ -494,7 +537,8 @@
    "gana": 38,
    "m1": -0.072,
    "m2": -0.062,
-   "caida": 2.3
+   "caida": 2.3,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "3R_6": {
    "n": 16,
@@ -503,7 +547,8 @@
    "gana": 44,
    "m1": -0.053,
    "m2": -0.141,
-   "caida": 2.3
+   "caida": 2.3,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "3R_30": {
    "n": 16,
@@ -512,7 +557,8 @@
    "gana": 38,
    "m1": -0.036,
    "m2": 0.272,
-   "caida": 2.3
+   "caida": 2.3,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "cuerda_6": {
    "n": 16,
@@ -521,7 +567,8 @@
    "gana": 50,
    "m1": -0.077,
    "m2": -0.141,
-   "caida": 2.3
+   "caida": 2.3,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   },
   "cuerda_30": {
    "n": 16,
@@ -530,7 +577,8 @@
    "gana": 56,
    "m1": 0.028,
    "m2": -0.532,
-   "caida": 2.3
+   "caida": 2.3,
+   "pips": "ver por mercado (un pip vale distinto en cada mercado)"
   }
  },
  "XAUUSD | compras | FVG": {
@@ -556,7 +604,15 @@
    "gana": 36,
    "m1": -0.004,
    "m2": -0.256,
-   "caida": 3.4
+   "caida": 3.4,
+   "stop_pips_mediana": 367,
+   "pips_media": -94.4,
+   "pips_ganadora_media": 193,
+   "pips_perdedora_media": -254,
+   "pips_total": -2644,
+   "objetivo_pips_mediana": 367,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "1R_30": {
    "n": 28,
@@ -565,7 +621,15 @@
    "gana": 46,
    "m1": -0.002,
    "m2": -0.107,
-   "caida": 3.5
+   "caida": 3.5,
+   "stop_pips_mediana": 367,
+   "pips_media": -12.8,
+   "pips_ganadora_media": 389,
+   "pips_perdedora_media": -361,
+   "pips_total": -359,
+   "objetivo_pips_mediana": 367,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "2R_6": {
    "n": 28,
@@ -574,7 +638,15 @@
    "gana": 36,
    "m1": 0.109,
    "m2": -0.256,
-   "caida": 2.9
+   "caida": 2.9,
+   "stop_pips_mediana": 367,
+   "pips_media": -79.9,
+   "pips_ganadora_media": 234,
+   "pips_perdedora_media": -254,
+   "pips_total": -2237,
+   "objetivo_pips_mediana": 735,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "2R_30": {
    "n": 28,
@@ -583,7 +655,15 @@
    "gana": 43,
    "m1": 0.24,
    "m2": -0.077,
-   "caida": 3.3
+   "caida": 3.3,
+   "stop_pips_mediana": 367,
+   "pips_media": 26.4,
+   "pips_ganadora_media": 521,
+   "pips_perdedora_media": -344,
+   "pips_total": 738,
+   "objetivo_pips_mediana": 735,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "3R_6": {
    "n": 28,
@@ -592,7 +672,15 @@
    "gana": 36,
    "m1": 0.084,
    "m2": -0.256,
-   "caida": 2.9
+   "caida": 2.9,
+   "stop_pips_mediana": 367,
+   "pips_media": -82.1,
+   "pips_ganadora_media": 228,
+   "pips_perdedora_media": -254,
+   "pips_total": -2299,
+   "objetivo_pips_mediana": 1102,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "3R_30": {
    "n": 28,
@@ -601,7 +689,15 @@
    "gana": 43,
    "m1": 0.353,
    "m2": -0.077,
-   "caida": 3.3
+   "caida": 3.3,
+   "stop_pips_mediana": 367,
+   "pips_media": 44.9,
+   "pips_ganadora_media": 564,
+   "pips_perdedora_media": -344,
+   "pips_total": 1258,
+   "objetivo_pips_mediana": 1102,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "cuerda_6": {
    "n": 28,
@@ -610,7 +706,15 @@
    "gana": 46,
    "m1": 0.027,
    "m2": -0.124,
-   "caida": 2.2
+   "caida": 2.2,
+   "stop_pips_mediana": 367,
+   "pips_media": -75.2,
+   "pips_ganadora_media": 152,
+   "pips_perdedora_media": -273,
+   "pips_total": -2107,
+   "objetivo_pips_mediana": 156,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "cuerda_30": {
    "n": 28,
@@ -619,7 +723,15 @@
    "gana": 79,
    "m1": 0.233,
    "m2": 0.038,
-   "caida": 1.2
+   "caida": 1.2,
+   "stop_pips_mediana": 367,
+   "pips_media": 83.7,
+   "pips_ganadora_media": 213,
+   "pips_perdedora_media": -392,
+   "pips_total": 2343,
+   "objetivo_pips_mediana": 156,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   }
  },
  "XAUUSD | compras | OB": {
@@ -645,7 +757,15 @@
    "gana": 38,
    "m1": -0.208,
    "m2": 0.171,
-   "caida": 3.8
+   "caida": 3.8,
+   "stop_pips_mediana": 428,
+   "pips_media": -9.0,
+   "pips_ganadora_media": 251,
+   "pips_perdedora_media": -220,
+   "pips_total": -262,
+   "objetivo_pips_mediana": 428,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "1R_30": {
    "n": 29,
@@ -654,7 +774,15 @@
    "gana": 48,
    "m1": -0.047,
    "m2": 0.184,
-   "caida": 3.4
+   "caida": 3.4,
+   "stop_pips_mediana": 428,
+   "pips_media": 29.0,
+   "pips_ganadora_media": 443,
+   "pips_perdedora_media": -415,
+   "pips_total": 841,
+   "objetivo_pips_mediana": 428,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "2R_6": {
    "n": 29,
@@ -663,7 +791,15 @@
    "gana": 34,
    "m1": -0.202,
    "m2": 0.046,
-   "caida": 3.8
+   "caida": 3.8,
+   "stop_pips_mediana": 428,
+   "pips_media": -28.9,
+   "pips_ganadora_media": 235,
+   "pips_perdedora_media": -215,
+   "pips_total": -837,
+   "objetivo_pips_mediana": 856,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "2R_30": {
    "n": 29,
@@ -672,7 +808,15 @@
    "gana": 34,
    "m1": -0.26,
    "m2": 0.036,
-   "caida": 5.1
+   "caida": 5.1,
+   "stop_pips_mediana": 428,
+   "pips_media": -50.9,
+   "pips_ganadora_media": 524,
+   "pips_perdedora_media": -402,
+   "pips_total": -1477,
+   "objetivo_pips_mediana": 856,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "3R_6": {
    "n": 29,
@@ -681,7 +825,15 @@
    "gana": 34,
    "m1": -0.202,
    "m2": 0.046,
-   "caida": 3.8
+   "caida": 3.8,
+   "stop_pips_mediana": 428,
+   "pips_media": -28.9,
+   "pips_ganadora_media": 235,
+   "pips_perdedora_media": -215,
+   "pips_total": -837,
+   "objetivo_pips_mediana": 1283,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "3R_30": {
    "n": 29,
@@ -690,7 +842,15 @@
    "gana": 34,
    "m1": -0.198,
    "m2": 0.189,
-   "caida": 5.1
+   "caida": 5.1,
+   "stop_pips_mediana": 428,
+   "pips_media": -12.7,
+   "pips_ganadora_media": 625,
+   "pips_perdedora_media": -402,
+   "pips_total": -369,
+   "objetivo_pips_mediana": 1283,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "cuerda_6": {
    "n": 29,
@@ -699,7 +859,15 @@
    "gana": 48,
    "m1": -0.188,
    "m2": 0.257,
-   "caida": 2.7
+   "caida": 2.7,
+   "stop_pips_mediana": 428,
+   "pips_media": 5.6,
+   "pips_ganadora_media": 218,
+   "pips_perdedora_media": -222,
+   "pips_total": 163,
+   "objetivo_pips_mediana": 116,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "cuerda_30": {
    "n": 29,
@@ -708,7 +876,15 @@
    "gana": 66,
    "m1": -0.124,
    "m2": 0.304,
-   "caida": 2.8
+   "caida": 2.8,
+   "stop_pips_mediana": 428,
+   "pips_media": 81.4,
+   "pips_ganadora_media": 243,
+   "pips_perdedora_media": -279,
+   "pips_total": 2360,
+   "objetivo_pips_mediana": 116,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   }
  },
  "XAUUSD | compras | SB": {
@@ -728,28 +904,92 @@
    "max": 27
   },
   "1R_6": {
-   "n": 7
+   "n": 7,
+   "stop_pips_mediana": 194,
+   "pips_media": 90.7,
+   "pips_ganadora_media": 339,
+   "pips_perdedora_media": -95,
+   "pips_total": 635,
+   "objetivo_pips_mediana": 194,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "1R_30": {
-   "n": 7
+   "n": 7,
+   "stop_pips_mediana": 194,
+   "pips_media": 90.0,
+   "pips_ganadora_media": 313,
+   "pips_perdedora_media": -207,
+   "pips_total": 630,
+   "objetivo_pips_mediana": 194,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "2R_6": {
-   "n": 7
+   "n": 7,
+   "stop_pips_mediana": 194,
+   "pips_media": 78.3,
+   "pips_ganadora_media": 309,
+   "pips_perdedora_media": -95,
+   "pips_total": 548,
+   "objetivo_pips_mediana": 388,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "2R_30": {
-   "n": 7
+   "n": 7,
+   "stop_pips_mediana": 194,
+   "pips_media": 91.6,
+   "pips_ganadora_media": 449,
+   "pips_perdedora_media": -176,
+   "pips_total": 641,
+   "objetivo_pips_mediana": 388,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "3R_6": {
-   "n": 7
+   "n": 7,
+   "stop_pips_mediana": 194,
+   "pips_media": 78.3,
+   "pips_ganadora_media": 309,
+   "pips_perdedora_media": -95,
+   "pips_total": 548,
+   "objetivo_pips_mediana": 582,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "3R_30": {
-   "n": 7
+   "n": 7,
+   "stop_pips_mediana": 194,
+   "pips_media": 14.2,
+   "pips_ganadora_media": 493,
+   "pips_perdedora_media": -177,
+   "pips_total": 100,
+   "objetivo_pips_mediana": 582,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "cuerda_6": {
-   "n": 7
+   "n": 7,
+   "stop_pips_mediana": 194,
+   "pips_media": 76.0,
+   "pips_ganadora_media": 304,
+   "pips_perdedora_media": -95,
+   "pips_total": 532,
+   "objetivo_pips_mediana": 144,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "cuerda_30": {
-   "n": 7
+   "n": 7,
+   "stop_pips_mediana": 194,
+   "pips_media": 171.2,
+   "pips_ganadora_media": 428,
+   "pips_perdedora_media": -171,
+   "pips_total": 1198,
+   "objetivo_pips_mediana": 144,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   }
  },
  "XAUUSD | ventas | FVG": {
@@ -775,7 +1015,15 @@
    "gana": 36,
    "m1": -0.207,
    "m2": -0.19,
-   "caida": 5.2
+   "caida": 5.2,
+   "stop_pips_mediana": 311,
+   "pips_media": -45.1,
+   "pips_ganadora_media": 188,
+   "pips_perdedora_media": -174,
+   "pips_total": -1264,
+   "objetivo_pips_mediana": 311,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "1R_30": {
    "n": 28,
@@ -784,7 +1032,15 @@
    "gana": 36,
    "m1": -0.303,
    "m2": -0.519,
-   "caida": 7.8
+   "caida": 7.8,
+   "stop_pips_mediana": 311,
+   "pips_media": -90.4,
+   "pips_ganadora_media": 253,
+   "pips_perdedora_media": -313,
+   "pips_total": -2531,
+   "objetivo_pips_mediana": 311,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "2R_6": {
    "n": 28,
@@ -793,7 +1049,15 @@
    "gana": 32,
    "m1": -0.196,
    "m2": -0.223,
-   "caida": 5.1
+   "caida": 5.1,
+   "stop_pips_mediana": 311,
+   "pips_media": -40.4,
+   "pips_ganadora_media": 201,
+   "pips_perdedora_media": -174,
+   "pips_total": -1130,
+   "objetivo_pips_mediana": 622,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "2R_30": {
    "n": 28,
@@ -802,7 +1066,15 @@
    "gana": 29,
    "m1": -0.281,
    "m2": -0.271,
-   "caida": 7.6
+   "caida": 7.6,
+   "stop_pips_mediana": 311,
+   "pips_media": -47.5,
+   "pips_ganadora_media": 463,
+   "pips_perdedora_media": -290,
+   "pips_total": -1330,
+   "objetivo_pips_mediana": 622,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "3R_6": {
    "n": 28,
@@ -811,7 +1083,15 @@
    "gana": 32,
    "m1": -0.248,
    "m2": -0.223,
-   "caida": 6.1
+   "caida": 6.1,
+   "stop_pips_mediana": 311,
+   "pips_media": -56.1,
+   "pips_ganadora_media": 157,
+   "pips_perdedora_media": -174,
+   "pips_total": -1570,
+   "objetivo_pips_mediana": 933,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "3R_30": {
    "n": 28,
@@ -820,7 +1100,15 @@
    "gana": 29,
    "m1": -0.417,
    "m2": -0.058,
-   "caida": 9.8
+   "caida": 9.8,
+   "stop_pips_mediana": 311,
+   "pips_media": -46.9,
+   "pips_ganadora_media": 465,
+   "pips_perdedora_media": -290,
+   "pips_total": -1314,
+   "objetivo_pips_mediana": 933,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "cuerda_6": {
    "n": 28,
@@ -829,7 +1117,15 @@
    "gana": 36,
    "m1": -0.217,
    "m2": -0.303,
-   "caida": 5.3
+   "caida": 5.3,
+   "stop_pips_mediana": 311,
+   "pips_media": -56.8,
+   "pips_ganadora_media": 132,
+   "pips_perdedora_media": -179,
+   "pips_total": -1589,
+   "objetivo_pips_mediana": 163,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "cuerda_30": {
    "n": 28,
@@ -838,7 +1134,15 @@
    "gana": 46,
    "m1": -0.29,
    "m2": -0.633,
-   "caida": 7.5
+   "caida": 7.5,
+   "stop_pips_mediana": 311,
+   "pips_media": -93.4,
+   "pips_ganadora_media": 165,
+   "pips_perdedora_media": -317,
+   "pips_total": -2616,
+   "objetivo_pips_mediana": 163,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   }
  },
  "XAUUSD | ventas | OB": {
@@ -864,7 +1168,15 @@
    "gana": 37,
    "m1": -0.086,
    "m2": -0.422,
-   "caida": 7.4
+   "caida": 7.4,
+   "stop_pips_mediana": 279,
+   "pips_media": -56.4,
+   "pips_ganadora_media": 166,
+   "pips_perdedora_media": -199,
+   "pips_total": -2311,
+   "objetivo_pips_mediana": 279,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "1R_30": {
    "n": 41,
@@ -873,7 +1185,15 @@
    "gana": 41,
    "m1": -0.191,
    "m2": -0.453,
-   "caida": 10.2
+   "caida": 10.2,
+   "stop_pips_mediana": 279,
+   "pips_media": -93.0,
+   "pips_ganadora_media": 281,
+   "pips_perdedora_media": -386,
+   "pips_total": -3812,
+   "objetivo_pips_mediana": 279,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "2R_6": {
    "n": 41,
@@ -882,7 +1202,15 @@
    "gana": 34,
    "m1": -0.186,
    "m2": -0.444,
-   "caida": 9.9
+   "caida": 9.9,
+   "stop_pips_mediana": 279,
+   "pips_media": -80.3,
+   "pips_ganadora_media": 113,
+   "pips_perdedora_media": -192,
+   "pips_total": -3292,
+   "objetivo_pips_mediana": 558,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "2R_30": {
    "n": 41,
@@ -891,7 +1219,15 @@
    "gana": 29,
    "m1": -0.275,
    "m2": -0.475,
-   "caida": 12.2
+   "caida": 12.2,
+   "stop_pips_mediana": 279,
+   "pips_media": -114.2,
+   "pips_ganadora_media": 350,
+   "pips_perdedora_media": -330,
+   "pips_total": -4683,
+   "objetivo_pips_mediana": 558,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "3R_6": {
    "n": 41,
@@ -900,7 +1236,15 @@
    "gana": 34,
    "m1": -0.186,
    "m2": -0.444,
-   "caida": 9.9
+   "caida": 9.9,
+   "stop_pips_mediana": 279,
+   "pips_media": -80.3,
+   "pips_ganadora_media": 113,
+   "pips_perdedora_media": -192,
+   "pips_total": -3292,
+   "objetivo_pips_mediana": 837,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "3R_30": {
    "n": 41,
@@ -909,7 +1253,15 @@
    "gana": 27,
    "m1": -0.299,
    "m2": -0.363,
-   "caida": 13.5
+   "caida": 13.5,
+   "stop_pips_mediana": 279,
+   "pips_media": -102.3,
+   "pips_ganadora_media": 432,
+   "pips_perdedora_media": -323,
+   "pips_total": -4193,
+   "objetivo_pips_mediana": 837,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "cuerda_6": {
    "n": 41,
@@ -918,7 +1270,15 @@
    "gana": 44,
    "m1": -0.205,
    "m2": -0.334,
-   "caida": 7.8
+   "caida": 7.8,
+   "stop_pips_mediana": 279,
+   "pips_media": -44.7,
+   "pips_ganadora_media": 127,
+   "pips_perdedora_media": -179,
+   "pips_total": -1834,
+   "objetivo_pips_mediana": 146,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "cuerda_30": {
    "n": 41,
@@ -927,7 +1287,15 @@
    "gana": 44,
    "m1": -0.272,
    "m2": -0.406,
-   "caida": 9.9
+   "caida": 9.9,
+   "stop_pips_mediana": 279,
+   "pips_media": -64.5,
+   "pips_ganadora_media": 185,
+   "pips_perdedora_media": -280,
+   "pips_total": -2645,
+   "objetivo_pips_mediana": 146,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   }
  },
  "XAUUSD | ventas | SB": {
@@ -947,28 +1315,92 @@
    "max": 19
   },
   "1R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 239,
+   "pips_media": 33.8,
+   "pips_ganadora_media": 147,
+   "pips_perdedora_media": -79,
+   "pips_total": 68,
+   "objetivo_pips_mediana": 239,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "1R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 239,
+   "pips_media": -44.0,
+   "pips_ganadora_media": 147,
+   "pips_perdedora_media": -235,
+   "pips_total": -88,
+   "objetivo_pips_mediana": 239,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "2R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 239,
+   "pips_media": 27.1,
+   "pips_ganadora_media": 133,
+   "pips_perdedora_media": -79,
+   "pips_total": 54,
+   "objetivo_pips_mediana": 479,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "2R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 239,
+   "pips_media": 29.3,
+   "pips_ganadora_media": 293,
+   "pips_perdedora_media": -235,
+   "pips_total": 59,
+   "objetivo_pips_mediana": 479,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "3R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 239,
+   "pips_media": 27.1,
+   "pips_ganadora_media": 133,
+   "pips_perdedora_media": -79,
+   "pips_total": 54,
+   "objetivo_pips_mediana": 718,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "3R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 239,
+   "pips_media": -76.7,
+   "pips_ganadora_media": 81,
+   "pips_perdedora_media": -235,
+   "pips_total": -153,
+   "objetivo_pips_mediana": 718,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "cuerda_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 239,
+   "pips_media": 6.1,
+   "pips_ganadora_media": 91,
+   "pips_perdedora_media": -79,
+   "pips_total": 12,
+   "objetivo_pips_mediana": 115,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   },
   "cuerda_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 239,
+   "pips_media": 115.3,
+   "pips_ganadora_media": 115,
+   "pips_perdedora_media": null,
+   "pips_total": 231,
+   "objetivo_pips_mediana": 115,
+   "valor_pip_1_lote": 10.0,
+   "spread_pips": 3.5
   }
  },
  "XAGUSD | compras | FVG": {
@@ -994,7 +1426,15 @@
    "gana": 55,
    "m1": -0.056,
    "m2": 0.291,
-   "caida": 3.6
+   "caida": 3.6,
+   "stop_pips_mediana": 86,
+   "pips_media": 21.9,
+   "pips_ganadora_media": 85,
+   "pips_perdedora_media": -54,
+   "pips_total": 481,
+   "objetivo_pips_mediana": 86,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "1R_30": {
    "n": 22,
@@ -1003,7 +1443,15 @@
    "gana": 64,
    "m1": 0.087,
    "m2": 0.406,
-   "caida": 3.4
+   "caida": 3.4,
+   "stop_pips_mediana": 86,
+   "pips_media": 63.6,
+   "pips_ganadora_media": 142,
+   "pips_perdedora_media": -73,
+   "pips_total": 1399,
+   "objetivo_pips_mediana": 86,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "2R_6": {
    "n": 22,
@@ -1012,7 +1460,15 @@
    "gana": 50,
    "m1": -0.002,
    "m2": -0.039,
-   "caida": 3.6
+   "caida": 3.6,
+   "stop_pips_mediana": 86,
+   "pips_media": 11.2,
+   "pips_ganadora_media": 80,
+   "pips_perdedora_media": -58,
+   "pips_total": 247,
+   "objetivo_pips_mediana": 173,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "2R_30": {
    "n": 22,
@@ -1021,7 +1477,15 @@
    "gana": 50,
    "m1": 0.007,
    "m2": 0.685,
-   "caida": 3.3
+   "caida": 3.3,
+   "stop_pips_mediana": 86,
+   "pips_media": 114.8,
+   "pips_ganadora_media": 298,
+   "pips_perdedora_media": -68,
+   "pips_total": 2527,
+   "objetivo_pips_mediana": 173,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "3R_6": {
    "n": 22,
@@ -1030,7 +1494,15 @@
    "gana": 50,
    "m1": -0.019,
    "m2": -0.039,
-   "caida": 3.6
+   "caida": 3.6,
+   "stop_pips_mediana": 86,
+   "pips_media": 10.8,
+   "pips_ganadora_media": 79,
+   "pips_perdedora_media": -58,
+   "pips_total": 239,
+   "objetivo_pips_mediana": 259,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "3R_30": {
    "n": 22,
@@ -1039,7 +1511,15 @@
    "gana": 45,
    "m1": -0.121,
    "m2": 0.889,
-   "caida": 5.6
+   "caida": 5.6,
+   "stop_pips_mediana": 86,
+   "pips_media": 118.7,
+   "pips_ganadora_media": 340,
+   "pips_perdedora_media": -66,
+   "pips_total": 2611,
+   "objetivo_pips_mediana": 259,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "cuerda_6": {
    "n": 22,
@@ -1048,7 +1528,15 @@
    "gana": 55,
    "m1": -0.066,
    "m2": 0.277,
-   "caida": 3.6
+   "caida": 3.6,
+   "stop_pips_mediana": 86,
+   "pips_media": 16.4,
+   "pips_ganadora_media": 75,
+   "pips_perdedora_media": -54,
+   "pips_total": 361,
+   "objetivo_pips_mediana": 36,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "cuerda_30": {
    "n": 22,
@@ -1057,7 +1545,15 @@
    "gana": 73,
    "m1": 0.073,
    "m2": 0.284,
-   "caida": 3.3
+   "caida": 3.3,
+   "stop_pips_mediana": 86,
+   "pips_media": 36.6,
+   "pips_ganadora_media": 80,
+   "pips_perdedora_media": -79,
+   "pips_total": 804,
+   "objetivo_pips_mediana": 36,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   }
  },
  "XAGUSD | compras | OB": {
@@ -1083,7 +1579,15 @@
    "gana": 36,
    "m1": -0.188,
    "m2": -0.011,
-   "caida": 4.8
+   "caida": 4.8,
+   "stop_pips_mediana": 70,
+   "pips_media": 3.2,
+   "pips_ganadora_media": 76,
+   "pips_perdedora_media": -49,
+   "pips_total": 116,
+   "objetivo_pips_mediana": 70,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "1R_30": {
    "n": 36,
@@ -1092,7 +1596,15 @@
    "gana": 50,
    "m1": -0.236,
    "m2": 0.31,
-   "caida": 7.2
+   "caida": 7.2,
+   "stop_pips_mediana": 70,
+   "pips_media": 31.9,
+   "pips_ganadora_media": 147,
+   "pips_perdedora_media": -83,
+   "pips_total": 1150,
+   "objetivo_pips_mediana": 70,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "2R_6": {
    "n": 36,
@@ -1101,7 +1613,15 @@
    "gana": 33,
    "m1": -0.216,
    "m2": -0.053,
-   "caida": 6.0
+   "caida": 6.0,
+   "stop_pips_mediana": 70,
+   "pips_media": 0.6,
+   "pips_ganadora_media": 76,
+   "pips_perdedora_media": -48,
+   "pips_total": 22,
+   "objetivo_pips_mediana": 140,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "2R_30": {
    "n": 36,
@@ -1110,7 +1630,15 @@
    "gana": 42,
    "m1": -0.289,
    "m2": 0.577,
-   "caida": 9.6
+   "caida": 9.6,
+   "stop_pips_mediana": 70,
+   "pips_media": 59.8,
+   "pips_ganadora_media": 253,
+   "pips_perdedora_media": -78,
+   "pips_total": 2153,
+   "objetivo_pips_mediana": 140,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "3R_6": {
    "n": 36,
@@ -1119,7 +1647,15 @@
    "gana": 33,
    "m1": -0.196,
    "m2": -0.053,
-   "caida": 6.2
+   "caida": 6.2,
+   "stop_pips_mediana": 70,
+   "pips_media": 2.0,
+   "pips_ganadora_media": 80,
+   "pips_perdedora_media": -48,
+   "pips_total": 72,
+   "objetivo_pips_mediana": 210,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "3R_30": {
    "n": 36,
@@ -1128,7 +1664,15 @@
    "gana": 42,
    "m1": -0.146,
    "m2": 0.52,
-   "caida": 8.7
+   "caida": 8.7,
+   "stop_pips_mediana": 70,
+   "pips_media": 59.9,
+   "pips_ganadora_media": 253,
+   "pips_perdedora_media": -78,
+   "pips_total": 2156,
+   "objetivo_pips_mediana": 210,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "cuerda_6": {
    "n": 36,
@@ -1137,7 +1681,15 @@
    "gana": 47,
    "m1": -0.267,
    "m2": -0.046,
-   "caida": 6.2
+   "caida": 6.2,
+   "stop_pips_mediana": 70,
+   "pips_media": -6.3,
+   "pips_ganadora_media": 36,
+   "pips_perdedora_media": -49,
+   "pips_total": -228,
+   "objetivo_pips_mediana": 23,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "cuerda_30": {
    "n": 36,
@@ -1146,7 +1698,15 @@
    "gana": 64,
    "m1": -0.199,
    "m2": -0.08,
-   "caida": 5.7
+   "caida": 5.7,
+   "stop_pips_mediana": 70,
+   "pips_media": 0.4,
+   "pips_ganadora_media": 45,
+   "pips_perdedora_media": -89,
+   "pips_total": 14,
+   "objetivo_pips_mediana": 23,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   }
  },
  "XAGUSD | compras | SB": {
@@ -1166,28 +1726,92 @@
    "max": 13
   },
   "1R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 162,
+   "pips_media": -6.7,
+   "pips_ganadora_media": 9,
+   "pips_perdedora_media": -22,
+   "pips_total": -13,
+   "objetivo_pips_mediana": 162,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "1R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 162,
+   "pips_media": 94.1,
+   "pips_ganadora_media": 94,
+   "pips_perdedora_media": null,
+   "pips_total": 188,
+   "objetivo_pips_mediana": 162,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "2R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 162,
+   "pips_media": -6.7,
+   "pips_ganadora_media": 9,
+   "pips_perdedora_media": -22,
+   "pips_total": -13,
+   "objetivo_pips_mediana": 324,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "2R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 162,
+   "pips_media": 77.4,
+   "pips_ganadora_media": 77,
+   "pips_perdedora_media": null,
+   "pips_total": 155,
+   "objetivo_pips_mediana": 324,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "3R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 162,
+   "pips_media": -6.7,
+   "pips_ganadora_media": 9,
+   "pips_perdedora_media": -22,
+   "pips_total": -13,
+   "objetivo_pips_mediana": 486,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "3R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 162,
+   "pips_media": 77.4,
+   "pips_ganadora_media": 77,
+   "pips_perdedora_media": null,
+   "pips_total": 155,
+   "objetivo_pips_mediana": 486,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "cuerda_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 162,
+   "pips_media": -1.2,
+   "pips_ganadora_media": 20,
+   "pips_perdedora_media": -22,
+   "pips_total": -2,
+   "objetivo_pips_mediana": 28,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "cuerda_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 162,
+   "pips_media": 28.3,
+   "pips_ganadora_media": 28,
+   "pips_perdedora_media": null,
+   "pips_total": 57,
+   "objetivo_pips_mediana": 28,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   }
  },
  "XAGUSD | ventas | FVG": {
@@ -1213,7 +1837,15 @@
    "gana": 31,
    "m1": -0.276,
    "m2": -0.543,
-   "caida": 7.0
+   "caida": 7.0,
+   "stop_pips_mediana": 62,
+   "pips_media": -28.8,
+   "pips_ganadora_media": 31,
+   "pips_perdedora_media": -56,
+   "pips_total": -836,
+   "objetivo_pips_mediana": 62,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "1R_30": {
    "n": 29,
@@ -1222,7 +1854,15 @@
    "gana": 38,
    "m1": -0.265,
    "m2": -0.407,
-   "caida": 6.4
+   "caida": 6.4,
+   "stop_pips_mediana": 62,
+   "pips_media": -35.2,
+   "pips_ganadora_media": 70,
+   "pips_perdedora_media": -100,
+   "pips_total": -1021,
+   "objetivo_pips_mediana": 62,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "2R_6": {
    "n": 29,
@@ -1231,7 +1871,15 @@
    "gana": 31,
    "m1": -0.151,
    "m2": -0.543,
-   "caida": 4.8
+   "caida": 4.8,
+   "stop_pips_mediana": 62,
+   "pips_media": -24.0,
+   "pips_ganadora_media": 46,
+   "pips_perdedora_media": -56,
+   "pips_total": -695,
+   "objetivo_pips_mediana": 125,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "2R_30": {
    "n": 29,
@@ -1240,7 +1888,15 @@
    "gana": 38,
    "m1": -0.028,
    "m2": -0.339,
-   "caida": 3.8
+   "caida": 3.8,
+   "stop_pips_mediana": 62,
+   "pips_media": -21.6,
+   "pips_ganadora_media": 106,
+   "pips_perdedora_media": -100,
+   "pips_total": -627,
+   "objetivo_pips_mediana": 125,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "3R_6": {
    "n": 29,
@@ -1249,7 +1905,15 @@
    "gana": 31,
    "m1": -0.056,
    "m2": -0.543,
-   "caida": 3.2
+   "caida": 3.2,
+   "stop_pips_mediana": 62,
+   "pips_media": -20.0,
+   "pips_ganadora_media": 59,
+   "pips_perdedora_media": -56,
+   "pips_total": -580,
+   "objetivo_pips_mediana": 188,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "3R_30": {
    "n": 29,
@@ -1258,7 +1922,15 @@
    "gana": 38,
    "m1": 0.141,
    "m2": -0.339,
-   "caida": 3.4
+   "caida": 3.4,
+   "stop_pips_mediana": 62,
+   "pips_media": -15.0,
+   "pips_ganadora_media": 123,
+   "pips_perdedora_media": -100,
+   "pips_total": -435,
+   "objetivo_pips_mediana": 188,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "cuerda_6": {
    "n": 29,
@@ -1267,7 +1939,15 @@
    "gana": 34,
    "m1": -0.266,
    "m2": -0.543,
-   "caida": 6.8
+   "caida": 6.8,
+   "stop_pips_mediana": 62,
+   "pips_media": -27.8,
+   "pips_ganadora_media": 30,
+   "pips_perdedora_media": -58,
+   "pips_total": -807,
+   "objetivo_pips_mediana": 37,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "cuerda_30": {
    "n": 29,
@@ -1276,7 +1956,15 @@
    "gana": 48,
    "m1": -0.372,
    "m2": -0.161,
-   "caida": 7.6
+   "caida": 7.6,
+   "stop_pips_mediana": 62,
+   "pips_media": -6.3,
+   "pips_ganadora_media": 65,
+   "pips_perdedora_media": -73,
+   "pips_total": -183,
+   "objetivo_pips_mediana": 37,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   }
  },
  "XAGUSD | ventas | OB": {
@@ -1302,7 +1990,15 @@
    "gana": 38,
    "m1": -0.182,
    "m2": -0.5,
-   "caida": 7.8
+   "caida": 7.8,
+   "stop_pips_mediana": 53,
+   "pips_media": -14.9,
+   "pips_ganadora_media": 51,
+   "pips_perdedora_media": -63,
+   "pips_total": -671,
+   "objetivo_pips_mediana": 53,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "1R_30": {
    "n": 45,
@@ -1311,7 +2007,15 @@
    "gana": 49,
    "m1": -0.105,
    "m2": -0.404,
-   "caida": 5.9
+   "caida": 5.9,
+   "stop_pips_mediana": 53,
+   "pips_media": -16.0,
+   "pips_ganadora_media": 49,
+   "pips_perdedora_media": -79,
+   "pips_total": -721,
+   "objetivo_pips_mediana": 53,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "2R_6": {
    "n": 45,
@@ -1320,7 +2024,15 @@
    "gana": 31,
    "m1": -0.281,
    "m2": -0.5,
-   "caida": 10.6
+   "caida": 10.6,
+   "stop_pips_mediana": 53,
+   "pips_media": -17.8,
+   "pips_ganadora_media": 55,
+   "pips_perdedora_media": -58,
+   "pips_total": -800,
+   "objetivo_pips_mediana": 106,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "2R_30": {
    "n": 45,
@@ -1329,7 +2041,15 @@
    "gana": 40,
    "m1": -0.082,
    "m2": -0.263,
-   "caida": 7.6
+   "caida": 7.6,
+   "stop_pips_mediana": 53,
+   "pips_media": -13.5,
+   "pips_ganadora_media": 69,
+   "pips_perdedora_media": -73,
+   "pips_total": -607,
+   "objetivo_pips_mediana": 106,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "3R_6": {
    "n": 45,
@@ -1338,7 +2058,15 @@
    "gana": 31,
    "m1": -0.259,
    "m2": -0.5,
-   "caida": 10.0
+   "caida": 10.0,
+   "stop_pips_mediana": 53,
+   "pips_media": -17.4,
+   "pips_ganadora_media": 56,
+   "pips_perdedora_media": -58,
+   "pips_total": -784,
+   "objetivo_pips_mediana": 159,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "3R_30": {
    "n": 45,
@@ -1347,7 +2075,15 @@
    "gana": 40,
    "m1": 0.052,
    "m2": -0.454,
-   "caida": 6.3
+   "caida": 6.3,
+   "stop_pips_mediana": 53,
+   "pips_media": -11.0,
+   "pips_ganadora_media": 74,
+   "pips_perdedora_media": -73,
+   "pips_total": -494,
+   "objetivo_pips_mediana": 159,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "cuerda_6": {
    "n": 45,
@@ -1356,7 +2092,15 @@
    "gana": 42,
    "m1": -0.119,
    "m2": -0.465,
-   "caida": 6.4
+   "caida": 6.4,
+   "stop_pips_mediana": 53,
+   "pips_media": -10.3,
+   "pips_ganadora_media": 56,
+   "pips_perdedora_media": -68,
+   "pips_total": -463,
+   "objetivo_pips_mediana": 31,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "cuerda_30": {
    "n": 45,
@@ -1365,7 +2109,15 @@
    "gana": 40,
    "m1": -0.256,
    "m2": -0.15,
-   "caida": 10.3
+   "caida": 10.3,
+   "stop_pips_mediana": 53,
+   "pips_media": -10.7,
+   "pips_ganadora_media": 67,
+   "pips_perdedora_media": -73,
+   "pips_total": -481,
+   "objetivo_pips_mediana": 31,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   }
  },
  "XAGUSD | ventas | SB": {
@@ -1385,28 +2137,92 @@
    "max": 5
   },
   "1R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 103,
+   "pips_media": 7.7,
+   "pips_ganadora_media": 51,
+   "pips_perdedora_media": -35,
+   "pips_total": 15,
+   "objetivo_pips_mediana": 103,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "1R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 103,
+   "pips_media": -2.5,
+   "pips_ganadora_media": 30,
+   "pips_perdedora_media": -35,
+   "pips_total": -5,
+   "objetivo_pips_mediana": 103,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "2R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 103,
+   "pips_media": 7.7,
+   "pips_ganadora_media": 51,
+   "pips_perdedora_media": -35,
+   "pips_total": 15,
+   "objetivo_pips_mediana": 206,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "2R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 103,
+   "pips_media": -2.5,
+   "pips_ganadora_media": 30,
+   "pips_perdedora_media": -35,
+   "pips_total": -5,
+   "objetivo_pips_mediana": 206,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "3R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 103,
+   "pips_media": 7.7,
+   "pips_ganadora_media": 51,
+   "pips_perdedora_media": -35,
+   "pips_total": 15,
+   "objetivo_pips_mediana": 309,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "3R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 103,
+   "pips_media": -2.5,
+   "pips_ganadora_media": 30,
+   "pips_perdedora_media": -35,
+   "pips_total": -5,
+   "objetivo_pips_mediana": 309,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "cuerda_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 103,
+   "pips_media": 23.0,
+   "pips_ganadora_media": 81,
+   "pips_perdedora_media": -35,
+   "pips_total": 46,
+   "objetivo_pips_mediana": 52,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   },
   "cuerda_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 103,
+   "pips_media": 23.0,
+   "pips_ganadora_media": 81,
+   "pips_perdedora_media": -35,
+   "pips_total": 46,
+   "objetivo_pips_mediana": 52,
+   "valor_pip_1_lote": 50.0,
+   "spread_pips": 3.5
   }
  },
  "US500 | compras | FVG": {
@@ -1432,7 +2248,15 @@
    "gana": 48,
    "m1": 0.036,
    "m2": -0.182,
-   "caida": 2.1
+   "caida": 2.1,
+   "stop_pips_mediana": 907,
+   "pips_media": 9.5,
+   "pips_ganadora_media": 391,
+   "pips_perdedora_media": -344,
+   "pips_total": 256,
+   "objetivo_pips_mediana": 907,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "1R_30": {
    "n": 27,
@@ -1441,7 +2265,15 @@
    "gana": 52,
    "m1": 0.102,
    "m2": -0.2,
-   "caida": 3.2
+   "caida": 3.2,
+   "stop_pips_mediana": 907,
+   "pips_media": 173.9,
+   "pips_ganadora_media": 998,
+   "pips_perdedora_media": -713,
+   "pips_total": 4696,
+   "objetivo_pips_mediana": 907,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "2R_6": {
    "n": 27,
@@ -1450,7 +2282,15 @@
    "gana": 48,
    "m1": 0.038,
    "m2": -0.182,
-   "caida": 2.1
+   "caida": 2.1,
+   "stop_pips_mediana": 907,
+   "pips_media": 10.3,
+   "pips_ganadora_media": 392,
+   "pips_perdedora_media": -344,
+   "pips_total": 278,
+   "objetivo_pips_mediana": 1814,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "2R_30": {
    "n": 27,
@@ -1459,7 +2299,15 @@
    "gana": 48,
    "m1": 0.062,
    "m2": -0.277,
-   "caida": 3.5
+   "caida": 3.5,
+   "stop_pips_mediana": 907,
+   "pips_media": 160.0,
+   "pips_ganadora_media": 1068,
+   "pips_perdedora_media": -683,
+   "pips_total": 4319,
+   "objetivo_pips_mediana": 1814,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "3R_6": {
    "n": 27,
@@ -1468,7 +2316,15 @@
    "gana": 48,
    "m1": 0.038,
    "m2": -0.182,
-   "caida": 2.1
+   "caida": 2.1,
+   "stop_pips_mediana": 907,
+   "pips_media": 10.3,
+   "pips_ganadora_media": 392,
+   "pips_perdedora_media": -344,
+   "pips_total": 278,
+   "objetivo_pips_mediana": 2721,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "3R_30": {
    "n": 27,
@@ -1477,7 +2333,15 @@
    "gana": 48,
    "m1": 0.062,
    "m2": -0.277,
-   "caida": 3.5
+   "caida": 3.5,
+   "stop_pips_mediana": 907,
+   "pips_media": 160.0,
+   "pips_ganadora_media": 1068,
+   "pips_perdedora_media": -683,
+   "pips_total": 4319,
+   "objetivo_pips_mediana": 2721,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "cuerda_6": {
    "n": 27,
@@ -1486,7 +2350,15 @@
    "gana": 52,
    "m1": -0.003,
    "m2": -0.25,
-   "caida": 2.4
+   "caida": 2.4,
+   "stop_pips_mediana": 907,
+   "pips_media": -48.9,
+   "pips_ganadora_media": 239,
+   "pips_perdedora_media": -359,
+   "pips_total": -1321,
+   "objetivo_pips_mediana": 303,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "cuerda_30": {
    "n": 27,
@@ -1495,7 +2367,15 @@
    "gana": 74,
    "m1": 0.122,
    "m2": -0.182,
-   "caida": 2.4
+   "caida": 2.4,
+   "stop_pips_mediana": 907,
+   "pips_media": 34.4,
+   "pips_ganadora_media": 355,
+   "pips_perdedora_media": -882,
+   "pips_total": 929,
+   "objetivo_pips_mediana": 303,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   }
  },
  "US500 | compras | OB": {
@@ -1521,7 +2401,15 @@
    "gana": 35,
    "m1": -0.196,
    "m2": -0.212,
-   "caida": 5.5
+   "caida": 5.5,
+   "stop_pips_mediana": 784,
+   "pips_media": -62.8,
+   "pips_ganadora_media": 434,
+   "pips_perdedora_media": -472,
+   "pips_total": -1948,
+   "objetivo_pips_mediana": 784,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "1R_30": {
    "n": 31,
@@ -1530,7 +2418,15 @@
    "gana": 35,
    "m1": -0.235,
    "m2": -0.385,
-   "caida": 7.8
+   "caida": 7.8,
+   "stop_pips_mediana": 784,
+   "pips_media": -196.8,
+   "pips_ganadora_media": 881,
+   "pips_perdedora_media": -790,
+   "pips_total": -6102,
+   "objetivo_pips_mediana": 784,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "2R_6": {
    "n": 31,
@@ -1539,7 +2435,15 @@
    "gana": 35,
    "m1": -0.196,
    "m2": -0.215,
-   "caida": 5.5
+   "caida": 5.5,
+   "stop_pips_mediana": 784,
+   "pips_media": -64.6,
+   "pips_ganadora_media": 430,
+   "pips_perdedora_media": -472,
+   "pips_total": -2003,
+   "objetivo_pips_mediana": 1568,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "2R_30": {
    "n": 31,
@@ -1548,7 +2452,15 @@
    "gana": 35,
    "m1": -0.187,
    "m2": -0.229,
-   "caida": 6.7
+   "caida": 6.7,
+   "stop_pips_mediana": 784,
+   "pips_media": -97.6,
+   "pips_ganadora_media": 1161,
+   "pips_perdedora_media": -790,
+   "pips_total": -3026,
+   "objetivo_pips_mediana": 1568,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "3R_6": {
    "n": 31,
@@ -1557,7 +2469,15 @@
    "gana": 35,
    "m1": -0.196,
    "m2": -0.215,
-   "caida": 5.5
+   "caida": 5.5,
+   "stop_pips_mediana": 784,
+   "pips_media": -64.6,
+   "pips_ganadora_media": 430,
+   "pips_perdedora_media": -472,
+   "pips_total": -2003,
+   "objetivo_pips_mediana": 2352,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "3R_30": {
    "n": 31,
@@ -1566,7 +2486,15 @@
    "gana": 35,
    "m1": -0.187,
    "m2": -0.08,
-   "caida": 6.7
+   "caida": 6.7,
+   "stop_pips_mediana": 784,
+   "pips_media": -49.0,
+   "pips_ganadora_media": 1298,
+   "pips_perdedora_media": -790,
+   "pips_total": -1518,
+   "objetivo_pips_mediana": 2352,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "cuerda_6": {
    "n": 31,
@@ -1575,7 +2503,15 @@
    "gana": 42,
    "m1": -0.258,
    "m2": -0.311,
-   "caida": 7.3
+   "caida": 7.3,
+   "stop_pips_mediana": 784,
+   "pips_media": -99.0,
+   "pips_ganadora_media": 275,
+   "pips_perdedora_media": -450,
+   "pips_total": -3069,
+   "objetivo_pips_mediana": 258,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "cuerda_30": {
    "n": 31,
@@ -1584,7 +2520,15 @@
    "gana": 52,
    "m1": -0.288,
    "m2": -0.353,
-   "caida": 8.4
+   "caida": 8.4,
+   "stop_pips_mediana": 784,
+   "pips_media": -174.5,
+   "pips_ganadora_media": 342,
+   "pips_perdedora_media": -726,
+   "pips_total": -5410,
+   "objetivo_pips_mediana": 258,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   }
  },
  "US500 | compras | SB": {
@@ -1604,28 +2548,92 @@
    "max": 30
   },
   "1R_6": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 1104,
+   "pips_media": 91.7,
+   "pips_ganadora_media": 438,
+   "pips_perdedora_media": -254,
+   "pips_total": 550,
+   "objetivo_pips_mediana": 1104,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "1R_30": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 1104,
+   "pips_media": -49.7,
+   "pips_ganadora_media": 992,
+   "pips_perdedora_media": -571,
+   "pips_total": -298,
+   "objetivo_pips_mediana": 1104,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "2R_6": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 1104,
+   "pips_media": 91.7,
+   "pips_ganadora_media": 438,
+   "pips_perdedora_media": -254,
+   "pips_total": 550,
+   "objetivo_pips_mediana": 2208,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "2R_30": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 1104,
+   "pips_media": -37.3,
+   "pips_ganadora_media": 1029,
+   "pips_perdedora_media": -571,
+   "pips_total": -224,
+   "objetivo_pips_mediana": 2208,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "3R_6": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 1104,
+   "pips_media": 91.7,
+   "pips_ganadora_media": 438,
+   "pips_perdedora_media": -254,
+   "pips_total": 550,
+   "objetivo_pips_mediana": 3312,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "3R_30": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 1104,
+   "pips_media": -37.3,
+   "pips_ganadora_media": 1029,
+   "pips_perdedora_media": -571,
+   "pips_total": -224,
+   "objetivo_pips_mediana": 3312,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "cuerda_6": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 1104,
+   "pips_media": 53.2,
+   "pips_ganadora_media": 361,
+   "pips_perdedora_media": -254,
+   "pips_total": 319,
+   "objetivo_pips_mediana": 444,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "cuerda_30": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 1104,
+   "pips_media": 100.7,
+   "pips_ganadora_media": 329,
+   "pips_perdedora_media": -356,
+   "pips_total": 604,
+   "objetivo_pips_mediana": 444,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   }
  },
  "US500 | ventas | FVG": {
@@ -1651,7 +2659,15 @@
    "gana": 42,
    "m1": -0.082,
    "m2": -0.474,
-   "caida": 4.0
+   "caida": 4.0,
+   "stop_pips_mediana": 578,
+   "pips_media": -126.5,
+   "pips_ganadora_media": 271,
+   "pips_perdedora_media": -410,
+   "pips_total": -3035,
+   "objetivo_pips_mediana": 578,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "1R_30": {
    "n": 24,
@@ -1660,7 +2676,15 @@
    "gana": 42,
    "m1": -0.136,
    "m2": -0.496,
-   "caida": 4.6
+   "caida": 4.6,
+   "stop_pips_mediana": 578,
+   "pips_media": -160.9,
+   "pips_ganadora_media": 509,
+   "pips_perdedora_media": -640,
+   "pips_total": -3861,
+   "objetivo_pips_mediana": 578,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "2R_6": {
    "n": 24,
@@ -1669,7 +2693,15 @@
    "gana": 33,
    "m1": -0.181,
    "m2": -0.474,
-   "caida": 4.1
+   "caida": 4.1,
+   "stop_pips_mediana": 578,
+   "pips_media": -148.0,
+   "pips_ganadora_media": 321,
+   "pips_perdedora_media": -382,
+   "pips_total": -3551,
+   "objetivo_pips_mediana": 1155,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "2R_30": {
    "n": 24,
@@ -1678,7 +2710,15 @@
    "gana": 21,
    "m1": -0.311,
    "m2": -1.005,
-   "caida": 7.7
+   "caida": 7.7,
+   "stop_pips_mediana": 578,
+   "pips_media": -292.9,
+   "pips_ganadora_media": 800,
+   "pips_perdedora_media": -580,
+   "pips_total": -7029,
+   "objetivo_pips_mediana": 1155,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "3R_6": {
    "n": 24,
@@ -1687,7 +2727,15 @@
    "gana": 33,
    "m1": -0.204,
    "m2": -0.474,
-   "caida": 4.5
+   "caida": 4.5,
+   "stop_pips_mediana": 578,
+   "pips_media": -153.9,
+   "pips_ganadora_media": 303,
+   "pips_perdedora_media": -382,
+   "pips_total": -3693,
+   "objetivo_pips_mediana": 1733,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "3R_30": {
    "n": 24,
@@ -1696,7 +2744,15 @@
    "gana": 21,
    "m1": -0.144,
    "m2": -1.005,
-   "caida": 5.6
+   "caida": 5.6,
+   "stop_pips_mediana": 578,
+   "pips_media": -231.0,
+   "pips_ganadora_media": 1097,
+   "pips_perdedora_media": -580,
+   "pips_total": -5544,
+   "objetivo_pips_mediana": 1733,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "cuerda_6": {
    "n": 24,
@@ -1705,7 +2761,15 @@
    "gana": 46,
    "m1": -0.205,
    "m2": -0.421,
-   "caida": 4.4
+   "caida": 4.4,
+   "stop_pips_mediana": 578,
+   "pips_media": -155.3,
+   "pips_ganadora_media": 153,
+   "pips_perdedora_media": -416,
+   "pips_total": -3726,
+   "objetivo_pips_mediana": 397,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "cuerda_30": {
    "n": 24,
@@ -1714,7 +2778,15 @@
    "gana": 46,
    "m1": -0.342,
    "m2": -0.33,
-   "caida": 6.1
+   "caida": 6.1,
+   "stop_pips_mediana": 578,
+   "pips_media": -147.7,
+   "pips_ganadora_media": 317,
+   "pips_perdedora_media": -541,
+   "pips_total": -3544,
+   "objetivo_pips_mediana": 397,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   }
  },
  "US500 | ventas | OB": {
@@ -1740,7 +2812,15 @@
    "gana": 28,
    "m1": -0.249,
    "m2": -0.4,
-   "caida": 8.8
+   "caida": 8.8,
+   "stop_pips_mediana": 551,
+   "pips_media": -206.2,
+   "pips_ganadora_media": 374,
+   "pips_perdedora_media": -426,
+   "pips_total": -8248,
+   "objetivo_pips_mediana": 551,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "1R_30": {
    "n": 40,
@@ -1749,7 +2829,15 @@
    "gana": 25,
    "m1": -0.428,
    "m2": -0.646,
-   "caida": 14.8
+   "caida": 14.8,
+   "stop_pips_mediana": 551,
+   "pips_media": -340.3,
+   "pips_ganadora_media": 505,
+   "pips_perdedora_media": -622,
+   "pips_total": -13611,
+   "objetivo_pips_mediana": 551,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "2R_6": {
    "n": 40,
@@ -1758,7 +2846,15 @@
    "gana": 22,
    "m1": -0.256,
    "m2": -0.398,
-   "caida": 9.0
+   "caida": 9.0,
+   "stop_pips_mediana": 551,
+   "pips_media": -202.9,
+   "pips_ganadora_media": 484,
+   "pips_perdedora_media": -402,
+   "pips_total": -8115,
+   "objetivo_pips_mediana": 1102,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "2R_30": {
    "n": 40,
@@ -1767,7 +2863,15 @@
    "gana": 22,
    "m1": -0.304,
    "m2": -0.48,
-   "caida": 10.7
+   "caida": 10.7,
+   "stop_pips_mediana": 551,
+   "pips_media": -265.9,
+   "pips_ganadora_media": 945,
+   "pips_perdedora_media": -618,
+   "pips_total": -10637,
+   "objetivo_pips_mediana": 1102,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "3R_6": {
    "n": 40,
@@ -1776,7 +2880,15 @@
    "gana": 22,
    "m1": -0.22,
    "m2": -0.398,
-   "caida": 8.2
+   "caida": 8.2,
+   "stop_pips_mediana": 551,
+   "pips_media": -196.8,
+   "pips_ganadora_media": 511,
+   "pips_perdedora_media": -402,
+   "pips_total": -7872,
+   "objetivo_pips_mediana": 1653,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "3R_30": {
    "n": 40,
@@ -1785,7 +2897,15 @@
    "gana": 18,
    "m1": -0.316,
    "m2": -0.6,
-   "caida": 12.0
+   "caida": 12.0,
+   "stop_pips_mediana": 551,
+   "pips_media": -340.6,
+   "pips_ganadora_media": 844,
+   "pips_perdedora_media": -592,
+   "pips_total": -13623,
+   "objetivo_pips_mediana": 1653,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "cuerda_6": {
    "n": 40,
@@ -1794,7 +2914,15 @@
    "gana": 32,
    "m1": -0.171,
    "m2": -0.225,
-   "caida": 5.7
+   "caida": 5.7,
+   "stop_pips_mediana": 551,
+   "pips_media": -115.4,
+   "pips_ganadora_media": 369,
+   "pips_perdedora_media": -348,
+   "pips_total": -4616,
+   "objetivo_pips_mediana": 343,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "cuerda_30": {
    "n": 40,
@@ -1803,7 +2931,15 @@
    "gana": 38,
    "m1": -0.133,
    "m2": -0.306,
-   "caida": 6.1
+   "caida": 6.1,
+   "stop_pips_mediana": 551,
+   "pips_media": -146.5,
+   "pips_ganadora_media": 370,
+   "pips_perdedora_media": -491,
+   "pips_total": -5861,
+   "objetivo_pips_mediana": 343,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   }
  },
  "US500 | ventas | SB": {
@@ -1823,28 +2959,92 @@
    "max": 7
   },
   "1R_6": {
-   "n": 4
+   "n": 4,
+   "stop_pips_mediana": 488,
+   "pips_media": -71.8,
+   "pips_ganadora_media": 412,
+   "pips_perdedora_media": -556,
+   "pips_total": -287,
+   "objetivo_pips_mediana": 488,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "1R_30": {
-   "n": 4
+   "n": 4,
+   "stop_pips_mediana": 488,
+   "pips_media": -71.8,
+   "pips_ganadora_media": 412,
+   "pips_perdedora_media": -556,
+   "pips_total": -287,
+   "objetivo_pips_mediana": 488,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "2R_6": {
-   "n": 4
+   "n": 4,
+   "stop_pips_mediana": 488,
+   "pips_media": 134.5,
+   "pips_ganadora_media": 825,
+   "pips_perdedora_media": -556,
+   "pips_total": 538,
+   "objetivo_pips_mediana": 977,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "2R_30": {
-   "n": 4
+   "n": 4,
+   "stop_pips_mediana": 488,
+   "pips_media": 134.5,
+   "pips_ganadora_media": 825,
+   "pips_perdedora_media": -556,
+   "pips_total": 538,
+   "objetivo_pips_mediana": 977,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "3R_6": {
-   "n": 4
+   "n": 4,
+   "stop_pips_mediana": 488,
+   "pips_media": 83.9,
+   "pips_ganadora_media": 724,
+   "pips_perdedora_media": -556,
+   "pips_total": 336,
+   "objetivo_pips_mediana": 1465,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "3R_30": {
-   "n": 4
+   "n": 4,
+   "stop_pips_mediana": 488,
+   "pips_media": 340.7,
+   "pips_ganadora_media": 1237,
+   "pips_perdedora_media": -556,
+   "pips_total": 1363,
+   "objetivo_pips_mediana": 1465,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "cuerda_6": {
-   "n": 4
+   "n": 4,
+   "stop_pips_mediana": 488,
+   "pips_media": -27.9,
+   "pips_ganadora_media": 500,
+   "pips_perdedora_media": -556,
+   "pips_total": -111,
+   "objetivo_pips_mediana": 558,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   },
   "cuerda_30": {
-   "n": 4
+   "n": 4,
+   "stop_pips_mediana": 488,
+   "pips_media": -20.4,
+   "pips_ganadora_media": 515,
+   "pips_perdedora_media": -556,
+   "pips_total": -81,
+   "objetivo_pips_mediana": 558,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 7.0
   }
  },
  "NAS100 | compras | FVG": {
@@ -1870,7 +3070,15 @@
    "gana": 50,
    "m1": -0.038,
    "m2": -0.456,
-   "caida": 2.1
+   "caida": 2.1,
+   "stop_pips_mediana": 3341,
+   "pips_media": -375.6,
+   "pips_ganadora_media": 1196,
+   "pips_perdedora_media": -1947,
+   "pips_total": -6010,
+   "objetivo_pips_mediana": 3341,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "1R_30": {
    "n": 16,
@@ -1879,7 +3087,15 @@
    "gana": 50,
    "m1": 0.106,
    "m2": -0.792,
-   "caida": 3.1
+   "caida": 3.1,
+   "stop_pips_mediana": 3341,
+   "pips_media": 128.1,
+   "pips_ganadora_media": 3747,
+   "pips_perdedora_media": -3491,
+   "pips_total": 2049,
+   "objetivo_pips_mediana": 3341,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "2R_6": {
    "n": 16,
@@ -1888,7 +3104,15 @@
    "gana": 50,
    "m1": -0.038,
    "m2": -0.456,
-   "caida": 2.1
+   "caida": 2.1,
+   "stop_pips_mediana": 3341,
+   "pips_media": -375.6,
+   "pips_ganadora_media": 1196,
+   "pips_perdedora_media": -1947,
+   "pips_total": -6010,
+   "objetivo_pips_mediana": 6682,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "2R_30": {
    "n": 16,
@@ -1897,7 +3121,15 @@
    "gana": 50,
    "m1": 0.099,
    "m2": -0.792,
-   "caida": 3.1
+   "caida": 3.1,
+   "stop_pips_mediana": 3341,
+   "pips_media": -75.9,
+   "pips_ganadora_media": 3339,
+   "pips_perdedora_media": -3491,
+   "pips_total": -1215,
+   "objetivo_pips_mediana": 6682,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "3R_6": {
    "n": 16,
@@ -1906,7 +3138,15 @@
    "gana": 50,
    "m1": -0.038,
    "m2": -0.456,
-   "caida": 2.1
+   "caida": 2.1,
+   "stop_pips_mediana": 3341,
+   "pips_media": -375.6,
+   "pips_ganadora_media": 1196,
+   "pips_perdedora_media": -1947,
+   "pips_total": -6010,
+   "objetivo_pips_mediana": 10022,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "3R_30": {
    "n": 16,
@@ -1915,7 +3155,15 @@
    "gana": 50,
    "m1": 0.071,
    "m2": -0.792,
-   "caida": 3.1
+   "caida": 3.1,
+   "stop_pips_mediana": 3341,
+   "pips_media": -119.6,
+   "pips_ganadora_media": 3252,
+   "pips_perdedora_media": -3491,
+   "pips_total": -1914,
+   "objetivo_pips_mediana": 10022,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "cuerda_6": {
    "n": 16,
@@ -1924,7 +3172,15 @@
    "gana": 56,
    "m1": -0.016,
    "m2": -0.546,
-   "caida": 2.6
+   "caida": 2.6,
+   "stop_pips_mediana": 3341,
+   "pips_media": -417.9,
+   "pips_ganadora_media": 978,
+   "pips_perdedora_media": -2213,
+   "pips_total": -6686,
+   "objetivo_pips_mediana": 1214,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "cuerda_30": {
    "n": 16,
@@ -1933,7 +3189,15 @@
    "gana": 62,
    "m1": -0.184,
    "m2": -0.425,
-   "caida": 3.0
+   "caida": 3.0,
+   "stop_pips_mediana": 3341,
+   "pips_media": -857.2,
+   "pips_ganadora_media": 912,
+   "pips_perdedora_media": -3807,
+   "pips_total": -13715,
+   "objetivo_pips_mediana": 1214,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   }
  },
  "NAS100 | compras | OB": {
@@ -1959,7 +3223,15 @@
    "gana": 42,
    "m1": -0.015,
    "m2": -0.398,
-   "caida": 3.5
+   "caida": 3.5,
+   "stop_pips_mediana": 3070,
+   "pips_media": -841.3,
+   "pips_ganadora_media": 1664,
+   "pips_perdedora_media": -2679,
+   "pips_total": -21874,
+   "objetivo_pips_mediana": 3070,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "1R_30": {
    "n": 26,
@@ -1968,7 +3240,15 @@
    "gana": 35,
    "m1": -0.157,
    "m2": -0.524,
-   "caida": 6.4
+   "caida": 6.4,
+   "stop_pips_mediana": 3070,
+   "pips_media": -1394.0,
+   "pips_ganadora_media": 2852,
+   "pips_perdedora_media": -3642,
+   "pips_total": -36243,
+   "objetivo_pips_mediana": 3070,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "2R_6": {
    "n": 26,
@@ -1977,7 +3257,15 @@
    "gana": 42,
    "m1": -0.035,
    "m2": -0.398,
-   "caida": 3.7
+   "caida": 3.7,
+   "stop_pips_mediana": 3070,
+   "pips_media": -878.5,
+   "pips_ganadora_media": 1576,
+   "pips_perdedora_media": -2679,
+   "pips_total": -22840,
+   "objetivo_pips_mediana": 6139,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "2R_30": {
    "n": 26,
@@ -1986,7 +3274,15 @@
    "gana": 27,
    "m1": -0.162,
    "m2": -0.643,
-   "caida": 7.3
+   "caida": 7.3,
+   "stop_pips_mediana": 3070,
+   "pips_media": -1593.8,
+   "pips_ganadora_media": 3966,
+   "pips_perdedora_media": -3642,
+   "pips_total": -41440,
+   "objetivo_pips_mediana": 6139,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "3R_6": {
    "n": 26,
@@ -1995,7 +3291,15 @@
    "gana": 42,
    "m1": -0.035,
    "m2": -0.398,
-   "caida": 3.7
+   "caida": 3.7,
+   "stop_pips_mediana": 3070,
+   "pips_media": -878.5,
+   "pips_ganadora_media": 1576,
+   "pips_perdedora_media": -2679,
+   "pips_total": -22840,
+   "objetivo_pips_mediana": 9209,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "3R_30": {
    "n": 26,
@@ -2004,7 +3308,15 @@
    "gana": 27,
    "m1": -0.197,
    "m2": -0.533,
-   "caida": 7.0
+   "caida": 7.0,
+   "stop_pips_mediana": 3070,
+   "pips_media": -1478.8,
+   "pips_ganadora_media": 4394,
+   "pips_perdedora_media": -3642,
+   "pips_total": -38448,
+   "objetivo_pips_mediana": 9209,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "cuerda_6": {
    "n": 26,
@@ -2013,7 +3325,15 @@
    "gana": 50,
    "m1": -0.033,
    "m2": -0.259,
-   "caida": 3.3
+   "caida": 3.3,
+   "stop_pips_mediana": 3070,
+   "pips_media": -476.8,
+   "pips_ganadora_media": 1364,
+   "pips_perdedora_media": -2318,
+   "pips_total": -12396,
+   "objetivo_pips_mediana": 1331,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "cuerda_30": {
    "n": 26,
@@ -2022,7 +3342,15 @@
    "gana": 50,
    "m1": -0.186,
    "m2": -0.259,
-   "caida": 4.3
+   "caida": 4.3,
+   "stop_pips_mediana": 3070,
+   "pips_media": -735.5,
+   "pips_ganadora_media": 1566,
+   "pips_perdedora_media": -3037,
+   "pips_total": -19122,
+   "objetivo_pips_mediana": 1331,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   }
  },
  "NAS100 | compras | SB": {
@@ -2042,28 +3370,92 @@
    "max": 6
   },
   "1R_6": {
-   "n": 5
+   "n": 5,
+   "stop_pips_mediana": 2753,
+   "pips_media": 323.0,
+   "pips_ganadora_media": 1742,
+   "pips_perdedora_media": -1806,
+   "pips_total": 1615,
+   "objetivo_pips_mediana": 2753,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "1R_30": {
-   "n": 5
+   "n": 5,
+   "stop_pips_mediana": 2753,
+   "pips_media": -2543.2,
+   "pips_ganadora_media": 2558,
+   "pips_perdedora_media": -3818,
+   "pips_total": -12716,
+   "objetivo_pips_mediana": 2753,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "2R_6": {
-   "n": 5
+   "n": 5,
+   "stop_pips_mediana": 2753,
+   "pips_media": 534.0,
+   "pips_ganadora_media": 2094,
+   "pips_perdedora_media": -1806,
+   "pips_total": 2670,
+   "objetivo_pips_mediana": 5506,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "2R_30": {
-   "n": 5
+   "n": 5,
+   "stop_pips_mediana": 2753,
+   "pips_media": -2031.6,
+   "pips_ganadora_media": 5116,
+   "pips_perdedora_media": -3818,
+   "pips_total": -10158,
+   "objetivo_pips_mediana": 5506,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "3R_6": {
-   "n": 5
+   "n": 5,
+   "stop_pips_mediana": 2753,
+   "pips_media": 534.0,
+   "pips_ganadora_media": 2094,
+   "pips_perdedora_media": -1806,
+   "pips_total": 2670,
+   "objetivo_pips_mediana": 8259,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "3R_30": {
-   "n": 5
+   "n": 5,
+   "stop_pips_mediana": 2753,
+   "pips_media": -1520.0,
+   "pips_ganadora_media": 7674,
+   "pips_perdedora_media": -3818,
+   "pips_total": -7600,
+   "objetivo_pips_mediana": 8259,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "cuerda_6": {
-   "n": 5
+   "n": 5,
+   "stop_pips_mediana": 2753,
+   "pips_media": 354.4,
+   "pips_ganadora_media": 1794,
+   "pips_perdedora_media": -1806,
+   "pips_total": 1772,
+   "objetivo_pips_mediana": 1438,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "cuerda_30": {
-   "n": 5
+   "n": 5,
+   "stop_pips_mediana": 2753,
+   "pips_media": -1459.0,
+   "pips_ganadora_media": 2520,
+   "pips_perdedora_media": -4112,
+   "pips_total": -7295,
+   "objetivo_pips_mediana": 1438,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   }
  },
  "NAS100 | ventas | FVG": {
@@ -2089,7 +3481,15 @@
    "gana": 32,
    "m1": -0.271,
    "m2": -0.386,
-   "caida": 4.5
+   "caida": 4.5,
+   "stop_pips_mediana": 2819,
+   "pips_media": -622.4,
+   "pips_ganadora_media": 1980,
+   "pips_perdedora_media": -1824,
+   "pips_total": -11825,
+   "objetivo_pips_mediana": 2819,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "1R_30": {
    "n": 19,
@@ -2098,7 +3498,15 @@
    "gana": 32,
    "m1": -0.295,
    "m2": -0.53,
-   "caida": 7.1
+   "caida": 7.1,
+   "stop_pips_mediana": 2819,
+   "pips_media": -602.3,
+   "pips_ganadora_media": 4078,
+   "pips_perdedora_media": -2763,
+   "pips_total": -11443,
+   "objetivo_pips_mediana": 2819,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "2R_6": {
    "n": 19,
@@ -2107,7 +3515,15 @@
    "gana": 32,
    "m1": -0.151,
    "m2": -0.386,
-   "caida": 3.7
+   "caida": 3.7,
+   "stop_pips_mediana": 2819,
+   "pips_media": -481.1,
+   "pips_ganadora_media": 2428,
+   "pips_perdedora_media": -1824,
+   "pips_total": -9141,
+   "objetivo_pips_mediana": 5638,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "2R_30": {
    "n": 19,
@@ -2116,7 +3532,15 @@
    "gana": 32,
    "m1": -0.025,
    "m2": -0.282,
-   "caida": 5.4
+   "caida": 5.4,
+   "stop_pips_mediana": 2819,
+   "pips_media": 267.7,
+   "pips_ganadora_media": 6833,
+   "pips_perdedora_media": -2763,
+   "pips_total": 5087,
+   "objetivo_pips_mediana": 5638,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "3R_6": {
    "n": 19,
@@ -2125,7 +3549,15 @@
    "gana": 32,
    "m1": -0.06,
    "m2": -0.386,
-   "caida": 3.7
+   "caida": 3.7,
+   "stop_pips_mediana": 2819,
+   "pips_media": -423.4,
+   "pips_ganadora_media": 2610,
+   "pips_perdedora_media": -1824,
+   "pips_total": -8044,
+   "objetivo_pips_mediana": 8457,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "3R_30": {
    "n": 19,
@@ -2134,7 +3566,15 @@
    "gana": 26,
    "m1": -0.04,
    "m2": -0.461,
-   "caida": 5.7
+   "caida": 5.7,
+   "stop_pips_mediana": 2819,
+   "pips_media": -144.3,
+   "pips_ganadora_media": 6828,
+   "pips_perdedora_media": -2634,
+   "pips_total": -2742,
+   "objetivo_pips_mediana": 8457,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "cuerda_6": {
    "n": 19,
@@ -2143,7 +3583,15 @@
    "gana": 32,
    "m1": -0.215,
    "m2": -0.386,
-   "caida": 4.1
+   "caida": 4.1,
+   "stop_pips_mediana": 2819,
+   "pips_media": -692.8,
+   "pips_ganadora_media": 1757,
+   "pips_perdedora_media": -1824,
+   "pips_total": -13164,
+   "objetivo_pips_mediana": 2327,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "cuerda_30": {
    "n": 19,
@@ -2152,7 +3600,15 @@
    "gana": 32,
    "m1": -0.298,
    "m2": -0.533,
-   "caida": 7.1
+   "caida": 7.1,
+   "stop_pips_mediana": 2819,
+   "pips_media": -910.5,
+   "pips_ganadora_media": 3102,
+   "pips_perdedora_media": -2763,
+   "pips_total": -17299,
+   "objetivo_pips_mediana": 2327,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   }
  },
  "NAS100 | ventas | OB": {
@@ -2178,7 +3634,15 @@
    "gana": 27,
    "m1": -0.348,
    "m2": -0.31,
-   "caida": 11.0
+   "caida": 11.0,
+   "stop_pips_mediana": 2119,
+   "pips_media": -659.6,
+   "pips_ganadora_media": 1871,
+   "pips_perdedora_media": -1588,
+   "pips_total": -27042,
+   "objetivo_pips_mediana": 2119,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "1R_30": {
    "n": 41,
@@ -2187,7 +3651,15 @@
    "gana": 29,
    "m1": -0.423,
    "m2": -0.383,
-   "caida": 14.4
+   "caida": 14.4,
+   "stop_pips_mediana": 2119,
+   "pips_media": -843.2,
+   "pips_ganadora_media": 2884,
+   "pips_perdedora_media": -2386,
+   "pips_total": -34573,
+   "objetivo_pips_mediana": 2119,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "2R_6": {
    "n": 41,
@@ -2196,7 +3668,15 @@
    "gana": 27,
    "m1": -0.311,
    "m2": -0.229,
-   "caida": 10.6
+   "caida": 10.6,
+   "stop_pips_mediana": 2119,
+   "pips_media": -541.7,
+   "pips_ganadora_media": 2311,
+   "pips_perdedora_media": -1588,
+   "pips_total": -22212,
+   "objetivo_pips_mediana": 4238,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "2R_30": {
    "n": 41,
@@ -2205,7 +3685,15 @@
    "gana": 22,
    "m1": -0.357,
    "m2": -0.415,
-   "caida": 15.2
+   "caida": 15.2,
+   "stop_pips_mediana": 2119,
+   "pips_media": -658.5,
+   "pips_ganadora_media": 5129,
+   "pips_perdedora_media": -2286,
+   "pips_total": -26998,
+   "objetivo_pips_mediana": 4238,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "3R_6": {
    "n": 41,
@@ -2214,7 +3702,15 @@
    "gana": 27,
    "m1": -0.311,
    "m2": -0.159,
-   "caida": 10.6
+   "caida": 10.6,
+   "stop_pips_mediana": 2119,
+   "pips_media": -481.0,
+   "pips_ganadora_media": 2537,
+   "pips_perdedora_media": -1588,
+   "pips_total": -19722,
+   "objetivo_pips_mediana": 6357,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "3R_30": {
    "n": 41,
@@ -2223,7 +3719,15 @@
    "gana": 22,
    "m1": -0.255,
    "m2": -0.378,
-   "caida": 13.7
+   "caida": 13.7,
+   "stop_pips_mediana": 2119,
+   "pips_media": -721.4,
+   "pips_ganadora_media": 4842,
+   "pips_perdedora_media": -2286,
+   "pips_total": -29578,
+   "objetivo_pips_mediana": 6357,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "cuerda_6": {
    "n": 41,
@@ -2232,7 +3736,15 @@
    "gana": 32,
    "m1": -0.35,
    "m2": -0.091,
-   "caida": 11.6
+   "caida": 11.6,
+   "stop_pips_mediana": 2119,
+   "pips_media": -512.4,
+   "pips_ganadora_media": 1918,
+   "pips_perdedora_media": -1641,
+   "pips_total": -21010,
+   "objetivo_pips_mediana": 1732,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "cuerda_30": {
    "n": 41,
@@ -2241,7 +3753,15 @@
    "gana": 32,
    "m1": -0.406,
    "m2": -0.143,
-   "caida": 16.5
+   "caida": 16.5,
+   "stop_pips_mediana": 2119,
+   "pips_media": -516.4,
+   "pips_ganadora_media": 2554,
+   "pips_perdedora_media": -1942,
+   "pips_total": -21174,
+   "objetivo_pips_mediana": 1732,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   }
  },
  "NAS100 | ventas | SB": {
@@ -2256,28 +3776,92 @@
   "cuerda_pct": 0,
   "velas_a_cuerda": null,
   "1R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1450,
+   "pips_media": -1450.0,
+   "pips_ganadora_media": null,
+   "pips_perdedora_media": -1450,
+   "pips_total": -2900,
+   "objetivo_pips_mediana": 1450,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "1R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1450,
+   "pips_media": -1450.0,
+   "pips_ganadora_media": null,
+   "pips_perdedora_media": -1450,
+   "pips_total": -2900,
+   "objetivo_pips_mediana": 1450,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "2R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1450,
+   "pips_media": -1450.0,
+   "pips_ganadora_media": null,
+   "pips_perdedora_media": -1450,
+   "pips_total": -2900,
+   "objetivo_pips_mediana": 2900,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "2R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1450,
+   "pips_media": -1450.0,
+   "pips_ganadora_media": null,
+   "pips_perdedora_media": -1450,
+   "pips_total": -2900,
+   "objetivo_pips_mediana": 2900,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "3R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1450,
+   "pips_media": -1450.0,
+   "pips_ganadora_media": null,
+   "pips_perdedora_media": -1450,
+   "pips_total": -2900,
+   "objetivo_pips_mediana": 4350,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "3R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1450,
+   "pips_media": -1450.0,
+   "pips_ganadora_media": null,
+   "pips_perdedora_media": -1450,
+   "pips_total": -2900,
+   "objetivo_pips_mediana": 4350,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "cuerda_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1450,
+   "pips_media": -1450.0,
+   "pips_ganadora_media": null,
+   "pips_perdedora_media": -1450,
+   "pips_total": -2900,
+   "objetivo_pips_mediana": 2129,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   },
   "cuerda_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1450,
+   "pips_media": -1450.0,
+   "pips_ganadora_media": null,
+   "pips_perdedora_media": -1450,
+   "pips_total": -2900,
+   "objetivo_pips_mediana": 2129,
+   "valor_pip_1_lote": 0.1,
+   "spread_pips": 20.0
   }
  },
  "BTCUSD | compras | FVG": {
@@ -2303,7 +3887,15 @@
    "gana": 48,
    "m1": 0.253,
    "m2": -0.119,
-   "caida": 2.1
+   "caida": 2.1,
+   "stop_pips_mediana": 2274,
+   "pips_media": 219.8,
+   "pips_ganadora_media": 1266,
+   "pips_perdedora_media": -731,
+   "pips_total": 4616,
+   "objetivo_pips_mediana": 2274,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "1R_30": {
    "n": 21,
@@ -2312,7 +3904,15 @@
    "gana": 62,
    "m1": 0.307,
    "m2": 0.213,
-   "caida": 1.7
+   "caida": 1.7,
+   "stop_pips_mediana": 2274,
+   "pips_media": 491.4,
+   "pips_ganadora_media": 2075,
+   "pips_perdedora_media": -2082,
+   "pips_total": 10319,
+   "objetivo_pips_mediana": 2274,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "2R_6": {
    "n": 21,
@@ -2321,7 +3921,15 @@
    "gana": 48,
    "m1": 0.43,
    "m2": -0.024,
-   "caida": 2.1
+   "caida": 2.1,
+   "stop_pips_mediana": 2274,
+   "pips_media": 470.3,
+   "pips_ganadora_media": 1792,
+   "pips_perdedora_media": -731,
+   "pips_total": 9877,
+   "objetivo_pips_mediana": 4549,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "2R_30": {
    "n": 21,
@@ -2330,7 +3938,15 @@
    "gana": 52,
    "m1": 0.66,
    "m2": -0.164,
-   "caida": 2.4
+   "caida": 2.4,
+   "stop_pips_mediana": 2274,
+   "pips_media": 592.5,
+   "pips_ganadora_media": 2870,
+   "pips_perdedora_media": -1913,
+   "pips_total": 12443,
+   "objetivo_pips_mediana": 4549,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "3R_6": {
    "n": 21,
@@ -2339,7 +3955,15 @@
    "gana": 48,
    "m1": 0.39,
    "m2": 0.076,
-   "caida": 2.1
+   "caida": 2.1,
+   "stop_pips_mediana": 2274,
+   "pips_media": 520.5,
+   "pips_ganadora_media": 1897,
+   "pips_perdedora_media": -731,
+   "pips_total": 10931,
+   "objetivo_pips_mediana": 6823,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "3R_30": {
    "n": 21,
@@ -2348,7 +3972,15 @@
    "gana": 52,
    "m1": 0.95,
    "m2": -0.064,
-   "caida": 2.4
+   "caida": 2.4,
+   "stop_pips_mediana": 2274,
+   "pips_media": 935.6,
+   "pips_ganadora_media": 3525,
+   "pips_perdedora_media": -1913,
+   "pips_total": 19648,
+   "objetivo_pips_mediana": 6823,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "cuerda_6": {
    "n": 21,
@@ -2357,7 +3989,15 @@
    "gana": 48,
    "m1": 0.163,
    "m2": -0.152,
-   "caida": 2.1
+   "caida": 2.1,
+   "stop_pips_mediana": 2274,
+   "pips_media": 166.2,
+   "pips_ganadora_media": 1153,
+   "pips_perdedora_media": -731,
+   "pips_total": 3490,
+   "objetivo_pips_mediana": 1681,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "cuerda_30": {
    "n": 21,
@@ -2366,7 +4006,15 @@
    "gana": 71,
    "m1": 0.366,
    "m2": -0.107,
-   "caida": 1.8
+   "caida": 1.8,
+   "stop_pips_mediana": 2274,
+   "pips_media": 810.7,
+   "pips_ganadora_media": 1611,
+   "pips_perdedora_media": -1189,
+   "pips_total": 17024,
+   "objetivo_pips_mediana": 1681,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   }
  },
  "BTCUSD | compras | OB": {
@@ -2392,7 +4040,15 @@
    "gana": 43,
    "m1": -0.008,
    "m2": -0.098,
-   "caida": 3.2
+   "caida": 3.2,
+   "stop_pips_mediana": 2694,
+   "pips_media": -158.4,
+   "pips_ganadora_media": 1274,
+   "pips_perdedora_media": -1250,
+   "pips_total": -5860,
+   "objetivo_pips_mediana": 2694,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "1R_30": {
    "n": 37,
@@ -2401,7 +4057,15 @@
    "gana": 43,
    "m1": -0.0,
    "m2": -0.21,
-   "caida": 4.0
+   "caida": 4.0,
+   "stop_pips_mediana": 2694,
+   "pips_media": -241.6,
+   "pips_ganadora_media": 2069,
+   "pips_perdedora_media": -2002,
+   "pips_total": -8940,
+   "objetivo_pips_mediana": 2694,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "2R_6": {
    "n": 37,
@@ -2410,7 +4074,15 @@
    "gana": 35,
    "m1": -0.118,
    "m2": -0.154,
-   "caida": 5.4
+   "caida": 5.4,
+   "stop_pips_mediana": 2694,
+   "pips_media": -252.1,
+   "pips_ganadora_media": 1398,
+   "pips_perdedora_media": -1146,
+   "pips_total": -9326,
+   "objetivo_pips_mediana": 5389,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "2R_30": {
    "n": 37,
@@ -2419,7 +4091,15 @@
    "gana": 41,
    "m1": 0.147,
    "m2": -0.049,
-   "caida": 4.1
+   "caida": 4.1,
+   "stop_pips_mediana": 2694,
+   "pips_media": 134.5,
+   "pips_ganadora_media": 3226,
+   "pips_perdedora_media": -1973,
+   "pips_total": 4977,
+   "objetivo_pips_mediana": 5389,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "3R_6": {
    "n": 37,
@@ -2428,7 +4108,15 @@
    "gana": 32,
    "m1": -0.118,
    "m2": -0.206,
-   "caida": 5.9
+   "caida": 5.9,
+   "stop_pips_mediana": 2694,
+   "pips_media": -240.1,
+   "pips_ganadora_media": 1432,
+   "pips_perdedora_media": -1146,
+   "pips_total": -8883,
+   "objetivo_pips_mediana": 8084,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "3R_30": {
    "n": 37,
@@ -2437,7 +4125,15 @@
    "gana": 38,
    "m1": 0.3,
    "m2": -0.133,
-   "caida": 5.0
+   "caida": 5.0,
+   "stop_pips_mediana": 2694,
+   "pips_media": 224.7,
+   "pips_ganadora_media": 3741,
+   "pips_perdedora_media": -1915,
+   "pips_total": 8315,
+   "objetivo_pips_mediana": 8084,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "cuerda_6": {
    "n": 37,
@@ -2446,7 +4142,15 @@
    "gana": 38,
    "m1": -0.086,
    "m2": -0.263,
-   "caida": 5.5
+   "caida": 5.5,
+   "stop_pips_mediana": 2694,
+   "pips_media": -319.2,
+   "pips_ganadora_media": 964,
+   "pips_perdedora_media": -1100,
+   "pips_total": -11809,
+   "objetivo_pips_mediana": 682,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "cuerda_30": {
    "n": 37,
@@ -2455,7 +4159,15 @@
    "gana": 54,
    "m1": -0.097,
    "m2": -0.024,
-   "caida": 3.3
+   "caida": 3.3,
+   "stop_pips_mediana": 2694,
+   "pips_media": -48.5,
+   "pips_ganadora_media": 1116,
+   "pips_perdedora_media": -1419,
+   "pips_total": -1794,
+   "objetivo_pips_mediana": 682,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   }
  },
  "BTCUSD | compras | SB": {
@@ -2475,28 +4187,92 @@
    "max": 3
   },
   "1R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1259,
+   "pips_media": 998.2,
+   "pips_ganadora_media": 998,
+   "pips_perdedora_media": null,
+   "pips_total": 1996,
+   "objetivo_pips_mediana": 1259,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "1R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1259,
+   "pips_media": 6.0,
+   "pips_ganadora_media": 1266,
+   "pips_perdedora_media": -1253,
+   "pips_total": 12,
+   "objetivo_pips_mediana": 1259,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "2R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1259,
+   "pips_media": 190.9,
+   "pips_ganadora_media": 731,
+   "pips_perdedora_media": -349,
+   "pips_total": 382,
+   "objetivo_pips_mediana": 2519,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "2R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1259,
+   "pips_media": 638.8,
+   "pips_ganadora_media": 2531,
+   "pips_perdedora_media": -1253,
+   "pips_total": 1278,
+   "objetivo_pips_mediana": 2519,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "3R_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1259,
+   "pips_media": 190.9,
+   "pips_ganadora_media": 731,
+   "pips_perdedora_media": -349,
+   "pips_total": 382,
+   "objetivo_pips_mediana": 3778,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "3R_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1259,
+   "pips_media": -276.5,
+   "pips_ganadora_media": 700,
+   "pips_perdedora_media": -1253,
+   "pips_total": -553,
+   "objetivo_pips_mediana": 3778,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "cuerda_6": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1259,
+   "pips_media": 830.4,
+   "pips_ganadora_media": 830,
+   "pips_perdedora_media": null,
+   "pips_total": 1661,
+   "objetivo_pips_mediana": 1338,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "cuerda_30": {
-   "n": 2
+   "n": 2,
+   "stop_pips_mediana": 1259,
+   "pips_media": -161.7,
+   "pips_ganadora_media": 930,
+   "pips_perdedora_media": -1253,
+   "pips_total": -323,
+   "objetivo_pips_mediana": 1338,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   }
  },
  "BTCUSD | ventas | FVG": {
@@ -2522,7 +4298,15 @@
    "gana": 38,
    "m1": -0.08,
    "m2": -0.207,
-   "caida": 3.3
+   "caida": 3.3,
+   "stop_pips_mediana": 2420,
+   "pips_media": -235.9,
+   "pips_ganadora_media": 1333,
+   "pips_perdedora_media": -1216,
+   "pips_total": -6133,
+   "objetivo_pips_mediana": 2420,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "1R_30": {
    "n": 26,
@@ -2531,7 +4315,15 @@
    "gana": 35,
    "m1": -0.386,
    "m2": -0.056,
-   "caida": 5.7
+   "caida": 5.7,
+   "stop_pips_mediana": 2420,
+   "pips_media": -530.0,
+   "pips_ganadora_media": 1847,
+   "pips_perdedora_media": -2016,
+   "pips_total": -13780,
+   "objetivo_pips_mediana": 2420,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "2R_6": {
    "n": 26,
@@ -2540,7 +4332,15 @@
    "gana": 38,
    "m1": -0.044,
    "m2": -0.146,
-   "caida": 3.1
+   "caida": 3.1,
+   "stop_pips_mediana": 2420,
+   "pips_media": -153.0,
+   "pips_ganadora_media": 1548,
+   "pips_perdedora_media": -1216,
+   "pips_total": -3977,
+   "objetivo_pips_mediana": 4841,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "2R_30": {
    "n": 26,
@@ -2549,7 +4349,15 @@
    "gana": 31,
    "m1": -0.242,
    "m2": 0.038,
-   "caida": 4.0
+   "caida": 4.0,
+   "stop_pips_mediana": 2420,
+   "pips_media": -215.8,
+   "pips_ganadora_media": 3115,
+   "pips_perdedora_media": -1979,
+   "pips_total": -5612,
+   "objetivo_pips_mediana": 4841,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "3R_6": {
    "n": 26,
@@ -2558,7 +4366,15 @@
    "gana": 38,
    "m1": 0.031,
    "m2": -0.146,
-   "caida": 3.1
+   "caida": 3.1,
+   "stop_pips_mediana": 2420,
+   "pips_media": -91.1,
+   "pips_ganadora_media": 1709,
+   "pips_perdedora_media": -1216,
+   "pips_total": -2370,
+   "objetivo_pips_mediana": 7261,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "3R_30": {
    "n": 26,
@@ -2567,7 +4383,15 @@
    "gana": 27,
    "m1": -0.4,
    "m2": 0.083,
-   "caida": 6.1
+   "caida": 6.1,
+   "stop_pips_mediana": 2420,
+   "pips_media": -415.6,
+   "pips_ganadora_media": 3197,
+   "pips_perdedora_media": -2021,
+   "pips_total": -10805,
+   "objetivo_pips_mediana": 7261,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "cuerda_6": {
    "n": 26,
@@ -2576,7 +4400,15 @@
    "gana": 38,
    "m1": -0.099,
    "m2": -0.282,
-   "caida": 4.3
+   "caida": 4.3,
+   "stop_pips_mediana": 2420,
+   "pips_media": -379.2,
+   "pips_ganadora_media": 960,
+   "pips_perdedora_media": -1216,
+   "pips_total": -9859,
+   "objetivo_pips_mediana": 1305,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "cuerda_30": {
    "n": 26,
@@ -2585,7 +4417,15 @@
    "gana": 46,
    "m1": -0.3,
    "m2": -0.065,
-   "caida": 5.4
+   "caida": 5.4,
+   "stop_pips_mediana": 2420,
+   "pips_media": -530.5,
+   "pips_ganadora_media": 1365,
+   "pips_perdedora_media": -2155,
+   "pips_total": -13793,
+   "objetivo_pips_mediana": 1305,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   }
  },
  "BTCUSD | ventas | OB": {
@@ -2611,7 +4451,15 @@
    "gana": 33,
    "m1": -0.137,
    "m2": -0.277,
-   "caida": 6.6
+   "caida": 6.6,
+   "stop_pips_mediana": 2168,
+   "pips_media": -333.6,
+   "pips_ganadora_media": 1083,
+   "pips_perdedora_media": -1120,
+   "pips_total": -14012,
+   "objetivo_pips_mediana": 2168,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "1R_30": {
    "n": 42,
@@ -2620,7 +4468,15 @@
    "gana": 40,
    "m1": -0.109,
    "m2": -0.33,
-   "caida": 7.3
+   "caida": 7.3,
+   "stop_pips_mediana": 2168,
+   "pips_media": -455.1,
+   "pips_ganadora_media": 1768,
+   "pips_perdedora_media": -1967,
+   "pips_total": -19115,
+   "objetivo_pips_mediana": 2168,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "2R_6": {
    "n": 42,
@@ -2629,7 +4485,15 @@
    "gana": 31,
    "m1": -0.19,
    "m2": -0.325,
-   "caida": 8.2
+   "caida": 8.2,
+   "stop_pips_mediana": 2168,
+   "pips_media": -358.8,
+   "pips_ganadora_media": 1134,
+   "pips_perdedora_media": -1105,
+   "pips_total": -15069,
+   "objetivo_pips_mediana": 4336,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "2R_30": {
    "n": 42,
@@ -2638,7 +4502,15 @@
    "gana": 36,
    "m1": -0.176,
    "m2": -0.15,
-   "caida": 6.1
+   "caida": 6.1,
+   "stop_pips_mediana": 2168,
+   "pips_media": -302.1,
+   "pips_ganadora_media": 2488,
+   "pips_perdedora_media": -1852,
+   "pips_total": -12687,
+   "objetivo_pips_mediana": 4336,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "3R_6": {
    "n": 42,
@@ -2647,7 +4519,15 @@
    "gana": 31,
    "m1": -0.206,
    "m2": -0.325,
-   "caida": 8.5
+   "caida": 8.5,
+   "stop_pips_mediana": 2168,
+   "pips_media": -375.8,
+   "pips_ganadora_media": 1083,
+   "pips_perdedora_media": -1105,
+   "pips_total": -15782,
+   "objetivo_pips_mediana": 6504,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "3R_30": {
    "n": 42,
@@ -2656,7 +4536,15 @@
    "gana": 31,
    "m1": -0.481,
    "m2": -0.285,
-   "caida": 12.0
+   "caida": 12.0,
+   "stop_pips_mediana": 2168,
+   "pips_media": -536.9,
+   "pips_ganadora_media": 2238,
+   "pips_perdedora_media": -1781,
+   "pips_total": -22548,
+   "objetivo_pips_mediana": 6504,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "cuerda_6": {
    "n": 42,
@@ -2665,7 +4553,15 @@
    "gana": 36,
    "m1": -0.152,
    "m2": -0.307,
-   "caida": 7.3
+   "caida": 7.3,
+   "stop_pips_mediana": 2168,
+   "pips_media": -379.9,
+   "pips_ganadora_media": 572,
+   "pips_perdedora_media": -966,
+   "pips_total": -15958,
+   "objetivo_pips_mediana": 769,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "cuerda_30": {
    "n": 42,
@@ -2674,7 +4570,15 @@
    "gana": 38,
    "m1": -0.265,
    "m2": -0.333,
-   "caida": 9.5
+   "caida": 9.5,
+   "stop_pips_mediana": 2168,
+   "pips_media": -577.2,
+   "pips_ganadora_media": 960,
+   "pips_perdedora_media": -1523,
+   "pips_total": -24241,
+   "objetivo_pips_mediana": 769,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   }
  },
  "BTCUSD | ventas | SB": {
@@ -2694,28 +4598,92 @@
    "max": 14
   },
   "1R_6": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 2759,
+   "pips_media": -283.7,
+   "pips_ganadora_media": 300,
+   "pips_perdedora_media": -868,
+   "pips_total": -1702,
+   "objetivo_pips_mediana": 2759,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "1R_30": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 2759,
+   "pips_media": -731.5,
+   "pips_ganadora_media": 2183,
+   "pips_perdedora_media": -2189,
+   "pips_total": -4389,
+   "objetivo_pips_mediana": 2759,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "2R_6": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 2759,
+   "pips_media": -283.7,
+   "pips_ganadora_media": 300,
+   "pips_perdedora_media": -868,
+   "pips_total": -1702,
+   "objetivo_pips_mediana": 5518,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "2R_30": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 2759,
+   "pips_media": -529.8,
+   "pips_ganadora_media": 2789,
+   "pips_perdedora_media": -2189,
+   "pips_total": -3179,
+   "objetivo_pips_mediana": 5518,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "3R_6": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 2759,
+   "pips_media": -283.7,
+   "pips_ganadora_media": 300,
+   "pips_perdedora_media": -868,
+   "pips_total": -1702,
+   "objetivo_pips_mediana": 8277,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "3R_30": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 2759,
+   "pips_media": -132.8,
+   "pips_ganadora_media": 3980,
+   "pips_perdedora_media": -2189,
+   "pips_total": -797,
+   "objetivo_pips_mediana": 8277,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "cuerda_6": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 2759,
+   "pips_media": 30.5,
+   "pips_ganadora_media": 391,
+   "pips_perdedora_media": -691,
+   "pips_total": 183,
+   "objetivo_pips_mediana": 942,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   },
   "cuerda_30": {
-   "n": 6
+   "n": 6,
+   "stop_pips_mediana": 2759,
+   "pips_media": -414.8,
+   "pips_ganadora_media": 978,
+   "pips_perdedora_media": -3201,
+   "pips_total": -2489,
+   "objetivo_pips_mediana": 942,
+   "valor_pip_1_lote": 1.0,
+   "spread_pips": 40.0
   }
  }
 }

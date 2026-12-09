@@ -9,7 +9,8 @@
   "caida": 50.4,
   "dias": 7.3,
   "ventas": 467,
-  "compras": 502
+  "compras": 502,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "4.9R | F0 sin filtro | XAUUSD": {
   "n": 206,
@@ -21,7 +22,15 @@
   "caida": 11.3,
   "dias": 8.4,
   "ventas": 100,
-  "compras": 106
+  "compras": 106,
+  "stop_pips_mediana": 385,
+  "pips_media": 140.7,
+  "pips_ganadora_media": 1075,
+  "pips_perdedora_media": -542,
+  "pips_total": 28978,
+  "objetivo_pips_mediana": 1885,
+  "valor_pip_1_lote": 10.0,
+  "spread_pips": 3.5
  },
  "4.9R | F0 sin filtro | XAGUSD": {
   "n": 209,
@@ -33,7 +42,15 @@
   "caida": 16.7,
   "dias": 7.5,
   "ventas": 109,
-  "compras": 100
+  "compras": 100,
+  "stop_pips_mediana": 81,
+  "pips_media": 10.7,
+  "pips_ganadora_media": 318,
+  "pips_perdedora_media": -154,
+  "pips_total": 2231,
+  "objetivo_pips_mediana": 396,
+  "valor_pip_1_lote": 50.0,
+  "spread_pips": 3.5
  },
  "4.9R | F0 sin filtro | US500": {
   "n": 207,
@@ -45,7 +62,15 @@
   "caida": 37.8,
   "dias": 6.9,
   "ventas": 98,
-  "compras": 109
+  "compras": 109,
+  "stop_pips_mediana": 666,
+  "pips_media": -132.0,
+  "pips_ganadora_media": 1181,
+  "pips_perdedora_media": -693,
+  "pips_total": -27320,
+  "objetivo_pips_mediana": 3262,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 7.0
  },
  "4.9R | F0 sin filtro | NAS100": {
   "n": 208,
@@ -57,7 +82,15 @@
   "caida": 30.5,
   "dias": 6.8,
   "ventas": 90,
-  "compras": 118
+  "compras": 118,
+  "stop_pips_mediana": 3241,
+  "pips_media": -494.7,
+  "pips_ganadora_media": 6667,
+  "pips_perdedora_media": -3536,
+  "pips_total": -102904,
+  "objetivo_pips_mediana": 15883,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 20.0
  },
  "4.9R | F0 sin filtro | BTCUSD": {
   "n": 139,
@@ -69,7 +102,15 @@
   "caida": 17.0,
   "dias": 6.8,
   "ventas": 70,
-  "compras": 69
+  "compras": 69,
+  "stop_pips_mediana": 2660,
+  "pips_media": 10.0,
+  "pips_ganadora_media": 6290,
+  "pips_perdedora_media": -2803,
+  "pips_total": 1388,
+  "objetivo_pips_mediana": 13032,
+  "valor_pip_1_lote": 1.0,
+  "spread_pips": 40.0
  },
  "4.9R | F0 sin filtro | compras": {
   "n": 502,
@@ -81,7 +122,8 @@
   "caida": 26.7,
   "dias": 7.9,
   "ventas": 0,
-  "compras": 502
+  "compras": 502,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "4.9R | F0 sin filtro | ventas": {
   "n": 467,
@@ -93,7 +135,8 @@
   "caida": 135.8,
   "dias": 6.6,
   "ventas": 467,
-  "compras": 0
+  "compras": 0,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "4.9R | F1 semana anterior | TODOS": {
   "n": 487,
@@ -105,7 +148,8 @@
   "caida": 20.6,
   "dias": 7.4,
   "ventas": 203,
-  "compras": 284
+  "compras": 284,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "4.9R | F1 semana anterior | XAUUSD": {
   "n": 109,
@@ -117,7 +161,15 @@
   "caida": 9.5,
   "dias": 8.7,
   "ventas": 45,
-  "compras": 64
+  "compras": 64,
+  "stop_pips_mediana": 355,
+  "pips_media": 218.2,
+  "pips_ganadora_media": 1131,
+  "pips_perdedora_media": -474,
+  "pips_total": 23788,
+  "objetivo_pips_mediana": 1740,
+  "valor_pip_1_lote": 10.0,
+  "spread_pips": 3.5
  },
  "4.9R | F1 semana anterior | XAGUSD": {
   "n": 102,
@@ -129,7 +181,15 @@
   "caida": 14.5,
   "dias": 8.0,
   "ventas": 48,
-  "compras": 54
+  "compras": 54,
+  "stop_pips_mediana": 75,
+  "pips_media": 48.3,
+  "pips_ganadora_media": 333,
+  "pips_perdedora_media": -135,
+  "pips_total": 4927,
+  "objetivo_pips_mediana": 369,
+  "valor_pip_1_lote": 50.0,
+  "spread_pips": 3.5
  },
  "4.9R | F1 semana anterior | US500": {
   "n": 99,
@@ -141,7 +201,15 @@
   "caida": 16.7,
   "dias": 6.9,
   "ventas": 37,
-  "compras": 62
+  "compras": 62,
+  "stop_pips_mediana": 664,
+  "pips_media": -116.2,
+  "pips_ganadora_media": 1239,
+  "pips_perdedora_media": -678,
+  "pips_total": -11507,
+  "objetivo_pips_mediana": 3255,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 7.0
  },
  "4.9R | F1 semana anterior | NAS100": {
   "n": 102,
@@ -153,7 +221,15 @@
   "caida": 22.1,
   "dias": 6.5,
   "ventas": 35,
-  "compras": 67
+  "compras": 67,
+  "stop_pips_mediana": 3082,
+  "pips_media": -902.0,
+  "pips_ganadora_media": 6385,
+  "pips_perdedora_media": -3525,
+  "pips_total": -92009,
+  "objetivo_pips_mediana": 15100,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 20.0
  },
  "4.9R | F1 semana anterior | BTCUSD": {
   "n": 75,
@@ -165,7 +241,15 @@
   "caida": 12.9,
   "dias": 6.7,
   "ventas": 38,
-  "compras": 37
+  "compras": 37,
+  "stop_pips_mediana": 2787,
+  "pips_media": 130.0,
+  "pips_ganadora_media": 6788,
+  "pips_perdedora_media": -2815,
+  "pips_total": 9751,
+  "objetivo_pips_mediana": 13658,
+  "valor_pip_1_lote": 1.0,
+  "spread_pips": 40.0
  },
  "4.9R | F1 semana anterior | compras": {
   "n": 284,
@@ -177,7 +261,8 @@
   "caida": 12.4,
   "dias": 8.1,
   "ventas": 0,
-  "compras": 284
+  "compras": 284,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "4.9R | F1 semana anterior | ventas": {
   "n": 203,
@@ -189,7 +274,8 @@
   "caida": 59.2,
   "dias": 6.5,
   "ventas": 203,
-  "compras": 0
+  "compras": 0,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "4.9R | F2 media 10 semanas | TODOS": {
   "n": 474,
@@ -201,7 +287,8 @@
   "caida": 24.1,
   "dias": 7.6,
   "ventas": 151,
-  "compras": 323
+  "compras": 323,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "4.9R | F2 media 10 semanas | XAUUSD": {
   "n": 105,
@@ -213,7 +300,15 @@
   "caida": 5.1,
   "dias": 8.9,
   "ventas": 35,
-  "compras": 70
+  "compras": 70,
+  "stop_pips_mediana": 370,
+  "pips_media": 301.8,
+  "pips_ganadora_media": 1091,
+  "pips_perdedora_media": -502,
+  "pips_total": 31692,
+  "objetivo_pips_mediana": 1811,
+  "valor_pip_1_lote": 10.0,
+  "spread_pips": 3.5
  },
  "4.9R | F2 media 10 semanas | XAGUSD": {
   "n": 103,
@@ -225,7 +320,15 @@
   "caida": 13.8,
   "dias": 8.1,
   "ventas": 43,
-  "compras": 60
+  "compras": 60,
+  "stop_pips_mediana": 78,
+  "pips_media": 72.0,
+  "pips_ganadora_media": 386,
+  "pips_perdedora_media": -153,
+  "pips_total": 7415,
+  "objetivo_pips_mediana": 381,
+  "valor_pip_1_lote": 50.0,
+  "spread_pips": 3.5
  },
  "4.9R | F2 media 10 semanas | US500": {
   "n": 97,
@@ -237,7 +340,15 @@
   "caida": 19.9,
   "dias": 7.5,
   "ventas": 21,
-  "compras": 76
+  "compras": 76,
+  "stop_pips_mediana": 680,
+  "pips_media": -124.6,
+  "pips_ganadora_media": 968,
+  "pips_perdedora_media": -688,
+  "pips_total": -12082,
+  "objetivo_pips_mediana": 3332,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 7.0
  },
  "4.9R | F2 media 10 semanas | NAS100": {
   "n": 103,
@@ -249,7 +360,15 @@
   "caida": 18.0,
   "dias": 6.8,
   "ventas": 19,
-  "compras": 84
+  "compras": 84,
+  "stop_pips_mediana": 2890,
+  "pips_media": -670.9,
+  "pips_ganadora_media": 5713,
+  "pips_perdedora_media": -3420,
+  "pips_total": -69101,
+  "objetivo_pips_mediana": 14163,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 20.0
  },
  "4.9R | F2 media 10 semanas | BTCUSD": {
   "n": 66,
@@ -261,7 +380,15 @@
   "caida": 14.4,
   "dias": 6.2,
   "ventas": 33,
-  "compras": 33
+  "compras": 33,
+  "stop_pips_mediana": 2834,
+  "pips_media": -174.3,
+  "pips_ganadora_media": 7869,
+  "pips_perdedora_media": -2965,
+  "pips_total": -11503,
+  "objetivo_pips_mediana": 13888,
+  "valor_pip_1_lote": 1.0,
+  "spread_pips": 40.0
  },
  "4.9R | F2 media 10 semanas | compras": {
   "n": 323,
@@ -273,7 +400,8 @@
   "caida": 16.8,
   "dias": 7.8,
   "ventas": 0,
-  "compras": 323
+  "compras": 323,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "4.9R | F2 media 10 semanas | ventas": {
   "n": 151,
@@ -285,7 +413,8 @@
   "caida": 38.7,
   "dias": 7.3,
   "ventas": 151,
-  "compras": 0
+  "compras": 0,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "4.9R | F3 mes anterior | TODOS": {
   "n": 491,
@@ -297,7 +426,8 @@
   "caida": 22.5,
   "dias": 7.6,
   "ventas": 190,
-  "compras": 301
+  "compras": 301,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "4.9R | F3 mes anterior | XAUUSD": {
   "n": 114,
@@ -309,7 +439,15 @@
   "caida": 5.6,
   "dias": 8.9,
   "ventas": 42,
-  "compras": 72
+  "compras": 72,
+  "stop_pips_mediana": 369,
+  "pips_media": 309.3,
+  "pips_ganadora_media": 1102,
+  "pips_perdedora_media": -483,
+  "pips_total": 35257,
+  "objetivo_pips_mediana": 1806,
+  "valor_pip_1_lote": 10.0,
+  "spread_pips": 3.5
  },
  "4.9R | F3 mes anterior | XAGUSD": {
   "n": 110,
@@ -321,7 +459,15 @@
   "caida": 10.8,
   "dias": 7.7,
   "ventas": 53,
-  "compras": 57
+  "compras": 57,
+  "stop_pips_mediana": 84,
+  "pips_media": 62.5,
+  "pips_ganadora_media": 401,
+  "pips_perdedora_media": -163,
+  "pips_total": 6873,
+  "objetivo_pips_mediana": 410,
+  "valor_pip_1_lote": 50.0,
+  "spread_pips": 3.5
  },
  "4.9R | F3 mes anterior | US500": {
   "n": 98,
@@ -333,7 +479,15 @@
   "caida": 15.4,
   "dias": 7.5,
   "ventas": 33,
-  "compras": 65
+  "compras": 65,
+  "stop_pips_mediana": 658,
+  "pips_media": -101.0,
+  "pips_ganadora_media": 929,
+  "pips_perdedora_media": -673,
+  "pips_total": -9897,
+  "objetivo_pips_mediana": 3222,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 7.0
  },
  "4.9R | F3 mes anterior | NAS100": {
   "n": 102,
@@ -345,7 +499,15 @@
   "caida": 19.4,
   "dias": 6.7,
   "ventas": 29,
-  "compras": 73
+  "compras": 73,
+  "stop_pips_mediana": 3265,
+  "pips_media": -616.3,
+  "pips_ganadora_media": 5462,
+  "pips_perdedora_media": -3523,
+  "pips_total": -62861,
+  "objetivo_pips_mediana": 16000,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 20.0
  },
  "4.9R | F3 mes anterior | BTCUSD": {
   "n": 67,
@@ -357,7 +519,15 @@
   "caida": 10.2,
   "dias": 6.5,
   "ventas": 33,
-  "compras": 34
+  "compras": 34,
+  "stop_pips_mediana": 2692,
+  "pips_media": 210.4,
+  "pips_ganadora_media": 7317,
+  "pips_perdedora_media": -2814,
+  "pips_total": 14096,
+  "objetivo_pips_mediana": 13189,
+  "valor_pip_1_lote": 1.0,
+  "spread_pips": 40.0
  },
  "4.9R | F3 mes anterior | compras": {
   "n": 301,
@@ -369,7 +539,8 @@
   "caida": 9.2,
   "dias": 7.8,
   "ventas": 0,
-  "compras": 301
+  "compras": 301,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "4.9R | F3 mes anterior | ventas": {
   "n": 190,
@@ -381,7 +552,8 @@
   "caida": 36.6,
   "dias": 7.2,
   "ventas": 190,
-  "compras": 0
+  "compras": 0,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "2.75R | F0 sin filtro | TODOS": {
   "n": 969,
@@ -393,7 +565,8 @@
   "caida": 67.3,
   "dias": 6.4,
   "ventas": 467,
-  "compras": 502
+  "compras": 502,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "2.75R | F0 sin filtro | XAUUSD": {
   "n": 206,
@@ -405,7 +578,15 @@
   "caida": 12.0,
   "dias": 7.4,
   "ventas": 100,
-  "compras": 106
+  "compras": 106,
+  "stop_pips_mediana": 385,
+  "pips_media": 107.6,
+  "pips_ganadora_media": 944,
+  "pips_perdedora_media": -541,
+  "pips_total": 22175,
+  "objetivo_pips_mediana": 1058,
+  "valor_pip_1_lote": 10.0,
+  "spread_pips": 3.5
  },
  "2.75R | F0 sin filtro | XAGUSD": {
   "n": 209,
@@ -417,7 +598,15 @@
   "caida": 20.9,
   "dias": 6.5,
   "ventas": 109,
-  "compras": 100
+  "compras": 100,
+  "stop_pips_mediana": 81,
+  "pips_media": 3.2,
+  "pips_ganadora_media": 284,
+  "pips_perdedora_media": -151,
+  "pips_total": 672,
+  "objetivo_pips_mediana": 222,
+  "valor_pip_1_lote": 50.0,
+  "spread_pips": 3.5
  },
  "2.75R | F0 sin filtro | US500": {
   "n": 207,
@@ -429,7 +618,15 @@
   "caida": 33.0,
   "dias": 6.1,
   "ventas": 98,
-  "compras": 109
+  "compras": 109,
+  "stop_pips_mediana": 666,
+  "pips_media": -95.8,
+  "pips_ganadora_media": 1243,
+  "pips_perdedora_media": -695,
+  "pips_total": -19832,
+  "objetivo_pips_mediana": 1831,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 7.0
  },
  "2.75R | F0 sin filtro | NAS100": {
   "n": 208,
@@ -441,7 +638,15 @@
   "caida": 27.3,
   "dias": 5.9,
   "ventas": 90,
-  "compras": 118
+  "compras": 118,
+  "stop_pips_mediana": 3241,
+  "pips_media": -407.7,
+  "pips_ganadora_media": 6571,
+  "pips_perdedora_media": -3580,
+  "pips_total": -84794,
+  "objetivo_pips_mediana": 8914,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 20.0
  },
  "2.75R | F0 sin filtro | BTCUSD": {
   "n": 139,
@@ -453,7 +658,15 @@
   "caida": 22.4,
   "dias": 6.0,
   "ventas": 70,
-  "compras": 69
+  "compras": 69,
+  "stop_pips_mediana": 2660,
+  "pips_media": -141.2,
+  "pips_ganadora_media": 5440,
+  "pips_perdedora_media": -2813,
+  "pips_total": -19622,
+  "objetivo_pips_mediana": 7314,
+  "valor_pip_1_lote": 1.0,
+  "spread_pips": 40.0
  },
  "2.75R | F0 sin filtro | compras": {
   "n": 502,
@@ -465,7 +678,8 @@
   "caida": 25.4,
   "dias": 6.8,
   "ventas": 0,
-  "compras": 502
+  "compras": 502,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "2.75R | F0 sin filtro | ventas": {
   "n": 467,
@@ -477,7 +691,8 @@
   "caida": 126.7,
   "dias": 5.9,
   "ventas": 467,
-  "compras": 0
+  "compras": 0,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "2.75R | F1 semana anterior | TODOS": {
   "n": 487,
@@ -489,7 +704,8 @@
   "caida": 25.5,
   "dias": 6.6,
   "ventas": 203,
-  "compras": 284
+  "compras": 284,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "2.75R | F1 semana anterior | XAUUSD": {
   "n": 109,
@@ -501,7 +717,15 @@
   "caida": 9.8,
   "dias": 7.6,
   "ventas": 45,
-  "compras": 64
+  "compras": 64,
+  "stop_pips_mediana": 355,
+  "pips_media": 158.1,
+  "pips_ganadora_media": 930,
+  "pips_perdedora_media": -472,
+  "pips_total": 17230,
+  "objetivo_pips_mediana": 977,
+  "valor_pip_1_lote": 10.0,
+  "spread_pips": 3.5
  },
  "2.75R | F1 semana anterior | XAGUSD": {
   "n": 102,
@@ -513,7 +737,15 @@
   "caida": 12.9,
   "dias": 6.9,
   "ventas": 48,
-  "compras": 54
+  "compras": 54,
+  "stop_pips_mediana": 75,
+  "pips_media": 42.3,
+  "pips_ganadora_media": 294,
+  "pips_perdedora_media": -127,
+  "pips_total": 4314,
+  "objetivo_pips_mediana": 207,
+  "valor_pip_1_lote": 50.0,
+  "spread_pips": 3.5
  },
  "2.75R | F1 semana anterior | US500": {
   "n": 99,
@@ -525,7 +757,15 @@
   "caida": 21.2,
   "dias": 6.6,
   "ventas": 37,
-  "compras": 62
+  "compras": 62,
+  "stop_pips_mediana": 664,
+  "pips_media": -139.7,
+  "pips_ganadora_media": 1159,
+  "pips_perdedora_media": -678,
+  "pips_total": -13830,
+  "objetivo_pips_mediana": 1827,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 7.0
  },
  "2.75R | F1 semana anterior | NAS100": {
   "n": 102,
@@ -537,7 +777,15 @@
   "caida": 18.4,
   "dias": 5.8,
   "ventas": 35,
-  "compras": 67
+  "compras": 67,
+  "stop_pips_mediana": 3082,
+  "pips_media": -791.0,
+  "pips_ganadora_media": 6263,
+  "pips_perdedora_media": -3593,
+  "pips_total": -80687,
+  "objetivo_pips_mediana": 8474,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 20.0
  },
  "2.75R | F1 semana anterior | BTCUSD": {
   "n": 75,
@@ -549,7 +797,15 @@
   "caida": 16.3,
   "dias": 5.9,
   "ventas": 38,
-  "compras": 37
+  "compras": 37,
+  "stop_pips_mediana": 2787,
+  "pips_media": -47.9,
+  "pips_ganadora_media": 5525,
+  "pips_perdedora_media": -2834,
+  "pips_total": -3591,
+  "objetivo_pips_mediana": 7665,
+  "valor_pip_1_lote": 1.0,
+  "spread_pips": 40.0
  },
  "2.75R | F1 semana anterior | compras": {
   "n": 284,
@@ -561,7 +817,8 @@
   "caida": 12.1,
   "dias": 7.1,
   "ventas": 0,
-  "compras": 284
+  "compras": 284,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "2.75R | F1 semana anterior | ventas": {
   "n": 203,
@@ -573,7 +830,8 @@
   "caida": 57.9,
   "dias": 5.9,
   "ventas": 203,
-  "compras": 0
+  "compras": 0,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "2.75R | F2 media 10 semanas | TODOS": {
   "n": 474,
@@ -585,7 +843,8 @@
   "caida": 18.1,
   "dias": 6.6,
   "ventas": 151,
-  "compras": 323
+  "compras": 323,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "2.75R | F2 media 10 semanas | XAUUSD": {
   "n": 105,
@@ -597,7 +856,15 @@
   "caida": 4.2,
   "dias": 7.7,
   "ventas": 35,
-  "compras": 70
+  "compras": 70,
+  "stop_pips_mediana": 370,
+  "pips_media": 259.9,
+  "pips_ganadora_media": 952,
+  "pips_perdedora_media": -502,
+  "pips_total": 27292,
+  "objetivo_pips_mediana": 1016,
+  "valor_pip_1_lote": 10.0,
+  "spread_pips": 3.5
  },
  "2.75R | F2 media 10 semanas | XAGUSD": {
   "n": 103,
@@ -609,7 +876,15 @@
   "caida": 14.2,
   "dias": 6.9,
   "ventas": 43,
-  "compras": 60
+  "compras": 60,
+  "stop_pips_mediana": 78,
+  "pips_media": 55.8,
+  "pips_ganadora_media": 324,
+  "pips_perdedora_media": -145,
+  "pips_total": 5746,
+  "objetivo_pips_mediana": 214,
+  "valor_pip_1_lote": 50.0,
+  "spread_pips": 3.5
  },
  "2.75R | F2 media 10 semanas | US500": {
   "n": 97,
@@ -621,7 +896,15 @@
   "caida": 17.9,
   "dias": 6.7,
   "ventas": 21,
-  "compras": 76
+  "compras": 76,
+  "stop_pips_mediana": 680,
+  "pips_media": -78.2,
+  "pips_ganadora_media": 1104,
+  "pips_perdedora_media": -688,
+  "pips_total": -7590,
+  "objetivo_pips_mediana": 1870,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 7.0
  },
  "2.75R | F2 media 10 semanas | NAS100": {
   "n": 103,
@@ -633,7 +916,15 @@
   "caida": 15.2,
   "dias": 5.8,
   "ventas": 19,
-  "compras": 84
+  "compras": 84,
+  "stop_pips_mediana": 2890,
+  "pips_media": -564.8,
+  "pips_ganadora_media": 5872,
+  "pips_perdedora_media": -3466,
+  "pips_total": -58171,
+  "objetivo_pips_mediana": 7949,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 20.0
  },
  "2.75R | F2 media 10 semanas | BTCUSD": {
   "n": 66,
@@ -645,7 +936,15 @@
   "caida": 13.4,
   "dias": 5.4,
   "ventas": 33,
-  "compras": 33
+  "compras": 33,
+  "stop_pips_mediana": 2834,
+  "pips_media": -374.0,
+  "pips_ganadora_media": 6102,
+  "pips_perdedora_media": -2992,
+  "pips_total": -24683,
+  "objetivo_pips_mediana": 7794,
+  "valor_pip_1_lote": 1.0,
+  "spread_pips": 40.0
  },
  "2.75R | F2 media 10 semanas | compras": {
   "n": 323,
@@ -657,7 +956,8 @@
   "caida": 17.3,
   "dias": 6.6,
   "ventas": 0,
-  "compras": 323
+  "compras": 323,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "2.75R | F2 media 10 semanas | ventas": {
   "n": 151,
@@ -669,7 +969,8 @@
   "caida": 32.7,
   "dias": 6.5,
   "ventas": 151,
-  "compras": 0
+  "compras": 0,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "2.75R | F3 mes anterior | TODOS": {
   "n": 491,
@@ -681,7 +982,8 @@
   "caida": 22.0,
   "dias": 6.6,
   "ventas": 190,
-  "compras": 301
+  "compras": 301,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "2.75R | F3 mes anterior | XAUUSD": {
   "n": 114,
@@ -693,7 +995,15 @@
   "caida": 6.7,
   "dias": 7.8,
   "ventas": 42,
-  "compras": 72
+  "compras": 72,
+  "stop_pips_mediana": 369,
+  "pips_media": 271.5,
+  "pips_ganadora_media": 974,
+  "pips_perdedora_media": -482,
+  "pips_total": 30956,
+  "objetivo_pips_mediana": 1014,
+  "valor_pip_1_lote": 10.0,
+  "spread_pips": 3.5
  },
  "2.75R | F3 mes anterior | XAGUSD": {
   "n": 110,
@@ -705,7 +1015,15 @@
   "caida": 11.4,
   "dias": 6.5,
   "ventas": 53,
-  "compras": 57
+  "compras": 57,
+  "stop_pips_mediana": 84,
+  "pips_media": 47.7,
+  "pips_ganadora_media": 342,
+  "pips_perdedora_media": -156,
+  "pips_total": 5252,
+  "objetivo_pips_mediana": 230,
+  "valor_pip_1_lote": 50.0,
+  "spread_pips": 3.5
  },
  "2.75R | F3 mes anterior | US500": {
   "n": 98,
@@ -717,7 +1035,15 @@
   "caida": 15.1,
   "dias": 6.8,
   "ventas": 33,
-  "compras": 65
+  "compras": 65,
+  "stop_pips_mediana": 658,
+  "pips_media": -50.3,
+  "pips_ganadora_media": 1071,
+  "pips_perdedora_media": -673,
+  "pips_total": -4925,
+  "objetivo_pips_mediana": 1808,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 7.0
  },
  "2.75R | F3 mes anterior | NAS100": {
   "n": 102,
@@ -729,7 +1055,15 @@
   "caida": 17.6,
   "dias": 5.9,
   "ventas": 29,
-  "compras": 73
+  "compras": 73,
+  "stop_pips_mediana": 3265,
+  "pips_media": -442.6,
+  "pips_ganadora_media": 5755,
+  "pips_perdedora_media": -3541,
+  "pips_total": -45148,
+  "objetivo_pips_mediana": 8980,
+  "valor_pip_1_lote": 0.1,
+  "spread_pips": 20.0
  },
  "2.75R | F3 mes anterior | BTCUSD": {
   "n": 67,
@@ -741,7 +1075,15 @@
   "caida": 14.0,
   "dias": 5.8,
   "ventas": 33,
-  "compras": 34
+  "compras": 34,
+  "stop_pips_mediana": 2692,
+  "pips_media": -303.9,
+  "pips_ganadora_media": 5230,
+  "pips_perdedora_media": -2830,
+  "pips_total": -20361,
+  "objetivo_pips_mediana": 7402,
+  "valor_pip_1_lote": 1.0,
+  "spread_pips": 40.0
  },
  "2.75R | F3 mes anterior | compras": {
   "n": 301,
@@ -753,7 +1095,8 @@
   "caida": 10.5,
   "dias": 6.8,
   "ventas": 0,
-  "compras": 301
+  "compras": 301,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  },
  "2.75R | F3 mes anterior | ventas": {
   "n": 190,
@@ -765,6 +1108,7 @@
   "caida": 39.9,
   "dias": 6.4,
   "ventas": 190,
-  "compras": 0
+  "compras": 0,
+  "pips": "ver por mercado (un pip vale distinto en cada mercado)"
  }
 }
