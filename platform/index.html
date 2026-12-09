@@ -166,7 +166,7 @@ td.r{text-align:right}
 const SYMS=[["XAUUSD","Oro"],["XAGUSD","Plata"],["US500","S&P 500"],["NAS100","Nasdaq"],["BTCUSD","BTC"]];
 const TFS=[["M15",900],["H1",3600],["H4",14400],["D",86400],["W",604800]];
 const DIG={XAUUSD:2,XAGUSD:3,US500:1,NAS100:1,BTCUSD:1};
-const CONTRACT={XAUUSD:100,XAGUSD:5000};
+const CONTRACT={XAUUSD:100,XAGUSD:5000,BTCUSD:1,US500:1,NAS100:1}; /* verificar en MT5 (IC/GFT/Axi) */
 const PIP={XAUUSD:0.1,XAGUSD:0.01,BTCUSD:1,US500:0.1,NAS100:0.1}; /* convención de la casa: fibfvg/pips.py */
 const COLORS=["#46c6f0","#f5b142","#ff5a4a","#2fc58a","#c58cff","#e9edf0"];
 const INDS=[
@@ -334,7 +334,8 @@ function calc(t){const dir=t.side==="sell"?-1:1,risk=Math.abs(t.entry-t.sl);cons
   return{stopPips:pp?risk/pp:null,tpPips:pp&&t.tp!=null?Math.abs(t.tp-t.entry)/pp:null,resPips:pp&&t.exit!=null?dir*(t.exit-t.entry)/pp:null,r,riskUsd:cs?risk*t.lots*cs:null,pnl:cs&&t.exit!=null?dir*(t.exit-t.entry)*t.lots*cs:null,rr:t.tp!=null&&risk?Math.abs(t.tp-t.entry)/risk:null}}
 function formTrade(){return{book:$("j_book").value,sym:$("j_sym").value,side:$("j_side").value,lots:num("j_lots"),entry:num("j_entry"),sl:num("j_sl"),tp:num("j_tp"),exit:num("j_exit"),opened:$("j_open").value,closed:$("j_close").value,note:$("j_note").value.trim()}}
 $("jf").addEventListener("input",()=>{const t=formTrade();if(t.entry==null||t.sl==null||!t.lots){$("jcalc").textContent="";return}const c=calc(t);
-  $("jcalc").textContent="Stop "+Math.round(c.stopPips)+" pips"+(c.tpPips!=null?" · Objetivo "+Math.round(c.tpPips)+" pips":"")+(c.resPips!=null?" · Resultado "+Math.round(c.resPips)+" pips":"")+" · "+(c.riskUsd!=null?"Riesgo $"+c.riskUsd.toFixed(2)+" ("+(c.riskUsd/1000).toFixed(2)+" % de 100K)":"Riesgo: escribe el $ en la nota (contrato no definido)")+(c.rr!=null?" · RR "+c.rr.toFixed(2):"")+(c.r!=null?" · Resultado "+c.r.toFixed(2)+"R":"")});
+  const cs=CONTRACT[t.sym],rk=Math.abs(t.entry-t.sl),lt=u=>cs&&rk?Math.floor(u/(rk*cs)*100+1e-9)/100:null,lf=u=>{const v=lt(u);return v>=0.01?v.toFixed(2):"no opera (0.01 = $"+(rk*cs*0.01).toFixed(0)+")"};
+  $("jcalc").textContent="Lote sugerido: GFT 100K (0.75 %) "+lf(750)+" · Billetera 2 $500 / $1,000 / $1,500 / $2,000 (0.5 %): "+[2.5,5,7.5,10].map(lf).join(" / ")+" · Stop "+Math.round(c.stopPips)+" pips"+(c.tpPips!=null?" · Objetivo "+Math.round(c.tpPips)+" pips":"")+(c.resPips!=null?" · Resultado "+Math.round(c.resPips)+" pips":"")+" · "+(c.riskUsd!=null?"Riesgo $"+c.riskUsd.toFixed(2)+" ("+(c.riskUsd/1000).toFixed(2)+" % de 100K)":"Riesgo: escribe el $ en la nota (contrato no definido)")+(c.rr!=null?" · RR "+c.rr.toFixed(2):"")+(c.r!=null?" · Resultado "+c.r.toFixed(2)+"R":"")});
 $("jf").addEventListener("submit",async e=>{e.preventDefault();const t=formTrade();if(!t.opened){const d=new Date(),p=n=>String(n).padStart(2,"0");t.opened=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes())}
   t.saved=new Date().toISOString();if(!db){$("jmsg").textContent="Sin conexión a la base de datos: no se guardó.";return}
   try{if(editId)await db.doc("journal/"+editId).set(t);else await db.collection("journal").add(t);$("jmsg").textContent="Guardado.";resetForm()}catch(err){$("jmsg").textContent="No se pudo guardar ("+esc(err.code||"error")+")."}});

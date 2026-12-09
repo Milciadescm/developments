@@ -1,0 +1,608 @@
+{
+ "stop_1ATR_pips": {
+  "XAUUSD": 1032,
+  "XAGUSD": 340,
+  "US500": 847,
+  "NAS100": 5263,
+  "BTCUSD": 2193
+ },
+ "valor_pip": {
+  "XAUUSD": 10.0,
+  "XAGUSD": 50.0,
+  "BTCUSD": 1.0,
+  "US500": 0.1,
+  "NAS100": 0.1
+ },
+ "tabla": {
+  "XAUUSD | stop 1 ATR (1032 pips) | GFT $100K (Prop) | 0.75 %": {
+   "lote": 0.07,
+   "opera": true,
+   "riesgo_usd": 722.4,
+   "riesgo_pct": 0.722
+  },
+  "XAUUSD | stop 1 ATR (1032 pips) | Billetera 2 $500 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 103.2,
+   "riesgo_con_minimo_pct": 20.64,
+   "cuenta_minima": 20640
+  },
+  "XAUUSD | stop 1 ATR (1032 pips) | Billetera 2 $500 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 103.2,
+   "riesgo_con_minimo_pct": 20.64,
+   "cuenta_minima": 10320
+  },
+  "XAUUSD | stop 1 ATR (1032 pips) | Billetera 2 $1,000 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 103.2,
+   "riesgo_con_minimo_pct": 10.32,
+   "cuenta_minima": 20640
+  },
+  "XAUUSD | stop 1 ATR (1032 pips) | Billetera 2 $1,000 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 103.2,
+   "riesgo_con_minimo_pct": 10.32,
+   "cuenta_minima": 10320
+  },
+  "XAUUSD | stop 1 ATR (1032 pips) | Billetera 2 $1,500 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 103.2,
+   "riesgo_con_minimo_pct": 6.88,
+   "cuenta_minima": 20640
+  },
+  "XAUUSD | stop 1 ATR (1032 pips) | Billetera 2 $1,500 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 103.2,
+   "riesgo_con_minimo_pct": 6.88,
+   "cuenta_minima": 10320
+  },
+  "XAUUSD | stop 1 ATR (1032 pips) | Billetera 2 $2,000 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 103.2,
+   "riesgo_con_minimo_pct": 5.16,
+   "cuenta_minima": 20640
+  },
+  "XAUUSD | stop 1 ATR (1032 pips) | Billetera 2 $2,000 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 103.2,
+   "riesgo_con_minimo_pct": 5.16,
+   "cuenta_minima": 10320
+  },
+  "XAUUSD | stop 1/2 ATR (516 pips) | GFT $100K (Prop) | 0.75 %": {
+   "lote": 0.14,
+   "opera": true,
+   "riesgo_usd": 722.4,
+   "riesgo_pct": 0.722
+  },
+  "XAUUSD | stop 1/2 ATR (516 pips) | Billetera 2 $500 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 51.6,
+   "riesgo_con_minimo_pct": 10.32,
+   "cuenta_minima": 10320
+  },
+  "XAUUSD | stop 1/2 ATR (516 pips) | Billetera 2 $500 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 51.6,
+   "riesgo_con_minimo_pct": 10.32,
+   "cuenta_minima": 5160
+  },
+  "XAUUSD | stop 1/2 ATR (516 pips) | Billetera 2 $1,000 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 51.6,
+   "riesgo_con_minimo_pct": 5.16,
+   "cuenta_minima": 10320
+  },
+  "XAUUSD | stop 1/2 ATR (516 pips) | Billetera 2 $1,000 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 51.6,
+   "riesgo_con_minimo_pct": 5.16,
+   "cuenta_minima": 5160
+  },
+  "XAUUSD | stop 1/2 ATR (516 pips) | Billetera 2 $1,500 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 51.6,
+   "riesgo_con_minimo_pct": 3.44,
+   "cuenta_minima": 10320
+  },
+  "XAUUSD | stop 1/2 ATR (516 pips) | Billetera 2 $1,500 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 51.6,
+   "riesgo_con_minimo_pct": 3.44,
+   "cuenta_minima": 5160
+  },
+  "XAUUSD | stop 1/2 ATR (516 pips) | Billetera 2 $2,000 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 51.6,
+   "riesgo_con_minimo_pct": 2.58,
+   "cuenta_minima": 10320
+  },
+  "XAUUSD | stop 1/2 ATR (516 pips) | Billetera 2 $2,000 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 51.6,
+   "riesgo_con_minimo_pct": 2.58,
+   "cuenta_minima": 5160
+  },
+  "XAGUSD | stop 1 ATR (340 pips) | GFT $100K (Prop) | 0.75 %": {
+   "lote": 0.04,
+   "opera": true,
+   "riesgo_usd": 680.0,
+   "riesgo_pct": 0.68
+  },
+  "XAGUSD | stop 1 ATR (340 pips) | Billetera 2 $500 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 170.0,
+   "riesgo_con_minimo_pct": 34.0,
+   "cuenta_minima": 34000
+  },
+  "XAGUSD | stop 1 ATR (340 pips) | Billetera 2 $500 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 170.0,
+   "riesgo_con_minimo_pct": 34.0,
+   "cuenta_minima": 17000
+  },
+  "XAGUSD | stop 1 ATR (340 pips) | Billetera 2 $1,000 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 170.0,
+   "riesgo_con_minimo_pct": 17.0,
+   "cuenta_minima": 34000
+  },
+  "XAGUSD | stop 1 ATR (340 pips) | Billetera 2 $1,000 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 170.0,
+   "riesgo_con_minimo_pct": 17.0,
+   "cuenta_minima": 17000
+  },
+  "XAGUSD | stop 1 ATR (340 pips) | Billetera 2 $1,500 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 170.0,
+   "riesgo_con_minimo_pct": 11.33,
+   "cuenta_minima": 34000
+  },
+  "XAGUSD | stop 1 ATR (340 pips) | Billetera 2 $1,500 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 170.0,
+   "riesgo_con_minimo_pct": 11.33,
+   "cuenta_minima": 17000
+  },
+  "XAGUSD | stop 1 ATR (340 pips) | Billetera 2 $2,000 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 170.0,
+   "riesgo_con_minimo_pct": 8.5,
+   "cuenta_minima": 34000
+  },
+  "XAGUSD | stop 1 ATR (340 pips) | Billetera 2 $2,000 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 170.0,
+   "riesgo_con_minimo_pct": 8.5,
+   "cuenta_minima": 17000
+  },
+  "XAGUSD | stop 1/2 ATR (170 pips) | GFT $100K (Prop) | 0.75 %": {
+   "lote": 0.08,
+   "opera": true,
+   "riesgo_usd": 680.0,
+   "riesgo_pct": 0.68
+  },
+  "XAGUSD | stop 1/2 ATR (170 pips) | Billetera 2 $500 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 85.0,
+   "riesgo_con_minimo_pct": 17.0,
+   "cuenta_minima": 17000
+  },
+  "XAGUSD | stop 1/2 ATR (170 pips) | Billetera 2 $500 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 85.0,
+   "riesgo_con_minimo_pct": 17.0,
+   "cuenta_minima": 8500
+  },
+  "XAGUSD | stop 1/2 ATR (170 pips) | Billetera 2 $1,000 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 85.0,
+   "riesgo_con_minimo_pct": 8.5,
+   "cuenta_minima": 17000
+  },
+  "XAGUSD | stop 1/2 ATR (170 pips) | Billetera 2 $1,000 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 85.0,
+   "riesgo_con_minimo_pct": 8.5,
+   "cuenta_minima": 8500
+  },
+  "XAGUSD | stop 1/2 ATR (170 pips) | Billetera 2 $1,500 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 85.0,
+   "riesgo_con_minimo_pct": 5.67,
+   "cuenta_minima": 17000
+  },
+  "XAGUSD | stop 1/2 ATR (170 pips) | Billetera 2 $1,500 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 85.0,
+   "riesgo_con_minimo_pct": 5.67,
+   "cuenta_minima": 8500
+  },
+  "XAGUSD | stop 1/2 ATR (170 pips) | Billetera 2 $2,000 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 85.0,
+   "riesgo_con_minimo_pct": 4.25,
+   "cuenta_minima": 17000
+  },
+  "XAGUSD | stop 1/2 ATR (170 pips) | Billetera 2 $2,000 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 85.0,
+   "riesgo_con_minimo_pct": 4.25,
+   "cuenta_minima": 8500
+  },
+  "US500 | stop 1 ATR (847 pips) | GFT $100K (Prop) | 0.75 %": {
+   "lote": 8.85,
+   "opera": true,
+   "riesgo_usd": 749.6,
+   "riesgo_pct": 0.75
+  },
+  "US500 | stop 1 ATR (847 pips) | Billetera 2 $500 | 0.5 %": {
+   "lote": 0.02,
+   "opera": true,
+   "riesgo_usd": 1.69,
+   "riesgo_pct": 0.339
+  },
+  "US500 | stop 1 ATR (847 pips) | Billetera 2 $500 | 1 %": {
+   "lote": 0.05,
+   "opera": true,
+   "riesgo_usd": 4.24,
+   "riesgo_pct": 0.847
+  },
+  "US500 | stop 1 ATR (847 pips) | Billetera 2 $1,000 | 0.5 %": {
+   "lote": 0.05,
+   "opera": true,
+   "riesgo_usd": 4.24,
+   "riesgo_pct": 0.423
+  },
+  "US500 | stop 1 ATR (847 pips) | Billetera 2 $1,000 | 1 %": {
+   "lote": 0.11,
+   "opera": true,
+   "riesgo_usd": 9.32,
+   "riesgo_pct": 0.932
+  },
+  "US500 | stop 1 ATR (847 pips) | Billetera 2 $1,500 | 0.5 %": {
+   "lote": 0.08,
+   "opera": true,
+   "riesgo_usd": 6.78,
+   "riesgo_pct": 0.452
+  },
+  "US500 | stop 1 ATR (847 pips) | Billetera 2 $1,500 | 1 %": {
+   "lote": 0.17,
+   "opera": true,
+   "riesgo_usd": 14.4,
+   "riesgo_pct": 0.96
+  },
+  "US500 | stop 1 ATR (847 pips) | Billetera 2 $2,000 | 0.5 %": {
+   "lote": 0.11,
+   "opera": true,
+   "riesgo_usd": 9.32,
+   "riesgo_pct": 0.466
+  },
+  "US500 | stop 1 ATR (847 pips) | Billetera 2 $2,000 | 1 %": {
+   "lote": 0.23,
+   "opera": true,
+   "riesgo_usd": 19.48,
+   "riesgo_pct": 0.974
+  },
+  "US500 | stop 1/2 ATR (424 pips) | GFT $100K (Prop) | 0.75 %": {
+   "lote": 17.68,
+   "opera": true,
+   "riesgo_usd": 749.63,
+   "riesgo_pct": 0.75
+  },
+  "US500 | stop 1/2 ATR (424 pips) | Billetera 2 $500 | 0.5 %": {
+   "lote": 0.05,
+   "opera": true,
+   "riesgo_usd": 2.12,
+   "riesgo_pct": 0.424
+  },
+  "US500 | stop 1/2 ATR (424 pips) | Billetera 2 $500 | 1 %": {
+   "lote": 0.11,
+   "opera": true,
+   "riesgo_usd": 4.66,
+   "riesgo_pct": 0.933
+  },
+  "US500 | stop 1/2 ATR (424 pips) | Billetera 2 $1,000 | 0.5 %": {
+   "lote": 0.11,
+   "opera": true,
+   "riesgo_usd": 4.66,
+   "riesgo_pct": 0.466
+  },
+  "US500 | stop 1/2 ATR (424 pips) | Billetera 2 $1,000 | 1 %": {
+   "lote": 0.23,
+   "opera": true,
+   "riesgo_usd": 9.75,
+   "riesgo_pct": 0.975
+  },
+  "US500 | stop 1/2 ATR (424 pips) | Billetera 2 $1,500 | 0.5 %": {
+   "lote": 0.17,
+   "opera": true,
+   "riesgo_usd": 7.21,
+   "riesgo_pct": 0.481
+  },
+  "US500 | stop 1/2 ATR (424 pips) | Billetera 2 $1,500 | 1 %": {
+   "lote": 0.35,
+   "opera": true,
+   "riesgo_usd": 14.84,
+   "riesgo_pct": 0.989
+  },
+  "US500 | stop 1/2 ATR (424 pips) | Billetera 2 $2,000 | 0.5 %": {
+   "lote": 0.23,
+   "opera": true,
+   "riesgo_usd": 9.75,
+   "riesgo_pct": 0.488
+  },
+  "US500 | stop 1/2 ATR (424 pips) | Billetera 2 $2,000 | 1 %": {
+   "lote": 0.47,
+   "opera": true,
+   "riesgo_usd": 19.93,
+   "riesgo_pct": 0.996
+  },
+  "NAS100 | stop 1 ATR (5263 pips) | GFT $100K (Prop) | 0.75 %": {
+   "lote": 1.42,
+   "opera": true,
+   "riesgo_usd": 747.35,
+   "riesgo_pct": 0.747
+  },
+  "NAS100 | stop 1 ATR (5263 pips) | Billetera 2 $500 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 5.26,
+   "riesgo_con_minimo_pct": 1.05,
+   "cuenta_minima": 1053
+  },
+  "NAS100 | stop 1 ATR (5263 pips) | Billetera 2 $500 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 5.26,
+   "riesgo_con_minimo_pct": 1.05,
+   "cuenta_minima": 526
+  },
+  "NAS100 | stop 1 ATR (5263 pips) | Billetera 2 $1,000 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 5.26,
+   "riesgo_con_minimo_pct": 0.53,
+   "cuenta_minima": 1053
+  },
+  "NAS100 | stop 1 ATR (5263 pips) | Billetera 2 $1,000 | 1 %": {
+   "lote": 0.01,
+   "opera": true,
+   "riesgo_usd": 5.26,
+   "riesgo_pct": 0.526
+  },
+  "NAS100 | stop 1 ATR (5263 pips) | Billetera 2 $1,500 | 0.5 %": {
+   "lote": 0.01,
+   "opera": true,
+   "riesgo_usd": 5.26,
+   "riesgo_pct": 0.351
+  },
+  "NAS100 | stop 1 ATR (5263 pips) | Billetera 2 $1,500 | 1 %": {
+   "lote": 0.02,
+   "opera": true,
+   "riesgo_usd": 10.53,
+   "riesgo_pct": 0.702
+  },
+  "NAS100 | stop 1 ATR (5263 pips) | Billetera 2 $2,000 | 0.5 %": {
+   "lote": 0.01,
+   "opera": true,
+   "riesgo_usd": 5.26,
+   "riesgo_pct": 0.263
+  },
+  "NAS100 | stop 1 ATR (5263 pips) | Billetera 2 $2,000 | 1 %": {
+   "lote": 0.03,
+   "opera": true,
+   "riesgo_usd": 15.79,
+   "riesgo_pct": 0.789
+  },
+  "NAS100 | stop 1/2 ATR (2632 pips) | GFT $100K (Prop) | 0.75 %": {
+   "lote": 2.84,
+   "opera": true,
+   "riesgo_usd": 747.49,
+   "riesgo_pct": 0.747
+  },
+  "NAS100 | stop 1/2 ATR (2632 pips) | Billetera 2 $500 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 2.63,
+   "riesgo_con_minimo_pct": 0.53,
+   "cuenta_minima": 526
+  },
+  "NAS100 | stop 1/2 ATR (2632 pips) | Billetera 2 $500 | 1 %": {
+   "lote": 0.01,
+   "opera": true,
+   "riesgo_usd": 2.63,
+   "riesgo_pct": 0.526
+  },
+  "NAS100 | stop 1/2 ATR (2632 pips) | Billetera 2 $1,000 | 0.5 %": {
+   "lote": 0.01,
+   "opera": true,
+   "riesgo_usd": 2.63,
+   "riesgo_pct": 0.263
+  },
+  "NAS100 | stop 1/2 ATR (2632 pips) | Billetera 2 $1,000 | 1 %": {
+   "lote": 0.03,
+   "opera": true,
+   "riesgo_usd": 7.9,
+   "riesgo_pct": 0.79
+  },
+  "NAS100 | stop 1/2 ATR (2632 pips) | Billetera 2 $1,500 | 0.5 %": {
+   "lote": 0.02,
+   "opera": true,
+   "riesgo_usd": 5.26,
+   "riesgo_pct": 0.351
+  },
+  "NAS100 | stop 1/2 ATR (2632 pips) | Billetera 2 $1,500 | 1 %": {
+   "lote": 0.05,
+   "opera": true,
+   "riesgo_usd": 13.16,
+   "riesgo_pct": 0.877
+  },
+  "NAS100 | stop 1/2 ATR (2632 pips) | Billetera 2 $2,000 | 0.5 %": {
+   "lote": 0.03,
+   "opera": true,
+   "riesgo_usd": 7.9,
+   "riesgo_pct": 0.395
+  },
+  "NAS100 | stop 1/2 ATR (2632 pips) | Billetera 2 $2,000 | 1 %": {
+   "lote": 0.07,
+   "opera": true,
+   "riesgo_usd": 18.42,
+   "riesgo_pct": 0.921
+  },
+  "BTCUSD | stop 1 ATR (2193 pips) | GFT $100K (Prop) | 0.75 %": {
+   "lote": 0.34,
+   "opera": true,
+   "riesgo_usd": 745.62,
+   "riesgo_pct": 0.746
+  },
+  "BTCUSD | stop 1 ATR (2193 pips) | Billetera 2 $500 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 21.93,
+   "riesgo_con_minimo_pct": 4.39,
+   "cuenta_minima": 4386
+  },
+  "BTCUSD | stop 1 ATR (2193 pips) | Billetera 2 $500 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 21.93,
+   "riesgo_con_minimo_pct": 4.39,
+   "cuenta_minima": 2193
+  },
+  "BTCUSD | stop 1 ATR (2193 pips) | Billetera 2 $1,000 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 21.93,
+   "riesgo_con_minimo_pct": 2.19,
+   "cuenta_minima": 4386
+  },
+  "BTCUSD | stop 1 ATR (2193 pips) | Billetera 2 $1,000 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 21.93,
+   "riesgo_con_minimo_pct": 2.19,
+   "cuenta_minima": 2193
+  },
+  "BTCUSD | stop 1 ATR (2193 pips) | Billetera 2 $1,500 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 21.93,
+   "riesgo_con_minimo_pct": 1.46,
+   "cuenta_minima": 4386
+  },
+  "BTCUSD | stop 1 ATR (2193 pips) | Billetera 2 $1,500 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 21.93,
+   "riesgo_con_minimo_pct": 1.46,
+   "cuenta_minima": 2193
+  },
+  "BTCUSD | stop 1 ATR (2193 pips) | Billetera 2 $2,000 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 21.93,
+   "riesgo_con_minimo_pct": 1.1,
+   "cuenta_minima": 4386
+  },
+  "BTCUSD | stop 1 ATR (2193 pips) | Billetera 2 $2,000 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 21.93,
+   "riesgo_con_minimo_pct": 1.1,
+   "cuenta_minima": 2193
+  },
+  "BTCUSD | stop 1/2 ATR (1096 pips) | GFT $100K (Prop) | 0.75 %": {
+   "lote": 0.68,
+   "opera": true,
+   "riesgo_usd": 745.28,
+   "riesgo_pct": 0.745
+  },
+  "BTCUSD | stop 1/2 ATR (1096 pips) | Billetera 2 $500 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 10.96,
+   "riesgo_con_minimo_pct": 2.19,
+   "cuenta_minima": 2192
+  },
+  "BTCUSD | stop 1/2 ATR (1096 pips) | Billetera 2 $500 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 10.96,
+   "riesgo_con_minimo_pct": 2.19,
+   "cuenta_minima": 1096
+  },
+  "BTCUSD | stop 1/2 ATR (1096 pips) | Billetera 2 $1,000 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 10.96,
+   "riesgo_con_minimo_pct": 1.1,
+   "cuenta_minima": 2192
+  },
+  "BTCUSD | stop 1/2 ATR (1096 pips) | Billetera 2 $1,000 | 1 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 10.96,
+   "riesgo_con_minimo_pct": 1.1,
+   "cuenta_minima": 1096
+  },
+  "BTCUSD | stop 1/2 ATR (1096 pips) | Billetera 2 $1,500 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 10.96,
+   "riesgo_con_minimo_pct": 0.73,
+   "cuenta_minima": 2192
+  },
+  "BTCUSD | stop 1/2 ATR (1096 pips) | Billetera 2 $1,500 | 1 %": {
+   "lote": 0.01,
+   "opera": true,
+   "riesgo_usd": 10.96,
+   "riesgo_pct": 0.731
+  },
+  "BTCUSD | stop 1/2 ATR (1096 pips) | Billetera 2 $2,000 | 0.5 %": {
+   "lote": 0.0,
+   "opera": false,
+   "riesgo_con_minimo_usd": 10.96,
+   "riesgo_con_minimo_pct": 0.55,
+   "cuenta_minima": 2192
+  },
+  "BTCUSD | stop 1/2 ATR (1096 pips) | Billetera 2 $2,000 | 1 %": {
+   "lote": 0.01,
+   "opera": true,
+   "riesgo_usd": 10.96,
+   "riesgo_pct": 0.548
+  }
+ }
+}
