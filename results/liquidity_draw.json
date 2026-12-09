@@ -1,0 +1,288 @@
+{
+ "atraccion": {
+  "TODOS": {
+   "n": 4213,
+   "toca_arriba_primero_pct": 57.5,
+   "azar_pct": 53.7,
+   "la_mas_cercana_primero_pct": 72.0,
+   "azar_mas_cercana_pct": 71.3
+  },
+  "XAUUSD": {
+   "n": 831,
+   "toca_arriba_primero_pct": 63.9,
+   "azar_pct": 52.4,
+   "la_mas_cercana_primero_pct": 69.0,
+   "azar_mas_cercana_pct": 69.5
+  },
+  "XAGUSD": {
+   "n": 887,
+   "toca_arriba_primero_pct": 56.4,
+   "azar_pct": 51.5,
+   "la_mas_cercana_primero_pct": 69.9,
+   "azar_mas_cercana_pct": 70.4
+  },
+  "US500": {
+   "n": 770,
+   "toca_arriba_primero_pct": 62.9,
+   "azar_pct": 57.7,
+   "la_mas_cercana_primero_pct": 73.6,
+   "azar_mas_cercana_pct": 73.1
+  },
+  "NAS100": {
+   "n": 795,
+   "toca_arriba_primero_pct": 58.2,
+   "azar_pct": 56.9,
+   "la_mas_cercana_primero_pct": 73.8,
+   "azar_mas_cercana_pct": 72.6
+  },
+  "BTCUSD": {
+   "n": 930,
+   "toca_arriba_primero_pct": 47.8,
+   "azar_pct": 51.0,
+   "la_mas_cercana_primero_pct": 73.9,
+   "azar_mas_cercana_pct": 71.0
+  }
+ },
+ "operaciones": {
+  "TODOS | toma y vuelta | compras": {
+   "n": 223,
+   "R": 0.036,
+   "t": 0.19,
+   "gana": 23,
+   "m1": 0.585,
+   "m2": -0.614,
+   "caida": 55.5,
+   "RR_mediana": 4.28
+  },
+  "TODOS | toma y vuelta | ventas": {
+   "n": 233,
+   "R": -0.446,
+   "t": -2.32,
+   "gana": 15,
+   "m1": -0.689,
+   "m2": 0.167,
+   "caida": 101.6,
+   "RR_mediana": 6.14
+  },
+  "TODOS | toma y sigue | compras": {
+   "n": 179,
+   "R": -0.079,
+   "t": -1.04,
+   "gana": 54,
+   "m1": -0.017,
+   "m2": -0.204,
+   "caida": 15.1,
+   "RR_mediana": 0.95
+  },
+  "TODOS | toma y sigue | ventas": {
+   "n": 202,
+   "R": -0.187,
+   "t": -2.5,
+   "gana": 45,
+   "m1": -0.224,
+   "m2": -0.13,
+   "caida": 31.4,
+   "RR_mediana": 1.13
+  },
+  "XAUUSD | toma y vuelta | compras": {
+   "n": 30,
+   "R": 0.275,
+   "t": 0.43,
+   "gana": 20,
+   "m1": 1.074,
+   "m2": -0.524,
+   "caida": 7.6,
+   "RR_mediana": 5.26
+  },
+  "XAUUSD | toma y vuelta | ventas": {
+   "n": 33,
+   "R": -0.429,
+   "t": -1.23,
+   "gana": 15,
+   "m1": -0.731,
+   "m2": 0.378,
+   "caida": 19.3,
+   "RR_mediana": 7.15
+  },
+  "XAUUSD | toma y sigue | compras": {
+   "n": 41,
+   "R": -0.063,
+   "t": -0.37,
+   "gana": 51,
+   "m1": -0.014,
+   "m2": -0.157,
+   "caida": 5.5,
+   "RR_mediana": 1.1
+  },
+  "XAUUSD | toma y sigue | ventas": {
+   "n": 44,
+   "R": -0.408,
+   "t": -2.9,
+   "gana": 36,
+   "m1": -0.501,
+   "m2": -0.208,
+   "caida": 13.5,
+   "RR_mediana": 1.31
+  },
+  "XAGUSD | toma y vuelta | compras": {
+   "n": 47,
+   "R": 0.067,
+   "t": 0.18,
+   "gana": 30,
+   "m1": 0.572,
+   "m2": -0.678,
+   "caida": 12.1,
+   "RR_mediana": 4.02
+  },
+  "XAGUSD | toma y vuelta | ventas": {
+   "n": 46,
+   "R": -0.203,
+   "t": -0.63,
+   "gana": 26,
+   "m1": -0.406,
+   "m2": 0.924,
+   "caida": 14.7,
+   "RR_mediana": 4.65
+  },
+  "XAGUSD | toma y sigue | compras": {
+   "n": 43,
+   "R": -0.219,
+   "t": -1.61,
+   "gana": 53,
+   "m1": -0.253,
+   "m2": -0.15,
+   "caida": 9.5,
+   "RR_mediana": 0.69
+  },
+  "XAGUSD | toma y sigue | ventas": {
+   "n": 38,
+   "R": -0.075,
+   "t": -0.42,
+   "gana": 50,
+   "m1": -0.217,
+   "m2": 0.322,
+   "caida": 7.7,
+   "RR_mediana": 1.13
+  },
+  "US500 | toma y vuelta | compras": {
+   "n": 42,
+   "R": 0.231,
+   "t": 0.4,
+   "gana": 21,
+   "m1": 0.706,
+   "m2": -0.827,
+   "caida": 8.7,
+   "RR_mediana": 4.99
+  },
+  "US500 | toma y vuelta | ventas": {
+   "n": 50,
+   "R": -0.001,
+   "t": -0.0,
+   "gana": 14,
+   "m1": -0.934,
+   "m2": 2.398,
+   "caida": 30.2,
+   "RR_mediana": 6.76
+  },
+  "US500 | toma y sigue | compras": {
+   "n": 26,
+   "R": 0.087,
+   "t": 0.43,
+   "gana": 58,
+   "m1": 0.115,
+   "m2": -0.033,
+   "caida": 2.7,
+   "RR_mediana": 0.84
+  },
+  "US500 | toma y sigue | ventas": {
+   "n": 42,
+   "R": -0.287,
+   "t": -1.8,
+   "gana": 40,
+   "m1": -0.054,
+   "m2": -0.544,
+   "caida": 9.7,
+   "RR_mediana": 0.91
+  },
+  "NAS100 | toma y vuelta | compras": {
+   "n": 44,
+   "R": 0.107,
+   "t": 0.26,
+   "gana": 20,
+   "m1": 0.683,
+   "m2": -0.808,
+   "caida": 14.6,
+   "RR_mediana": 3.94
+  },
+  "NAS100 | toma y vuelta | ventas": {
+   "n": 55,
+   "R": -0.808,
+   "t": -5.32,
+   "gana": 9,
+   "m1": -0.784,
+   "m2": -0.879,
+   "caida": 34.7,
+   "RR_mediana": 6.45
+  },
+  "NAS100 | toma y sigue | compras": {
+   "n": 30,
+   "R": 0.045,
+   "t": 0.25,
+   "gana": 63,
+   "m1": 0.15,
+   "m2": -0.2,
+   "caida": 3.0,
+   "RR_mediana": 1.0
+  },
+  "NAS100 | toma y sigue | ventas": {
+   "n": 39,
+   "R": -0.158,
+   "t": -0.94,
+   "gana": 46,
+   "m1": -0.253,
+   "m2": 0.012,
+   "caida": 5.6,
+   "RR_mediana": 0.92
+  },
+  "BTCUSD | toma y vuelta | compras": {
+   "n": 60,
+   "R": -0.294,
+   "t": -1.19,
+   "gana": 22,
+   "m1": -0.014,
+   "m2": -0.457,
+   "caida": 16.5,
+   "RR_mediana": 4.13
+  },
+  "BTCUSD | toma y vuelta | ventas": {
+   "n": 49,
+   "R": -0.735,
+   "t": -3.71,
+   "gana": 10,
+   "m1": -0.589,
+   "m2": -0.915,
+   "caida": 31.0,
+   "RR_mediana": 4.64
+  },
+  "BTCUSD | toma y sigue | compras": {
+   "n": 39,
+   "R": -0.146,
+   "t": -0.86,
+   "gana": 49,
+   "m1": 0.005,
+   "m2": -0.34,
+   "caida": 7.2,
+   "RR_mediana": 1.23
+  },
+  "BTCUSD | toma y sigue | ventas": {
+   "n": 39,
+   "R": 0.03,
+   "t": 0.15,
+   "gana": 54,
+   "m1": 0.058,
+   "m2": 0.006,
+   "caida": 6.2,
+   "RR_mediana": 1.11
+  }
+ }
+}
