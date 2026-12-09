@@ -1,7 +1,7 @@
 'use client';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { Suspense, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import ListingCard from '@/components/ListingCard';
 import Icon from '@/components/Icon';
@@ -49,6 +49,19 @@ function Search() {
   }, [items, mode, flt, sort, teasers]);
   // "Buscar en esta zona": the list keeps only what is inside the map's view; the pins stay.
   const [area, setArea] = useState<[number, number, number, number] | null>(null);
+  // Phone layout (like Zillow / Airbnb): the map fills the screen and the results live in a sheet that slides up.
+  const [mob, setMob] = useState(false), [sheet, setSheet] = useState<'peek' | 'half' | 'full'>('half');
+  const splitRef = useRef<HTMLDivElement>(null), drag = useRef<number | null>(null);
+  useEffect(() => {
+    const mq = matchMedia('(max-width: 899px)'), on = () => setMob(mq.matches); on();
+    mq.addEventListener('change', on); return () => mq.removeEventListener('change', on);
+  }, []);
+  useEffect(() => {
+    if (!mob) return;
+    const fit = () => { const el = splitRef.current; if (el) el.style.setProperty('--mh', Math.max(380, innerHeight - el.getBoundingClientRect().top - 78) + 'px'); };
+    fit(); addEventListener('resize', fit); return () => removeEventListener('resize', fit);
+  }, [mob, mode]);
+  const step = (dir: 1 | -1) => setSheet(s => dir < 0 ? (s === 'peek' ? 'half' : 'full') : (s === 'full' ? 'half' : 'peek'));
   useEffect(() => setArea(null), [mode, q]);
   const listed = useMemo(() => !area ? shown : shown.filter(l => l.lng != null && l.lat != null
     && l.lng >= area[0] && l.lng <= area[2] && l.lat >= area[1] && l.lat <= area[3]), [shown, area]);
@@ -88,8 +101,14 @@ function Search() {
           </select></label>}
       </div>
 
-      <div className="split">
-        <div className="list" style={{ display: view === 'list' || lux ? 'block' : 'none' }}>
+      <div className={'split' + (mob && !lux ? ' mob' : '')} ref={splitRef}>
+        <div className={'list' + (mob && !lux ? ' msheet s-' + sheet : '')} style={{ display: mob || view === 'list' || lux ? 'block' : 'none' }}
+          onClick={mob && !lux && sheet === 'peek' ? () => setSheet('half') : undefined}>
+          {mob && !lux && <div className="grab-h" role="button" tabIndex={0} aria-label={sheet === 'full' ? 'Bajar la lista' : 'Subir la lista'}
+            onPointerDown={e => { drag.current = e.clientY; (e.target as HTMLElement).setPointerCapture?.(e.pointerId); }}
+            onPointerUp={e => { const y0 = drag.current; drag.current = null; if (y0 == null) return; const dy = e.clientY - y0; if (Math.abs(dy) < 8) step(sheet === 'full' ? 1 : -1); else step(dy < 0 ? -1 : 1); }}
+            onKeyDown={e => { if (e.key === 'ArrowUp') step(-1); if (e.key === 'ArrowDown') step(1); if (e.key === 'Enter' || e.key === ' ') step(sheet === 'full' ? 1 : -1); }}><i /></div>}
+          <div className={mob && !lux ? 'msheet-body' : undefined}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, margin: '14px 0' }}>
             <h1 style={{ fontSize: 24 }}>{items ? listed.length + (mode === 'business' ? (listed.length === 1 ? ' negocio en venta' : ' negocios en venta') : listed.length === 1 ? ' resultado' : ' resultados') : 'Buscando…'}</h1>
             {area && <button className="chip on" onClick={() => setArea(null)} style={{ minHeight: 30, fontSize: 13 }}>En esta zona del mapa ✕</button>}
@@ -101,13 +120,17 @@ function Search() {
           {lux ? <div key={mode} className="grid swap">{listed.map(l => <SelectCard key={l.id} l={l} />)}</div>
             : <div key={mode} className="grid swap">{listed.map(l => <ListingCard key={l.id} l={l} teaser={teasers[l.id]} onHover={setHover} />)}</div>}
           {IS_DEMO && <p className="sub small" style={{ margin: '18px 0', color: lux ? '#9AA3B8' : undefined }}>Demo para inversionistas: precios basados en anuncios públicos de dic. 2026. Fotos, metrajes no publicados y negocios son ilustrativos.</p>}
+          </div>
         </div>
-        {!lux && <div className="mapbox" style={{ display: view === 'map' ? 'block' : 'none' }}>
+        {!lux && <div className="mapbox" style={{ display: mob || view === 'map' ? 'block' : 'none' }}>
           <MapView items={shown} selected={hover} fitKey={mode + '|' + q} onArea={setArea} onOpen={id => router.push((mode === 'business' ? '/negocios/' : '/l/') + id)} />
         </div>}
       </div>
-      {!lux && <button className="viewtoggle gl" onClick={() => setView(view === 'map' ? 'list' : 'map')}>
-        <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Icon name={view === 'map' ? 'list' : 'map'} size={18} />{view === 'map' ? 'Ver lista' : 'Ver mapa'}</span></button>}
+      {!lux && (mob
+        ? sheet !== 'peek' && <button className="viewtoggle gl" onClick={() => setSheet(sheet === 'full' ? 'peek' : 'full')}>
+            <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Icon name={sheet === 'full' ? 'map' : 'list'} size={18} />{sheet === 'full' ? 'Mapa' : 'Lista'}</span></button>
+        : <button className="viewtoggle gl" onClick={() => setView(view === 'map' ? 'list' : 'map')}>
+            <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Icon name={view === 'map' ? 'list' : 'map'} size={18} />{view === 'map' ? 'Ver lista' : 'Ver mapa'}</span></button>)}
     </div>
   );
 }

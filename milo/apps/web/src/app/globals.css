@@ -455,3 +455,21 @@ input[type=checkbox]:checked { animation: pop .3s var(--ease-spring); }
 .unitseg button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--sub, #5B6475); cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
 .unitseg button[aria-pressed='true'] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(16, 24, 40, .14); }
 @media (prefers-reduced-motion: reduce) { .unitseg button { transition: none; } }
+
+/* Phone search (like Zillow / Airbnb): full map, results in a sheet with three stops: peek, half, full */
+@media (max-width: 899px) {
+  .split.mob { position: relative; height: var(--mh, 68svh); margin-top: 8px; overflow: hidden; }
+  .split.mob .mapbox { position: absolute; inset: 0; margin: 0; height: auto; min-height: 0; border-radius: 0; }
+  .split.mob .msheet { position: absolute; left: 0; right: 0; bottom: 0; height: calc(100% - 10px); z-index: 5; padding: 0 14px; background: var(--bg, #F7F9FC); border-radius: 22px 22px 0 0; box-shadow: 0 -10px 30px rgba(18,26,43,.16); transition: transform .38s cubic-bezier(.22,1,.36,1); will-change: transform; }
+  .msheet.s-peek { transform: translateY(calc(100% - 96px)); }
+  .msheet.s-half { transform: translateY(50%); }
+  .msheet.s-full { transform: translateY(0); }
+  .msheet .grab-h { display: flex; justify-content: center; padding: 10px 0 4px; cursor: grab; touch-action: none; }
+  .msheet .grab-h i { width: 40px; height: 5px; border-radius: 3px; background: #CDD3DE; }
+  .msheet-body { height: calc(100% - 24px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .msheet.s-half .msheet-body { padding-bottom: 50%; }
+  .msheet.s-peek .msheet-body { overflow: hidden; }
+  .msheet .msheet-body > div:first-child { margin-top: 2px !important; }
+  .split.mob:has(.map-sheet) .msheet { transform: translateY(100%); }
+}
+@media (prefers-reduced-motion: reduce) { .split.mob .msheet { transition: none; } }
