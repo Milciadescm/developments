@@ -1,0 +1,199 @@
+{
+ "arranques": 16,
+ "deuda_mes10": 5248,
+ "deuda_mes12": 4854,
+ "retiro_mes10_pct": 94,
+ "quemadas_pct": 0,
+ "retiro": {
+  "peor": 2647,
+  "p10": 3367,
+  "mediana": 6904,
+  "mejor": 9572
+ },
+ "salda_prestamo_pct": 81,
+ "sobra_mediana": 1656,
+ "sobra_peor": -2207,
+ "cada14": {
+  "peor": 3973,
+  "mediana": 6654,
+  "mejor": 9768
+ },
+ "detalle": [
+  {
+   "inicio": "2024-08-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 7579.2065383675,
+   "deuda_ese_mes": 5248,
+   "salda": true,
+   "sobra": 2331,
+   "cada14_pagado": 7591,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2024-09-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 6618.19487778117,
+   "deuda_ese_mes": 5248,
+   "salda": true,
+   "sobra": 1370,
+   "cada14_pagado": 8568,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2024-10-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 3632.8035742956376,
+   "deuda_ese_mes": 5248,
+   "salda": false,
+   "sobra": -1615,
+   "cada14_pagado": 4072,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2024-11-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 7525.944784426298,
+   "deuda_ese_mes": 5248,
+   "salda": true,
+   "sobra": 2278,
+   "cada14_pagado": 5546,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2024-12-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 6986.844457533521,
+   "deuda_ese_mes": 5248,
+   "salda": true,
+   "sobra": 1739,
+   "cada14_pagado": 6824,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2025-01-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 6380.984946698773,
+   "deuda_ese_mes": 5248,
+   "salda": true,
+   "sobra": 1133,
+   "cada14_pagado": 6381,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2025-02-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 6632.584318082784,
+   "deuda_ese_mes": 5248,
+   "salda": true,
+   "sobra": 1385,
+   "cada14_pagado": 6633,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2025-03-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 6904.091137502837,
+   "deuda_ese_mes": 5248,
+   "salda": true,
+   "sobra": 1656,
+   "cada14_pagado": 6753,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2025-04-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 6904.091137502837,
+   "deuda_ese_mes": 5248,
+   "salda": true,
+   "sobra": 1656,
+   "cada14_pagado": 6753,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2025-05-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 7081.276146597263,
+   "deuda_ese_mes": 5248,
+   "salda": true,
+   "sobra": 1833,
+   "cada14_pagado": 7081,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2025-06-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 8361.064324793288,
+   "deuda_ese_mes": 5248,
+   "salda": true,
+   "sobra": 3113,
+   "cada14_pagado": 9768,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2025-07-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 8778.976214819113,
+   "deuda_ese_mes": 5248,
+   "salda": true,
+   "sobra": 3531,
+   "cada14_pagado": 3973,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2025-08-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 9571.828999080411,
+   "deuda_ese_mes": 5248,
+   "salda": true,
+   "sobra": 4324,
+   "cada14_pagado": 6676,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2025-09-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 5873.434227137434,
+   "deuda_ese_mes": 5248,
+   "salda": true,
+   "sobra": 625,
+   "cada14_pagado": 5481,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2025-10-01",
+   "quemada": false,
+   "mes": 12,
+   "retiro": 2646.688811949282,
+   "deuda_ese_mes": 4854,
+   "salda": false,
+   "sobra": -2207,
+   "cada14_pagado": 5446,
+   "cada14_quemada": false
+  },
+  {
+   "inicio": "2025-11-01",
+   "quemada": false,
+   "mes": 10,
+   "retiro": 3100.6710169424427,
+   "deuda_ese_mes": 5248,
+   "salda": false,
+   "sobra": -2147,
+   "cada14_pagado": 5420,
+   "cada14_quemada": false
+  }
+ ]
+}
