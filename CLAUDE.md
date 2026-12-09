@@ -4,6 +4,10 @@
 Todo se escribe en **español**: el Documento Maestro, los documentos del repositorio y las respuestas al usuario.
 Los nombres de archivos, código, parámetros de los EAs y símbolos del broker se quedan como están.
 
+## Orden cronológico (regla del 9 dic 2026)
+Toda proyección, plan o resultado se presenta en orden cronológico: qué pasa primero, qué sale de dónde y a dónde va,
+con los saldos de cada paso (cuenta real, cuentas de fondeo, préstamos, efectivo) y la suma total en cada hito.
+
 ## Un documento maestro
 Todo (pruebas, resultados, planes, cambios del bot, operaciones en vivo, pagos, cuentas, pasos de la empresa) se registra en el
 **Cueto & Co. — Documento Maestro**: https://claude.ai/artifact/6ugpp8DiUYF5Np6ESd1KeL
