@@ -1,0 +1,2197 @@
+{
+ "rango 20 días, carrera >= 0.5 rangos": {
+  "TODOS | ambos": {
+   "cuerda": {
+    "n": 65,
+    "R": 0.261,
+    "t": 1.19,
+    "gana": 40,
+    "m1": 0.21,
+    "m2": 0.368,
+    "caida": 7.0,
+    "dias_media": 22.2
+   },
+   "fijo_2R": {
+    "n": 65,
+    "R": 0.15,
+    "t": 0.85,
+    "gana": 42,
+    "m1": 0.07,
+    "m2": 0.319,
+    "caida": 7.0,
+    "dias_media": 17.0
+   },
+   "cuerda_R_mediana": 2.18
+  },
+  "TODOS | compras": {
+   "cuerda": {
+    "n": 40,
+    "R": 0.385,
+    "t": 1.35,
+    "gana": 45,
+    "m1": 0.602,
+    "m2": -0.065,
+    "caida": 4.8,
+    "dias_media": 26.9
+   },
+   "fijo_2R": {
+    "n": 40,
+    "R": 0.239,
+    "t": 1.02,
+    "gana": 45,
+    "m1": 0.33,
+    "m2": 0.049,
+    "caida": 4.5,
+    "dias_media": 19.3
+   },
+   "cuerda_R_mediana": 2.435
+  },
+  "TODOS | ventas": {
+   "cuerda": {
+    "n": 25,
+    "R": 0.063,
+    "t": 0.18,
+    "gana": 32,
+    "m1": -0.412,
+    "m2": 1.072,
+    "caida": 6.0,
+    "dias_media": 14.6
+   },
+   "fijo_2R": {
+    "n": 25,
+    "R": 0.008,
+    "t": 0.03,
+    "gana": 36,
+    "m1": -0.344,
+    "m2": 0.756,
+    "caida": 5.7,
+    "dias_media": 13.5
+   },
+   "cuerda_R_mediana": 1.88
+  },
+  "XAUUSD | ambos": {
+   "cuerda": {
+    "n": 14,
+    "R": 0.633,
+    "t": 1.38,
+    "gana": 50,
+    "m1": 0.524,
+    "m2": 0.742,
+    "caida": 2.4,
+    "dias_media": 33.7
+   },
+   "fijo_2R": {
+    "n": 14,
+    "R": 0.457,
+    "t": 1.16,
+    "gana": 50,
+    "m1": 0.169,
+    "m2": 0.744,
+    "caida": 2.4,
+    "dias_media": 19.5
+   },
+   "cuerda_R_mediana": 2.895
+  },
+  "XAUUSD | compras": {
+   "cuerda": {
+    "n": 9,
+    "R": 0.823,
+    "t": 1.31,
+    "gana": 56,
+    "m1": 1.139,
+    "m2": 0.428,
+    "caida": 1.6,
+    "dias_media": 44.0
+   },
+   "fijo_2R": {
+    "n": 9,
+    "R": 0.549,
+    "t": 1.07,
+    "gana": 56,
+    "m1": 0.644,
+    "m2": 0.431,
+    "caida": 1.6,
+    "dias_media": 21.9
+   },
+   "cuerda_R_mediana": 3.04
+  },
+  "XAUUSD | ventas": {
+   "cuerda": {
+    "n": 5,
+    "R": 0.29,
+    "t": 0.43,
+    "gana": 40,
+    "m1": -1.016,
+    "m2": 1.161,
+    "caida": 1.5,
+    "dias_media": 15.2
+   },
+   "fijo_2R": {
+    "n": 5,
+    "R": 0.291,
+    "t": 0.43,
+    "gana": 40,
+    "m1": -1.016,
+    "m2": 1.162,
+    "caida": 1.5,
+    "dias_media": 15.2
+   },
+   "cuerda_R_mediana": 1.68
+  },
+  "XAGUSD | ambos": {
+   "cuerda": {
+    "n": 15,
+    "R": -0.536,
+    "t": -1.67,
+    "gana": 20,
+    "m1": -0.5,
+    "m2": -0.677,
+    "caida": 6.0,
+    "dias_media": 19.9
+   },
+   "fijo_2R": {
+    "n": 15,
+    "R": -0.601,
+    "t": -2.18,
+    "gana": 20,
+    "m1": -0.583,
+    "m2": -0.677,
+    "caida": 6.8,
+    "dias_media": 19.5
+   },
+   "cuerda_R_mediana": 2.18
+  },
+  "XAGUSD | compras": {
+   "cuerda": {
+    "n": 9,
+    "R": -0.664,
+    "t": -1.56,
+    "gana": 11,
+    "m1": -0.619,
+    "m2": -1.023,
+    "caida": 4.5,
+    "dias_media": 24.2
+   },
+   "fijo_2R": {
+    "n": 9,
+    "R": -0.75,
+    "t": -2.21,
+    "gana": 11,
+    "m1": -0.716,
+    "m2": -1.023,
+    "caida": 5.1,
+    "dias_media": 23.6
+   },
+   "cuerda_R_mediana": 2.18
+  },
+  "XAGUSD | ventas": {
+   "cuerda": {
+    "n": 6,
+    "R": -0.343,
+    "t": -0.66,
+    "gana": 33,
+    "m1": -0.263,
+    "m2": -0.504,
+    "caida": 2.4,
+    "dias_media": 13.5
+   },
+   "fijo_2R": {
+    "n": 6,
+    "R": -0.378,
+    "t": -0.77,
+    "gana": 33,
+    "m1": -0.315,
+    "m2": -0.504,
+    "caida": 2.4,
+    "dias_media": 13.5
+   },
+   "cuerda_R_mediana": 1.825
+  },
+  "US500 | ambos": {
+   "cuerda": {
+    "n": 11,
+    "R": -0.528,
+    "t": -1.76,
+    "gana": 18,
+    "m1": -0.756,
+    "m2": 0.081,
+    "caida": 5.3,
+    "dias_media": 10.1
+   },
+   "fijo_2R": {
+    "n": 11,
+    "R": -0.215,
+    "t": -0.56,
+    "gana": 27,
+    "m1": -0.326,
+    "m2": 0.081,
+    "caida": 4.8,
+    "dias_media": 9.7
+   },
+   "cuerda_R_mediana": 2.15
+  },
+  "US500 | compras": {
+   "cuerda": {
+    "n": 6,
+    "R": -0.247,
+    "t": -0.48,
+    "gana": 33,
+    "m1": -0.447,
+    "m2": 0.153,
+    "caida": 2.4,
+    "dias_media": 9.7
+   },
+   "fijo_2R": {
+    "n": 6,
+    "R": -0.181,
+    "t": -0.32,
+    "gana": 33,
+    "m1": -0.348,
+    "m2": 0.153,
+    "caida": 2.4,
+    "dias_media": 10.8
+   },
+   "cuerda_R_mediana": 2.685
+  },
+  "US500 | ventas": {
+   "cuerda": {
+    "n": 5,
+    "R": -0.865,
+    "t": -4.3,
+    "gana": 0,
+    "m1": -1.066,
+    "m2": -0.062,
+    "caida": 3.2,
+    "dias_media": 10.6
+   },
+   "fijo_2R": {
+    "n": 5,
+    "R": -0.256,
+    "t": -0.44,
+    "gana": 20,
+    "m1": -0.304,
+    "m2": -0.062,
+    "caida": 2.4,
+    "dias_media": 8.4
+   },
+   "cuerda_R_mediana": 2.01
+  },
+  "NAS100 | ambos": {
+   "cuerda": {
+    "n": 14,
+    "R": 0.34,
+    "t": 0.81,
+    "gana": 50,
+    "m1": 0.375,
+    "m2": 0.13,
+    "caida": 2.4,
+    "dias_media": 18.5
+   },
+   "fijo_2R": {
+    "n": 14,
+    "R": 0.422,
+    "t": 1.03,
+    "gana": 50,
+    "m1": 0.417,
+    "m2": 0.454,
+    "caida": 2.4,
+    "dias_media": 18.4
+   },
+   "cuerda_R_mediana": 1.77
+  },
+  "NAS100 | compras": {
+   "cuerda": {
+    "n": 9,
+    "R": 0.846,
+    "t": 1.57,
+    "gana": 67,
+    "m1": 1.05,
+    "m2": 0.13,
+    "caida": 1.6,
+    "dias_media": 22.9
+   },
+   "fijo_2R": {
+    "n": 9,
+    "R": 0.904,
+    "t": 1.83,
+    "gana": 67,
+    "m1": 1.033,
+    "m2": 0.454,
+    "caida": 1.6,
+    "dias_media": 22.4
+   },
+   "cuerda_R_mediana": 1.83
+  },
+  "NAS100 | ventas": {
+   "cuerda": {
+    "n": 5,
+    "R": -0.569,
+    "t": -1.18,
+    "gana": 20,
+    "m1": -0.569,
+    "m2": null,
+    "caida": 2.1,
+    "dias_media": 10.6
+   },
+   "fijo_2R": {
+    "n": 5,
+    "R": -0.445,
+    "t": -0.74,
+    "gana": 20,
+    "m1": -0.445,
+    "m2": null,
+    "caida": 1.7,
+    "dias_media": 11.2
+   },
+   "cuerda_R_mediana": 1.59
+  },
+  "BTCUSD | ambos": {
+   "cuerda": {
+    "n": 11,
+    "R": 1.562,
+    "t": 2.11,
+    "gana": 64,
+    "m1": 2.625,
+    "m2": 0.676,
+    "caida": 0.8,
+    "dias_media": 27.3
+   },
+   "fijo_2R": {
+    "n": 11,
+    "R": 0.803,
+    "t": 1.79,
+    "gana": 64,
+    "m1": 1.295,
+    "m2": 0.393,
+    "caida": 0.8,
+    "dias_media": 16.1
+   },
+   "cuerda_R_mediana": 4.3
+  },
+  "BTCUSD | compras": {
+   "cuerda": {
+    "n": 7,
+    "R": 1.119,
+    "t": 1.2,
+    "gana": 57,
+    "m1": 3.313,
+    "m2": -0.525,
+    "caida": 1.6,
+    "dias_media": 28.4
+   },
+   "fijo_2R": {
+    "n": 7,
+    "R": 0.615,
+    "t": 1.04,
+    "gana": 57,
+    "m1": 1.86,
+    "m2": -0.318,
+    "caida": 1.6,
+    "dias_media": 13.6
+   },
+   "cuerda_R_mediana": 4.3
+  },
+  "BTCUSD | ventas": {
+   "cuerda": {
+    "n": 4,
+    "R": 2.337,
+    "t": 1.82,
+    "gana": 75,
+    "m1": 1.594,
+    "m2": 3.08,
+    "caida": 0.8,
+    "dias_media": 25.2
+   },
+   "fijo_2R": {
+    "n": 4,
+    "R": 1.131,
+    "t": 1.53,
+    "gana": 75,
+    "m1": 0.446,
+    "m2": 1.816,
+    "caida": 0.8,
+    "dias_media": 20.5
+   },
+   "cuerda_R_mediana": 3.285
+  }
+ },
+ "rango 20 días, carrera >= 1.0 rangos": {
+  "TODOS | ambos": {
+   "cuerda": {
+    "n": 36,
+    "R": 0.498,
+    "t": 1.42,
+    "gana": 39,
+    "m1": 0.427,
+    "m2": 0.681,
+    "caida": 3.4,
+    "dias_media": 29.3
+   },
+   "fijo_2R": {
+    "n": 36,
+    "R": 0.145,
+    "t": 0.59,
+    "gana": 42,
+    "m1": 0.062,
+    "m2": 0.359,
+    "caida": 3.6,
+    "dias_media": 18.8
+   },
+   "cuerda_R_mediana": 3.15
+  },
+  "TODOS | compras": {
+   "cuerda": {
+    "n": 24,
+    "R": 0.562,
+    "t": 1.31,
+    "gana": 42,
+    "m1": 0.825,
+    "m2": 0.035,
+    "caida": 3.9,
+    "dias_media": 34.1
+   },
+   "fijo_2R": {
+    "n": 24,
+    "R": 0.133,
+    "t": 0.44,
+    "gana": 42,
+    "m1": 0.198,
+    "m2": 0.002,
+    "caida": 3.9,
+    "dias_media": 19.6
+   },
+   "cuerda_R_mediana": 3.44
+  },
+  "TODOS | ventas": {
+   "cuerda": {
+    "n": 12,
+    "R": 0.37,
+    "t": 0.58,
+    "gana": 33,
+    "m1": -0.21,
+    "m2": 3.267,
+    "caida": 3.2,
+    "dias_media": 19.6
+   },
+   "fijo_2R": {
+    "n": 12,
+    "R": 0.168,
+    "t": 0.38,
+    "gana": 42,
+    "m1": -0.156,
+    "m2": 1.787,
+    "caida": 3.2,
+    "dias_media": 17.1
+   },
+   "cuerda_R_mediana": 2.5949999999999998
+  },
+  "XAUUSD | ambos": {
+   "cuerda": {
+    "n": 9,
+    "R": 0.966,
+    "t": 1.51,
+    "gana": 56,
+    "m1": 1.161,
+    "m2": 0.723,
+    "caida": 1.5,
+    "dias_media": 47.1
+   },
+   "fijo_2R": {
+    "n": 9,
+    "R": 0.555,
+    "t": 1.09,
+    "gana": 56,
+    "m1": 0.665,
+    "m2": 0.417,
+    "caida": 1.5,
+    "dias_media": 24.1
+   },
+   "cuerda_R_mediana": 3.3
+  },
+  "XAUUSD | compras": {
+   "cuerda": {
+    "n": 7,
+    "R": 1.076,
+    "t": 1.42,
+    "gana": 57,
+    "m1": 1.704,
+    "m2": 0.239,
+    "caida": 1.6,
+    "dias_media": 51.6
+   },
+   "fijo_2R": {
+    "n": 7,
+    "R": 0.592,
+    "t": 1.01,
+    "gana": 57,
+    "m1": 1.084,
+    "m2": -0.065,
+    "caida": 1.6,
+    "dias_media": 22.0
+   },
+   "cuerda_R_mediana": 3.57
+  },
+  "XAUUSD | ventas": {
+   "cuerda": {
+    "n": 2,
+    "R": 0.582,
+    "t": 0.36,
+    "gana": 50,
+    "m1": -1.013,
+    "m2": 2.177,
+    "caida": 0.8,
+    "dias_media": 31.5
+   },
+   "fijo_2R": {
+    "n": 2,
+    "R": 0.425,
+    "t": 0.3,
+    "gana": 50,
+    "m1": -1.013,
+    "m2": 1.863,
+    "caida": 0.8,
+    "dias_media": 31.5
+   },
+   "cuerda_R_mediana": 2.8049999999999997
+  },
+  "XAGUSD | ambos": {
+   "cuerda": {
+    "n": 8,
+    "R": -0.223,
+    "t": -0.38,
+    "gana": 25,
+    "m1": -0.109,
+    "m2": -1.023,
+    "caida": 3.2,
+    "dias_media": 28.2
+   },
+   "fijo_2R": {
+    "n": 8,
+    "R": -0.347,
+    "t": -0.7,
+    "gana": 25,
+    "m1": -0.251,
+    "m2": -1.023,
+    "caida": 3.2,
+    "dias_media": 27.5
+   },
+   "cuerda_R_mediana": 2.4450000000000003
+  },
+  "XAGUSD | compras": {
+   "cuerda": {
+    "n": 5,
+    "R": -0.356,
+    "t": -0.46,
+    "gana": 20,
+    "m1": -0.19,
+    "m2": -1.023,
+    "caida": 2.4,
+    "dias_media": 38.8
+   },
+   "fijo_2R": {
+    "n": 5,
+    "R": -0.512,
+    "t": -0.83,
+    "gana": 20,
+    "m1": -0.385,
+    "m2": -1.023,
+    "caida": 2.4,
+    "dias_media": 37.6
+   },
+   "cuerda_R_mediana": 2.45
+  },
+  "XAGUSD | ventas": {
+   "cuerda": {
+    "n": 3,
+    "R": -0.002,
+    "t": -0.0,
+    "gana": 33,
+    "m1": -0.002,
+    "m2": null,
+    "caida": 0.8,
+    "dias_media": 10.7
+   },
+   "fijo_2R": {
+    "n": 3,
+    "R": -0.072,
+    "t": -0.07,
+    "gana": 33,
+    "m1": -0.072,
+    "m2": null,
+    "caida": 0.8,
+    "dias_media": 10.7
+   },
+   "cuerda_R_mediana": 2.44
+  },
+  "US500 | ambos": {
+   "cuerda": {
+    "n": 7,
+    "R": -0.728,
+    "t": -2.12,
+    "gana": 14,
+    "m1": -1.071,
+    "m2": 1.331,
+    "caida": 4.8,
+    "dias_media": 11.1
+   },
+   "fijo_2R": {
+    "n": 7,
+    "R": -0.293,
+    "t": -0.58,
+    "gana": 29,
+    "m1": -0.564,
+    "m2": 1.331,
+    "caida": 4.0,
+    "dias_media": 9.6
+   },
+   "cuerda_R_mediana": 3.13
+  },
+  "US500 | compras": {
+   "cuerda": {
+    "n": 4,
+    "R": -0.472,
+    "t": -0.78,
+    "gana": 25,
+    "m1": -1.074,
+    "m2": 1.331,
+    "caida": 2.4,
+    "dias_media": 10.8
+   },
+   "fijo_2R": {
+    "n": 4,
+    "R": -0.472,
+    "t": -0.78,
+    "gana": 25,
+    "m1": -1.074,
+    "m2": 1.331,
+    "caida": 2.4,
+    "dias_media": 10.8
+   },
+   "cuerda_R_mediana": 3.2199999999999998
+  },
+  "US500 | ventas": {
+   "cuerda": {
+    "n": 3,
+    "R": -1.069,
+    "t": -40.21,
+    "gana": 0,
+    "m1": -1.069,
+    "m2": null,
+    "caida": 2.4,
+    "dias_media": 11.7
+   },
+   "fijo_2R": {
+    "n": 3,
+    "R": -0.053,
+    "t": -0.05,
+    "gana": 33,
+    "m1": -0.053,
+    "m2": null,
+    "caida": 1.6,
+    "dias_media": 8.0
+   },
+   "cuerda_R_mediana": 2.15
+  },
+  "NAS100 | ambos": {
+   "cuerda": {
+    "n": 5,
+    "R": 0.352,
+    "t": 0.38,
+    "gana": 40,
+    "m1": 0.112,
+    "m2": 1.313,
+    "caida": 1.6,
+    "dias_media": 15.0
+   },
+   "fijo_2R": {
+    "n": 5,
+    "R": 0.148,
+    "t": 0.2,
+    "gana": 40,
+    "m1": -0.306,
+    "m2": 1.962,
+    "caida": 1.6,
+    "dias_media": 11.6
+   },
+   "cuerda_R_mediana": 3.17
+  },
+  "NAS100 | compras": {
+   "cuerda": {
+    "n": 4,
+    "R": 0.706,
+    "t": 0.63,
+    "gana": 50,
+    "m1": 0.504,
+    "m2": 1.313,
+    "caida": 0.8,
+    "dias_media": 13.5
+   },
+   "fijo_2R": {
+    "n": 4,
+    "R": 0.45,
+    "t": 0.52,
+    "gana": 50,
+    "m1": -0.053,
+    "m2": 1.962,
+    "caida": 0.8,
+    "dias_media": 9.2
+   },
+   "cuerda_R_mediana": 3.465
+  },
+  "NAS100 | ventas": {
+   "cuerda": {
+    "n": 1,
+    "R": -1.06
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": -1.06
+   },
+   "cuerda_R_mediana": 2.75
+  },
+  "BTCUSD | ambos": {
+   "cuerda": {
+    "n": 7,
+    "R": 2.049,
+    "t": 1.86,
+    "gana": 57,
+    "m1": 3.011,
+    "m2": 0.767,
+    "caida": 0.8,
+    "dias_media": 35.9
+   },
+   "fijo_2R": {
+    "n": 7,
+    "R": 0.614,
+    "t": 1.04,
+    "gana": 57,
+    "m1": 1.161,
+    "m2": -0.116,
+    "caida": 0.8,
+    "dias_media": 16.3
+   },
+   "cuerda_R_mediana": 4.72
+  },
+  "BTCUSD | compras": {
+   "cuerda": {
+    "n": 4,
+    "R": 1.7,
+    "t": 1.07,
+    "gana": 50,
+    "m1": 4.428,
+    "m2": -1.029,
+    "caida": 1.5,
+    "dias_media": 41.8
+   },
+   "fijo_2R": {
+    "n": 4,
+    "R": 0.424,
+    "t": 0.5,
+    "gana": 50,
+    "m1": 1.876,
+    "m2": -1.029,
+    "caida": 1.5,
+    "dias_media": 12.2
+   },
+   "cuerda_R_mediana": 5.3149999999999995
+  },
+  "BTCUSD | ventas": {
+   "cuerda": {
+    "n": 3,
+    "R": 2.515,
+    "t": 1.4,
+    "gana": 67,
+    "m1": 1.594,
+    "m2": 4.358,
+    "caida": 0.8,
+    "dias_media": 28.0
+   },
+   "fijo_2R": {
+    "n": 3,
+    "R": 0.867,
+    "t": 0.89,
+    "gana": 67,
+    "m1": 0.446,
+    "m2": 1.71,
+    "caida": 0.8,
+    "dias_media": 21.7
+   },
+   "cuerda_R_mediana": 4.37
+  }
+ },
+ "rango 40 días, carrera >= 0.5 rangos": {
+  "TODOS | ambos": {
+   "cuerda": {
+    "n": 32,
+    "R": 0.388,
+    "t": 1.48,
+    "gana": 53,
+    "m1": 0.264,
+    "m2": 0.594,
+    "caida": 3.2,
+    "dias_media": 31.0
+   },
+   "fijo_2R": {
+    "n": 32,
+    "R": 0.356,
+    "t": 1.43,
+    "gana": 50,
+    "m1": 0.218,
+    "m2": 0.588,
+    "caida": 3.2,
+    "dias_media": 39.9
+   },
+   "cuerda_R_mediana": 1.54
+  },
+  "TODOS | compras": {
+   "cuerda": {
+    "n": 21,
+    "R": 0.404,
+    "t": 1.33,
+    "gana": 57,
+    "m1": 0.652,
+    "m2": -0.09,
+    "caida": 3.1,
+    "dias_media": 38.0
+   },
+   "fijo_2R": {
+    "n": 21,
+    "R": 0.647,
+    "t": 2.13,
+    "gana": 62,
+    "m1": 0.774,
+    "m2": 0.395,
+    "caida": 1.7,
+    "dias_media": 40.2
+   },
+   "cuerda_R_mediana": 1.71
+  },
+  "TODOS | ventas": {
+   "cuerda": {
+    "n": 11,
+    "R": 0.356,
+    "t": 0.69,
+    "gana": 45,
+    "m1": -0.64,
+    "m2": 1.552,
+    "caida": 2.9,
+    "dias_media": 17.6
+   },
+   "fijo_2R": {
+    "n": 11,
+    "R": -0.199,
+    "t": -0.49,
+    "gana": 27,
+    "m1": -1.08,
+    "m2": 0.858,
+    "caida": 4.9,
+    "dias_media": 39.3
+   },
+   "cuerda_R_mediana": 1.4
+  },
+  "XAUUSD | ambos": {
+   "cuerda": {
+    "n": 8,
+    "R": 0.733,
+    "t": 1.84,
+    "gana": 75,
+    "m1": 0.826,
+    "m2": 0.579,
+    "caida": 0.8,
+    "dias_media": 54.2
+   },
+   "fijo_2R": {
+    "n": 8,
+    "R": 1.081,
+    "t": 2.28,
+    "gana": 75,
+    "m1": 1.192,
+    "m2": 0.897,
+    "caida": 0.9,
+    "dias_media": 63.5
+   },
+   "cuerda_R_mediana": 1.605
+  },
+  "XAUUSD | compras": {
+   "cuerda": {
+    "n": 6,
+    "R": 0.933,
+    "t": 2.22,
+    "gana": 83,
+    "m1": 1.287,
+    "m2": 0.226,
+    "caida": 0.8,
+    "dias_media": 70.7
+   },
+   "fijo_2R": {
+    "n": 6,
+    "R": 1.804,
+    "t": 44.51,
+    "gana": 100,
+    "m1": 1.745,
+    "m2": 1.922,
+    "caida": 0.0,
+    "dias_media": 73.3
+   },
+   "cuerda_R_mediana": 1.605
+  },
+  "XAUUSD | ventas": {
+   "cuerda": {
+    "n": 2,
+    "R": 0.133,
+    "t": 0.12,
+    "gana": 50,
+    "m1": -1.017,
+    "m2": 1.283,
+    "caida": 0.8,
+    "dias_media": 5.0
+   },
+   "fijo_2R": {
+    "n": 2,
+    "R": -1.086,
+    "t": -15.9,
+    "gana": 0,
+    "m1": -1.017,
+    "m2": -1.154,
+    "caida": 1.6,
+    "dias_media": 34.0
+   },
+   "cuerda_R_mediana": 1.72
+  },
+  "XAGUSD | ambos": {
+   "cuerda": {
+    "n": 5,
+    "R": -0.099,
+    "t": -0.17,
+    "gana": 40,
+    "m1": -0.158,
+    "m2": -0.01,
+    "caida": 1.6,
+    "dias_media": 16.2
+   },
+   "fijo_2R": {
+    "n": 5,
+    "R": 0.129,
+    "t": 0.18,
+    "gana": 40,
+    "m1": -0.063,
+    "m2": 0.417,
+    "caida": 1.6,
+    "dias_media": 42.0
+   },
+   "cuerda_R_mediana": 1.1
+  },
+  "XAGUSD | compras": {
+   "cuerda": {
+    "n": 3,
+    "R": -0.15,
+    "t": -0.16,
+    "gana": 33,
+    "m1": 0.285,
+    "m2": -1.02,
+    "caida": 0.8,
+    "dias_media": 21.7
+   },
+   "fijo_2R": {
+    "n": 3,
+    "R": -0.055,
+    "t": -0.05,
+    "gana": 33,
+    "m1": 0.427,
+    "m2": -1.02,
+    "caida": 0.8,
+    "dias_media": 22.0
+   },
+   "cuerda_R_mediana": 1.71
+  },
+  "XAGUSD | ventas": {
+   "cuerda": {
+    "n": 2,
+    "R": -0.021,
+    "t": -0.02,
+    "gana": 50,
+    "m1": -1.042,
+    "m2": 1.0,
+    "caida": 0.8,
+    "dias_media": 8.0
+   },
+   "fijo_2R": {
+    "n": 2,
+    "R": 0.406,
+    "t": 0.28,
+    "gana": 50,
+    "m1": -1.042,
+    "m2": 1.854,
+    "caida": 0.8,
+    "dias_media": 72.0
+   },
+   "cuerda_R_mediana": 1.0550000000000002
+  },
+  "US500 | ambos": {
+   "cuerda": {
+    "n": 6,
+    "R": -0.211,
+    "t": -0.5,
+    "gana": 33,
+    "m1": -0.534,
+    "m2": 0.435,
+    "caida": 1.6,
+    "dias_media": 18.7
+   },
+   "fijo_2R": {
+    "n": 6,
+    "R": -0.096,
+    "t": -0.19,
+    "gana": 33,
+    "m1": -0.361,
+    "m2": 0.435,
+    "caida": 1.6,
+    "dias_media": 23.3
+   },
+   "cuerda_R_mediana": 1.7650000000000001
+  },
+  "US500 | compras": {
+   "cuerda": {
+    "n": 4,
+    "R": -0.035,
+    "t": -0.06,
+    "gana": 50,
+    "m1": -0.354,
+    "m2": 0.924,
+    "caida": 0.9,
+    "dias_media": 17.2
+   },
+   "fijo_2R": {
+    "n": 4,
+    "R": 0.138,
+    "t": 0.19,
+    "gana": 50,
+    "m1": -0.124,
+    "m2": 0.924,
+    "caida": 0.9,
+    "dias_media": 24.2
+   },
+   "cuerda_R_mediana": 1.9700000000000002
+  },
+  "US500 | ventas": {
+   "cuerda": {
+    "n": 2,
+    "R": -0.565,
+    "t": -1.11,
+    "gana": 0,
+    "m1": -1.075,
+    "m2": -0.055,
+    "caida": 0.8,
+    "dias_media": 21.5
+   },
+   "fijo_2R": {
+    "n": 2,
+    "R": -0.565,
+    "t": -1.11,
+    "gana": 0,
+    "m1": -1.075,
+    "m2": -0.055,
+    "caida": 0.8,
+    "dias_media": 21.5
+   },
+   "cuerda_R_mediana": 1.7650000000000001
+  },
+  "NAS100 | ambos": {
+   "cuerda": {
+    "n": 7,
+    "R": 0.028,
+    "t": 0.05,
+    "gana": 43,
+    "m1": -0.142,
+    "m2": 1.045,
+    "caida": 3.2,
+    "dias_media": 29.6
+   },
+   "fijo_2R": {
+    "n": 7,
+    "R": 0.072,
+    "t": 0.13,
+    "gana": 43,
+    "m1": -0.09,
+    "m2": 1.045,
+    "caida": 3.2,
+    "dias_media": 33.6
+   },
+   "cuerda_R_mediana": 1.44
+  },
+  "NAS100 | compras": {
+   "cuerda": {
+    "n": 5,
+    "R": 0.453,
+    "t": 0.69,
+    "gana": 60,
+    "m1": 0.305,
+    "m2": 1.045,
+    "caida": 1.6,
+    "dias_media": 33.4
+   },
+   "fijo_2R": {
+    "n": 5,
+    "R": 0.515,
+    "t": 0.78,
+    "gana": 60,
+    "m1": 0.382,
+    "m2": 1.045,
+    "caida": 1.6,
+    "dias_media": 39.0
+   },
+   "cuerda_R_mediana": 1.53
+  },
+  "NAS100 | ventas": {
+   "cuerda": {
+    "n": 2,
+    "R": -1.034,
+    "t": -63.7,
+    "gana": 0,
+    "m1": -1.034,
+    "m2": null,
+    "caida": 1.6,
+    "dias_media": 20.0
+   },
+   "fijo_2R": {
+    "n": 2,
+    "R": -1.034,
+    "t": -63.7,
+    "gana": 0,
+    "m1": -1.034,
+    "m2": null,
+    "caida": 1.6,
+    "dias_media": 20.0
+   },
+   "cuerda_R_mediana": 1.33
+  },
+  "BTCUSD | ambos": {
+   "cuerda": {
+    "n": 6,
+    "R": 1.351,
+    "t": 1.52,
+    "gana": 67,
+    "m1": 2.304,
+    "m2": 0.875,
+    "caida": 0.8,
+    "dias_media": 26.3
+   },
+   "fijo_2R": {
+    "n": 6,
+    "R": 0.363,
+    "t": 0.55,
+    "gana": 50,
+    "m1": 0.283,
+    "m2": 0.403,
+    "caida": 1.0,
+    "dias_media": 30.7
+   },
+   "cuerda_R_mediana": 4.109999999999999
+  },
+  "BTCUSD | compras": {
+   "cuerda": {
+    "n": 3,
+    "R": 0.406,
+    "t": 0.29,
+    "gana": 33,
+    "m1": 3.248,
+    "m2": -1.016,
+    "caida": 1.5,
+    "dias_media": 24.3
+   },
+   "fijo_2R": {
+    "n": 3,
+    "R": -0.064,
+    "t": -0.07,
+    "gana": 33,
+    "m1": 1.841,
+    "m2": -1.016,
+    "caida": 1.5,
+    "dias_media": 15.7
+   },
+   "cuerda_R_mediana": 5.23
+  },
+  "BTCUSD | ventas": {
+   "cuerda": {
+    "n": 3,
+    "R": 2.297,
+    "t": 2.23,
+    "gana": 100,
+    "m1": 1.361,
+    "m2": 2.766,
+    "caida": 0.0,
+    "dias_media": 28.3
+   },
+   "fijo_2R": {
+    "n": 3,
+    "R": 0.79,
+    "t": 0.76,
+    "gana": 67,
+    "m1": -1.275,
+    "m2": 1.823,
+    "caida": 1.0,
+    "dias_media": 45.7
+   },
+   "cuerda_R_mediana": 1.4
+  }
+ },
+ "rango 40 días, carrera >= 1.0 rangos": {
+  "TODOS | ambos": {
+   "cuerda": {
+    "n": 12,
+    "R": 0.369,
+    "t": 0.65,
+    "gana": 42,
+    "m1": 0.45,
+    "m2": 0.311,
+    "caida": 2.4,
+    "dias_media": 24.9
+   },
+   "fijo_2R": {
+    "n": 12,
+    "R": 0.257,
+    "t": 0.64,
+    "gana": 50,
+    "m1": 0.101,
+    "m2": 0.368,
+    "caida": 1.6,
+    "dias_media": 19.7
+   },
+   "cuerda_R_mediana": 3.74
+  },
+  "TODOS | compras": {
+   "cuerda": {
+    "n": 9,
+    "R": 0.24,
+    "t": 0.43,
+    "gana": 44,
+    "m1": 1.447,
+    "m2": -0.364,
+    "caida": 3.1,
+    "dias_media": 22.9
+   },
+   "fijo_2R": {
+    "n": 9,
+    "R": 0.385,
+    "t": 0.82,
+    "gana": 56,
+    "m1": 0.866,
+    "m2": 0.144,
+    "caida": 1.5,
+    "dias_media": 17.2
+   },
+   "cuerda_R_mediana": 3.98
+  },
+  "TODOS | ventas": {
+   "cuerda": {
+    "n": 3,
+    "R": 0.755,
+    "t": 0.42,
+    "gana": 33,
+    "m1": -1.046,
+    "m2": 4.358,
+    "caida": 1.6,
+    "dias_media": 31.0
+   },
+   "fijo_2R": {
+    "n": 3,
+    "R": -0.127,
+    "t": -0.14,
+    "gana": 33,
+    "m1": -1.046,
+    "m2": 1.71,
+    "caida": 1.6,
+    "dias_media": 27.0
+   },
+   "cuerda_R_mediana": 2.13
+  },
+  "XAUUSD | ambos": {
+   "cuerda": {
+    "n": 2,
+    "R": -1.059,
+    "t": -25.19,
+    "gana": 0,
+    "m1": -1.017,
+    "m2": -1.102,
+    "caida": 1.6,
+    "dias_media": 25.0
+   },
+   "fijo_2R": {
+    "n": 2,
+    "R": 0.465,
+    "t": 0.31,
+    "gana": 50,
+    "m1": -1.017,
+    "m2": 1.948,
+    "caida": 0.8,
+    "dias_media": 13.0
+   },
+   "cuerda_R_mediana": 2.605
+  },
+  "XAUUSD | compras": {
+   "cuerda": {
+    "n": 1,
+    "R": -1.1
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": 1.95
+   },
+   "cuerda_R_mediana": 3.08
+  },
+  "XAUUSD | ventas": {
+   "cuerda": {
+    "n": 1,
+    "R": -1.02
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": -1.02
+   },
+   "cuerda_R_mediana": 2.13
+  },
+  "XAGUSD | ambos": {
+   "cuerda": {
+    "n": 1,
+    "R": -1.02
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": -1.02
+   },
+   "cuerda_R_mediana": 15.07
+  },
+  "XAGUSD | compras": {
+   "cuerda": {
+    "n": 1,
+    "R": -1.02
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": -1.02
+   },
+   "cuerda_R_mediana": 15.07
+  },
+  "US500 | ambos": {
+   "cuerda": {
+    "n": 3,
+    "R": -0.434,
+    "t": -0.64,
+    "gana": 33,
+    "m1": -1.112,
+    "m2": 0.924,
+    "caida": 1.7,
+    "dias_media": 23.0
+   },
+   "fijo_2R": {
+    "n": 3,
+    "R": -0.434,
+    "t": -0.64,
+    "gana": 33,
+    "m1": -1.112,
+    "m2": 0.924,
+    "caida": 1.7,
+    "dias_media": 23.0
+   },
+   "cuerda_R_mediana": 2.66
+  },
+  "US500 | compras": {
+   "cuerda": {
+    "n": 2,
+    "R": -0.113,
+    "t": -0.11,
+    "gana": 50,
+    "m1": -1.15,
+    "m2": 0.924,
+    "caida": 0.9,
+    "dias_media": 18.5
+   },
+   "fijo_2R": {
+    "n": 2,
+    "R": -0.113,
+    "t": -0.11,
+    "gana": 50,
+    "m1": -1.15,
+    "m2": 0.924,
+    "caida": 0.9,
+    "dias_media": 18.5
+   },
+   "cuerda_R_mediana": 3.3200000000000003
+  },
+  "US500 | ventas": {
+   "cuerda": {
+    "n": 1,
+    "R": -1.07
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": -1.07
+   },
+   "cuerda_R_mediana": 2.08
+  },
+  "NAS100 | ambos": {
+   "cuerda": {
+    "n": 2,
+    "R": 1.644,
+    "t": 2.74,
+    "gana": 100,
+    "m1": 2.244,
+    "m2": 1.045,
+    "caida": 0.0,
+    "dias_media": 20.0
+   },
+   "fijo_2R": {
+    "n": 2,
+    "R": 1.475,
+    "t": 3.43,
+    "gana": 100,
+    "m1": 1.906,
+    "m2": 1.045,
+    "caida": 0.0,
+    "dias_media": 19.5
+   },
+   "cuerda_R_mediana": 3.395
+  },
+  "NAS100 | compras": {
+   "cuerda": {
+    "n": 2,
+    "R": 1.644,
+    "t": 2.74,
+    "gana": 100,
+    "m1": 2.244,
+    "m2": 1.045,
+    "caida": 0.0,
+    "dias_media": 20.0
+   },
+   "fijo_2R": {
+    "n": 2,
+    "R": 1.475,
+    "t": 3.43,
+    "gana": 100,
+    "m1": 1.906,
+    "m2": 1.045,
+    "caida": 0.0,
+    "dias_media": 19.5
+   },
+   "cuerda_R_mediana": 3.395
+  },
+  "BTCUSD | ambos": {
+   "cuerda": {
+    "n": 4,
+    "R": 1.394,
+    "t": 0.99,
+    "gana": 50,
+    "m1": 3.248,
+    "m2": 0.775,
+    "caida": 0.8,
+    "dias_media": 33.2
+   },
+   "fijo_2R": {
+    "n": 4,
+    "R": 0.38,
+    "t": 0.47,
+    "gana": 50,
+    "m1": 1.841,
+    "m2": -0.107,
+    "caida": 0.8,
+    "dias_media": 23.8
+   },
+   "cuerda_R_mediana": 4.975
+  },
+  "BTCUSD | compras": {
+   "cuerda": {
+    "n": 3,
+    "R": 0.406,
+    "t": 0.29,
+    "gana": 33,
+    "m1": 3.248,
+    "m2": -1.016,
+    "caida": 1.5,
+    "dias_media": 24.3
+   },
+   "fijo_2R": {
+    "n": 3,
+    "R": -0.064,
+    "t": -0.07,
+    "gana": 33,
+    "m1": 1.841,
+    "m2": -1.016,
+    "caida": 1.5,
+    "dias_media": 15.7
+   },
+   "cuerda_R_mediana": 5.23
+  },
+  "BTCUSD | ventas": {
+   "cuerda": {
+    "n": 1,
+    "R": 4.36
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": 1.71
+   },
+   "cuerda_R_mediana": 4.72
+  }
+ },
+ "rango 60 días, carrera >= 0.5 rangos": {
+  "TODOS | ambos": {
+   "cuerda": {
+    "n": 24,
+    "R": 0.287,
+    "t": 1.11,
+    "gana": 54,
+    "m1": 0.362,
+    "m2": 0.183,
+    "caida": 1.6,
+    "dias_media": 37.0
+   },
+   "fijo_2R": {
+    "n": 24,
+    "R": 0.576,
+    "t": 2.05,
+    "gana": 58,
+    "m1": 0.588,
+    "m2": 0.559,
+    "caida": 1.6,
+    "dias_media": 40.4
+   },
+   "cuerda_R_mediana": 1.5350000000000001
+  },
+  "TODOS | compras": {
+   "cuerda": {
+    "n": 17,
+    "R": 0.451,
+    "t": 1.51,
+    "gana": 65,
+    "m1": 0.932,
+    "m2": -0.237,
+    "caida": 3.1,
+    "dias_media": 42.5
+   },
+   "fijo_2R": {
+    "n": 17,
+    "R": 0.843,
+    "t": 2.64,
+    "gana": 71,
+    "m1": 1.249,
+    "m2": 0.262,
+    "caida": 1.5,
+    "dias_media": 47.1
+   },
+   "cuerda_R_mediana": 1.71
+  },
+  "TODOS | ventas": {
+   "cuerda": {
+    "n": 7,
+    "R": -0.11,
+    "t": -0.21,
+    "gana": 29,
+    "m1": -1.064,
+    "m2": 1.162,
+    "caida": 3.2,
+    "dias_media": 23.6
+   },
+   "fijo_2R": {
+    "n": 7,
+    "R": -0.071,
+    "t": -0.13,
+    "gana": 29,
+    "m1": -1.064,
+    "m2": 1.252,
+    "caida": 3.2,
+    "dias_media": 24.1
+   },
+   "cuerda_R_mediana": 1.45
+  },
+  "XAUUSD | ambos": {
+   "cuerda": {
+    "n": 6,
+    "R": 0.461,
+    "t": 0.95,
+    "gana": 67,
+    "m1": 0.6,
+    "m2": 0.182,
+    "caida": 0.8,
+    "dias_media": 64.7
+   },
+   "fijo_2R": {
+    "n": 6,
+    "R": 1.349,
+    "t": 2.82,
+    "gana": 83,
+    "m1": 1.061,
+    "m2": 1.927,
+    "caida": 0.8,
+    "dias_media": 66.0
+   },
+   "cuerda_R_mediana": 1.42
+  },
+  "XAUUSD | compras": {
+   "cuerda": {
+    "n": 5,
+    "R": 0.76,
+    "t": 1.64,
+    "gana": 80,
+    "m1": 1.146,
+    "m2": 0.182,
+    "caida": 0.8,
+    "dias_media": 76.4
+   },
+   "fijo_2R": {
+    "n": 5,
+    "R": 1.827,
+    "t": 41.5,
+    "gana": 100,
+    "m1": 1.76,
+    "m2": 1.927,
+    "caida": 0.0,
+    "dias_media": 78.0
+   },
+   "cuerda_R_mediana": 1.39
+  },
+  "XAUUSD | ventas": {
+   "cuerda": {
+    "n": 1,
+    "R": -1.04
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": -1.04
+   },
+   "cuerda_R_mediana": 1.45
+  },
+  "XAGUSD | ambos": {
+   "cuerda": {
+    "n": 3,
+    "R": -0.151,
+    "t": -0.17,
+    "gana": 33,
+    "m1": 0.289,
+    "m2": -1.031,
+    "caida": 0.8,
+    "dias_media": 24.3
+   },
+   "fijo_2R": {
+    "n": 3,
+    "R": -0.055,
+    "t": -0.05,
+    "gana": 33,
+    "m1": 0.433,
+    "m2": -1.031,
+    "caida": 0.8,
+    "dias_media": 24.7
+   },
+   "cuerda_R_mediana": 1.71
+  },
+  "XAGUSD | compras": {
+   "cuerda": {
+    "n": 2,
+    "R": 0.32,
+    "t": 0.24,
+    "gana": 50,
+    "m1": 1.671,
+    "m2": -1.031,
+    "caida": 0.8,
+    "dias_media": 19.0
+   },
+   "fijo_2R": {
+    "n": 2,
+    "R": 0.464,
+    "t": 0.31,
+    "gana": 50,
+    "m1": 1.958,
+    "m2": -1.031,
+    "caida": 0.8,
+    "dias_media": 19.5
+   },
+   "cuerda_R_mediana": 5.675000000000001
+  },
+  "XAGUSD | ventas": {
+   "cuerda": {
+    "n": 1,
+    "R": -1.09
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": -1.09
+   },
+   "cuerda_R_mediana": 1.01
+  },
+  "US500 | ambos": {
+   "cuerda": {
+    "n": 5,
+    "R": 0.024,
+    "t": 0.05,
+    "gana": 40,
+    "m1": -0.172,
+    "m2": 0.32,
+    "caida": 1.6,
+    "dias_media": 25.2
+   },
+   "fijo_2R": {
+    "n": 5,
+    "R": 0.071,
+    "t": 0.13,
+    "gana": 40,
+    "m1": -0.095,
+    "m2": 0.32,
+    "caida": 1.6,
+    "dias_media": 26.2
+   },
+   "cuerda_R_mediana": 1.75
+  },
+  "US500 | compras": {
+   "cuerda": {
+    "n": 3,
+    "R": 0.417,
+    "t": 0.55,
+    "gana": 67,
+    "m1": 0.279,
+    "m2": 0.694,
+    "caida": 0.8,
+    "dias_media": 27.7
+   },
+   "fijo_2R": {
+    "n": 3,
+    "R": 0.495,
+    "t": 0.6,
+    "gana": 67,
+    "m1": 0.395,
+    "m2": 0.694,
+    "caida": 0.8,
+    "dias_media": 29.3
+   },
+   "cuerda_R_mediana": 1.75
+  },
+  "US500 | ventas": {
+   "cuerda": {
+    "n": 2,
+    "R": -0.565,
+    "t": -1.11,
+    "gana": 0,
+    "m1": -1.075,
+    "m2": -0.055,
+    "caida": 0.8,
+    "dias_media": 21.5
+   },
+   "fijo_2R": {
+    "n": 2,
+    "R": -0.565,
+    "t": -1.11,
+    "gana": 0,
+    "m1": -1.075,
+    "m2": -0.055,
+    "caida": 0.8,
+    "dias_media": 21.5
+   },
+   "cuerda_R_mediana": 1.7650000000000001
+  },
+  "NAS100 | ambos": {
+   "cuerda": {
+    "n": 5,
+    "R": 0.042,
+    "t": 0.09,
+    "gana": 60,
+    "m1": -0.036,
+    "m2": 0.355,
+    "caida": 1.6,
+    "dias_media": 34.8
+   },
+   "fijo_2R": {
+    "n": 5,
+    "R": 0.389,
+    "t": 0.6,
+    "gana": 60,
+    "m1": 0.397,
+    "m2": 0.355,
+    "caida": 1.6,
+    "dias_media": 50.0
+   },
+   "cuerda_R_mediana": 1.44
+  },
+  "NAS100 | compras": {
+   "cuerda": {
+    "n": 4,
+    "R": 0.315,
+    "t": 0.67,
+    "gana": 75,
+    "m1": 0.302,
+    "m2": 0.355,
+    "caida": 0.8,
+    "dias_media": 35.2
+   },
+   "fijo_2R": {
+    "n": 4,
+    "R": 0.749,
+    "t": 1.09,
+    "gana": 75,
+    "m1": 0.88,
+    "m2": 0.355,
+    "caida": 0.8,
+    "dias_media": 54.2
+   },
+   "cuerda_R_mediana": 1.32
+  },
+  "NAS100 | ventas": {
+   "cuerda": {
+    "n": 1,
+    "R": -1.05
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": -1.05
+   },
+   "cuerda_R_mediana": 1.44
+  },
+  "BTCUSD | ambos": {
+   "cuerda": {
+    "n": 5,
+    "R": 0.85,
+    "t": 1.05,
+    "gana": 60,
+    "m1": 2.752,
+    "m2": 0.375,
+    "caida": 0.8,
+    "dias_media": 25.4
+   },
+   "fijo_2R": {
+    "n": 5,
+    "R": 0.719,
+    "t": 1.01,
+    "gana": 60,
+    "m1": 1.827,
+    "m2": 0.443,
+    "caida": 0.8,
+    "dias_media": 23.6
+   },
+   "cuerda_R_mediana": 2.49
+  },
+  "BTCUSD | compras": {
+   "cuerda": {
+    "n": 3,
+    "R": 0.237,
+    "t": 0.19,
+    "gana": 33,
+    "m1": 2.752,
+    "m2": -1.021,
+    "caida": 1.5,
+    "dias_media": 26.3
+   },
+   "fijo_2R": {
+    "n": 3,
+    "R": -0.072,
+    "t": -0.08,
+    "gana": 33,
+    "m1": 1.827,
+    "m2": -1.021,
+    "caida": 1.5,
+    "dias_media": 22.0
+   },
+   "cuerda_R_mediana": 2.96
+  },
+  "BTCUSD | ventas": {
+   "cuerda": {
+    "n": 2,
+    "R": 1.771,
+    "t": 2.97,
+    "gana": 100,
+    "m1": null,
+    "m2": 1.771,
+    "caida": 0.0,
+    "dias_media": 24.0
+   },
+   "fijo_2R": {
+    "n": 2,
+    "R": 1.906,
+    "t": 66.59,
+    "gana": 100,
+    "m1": null,
+    "m2": 1.906,
+    "caida": 0.0,
+    "dias_media": 26.0
+   },
+   "cuerda_R_mediana": 1.855
+  }
+ },
+ "rango 60 días, carrera >= 1.0 rangos": {
+  "TODOS | ambos": {
+   "cuerda": {
+    "n": 9,
+    "R": 0.104,
+    "t": 0.2,
+    "gana": 44,
+    "m1": 0.839,
+    "m2": -0.105,
+    "caida": 2.4,
+    "dias_media": 27.0
+   },
+   "fijo_2R": {
+    "n": 9,
+    "R": 0.284,
+    "t": 0.63,
+    "gana": 56,
+    "m1": 0.376,
+    "m2": 0.258,
+    "caida": 1.6,
+    "dias_media": 23.1
+   },
+   "cuerda_R_mediana": 2.53
+  },
+  "TODOS | compras": {
+   "cuerda": {
+    "n": 7,
+    "R": -0.051,
+    "t": -0.09,
+    "gana": 43,
+    "m1": 2.752,
+    "m2": -0.518,
+    "caida": 3.1,
+    "dias_media": 25.7
+   },
+   "fijo_2R": {
+    "n": 7,
+    "R": 0.251,
+    "t": 0.5,
+    "gana": 57,
+    "m1": 1.827,
+    "m2": -0.012,
+    "caida": 1.5,
+    "dias_media": 20.9
+   },
+   "cuerda_R_mediana": 2.96
+  },
+  "TODOS | ventas": {
+   "cuerda": {
+    "n": 2,
+    "R": 0.647,
+    "t": 0.38,
+    "gana": 50,
+    "m1": -1.075,
+    "m2": 2.368,
+    "caida": 0.8,
+    "dias_media": 31.5
+   },
+   "fijo_2R": {
+    "n": 2,
+    "R": 0.401,
+    "t": 0.27,
+    "gana": 50,
+    "m1": -1.075,
+    "m2": 1.878,
+    "caida": 0.8,
+    "dias_media": 31.0
+   },
+   "cuerda_R_mediana": 2.285
+  },
+  "XAUUSD | ambos": {
+   "cuerda": {
+    "n": 1,
+    "R": -1.08
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": 1.95
+   },
+   "cuerda_R_mediana": 2.53
+  },
+  "XAUUSD | compras": {
+   "cuerda": {
+    "n": 1,
+    "R": -1.08
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": 1.95
+   },
+   "cuerda_R_mediana": 2.53
+  },
+  "XAGUSD | ambos": {
+   "cuerda": {
+    "n": 1,
+    "R": -1.03
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": -1.03
+   },
+   "cuerda_R_mediana": 9.64
+  },
+  "XAGUSD | compras": {
+   "cuerda": {
+    "n": 1,
+    "R": -1.03
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": -1.03
+   },
+   "cuerda_R_mediana": 9.64
+  },
+  "US500 | ambos": {
+   "cuerda": {
+    "n": 2,
+    "R": -0.19,
+    "t": -0.22,
+    "gana": 50,
+    "m1": -1.075,
+    "m2": 0.694,
+    "caida": 0.8,
+    "dias_media": 23.0
+   },
+   "fijo_2R": {
+    "n": 2,
+    "R": -0.19,
+    "t": -0.22,
+    "gana": 50,
+    "m1": -1.075,
+    "m2": 0.694,
+    "caida": 0.8,
+    "dias_media": 23.0
+   },
+   "cuerda_R_mediana": 2.185
+  },
+  "US500 | compras": {
+   "cuerda": {
+    "n": 1,
+    "R": 0.69
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": 0.69
+   },
+   "cuerda_R_mediana": 2.29
+  },
+  "US500 | ventas": {
+   "cuerda": {
+    "n": 1,
+    "R": -1.07
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": -1.07
+   },
+   "cuerda_R_mediana": 2.08
+  },
+  "NAS100 | ambos": {
+   "cuerda": {
+    "n": 1,
+    "R": 0.36
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": 0.36
+   },
+   "cuerda_R_mediana": 2.99
+  },
+  "NAS100 | compras": {
+   "cuerda": {
+    "n": 1,
+    "R": 0.36
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": 0.36
+   },
+   "cuerda_R_mediana": 2.99
+  },
+  "BTCUSD | ambos": {
+   "cuerda": {
+    "n": 4,
+    "R": 0.77,
+    "t": 0.74,
+    "gana": 50,
+    "m1": 2.752,
+    "m2": 0.109,
+    "caida": 0.8,
+    "dias_media": 27.5
+   },
+   "fijo_2R": {
+    "n": 4,
+    "R": 0.416,
+    "t": 0.5,
+    "gana": 50,
+    "m1": 1.827,
+    "m2": -0.055,
+    "caida": 0.8,
+    "dias_media": 24.0
+   },
+   "cuerda_R_mediana": 2.725
+  },
+  "BTCUSD | compras": {
+   "cuerda": {
+    "n": 3,
+    "R": 0.237,
+    "t": 0.19,
+    "gana": 33,
+    "m1": 2.752,
+    "m2": -1.021,
+    "caida": 1.5,
+    "dias_media": 26.3
+   },
+   "fijo_2R": {
+    "n": 3,
+    "R": -0.072,
+    "t": -0.08,
+    "gana": 33,
+    "m1": 1.827,
+    "m2": -1.021,
+    "caida": 1.5,
+    "dias_media": 22.0
+   },
+   "cuerda_R_mediana": 2.96
+  },
+  "BTCUSD | ventas": {
+   "cuerda": {
+    "n": 1,
+    "R": 2.37
+   },
+   "fijo_2R": {
+    "n": 1,
+    "R": 1.88
+   },
+   "cuerda_R_mediana": 2.49
+  }
+ },
+ "cambio_trimestral": {
+  "trimestre | XAUUSD": {
+   "n": 15,
+   "contra_pct": 40
+  },
+  "trimestre | XAGUSD": {
+   "n": 15,
+   "contra_pct": 40
+  },
+  "trimestre | US500": {
+   "n": 15,
+   "contra_pct": 40
+  },
+  "trimestre | NAS100": {
+   "n": 15,
+   "contra_pct": 40
+  },
+  "trimestre | BTCUSD": {
+   "n": 9,
+   "contra_pct": 56
+  },
+  "mes | XAUUSD": {
+   "n": 49,
+   "contra_pct": 41
+  },
+  "mes | XAGUSD": {
+   "n": 50,
+   "contra_pct": 42
+  },
+  "mes | US500": {
+   "n": 49,
+   "contra_pct": 43
+  },
+  "mes | NAS100": {
+   "n": 49,
+   "contra_pct": 43
+  },
+  "mes | BTCUSD": {
+   "n": 33,
+   "contra_pct": 52
+  }
+ }
+}
