@@ -46,4 +46,11 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
 - Billeteras (`fibfvg/wallets3.py`): una firma de fondeo a la vez hasta 50 cuentas; con menos de 50: 50 % compra cuentas,
   25 % Billetera 2, 25 % Billetera 3 cripto; con 50: 70 % Billetera 2, 25 % cripto, 5 % reserva para cuentas quemadas (5 cuentas), luego a la Billetera 2.
 
+## Reglas aprobadas el 9 dic 2026
+- Deuda total máxima: 1/3 del patrimonio guardado en el banco (garantía; ese patrimonio nunca se invierte).
+- Empresa: se empieza con el modelo A (licencia de software de precio fijo; el cliente conecta su propia cuenta). El reparto de beneficio
+  solo después de asesoría legal.
+- La cuenta real se verifica con un servicio independiente (Myfxbook o FX Blue) desde el primer día; los backtests se
+  presentan siempre como hipotéticos.
+
 Primera cuenta de $100K en vivo: 1 de diciembre de 2026. Todos los números antes de esa fecha son backtests.
