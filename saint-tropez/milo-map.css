@@ -1,0 +1,40 @@
+/* Milo Map kit: glass controls, "me" dot and pins, the same as Milo (milo/apps/web globals.css). */
+.milo-map { background: #EEF0EC; font-family: Inter, -apple-system, "SF Pro Text", system-ui, sans-serif; }
+.milo-map.mm-dark { background: #16181D; }
+.milo-map .leaflet-gl-layer { z-index: 1; }
+.mm-ui { position: absolute; inset: 0; z-index: 800; pointer-events: none; }
+.mm-ui > * { pointer-events: auto; }
+.mm-gl { background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.8); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 24px rgba(18,26,43,.16); color: #121A2B; }
+.mm-dark .mm-gl { background: rgba(40,44,52,.8); border-color: rgba(255,255,255,.08); box-shadow: 0 8px 24px rgba(0,0,0,.35); color: #E8ECF3; }
+.mm-ctrls { position: absolute; right: 12px; top: 12px; display: grid; gap: 10px; justify-items: end; }
+.mm-stack { display: grid; border-radius: 14px; overflow: hidden; }
+.mm-stack button, .mm-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: inherit; cursor: pointer;
+  transition: background-color .15s, transform .12s cubic-bezier(.22,1,.36,1); }
+.mm-stack button + button { border-top: 1px solid rgba(18,26,43,.08); }
+.mm-dark .mm-stack button + button { border-top-color: rgba(255,255,255,.08); }
+.mm-btn { border-radius: 14px; }
+.mm-stack button:hover, .mm-btn:hover { background: rgba(255,255,255,.35); }
+.mm-stack button:active, .mm-btn:active { transform: scale(.9); }
+.mm-zoom { position: absolute; right: 12px; bottom: 28px; display: none; }
+@media (min-width: 900px) and (hover: hover) { .mm-zoom { display: grid; } }
+.mm-layers { position: absolute; right: 64px; top: 12px; width: 230px; padding: 14px; border-radius: 18px; display: grid; gap: 10px; transform-origin: top right;
+  animation: mm-pop .3s cubic-bezier(.34,1.56,.64,1) both; font-size: 14px; }
+.mm-layers[hidden], .mm-toast[hidden] { display: none; }
+.mm-themes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mm-themes button { display: grid; gap: 6px; justify-items: center; padding: 6px; border: 2px solid transparent; border-radius: 14px; background: transparent; color: inherit; font: 600 13px inherit; cursor: pointer; }
+.mm-themes button[aria-pressed="true"] { border-color: #1F4FD8; }
+.mm-sw { width: 84px; height: 54px; border-radius: 10px; }
+.mm-sw.light { background: linear-gradient(135deg, #F4F2ED 55%, #A6D3F2 55%); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.mm-sw.dark { background: linear-gradient(135deg, #1E2127 55%, #0F2D47 55%); }
+.mm-toast { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); padding: 8px 14px; border-radius: 14px; font-size: 13px; white-space: nowrap; }
+.mm-me { background: none; border: 0; }
+.mm-me-dot { display: block; width: 18px; height: 18px; border-radius: 9px; background: #1F7AF2; border: 3px solid #fff; box-sizing: border-box; animation: mm-pulse 2s infinite; }
+.milo-map .leaflet-control-attribution { font-size: 10px; background: rgba(255,255,255,.7) !important; border-radius: 10px 0 0 0; }
+.milo-map.mm-dark .leaflet-control-attribution { background: rgba(30,33,39,.7) !important; color: #9AA3B6 !important; }
+.milo-map.mm-dark .leaflet-control-attribution a { color: #C9D1E0 !important; }
+@keyframes mm-pulse { 0% { box-shadow: 0 0 0 0 rgba(31,122,242,.45); } 100% { box-shadow: 0 0 0 18px rgba(31,122,242,0); } }
+@keyframes mm-pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes mm-drop { 0% { opacity: 0; transform: translateY(-26px) scale(.6); } 100% { opacity: 1; transform: none; } }
+.milo-map .leaflet-marker-icon.st-pin > * { animation: mm-drop .5s cubic-bezier(.34,1.56,.64,1) both; }
+@media (prefers-reduced-motion: reduce) { .mm-layers, .mm-me-dot, .milo-map .leaflet-marker-icon > * { animation: none !important; } }

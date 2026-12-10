@@ -44,7 +44,7 @@
   // ---------- map ----------
   function ensureMap() {
     if (map || !MAP) return;
-    map = MAP.create($("#lt-map"), store, 14, { zoomControl: false, scroll: true });
+    map = MAP.create($("#lt-map"), store, 14, { zoomControl: true, scroll: true, fit: () => { fitted = false; renderMap(); } });
     mk.store = L.marker([store.lat, store.lng], { icon: MAP.icons.store(), title: t("lt.store") }).addTo(map);
   }
   function renderMap() {

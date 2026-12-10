@@ -46,6 +46,13 @@ All objects are prefixed `st_` and kept separate from anything else in the proje
 ## Catalogue: Dominican identity + international brands
 148 products with `brand` and `origin` (🇩🇴 made in DR or the import country): "Hecho en RD" and "Selección internacional" showcases, and a Todo / Dominicano / Importado filter. Product tiles show the brand name and an icon; add real photos with `img` (distributors usually provide them). Verify the origin of each presentation: some international brands are also made or packed locally.
 
+## Map (Milo Map kit)
+All maps use the **Milo Map kit** (`milo-map.js`, `milo-map.css`, fonts in `map/fonts/`): Milo's own map of the Dominican Republic
+(OpenStreetMap data in one PMTiles file on Vercel Blob, drawn by MapLibre) with Milo's light "Estándar" and dark "Noche" styles,
+glass buttons (map style, my location, show all, zoom on desktop) and the pulsing blue location dot. Leaflet still handles the pins,
+the draggable checkout pin and the moving driver. Default style: `config.js → mapTheme`. If the map file or MapLibre can't load,
+the page falls back to plain OpenStreetMap tiles. On checkout, "Mi ubicación" drops the delivery pin at the customer's position.
+
 ## Files
 `index.html` `app.js` (shop) · `track.html` `track.js` (live tracking) · `staff.html` `staff.js` · `driver.html` `driver.js` · `ops-common.js` (login for staff/drivers)
 `api.js` (Supabase calls) · `map.js` (map, pins, ETA) · `config.js` (Supabase URL + public key, map settings) · `catalog.js` (store settings, fallback catalogue) · `i18n.js` (ES/EN text)

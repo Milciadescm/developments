@@ -13,6 +13,9 @@ window.ST_CONFIG = {
     capcana: { lat: 18.4577, lng: -68.4053 },
     uvero: { lat: 18.8015, lng: -68.5810 },
   },
+  // Base map: the Milo Map kit (milo-map.js) draws Milo's Dominican Republic map; "dark" (Noche) or "light" (Estándar).
+  // Visitors can switch it with the layers button; plain OpenStreetMap tiles below are only the fallback.
+  mapTheme: "light",
   tiles: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
   tilesAttribution: "© OpenStreetMap",
   driverPingSeconds: 5, // how often the driver's phone sends its position

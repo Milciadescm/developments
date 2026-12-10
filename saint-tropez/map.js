@@ -1,4 +1,5 @@
-/* Map helpers shared by checkout, tracking, staff and driver pages (Leaflet + OpenStreetMap). */
+/* Map helpers shared by checkout, tracking, staff and driver pages.
+ * Leaflet keeps the pins and the logic; the base map and the buttons are the Milo Map kit (milo-map.js). */
 (() => {
   const cfg = window.ST_CONFIG || {};
   const L = window.L;
@@ -9,8 +10,13 @@
     available: !!L,
     create(el, center, zoom = 14, opts = {}) {
       if (!L) return null;
-      const map = L.map(el, { zoomControl: opts.zoomControl ?? true, attributionControl: true, scrollWheelZoom: opts.scroll ?? false });
-      L.tileLayer(cfg.tiles, { maxZoom: 19, attribution: cfg.tilesAttribution }).addTo(map);
+      const milo = !!window.MiloMap;
+      // Milo's glass buttons replace Leaflet's zoom box; pages that hid zoom keep it hidden.
+      const map = L.map(el, { zoomControl: !milo && (opts.zoomControl ?? true), attributionControl: true, scrollWheelZoom: opts.scroll ?? false, maxZoom: 19 });
+      if (milo) {
+        MiloMap.attach(map, { theme: cfg.mapTheme || "light" });
+        MiloMap.controls(map, { zoom: opts.zoomControl ?? true, locate: opts.locate ?? true, fit: opts.fit, onLocate: opts.onLocate });
+      } else L.tileLayer(cfg.tiles, { maxZoom: 19, attribution: cfg.tilesAttribution, className: "mm-raster" }).addTo(map);
       map.setView([center.lat, center.lng], zoom);
       return map;
     },

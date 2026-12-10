@@ -406,7 +406,10 @@ dialog::backdrop { background: rgba(3, 8, 7, .7); backdrop-filter: blur(2px); }
 .pin-pulse { position: absolute; inset: 0; border-radius: 50%; background: rgba(55,179,167,.45); animation: pinpulse 1.8s ease-out infinite; }
 @keyframes pinpulse { from { transform: scale(.8); opacity: .9; } to { transform: scale(2.2); opacity: 0; } }
 .leaflet-container { background: #0e1d1a; font-family: var(--sans); }
-.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.98) contrast(.82) saturate(.6); }
+.leaflet-container.milo-map { font-family: var(--sans); }
+/* fallback tiles only (the Milo map has its own dark style) */
+.mm-raster, .leaflet-container:not(.milo-map) .leaflet-tile-pane, .milo-map.mm-dark .mm-raster { filter: invert(1) hue-rotate(180deg) brightness(.98) contrast(.82) saturate(.6); }
+.milo-map:not(.mm-dark) .mm-raster { filter: none; }
 .leaflet-control-attribution { background: rgba(11,25,22,.75) !important; color: var(--muted) !important; font-size: 11px; }
 .leaflet-control-attribution a { color: var(--gold-2) !important; }
 .leaflet-bar a { background: var(--bg-2) !important; color: var(--text) !important; border-color: var(--line-2) !important; }

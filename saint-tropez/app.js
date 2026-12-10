@@ -431,7 +431,7 @@
     wrap.classList.remove("hidden");
     const c = state.coords ? { lat: +state.coords.lat, lng: +state.coords.lng } : zoneCenter();
     if (!pinMap) {
-      pinMap = MAP.create($("#co-map"), c, 15, { scroll: false });
+      pinMap = MAP.create($("#co-map"), c, 15, { scroll: false, zoomControl: false, onLocate: (p) => { pinTouched = true; setPin(p.lat, p.lng); } }); // "Mi ubicación" drops the pin there
       pinMarker = L.marker([c.lat, c.lng], { draggable: true, icon: MAP.icons.home(), keyboard: true, title: t("co.pinHint") }).addTo(pinMap);
       pinMarker.on("dragend", () => { const p = pinMarker.getLatLng(); pinTouched = true; setPin(p.lat, p.lng, false); });
       pinMap.on("click", (e) => { pinTouched = true; setPin(e.latlng.lat, e.latlng.lng); });
