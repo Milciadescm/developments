@@ -124,3 +124,8 @@ que el mercado iba a buscar; (3) se entró antes de la noticia. Las tres cosas s
 |---|---|---|---|
 | ~3,840 tras la mecha del FOMC (barrió y volvió a cerrar dentro) | 3,886 (sobre el OB de origen) | 460 pips, $782 | +1,806 pips, +$3,071 (+3.9R) |
 | ~3,782 al cierre de la vela del alto más bajo (10 dic 08:30) | ~3,854 (mecha 3,843.08 + colchón) | ~720 pips, ~$1,224 | ~+1,226 pips, ~+$2,084 (+1.7R) |
+
+**Cierre del caso (11 dic 2026):** el precio llegó al TP original **3,654** después de la manipulación (las dos trampas del FOMC).
+Hipotético con 0.17 lotes al TP: venta en 3,772.14 con stop 3,886 → +1,181.4 pips, +$2,008.38 (+1.04R);
+venta en ~3,840 tras la mecha → +1,860 pips, +$3,162 (+4.0R); venta en ~3,782 tras el alto más bajo → +1,280 pips, +$2,176 (+1.8R).
+Real: −428.6 pips, −$728.62. Diferencia entre la lectura y la ejecución: ~$2,700 a ~$3,900 en un solo swing.
