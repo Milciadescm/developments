@@ -112,3 +112,35 @@ días) pero a las 09:30 no se distingue.
 - **Después de Londres, el sesgo sí filtra:** oro todas +0.08R → con W + D +0.17R (t 2.54); Nasdaq +0.03R → +0.16R (t 1.86, mitad 2 solo +0.05).
   Operar **contra** W y D no sirve (oro +0.03R, Nasdaq −0.02R). S&P y BTC: nada.
 - Sigue muy por debajo del +0.46R del Bot 24 h por operación.
+
+## PD Arrays: ¿dónde reacciona el precio? (11 dic 2026) — `python -m fibfvg.pdarrays`
+Primer toque de cada nivel (hasta 5 días), llegando desde el lado esperado. ¿Reacciona 1X antes de atravesarlo 1X?
+X = 100 pips en oro (estándar 1R = 100 pips) y 0.25 ATR diario en los demás. Control = nivel al azar del día anterior.
+Hipotético, sep 2022 – dic 2026 (BTC desde ene 2024).
+
+| Oro | Toques | Reacciona | vs azar (46 %) | Lectura |
+|---|---|---|---|---|
+| FVG alcista H1 | 2,483 | 52.5 % | +6.5 | Mejor soporte; 1:2 +0.11R t 3.75 pero mitad 2 −0.01 → no pasa |
+| Bajo de Asia | 919 | 51.9 % | +5.9 | Soporte leve |
+| FVG alcista 4h | 677 | 51.3 % | +5.3 | Soporte leve |
+| PDL / OB alcista H1 y 4h / bajo de Londres | 267–1,233 | 49–51 % | +3 a +5 | Leve |
+| Apertura de medianoche, equilibrio del día anterior | ~1,000 | 49–51 % | +3 a +5 | Neutro |
+| **Alto de Asia** | 962 | **43.9 %** | −2 | **Se rompe más de lo que rechaza** |
+| **Número redondo ($50)** | 1,295 | **41.4 %** | −5 | **Se rompe** |
+| **PDH (alto de ayer)** | 783 | **40.1 %** | −6 | **Imán: 60 % de las veces lo pasa 100 pips** |
+| **Alto semana / mes anterior** | 99 / 17 | **38 % / 18 %** | −8 / −28 | **Imán** |
+
+Nasdaq, S&P y BTC: ningún PD Array reacciona más de ~51 %, y los altos/bajos de día y semana anteriores se rompen más que el azar.
+
+**Lectura para la narrativa:** los altos y bajos anteriores (día, semana, mes, Asia, números redondos) **no son paredes, son imanes**
+(liquidez que el algoritmo va a buscar). Las zonas que sí frenan un poco son los **huecos (FVG) y los bajos de sesión a favor de la
+tendencia**, y la ventaja es pequeña (2–6 puntos sobre el azar). Ningún PD Array solo pasa los 4 controles: sirven para leer
+**hacia dónde va** el precio (la liquidez del otro lado), no como entrada.
+
+## Gráficas de referencia (para la narrativa de todos los mercados)
+- `docs/graficas/2026-12-11_XAUUSD_15m_KZP_LuxAlgo.png` — Oro M15, 4–11 dic 2026, 10:53 NY, precio 3,695.6.
+  Tabla KZP de ese momento (rango / % de días que se toma el alto / el bajo): Asia 37.93 (64 % / 74 %), NYPM 35.05 (84 % / —),
+  RTH 46.92 (57 % / 64 %), día anterior 98.585 (40 % / 58 %), semana anterior 212.76 (38 % / 62 %), mes anterior 283.385 (0 % / 50 %).
+  Marcas: -OB 10 dic ~3,805 (bajo el Alto de Londres), FOMC 9 dic alto 3,854.375, bajo 3,630.720, +OB 4 dic ~3,630, PWL ~3,570,
+  11 dic: bajo de Asia ~3,650 tomado, rally a ~3,740 (alto de Londres / NYPM), regreso a ~3,695 (cierre/PWL/PDL).
+  Narrativa del usuario: hay PD Arrays (16 según ICT) donde el precio reacciona, consolida o distribuye, desde y hacia esos niveles.

@@ -1,0 +1,1590 @@
+{
+ "XAUUSD": {
+  "simbolo": "XAUUSD",
+  "X": 10.0,
+  "X_pips": 100,
+  "arrays": {
+   "Alto de Asia": {
+    "toques": 962,
+    "reacciona_pct": 43.9,
+    "uno_a_uno": {
+     "n": 962,
+     "R": -0.158,
+     "t": -4.92,
+     "mitad1": -0.133,
+     "mitad2": -0.216
+    },
+    "uno_a_dos": {
+     "n": 962,
+     "R": -0.24,
+     "t": -5.67,
+     "mitad1": -0.229,
+     "mitad2": -0.264
+    }
+   },
+   "Alto de Londres": {
+    "toques": 986,
+    "reacciona_pct": 47.3,
+    "uno_a_uno": {
+     "n": 986,
+     "R": -0.09,
+     "t": -2.82,
+     "mitad1": -0.086,
+     "mitad2": -0.098
+    },
+    "uno_a_dos": {
+     "n": 986,
+     "R": -0.111,
+     "t": -2.53,
+     "mitad1": -0.11,
+     "mitad2": -0.114
+    }
+   },
+   "Alto mes anterior": {
+    "toques": 17,
+    "reacciona_pct": 17.6,
+    "uno_a_uno": {
+     "n": 17,
+     "R": -0.682,
+     "t": -3.58,
+     "mitad1": -0.702,
+     "mitad2": -0.635
+    },
+    "uno_a_dos": {
+     "n": 17,
+     "R": -0.859,
+     "t": -4.87,
+     "mitad1": -0.785,
+     "mitad2": -1.035
+    }
+   },
+   "Alto semana anterior": {
+    "toques": 99,
+    "reacciona_pct": 38.4,
+    "uno_a_uno": {
+     "n": 99,
+     "R": -0.267,
+     "t": -2.72,
+     "mitad1": -0.187,
+     "mitad2": -0.429
+    },
+    "uno_a_dos": {
+     "n": 99,
+     "R": -0.227,
+     "t": -1.71,
+     "mitad1": -0.187,
+     "mitad2": -0.308
+    }
+   },
+   "Apertura medianoche NY": {
+    "toques": 1054,
+    "reacciona_pct": 49.4,
+    "uno_a_uno": {
+     "n": 1054,
+     "R": -0.046,
+     "t": -1.51,
+     "mitad1": -0.031,
+     "mitad2": -0.081
+    },
+    "uno_a_dos": {
+     "n": 1054,
+     "R": -0.062,
+     "t": -1.43,
+     "mitad1": -0.06,
+     "mitad2": -0.066
+    }
+   },
+   "Bajo de Asia": {
+    "toques": 919,
+    "reacciona_pct": 51.9,
+    "uno_a_uno": {
+     "n": 919,
+     "R": 0.003,
+     "t": 0.09,
+     "mitad1": 0.04,
+     "mitad2": -0.082
+    },
+    "uno_a_dos": {
+     "n": 919,
+     "R": 0.039,
+     "t": 0.83,
+     "mitad1": 0.078,
+     "mitad2": -0.053
+    }
+   },
+   "Bajo de Londres": {
+    "toques": 943,
+    "reacciona_pct": 50.6,
+    "uno_a_uno": {
+     "n": 943,
+     "R": -0.023,
+     "t": -0.72,
+     "mitad1": 0.02,
+     "mitad2": -0.121
+    },
+    "uno_a_dos": {
+     "n": 943,
+     "R": 0.005,
+     "t": 0.11,
+     "mitad1": 0.069,
+     "mitad2": -0.138
+    }
+   },
+   "Bajo mes anterior": {
+    "toques": 4,
+    "reacciona_pct": 75.0,
+    "uno_a_uno": {
+     "n": 4
+    },
+    "uno_a_dos": {
+     "n": 4
+    }
+   },
+   "Bajo semana anterior": {
+    "toques": 70,
+    "reacciona_pct": 42.9,
+    "uno_a_uno": {
+     "n": 70,
+     "R": -0.178,
+     "t": -1.49,
+     "mitad1": 0.026,
+     "mitad2": -0.654
+    },
+    "uno_a_dos": {
+     "n": 70,
+     "R": -0.178,
+     "t": -1.09,
+     "mitad1": 0.006,
+     "mitad2": -0.606
+    }
+   },
+   "CONTROL al azar": {
+    "toques": 850,
+    "reacciona_pct": 46.0,
+    "uno_a_uno": {
+     "n": 850,
+     "R": -0.115,
+     "t": -3.36,
+     "mitad1": -0.091,
+     "mitad2": -0.168
+    },
+    "uno_a_dos": {
+     "n": 850,
+     "R": -0.077,
+     "t": -1.62,
+     "mitad1": -0.078,
+     "mitad2": -0.077
+    }
+   },
+   "Equilibrio dia anterior": {
+    "toques": 891,
+    "reacciona_pct": 50.7,
+    "uno_a_uno": {
+     "n": 891,
+     "R": -0.02,
+     "t": -0.61,
+     "mitad1": 0.0,
+     "mitad2": -0.069
+    },
+    "uno_a_dos": {
+     "n": 891,
+     "R": -0.014,
+     "t": -0.29,
+     "mitad1": -0.009,
+     "mitad2": -0.024
+    }
+   },
+   "FVG alcista 1h": {
+    "toques": 2483,
+    "reacciona_pct": 52.5,
+    "uno_a_uno": {
+     "n": 2483,
+     "R": 0.015,
+     "t": 0.73,
+     "mitad1": 0.05,
+     "mitad2": -0.065
+    },
+    "uno_a_dos": {
+     "n": 2483,
+     "R": 0.109,
+     "t": 3.75,
+     "mitad1": 0.162,
+     "mitad2": -0.008
+    }
+   },
+   "FVG alcista 4h": {
+    "toques": 677,
+    "reacciona_pct": 51.3,
+    "uno_a_uno": {
+     "n": 677,
+     "R": -0.01,
+     "t": -0.26,
+     "mitad1": 0.078,
+     "mitad2": -0.233
+    },
+    "uno_a_dos": {
+     "n": 677,
+     "R": 0.082,
+     "t": 1.47,
+     "mitad1": 0.146,
+     "mitad2": -0.082
+    }
+   },
+   "FVG bajista 1h": {
+    "toques": 2102,
+    "reacciona_pct": 47.0,
+    "uno_a_uno": {
+     "n": 2102,
+     "R": -0.095,
+     "t": -4.36,
+     "mitad1": -0.102,
+     "mitad2": -0.079
+    },
+    "uno_a_dos": {
+     "n": 2102,
+     "R": -0.155,
+     "t": -5.25,
+     "mitad1": -0.178,
+     "mitad2": -0.105
+    }
+   },
+   "FVG bajista 4h": {
+    "toques": 538,
+    "reacciona_pct": 48.0,
+    "uno_a_uno": {
+     "n": 538,
+     "R": -0.076,
+     "t": -1.76,
+     "mitad1": -0.107,
+     "mitad2": -0.012
+    },
+    "uno_a_dos": {
+     "n": 538,
+     "R": 0.0,
+     "t": 0.01,
+     "mitad1": -0.126,
+     "mitad2": 0.26
+    }
+   },
+   "Numero redondo": {
+    "toques": 1295,
+    "reacciona_pct": 41.4,
+    "uno_a_uno": {
+     "n": 1295,
+     "R": -0.207,
+     "t": -7.57,
+     "mitad1": -0.177,
+     "mitad2": -0.251
+    },
+    "uno_a_dos": {
+     "n": 1295,
+     "R": -0.175,
+     "t": -4.64,
+     "mitad1": -0.168,
+     "mitad2": -0.185
+    }
+   },
+   "OB alcista 1h": {
+    "toques": 1233,
+    "reacciona_pct": 50.2,
+    "uno_a_uno": {
+     "n": 1233,
+     "R": -0.031,
+     "t": -1.09,
+     "mitad1": -0.008,
+     "mitad2": -0.089
+    },
+    "uno_a_dos": {
+     "n": 1233,
+     "R": 0.027,
+     "t": 0.65,
+     "mitad1": 0.039,
+     "mitad2": -0.004
+    }
+   },
+   "OB alcista 4h": {
+    "toques": 267,
+    "reacciona_pct": 48.7,
+    "uno_a_uno": {
+     "n": 267,
+     "R": -0.061,
+     "t": -1.0,
+     "mitad1": -0.068,
+     "mitad2": -0.047
+    },
+    "uno_a_dos": {
+     "n": 267,
+     "R": -0.02,
+     "t": -0.23,
+     "mitad1": -0.09,
+     "mitad2": 0.13
+    }
+   },
+   "OB bajista 1h": {
+    "toques": 949,
+    "reacciona_pct": 48.1,
+    "uno_a_uno": {
+     "n": 949,
+     "R": -0.074,
+     "t": -2.28,
+     "mitad1": -0.065,
+     "mitad2": -0.096
+    },
+    "uno_a_dos": {
+     "n": 949,
+     "R": -0.097,
+     "t": -2.17,
+     "mitad1": -0.123,
+     "mitad2": -0.035
+    }
+   },
+   "OB bajista 4h": {
+    "toques": 203,
+    "reacciona_pct": 49.8,
+    "uno_a_uno": {
+     "n": 203,
+     "R": -0.04,
+     "t": -0.57,
+     "mitad1": -0.042,
+     "mitad2": -0.035
+    },
+    "uno_a_dos": {
+     "n": 203,
+     "R": 0.157,
+     "t": 1.54,
+     "mitad1": 0.162,
+     "mitad2": 0.144
+    }
+   },
+   "PDH dia anterior": {
+    "toques": 783,
+    "reacciona_pct": 40.1,
+    "uno_a_uno": {
+     "n": 783,
+     "R": -0.233,
+     "t": -6.65,
+     "mitad1": -0.202,
+     "mitad2": -0.305
+    },
+    "uno_a_dos": {
+     "n": 783,
+     "R": -0.215,
+     "t": -4.53,
+     "mitad1": -0.222,
+     "mitad2": -0.198
+    }
+   },
+   "PDL dia anterior": {
+    "toques": 673,
+    "reacciona_pct": 49.2,
+    "uno_a_uno": {
+     "n": 673,
+     "R": -0.051,
+     "t": -1.33,
+     "mitad1": -0.033,
+     "mitad2": -0.092
+    },
+    "uno_a_dos": {
+     "n": 673,
+     "R": -0.038,
+     "t": -0.7,
+     "mitad1": -0.026,
+     "mitad2": -0.064
+    }
+   }
+  }
+ },
+ "NAS100": {
+  "simbolo": "NAS100",
+  "X": 79.41,
+  "X_pips": 794,
+  "arrays": {
+   "Alto de Asia": {
+    "toques": 1032,
+    "reacciona_pct": 47.2,
+    "uno_a_uno": {
+     "n": 1032,
+     "R": -0.081,
+     "t": -2.62,
+     "mitad1": -0.084,
+     "mitad2": -0.076
+    },
+    "uno_a_dos": {
+     "n": 1032,
+     "R": -0.078,
+     "t": -1.79,
+     "mitad1": -0.11,
+     "mitad2": -0.003
+    }
+   },
+   "Alto de Londres": {
+    "toques": 1015,
+    "reacciona_pct": 48.0,
+    "uno_a_uno": {
+     "n": 1015,
+     "R": -0.066,
+     "t": -2.09,
+     "mitad1": -0.054,
+     "mitad2": -0.093
+    },
+    "uno_a_dos": {
+     "n": 1015,
+     "R": -0.061,
+     "t": -1.38,
+     "mitad1": -0.08,
+     "mitad2": -0.015
+    }
+   },
+   "Alto mes anterior": {
+    "toques": 17,
+    "reacciona_pct": 58.8,
+    "uno_a_uno": {
+     "n": 17,
+     "R": 0.151,
+     "t": 0.61,
+     "mitad1": 0.206,
+     "mitad2": -0.025
+    },
+    "uno_a_dos": {
+     "n": 17,
+     "R": -0.143,
+     "t": -0.42,
+     "mitad1": -0.102,
+     "mitad2": -0.275
+    }
+   },
+   "Alto semana anterior": {
+    "toques": 112,
+    "reacciona_pct": 40.2,
+    "uno_a_uno": {
+     "n": 112,
+     "R": -0.222,
+     "t": -2.38,
+     "mitad1": -0.21,
+     "mitad2": -0.251
+    },
+    "uno_a_dos": {
+     "n": 112,
+     "R": -0.222,
+     "t": -1.76,
+     "mitad1": -0.21,
+     "mitad2": -0.251
+    }
+   },
+   "Apertura medianoche NY": {
+    "toques": 1070,
+    "reacciona_pct": 50.2,
+    "uno_a_uno": {
+     "n": 1070,
+     "R": -0.021,
+     "t": -0.7,
+     "mitad1": -0.013,
+     "mitad2": -0.04
+    },
+    "uno_a_dos": {
+     "n": 1070,
+     "R": -0.015,
+     "t": -0.34,
+     "mitad1": -0.012,
+     "mitad2": -0.022
+    }
+   },
+   "Bajo de Asia": {
+    "toques": 1006,
+    "reacciona_pct": 47.9,
+    "uno_a_uno": {
+     "n": 1006,
+     "R": -0.067,
+     "t": -2.12,
+     "mitad1": -0.019,
+     "mitad2": -0.175
+    },
+    "uno_a_dos": {
+     "n": 1006,
+     "R": -0.019,
+     "t": -0.43,
+     "mitad1": -0.018,
+     "mitad2": -0.022
+    }
+   },
+   "Bajo de Londres": {
+    "toques": 985,
+    "reacciona_pct": 48.5,
+    "uno_a_uno": {
+     "n": 985,
+     "R": -0.055,
+     "t": -1.71,
+     "mitad1": -0.047,
+     "mitad2": -0.071
+    },
+    "uno_a_dos": {
+     "n": 985,
+     "R": -0.058,
+     "t": -1.29,
+     "mitad1": -0.049,
+     "mitad2": -0.078
+    }
+   },
+   "Bajo mes anterior": {
+    "toques": 7,
+    "reacciona_pct": 28.6,
+    "uno_a_uno": {
+     "n": 7
+    },
+    "uno_a_dos": {
+     "n": 7
+    }
+   },
+   "Bajo semana anterior": {
+    "toques": 74,
+    "reacciona_pct": 39.2,
+    "uno_a_uno": {
+     "n": 74,
+     "R": -0.241,
+     "t": -2.11,
+     "mitad1": -0.345,
+     "mitad2": -0.025
+    },
+    "uno_a_dos": {
+     "n": 74,
+     "R": -0.295,
+     "t": -1.96,
+     "mitad1": -0.365,
+     "mitad2": -0.15
+    }
+   },
+   "CONTROL al azar": {
+    "toques": 832,
+    "reacciona_pct": 45.1,
+    "uno_a_uno": {
+     "n": 832,
+     "R": -0.124,
+     "t": -3.58,
+     "mitad1": -0.108,
+     "mitad2": -0.159
+    },
+    "uno_a_dos": {
+     "n": 832,
+     "R": -0.137,
+     "t": -2.88,
+     "mitad1": -0.151,
+     "mitad2": -0.104
+    }
+   },
+   "Equilibrio dia anterior": {
+    "toques": 888,
+    "reacciona_pct": 47.6,
+    "uno_a_uno": {
+     "n": 888,
+     "R": -0.072,
+     "t": -2.16,
+     "mitad1": -0.069,
+     "mitad2": -0.08
+    },
+    "uno_a_dos": {
+     "n": 888,
+     "R": -0.032,
+     "t": -0.67,
+     "mitad1": -0.05,
+     "mitad2": 0.008
+    }
+   },
+   "FVG alcista 1h": {
+    "toques": 2864,
+    "reacciona_pct": 49.4,
+    "uno_a_uno": {
+     "n": 2864,
+     "R": -0.036,
+     "t": -1.95,
+     "mitad1": -0.024,
+     "mitad2": -0.063
+    },
+    "uno_a_dos": {
+     "n": 2864,
+     "R": -0.001,
+     "t": -0.03,
+     "mitad1": 0.015,
+     "mitad2": -0.034
+    }
+   },
+   "FVG alcista 4h": {
+    "toques": 736,
+    "reacciona_pct": 49.2,
+    "uno_a_uno": {
+     "n": 736,
+     "R": -0.041,
+     "t": -1.12,
+     "mitad1": -0.023,
+     "mitad2": -0.078
+    },
+    "uno_a_dos": {
+     "n": 736,
+     "R": -0.084,
+     "t": -1.63,
+     "mitad1": -0.04,
+     "mitad2": -0.171
+    }
+   },
+   "FVG bajista 1h": {
+    "toques": 2317,
+    "reacciona_pct": 48.2,
+    "uno_a_uno": {
+     "n": 2317,
+     "R": -0.062,
+     "t": -2.98,
+     "mitad1": -0.049,
+     "mitad2": -0.091
+    },
+    "uno_a_dos": {
+     "n": 2317,
+     "R": -0.084,
+     "t": -2.91,
+     "mitad1": -0.101,
+     "mitad2": -0.046
+    }
+   },
+   "FVG bajista 4h": {
+    "toques": 555,
+    "reacciona_pct": 46.1,
+    "uno_a_uno": {
+     "n": 555,
+     "R": -0.103,
+     "t": -2.42,
+     "mitad1": -0.111,
+     "mitad2": -0.086
+    },
+    "uno_a_dos": {
+     "n": 555,
+     "R": -0.079,
+     "t": -1.34,
+     "mitad1": -0.135,
+     "mitad2": 0.036
+    }
+   },
+   "Numero redondo": {
+    "toques": 1941,
+    "reacciona_pct": 46.9,
+    "uno_a_uno": {
+     "n": 1941,
+     "R": -0.088,
+     "t": -3.86,
+     "mitad1": -0.039,
+     "mitad2": -0.195
+    },
+    "uno_a_dos": {
+     "n": 1941,
+     "R": -0.124,
+     "t": -3.96,
+     "mitad1": -0.08,
+     "mitad2": -0.22
+    }
+   },
+   "OB alcista 1h": {
+    "toques": 1451,
+    "reacciona_pct": 47.4,
+    "uno_a_uno": {
+     "n": 1451,
+     "R": -0.077,
+     "t": -2.93,
+     "mitad1": -0.103,
+     "mitad2": -0.019
+    },
+    "uno_a_dos": {
+     "n": 1451,
+     "R": -0.044,
+     "t": -1.2,
+     "mitad1": -0.084,
+     "mitad2": 0.044
+    }
+   },
+   "OB alcista 4h": {
+    "toques": 321,
+    "reacciona_pct": 51.1,
+    "uno_a_uno": {
+     "n": 321,
+     "R": -0.003,
+     "t": -0.06,
+     "mitad1": -0.015,
+     "mitad2": 0.018
+    },
+    "uno_a_dos": {
+     "n": 321,
+     "R": 0.093,
+     "t": 1.15,
+     "mitad1": 0.132,
+     "mitad2": 0.026
+    }
+   },
+   "OB bajista 1h": {
+    "toques": 1153,
+    "reacciona_pct": 46.8,
+    "uno_a_uno": {
+     "n": 1153,
+     "R": -0.088,
+     "t": -3.01,
+     "mitad1": -0.076,
+     "mitad2": -0.124
+    },
+    "uno_a_dos": {
+     "n": 1153,
+     "R": -0.139,
+     "t": -3.45,
+     "mitad1": -0.157,
+     "mitad2": -0.088
+    }
+   },
+   "OB bajista 4h": {
+    "toques": 242,
+    "reacciona_pct": 47.1,
+    "uno_a_uno": {
+     "n": 242,
+     "R": -0.083,
+     "t": -1.29,
+     "mitad1": -0.091,
+     "mitad2": -0.065
+    },
+    "uno_a_dos": {
+     "n": 242,
+     "R": -0.203,
+     "t": -2.36,
+     "mitad1": -0.193,
+     "mitad2": -0.225
+    }
+   },
+   "PDH dia anterior": {
+    "toques": 826,
+    "reacciona_pct": 47.7,
+    "uno_a_uno": {
+     "n": 826,
+     "R": -0.071,
+     "t": -2.05,
+     "mitad1": -0.093,
+     "mitad2": -0.021
+    },
+    "uno_a_dos": {
+     "n": 826,
+     "R": -0.106,
+     "t": -2.21,
+     "mitad1": -0.134,
+     "mitad2": -0.041
+    }
+   },
+   "PDL dia anterior": {
+    "toques": 707,
+    "reacciona_pct": 44.3,
+    "uno_a_uno": {
+     "n": 707,
+     "R": -0.14,
+     "t": -3.74,
+     "mitad1": -0.095,
+     "mitad2": -0.238
+    },
+    "uno_a_dos": {
+     "n": 707,
+     "R": -0.184,
+     "t": -3.62,
+     "mitad1": -0.147,
+     "mitad2": -0.265
+    }
+   }
+  }
+ },
+ "US500": {
+  "simbolo": "US500",
+  "X": 17.01,
+  "X_pips": 170,
+  "arrays": {
+   "Alto de Asia": {
+    "toques": 1016,
+    "reacciona_pct": 48.7,
+    "uno_a_uno": {
+     "n": 1016,
+     "R": -0.067,
+     "t": -2.13,
+     "mitad1": -0.076,
+     "mitad2": -0.047
+    },
+    "uno_a_dos": {
+     "n": 1016,
+     "R": -0.088,
+     "t": -2.02,
+     "mitad1": -0.136,
+     "mitad2": 0.015
+    }
+   },
+   "Alto de Londres": {
+    "toques": 994,
+    "reacciona_pct": 45.3,
+    "uno_a_uno": {
+     "n": 994,
+     "R": -0.136,
+     "t": -4.3,
+     "mitad1": -0.13,
+     "mitad2": -0.148
+    },
+    "uno_a_dos": {
+     "n": 994,
+     "R": -0.128,
+     "t": -2.92,
+     "mitad1": -0.119,
+     "mitad2": -0.148
+    }
+   },
+   "Alto mes anterior": {
+    "toques": 23,
+    "reacciona_pct": 52.2,
+    "uno_a_uno": {
+     "n": 23,
+     "R": 0.002,
+     "t": 0.01,
+     "mitad1": 0.209,
+     "mitad2": -0.47
+    },
+    "uno_a_dos": {
+     "n": 23,
+     "R": 0.002,
+     "t": 0.01,
+     "mitad1": 0.271,
+     "mitad2": -0.613
+    }
+   },
+   "Alto semana anterior": {
+    "toques": 110,
+    "reacciona_pct": 35.5,
+    "uno_a_uno": {
+     "n": 110,
+     "R": -0.332,
+     "t": -3.62,
+     "mitad1": -0.341,
+     "mitad2": -0.308
+    },
+    "uno_a_dos": {
+     "n": 110,
+     "R": -0.187,
+     "t": -1.45,
+     "mitad1": -0.166,
+     "mitad2": -0.241
+    }
+   },
+   "Apertura medianoche NY": {
+    "toques": 1027,
+    "reacciona_pct": 50.1,
+    "uno_a_uno": {
+     "n": 1027,
+     "R": -0.038,
+     "t": -1.22,
+     "mitad1": -0.006,
+     "mitad2": -0.109
+    },
+    "uno_a_dos": {
+     "n": 1027,
+     "R": -0.0,
+     "t": -0.01,
+     "mitad1": 0.041,
+     "mitad2": -0.091
+    }
+   },
+   "Bajo de Asia": {
+    "toques": 1001,
+    "reacciona_pct": 50.3,
+    "uno_a_uno": {
+     "n": 1001,
+     "R": -0.034,
+     "t": -1.08,
+     "mitad1": -0.03,
+     "mitad2": -0.044
+    },
+    "uno_a_dos": {
+     "n": 1001,
+     "R": -0.004,
+     "t": -0.09,
+     "mitad1": 0.012,
+     "mitad2": -0.041
+    }
+   },
+   "Bajo de Londres": {
+    "toques": 968,
+    "reacciona_pct": 49.5,
+    "uno_a_uno": {
+     "n": 968,
+     "R": -0.051,
+     "t": -1.6,
+     "mitad1": -0.049,
+     "mitad2": -0.058
+    },
+    "uno_a_dos": {
+     "n": 968,
+     "R": -0.025,
+     "t": -0.54,
+     "mitad1": -0.038,
+     "mitad2": 0.005
+    }
+   },
+   "Bajo mes anterior": {
+    "toques": 10,
+    "reacciona_pct": 60.0,
+    "uno_a_uno": {
+     "n": 10,
+     "R": 0.159,
+     "t": 0.49,
+     "mitad1": 0.102,
+     "mitad2": 0.292
+    },
+    "uno_a_dos": {
+     "n": 10,
+     "R": -0.141,
+     "t": -0.31,
+     "mitad1": -0.613,
+     "mitad2": 0.959
+    }
+   },
+   "Bajo semana anterior": {
+    "toques": 69,
+    "reacciona_pct": 43.5,
+    "uno_a_uno": {
+     "n": 69,
+     "R": -0.172,
+     "t": -1.43,
+     "mitad1": -0.259,
+     "mitad2": 0.002
+    },
+    "uno_a_dos": {
+     "n": 69,
+     "R": -0.085,
+     "t": -0.5,
+     "mitad1": -0.193,
+     "mitad2": 0.133
+    }
+   },
+   "CONTROL al azar": {
+    "toques": 814,
+    "reacciona_pct": 43.6,
+    "uno_a_uno": {
+     "n": 814,
+     "R": -0.169,
+     "t": -4.86,
+     "mitad1": -0.168,
+     "mitad2": -0.172
+    },
+    "uno_a_dos": {
+     "n": 814,
+     "R": -0.174,
+     "t": -3.65,
+     "mitad1": -0.162,
+     "mitad2": -0.199
+    }
+   },
+   "Equilibrio dia anterior": {
+    "toques": 889,
+    "reacciona_pct": 49.2,
+    "uno_a_uno": {
+     "n": 889,
+     "R": -0.058,
+     "t": -1.73,
+     "mitad1": -0.059,
+     "mitad2": -0.056
+    },
+    "uno_a_dos": {
+     "n": 889,
+     "R": -0.069,
+     "t": -1.47,
+     "mitad1": -0.079,
+     "mitad2": -0.048
+    }
+   },
+   "FVG alcista 1h": {
+    "toques": 2768,
+    "reacciona_pct": 51.2,
+    "uno_a_uno": {
+     "n": 2768,
+     "R": -0.017,
+     "t": -0.91,
+     "mitad1": -0.006,
+     "mitad2": -0.042
+    },
+    "uno_a_dos": {
+     "n": 2768,
+     "R": -0.015,
+     "t": -0.57,
+     "mitad1": 0.025,
+     "mitad2": -0.103
+    }
+   },
+   "FVG alcista 4h": {
+    "toques": 703,
+    "reacciona_pct": 51.2,
+    "uno_a_uno": {
+     "n": 703,
+     "R": -0.017,
+     "t": -0.45,
+     "mitad1": -0.018,
+     "mitad2": -0.014
+    },
+    "uno_a_dos": {
+     "n": 703,
+     "R": 0.002,
+     "t": 0.03,
+     "mitad1": 0.019,
+     "mitad2": -0.037
+    }
+   },
+   "FVG bajista 1h": {
+    "toques": 2229,
+    "reacciona_pct": 49.2,
+    "uno_a_uno": {
+     "n": 2229,
+     "R": -0.058,
+     "t": -2.73,
+     "mitad1": -0.057,
+     "mitad2": -0.06
+    },
+    "uno_a_dos": {
+     "n": 2229,
+     "R": -0.1,
+     "t": -3.41,
+     "mitad1": -0.117,
+     "mitad2": -0.063
+    }
+   },
+   "FVG bajista 4h": {
+    "toques": 542,
+    "reacciona_pct": 48.7,
+    "uno_a_uno": {
+     "n": 542,
+     "R": -0.067,
+     "t": -1.56,
+     "mitad1": -0.071,
+     "mitad2": -0.058
+    },
+    "uno_a_dos": {
+     "n": 542,
+     "R": -0.037,
+     "t": -0.62,
+     "mitad1": -0.044,
+     "mitad2": -0.024
+    }
+   },
+   "Numero redondo": {
+    "toques": 1649,
+    "reacciona_pct": 46.0,
+    "uno_a_uno": {
+     "n": 1649,
+     "R": -0.122,
+     "t": -4.96,
+     "mitad1": -0.14,
+     "mitad2": -0.084
+    },
+    "uno_a_dos": {
+     "n": 1649,
+     "R": -0.099,
+     "t": -2.9,
+     "mitad1": -0.068,
+     "mitad2": -0.164
+    }
+   },
+   "OB alcista 1h": {
+    "toques": 1389,
+    "reacciona_pct": 47.6,
+    "uno_a_uno": {
+     "n": 1389,
+     "R": -0.089,
+     "t": -3.33,
+     "mitad1": -0.065,
+     "mitad2": -0.149
+    },
+    "uno_a_dos": {
+     "n": 1389,
+     "R": -0.012,
+     "t": -0.3,
+     "mitad1": -0.005,
+     "mitad2": -0.029
+    }
+   },
+   "OB alcista 4h": {
+    "toques": 307,
+    "reacciona_pct": 49.5,
+    "uno_a_uno": {
+     "n": 307,
+     "R": -0.051,
+     "t": -0.89,
+     "mitad1": -0.041,
+     "mitad2": -0.073
+    },
+    "uno_a_dos": {
+     "n": 307,
+     "R": -0.035,
+     "t": -0.43,
+     "mitad1": -0.022,
+     "mitad2": -0.062
+    }
+   },
+   "OB bajista 1h": {
+    "toques": 1088,
+    "reacciona_pct": 48.7,
+    "uno_a_uno": {
+     "n": 1088,
+     "R": -0.067,
+     "t": -2.21,
+     "mitad1": -0.074,
+     "mitad2": -0.048
+    },
+    "uno_a_dos": {
+     "n": 1088,
+     "R": -0.06,
+     "t": -1.42,
+     "mitad1": -0.083,
+     "mitad2": -0.002
+    }
+   },
+   "OB bajista 4h": {
+    "toques": 250,
+    "reacciona_pct": 48.8,
+    "uno_a_uno": {
+     "n": 250,
+     "R": -0.065,
+     "t": -1.03,
+     "mitad1": -0.141,
+     "mitad2": 0.07
+    },
+    "uno_a_dos": {
+     "n": 250,
+     "R": -0.129,
+     "t": -1.48,
+     "mitad1": -0.235,
+     "mitad2": 0.059
+    }
+   },
+   "PDH dia anterior": {
+    "toques": 830,
+    "reacciona_pct": 45.9,
+    "uno_a_uno": {
+     "n": 830,
+     "R": -0.123,
+     "t": -3.56,
+     "mitad1": -0.164,
+     "mitad2": -0.029
+    },
+    "uno_a_dos": {
+     "n": 830,
+     "R": -0.054,
+     "t": -1.11,
+     "mitad1": -0.109,
+     "mitad2": 0.07
+    }
+   },
+   "PDL dia anterior": {
+    "toques": 704,
+    "reacciona_pct": 48.2,
+    "uno_a_uno": {
+     "n": 704,
+     "R": -0.078,
+     "t": -2.07,
+     "mitad1": -0.039,
+     "mitad2": -0.158
+    },
+    "uno_a_dos": {
+     "n": 704,
+     "R": -0.081,
+     "t": -1.54,
+     "mitad1": -0.043,
+     "mitad2": -0.158
+    }
+   }
+  }
+ },
+ "BTCUSD": {
+  "simbolo": "BTCUSD",
+  "X": 669.06,
+  "X_pips": 669,
+  "arrays": {
+   "Alto de Asia": {
+    "toques": 937,
+    "reacciona_pct": 45.5,
+    "uno_a_uno": {
+     "n": 937,
+     "R": -0.151,
+     "t": -4.62,
+     "mitad1": -0.167,
+     "mitad2": -0.13
+    },
+    "uno_a_dos": {
+     "n": 937,
+     "R": -0.137,
+     "t": -3.02,
+     "mitad1": -0.161,
+     "mitad2": -0.106
+    }
+   },
+   "Alto de Londres": {
+    "toques": 949,
+    "reacciona_pct": 48.2,
+    "uno_a_uno": {
+     "n": 949,
+     "R": -0.097,
+     "t": -2.98,
+     "mitad1": -0.114,
+     "mitad2": -0.074
+    },
+    "uno_a_dos": {
+     "n": 949,
+     "R": -0.144,
+     "t": -3.21,
+     "mitad1": -0.148,
+     "mitad2": -0.139
+    }
+   },
+   "Alto mes anterior": {
+    "toques": 7,
+    "reacciona_pct": 42.9,
+    "uno_a_uno": {
+     "n": 7
+    },
+    "uno_a_dos": {
+     "n": 7
+    }
+   },
+   "Alto semana anterior": {
+    "toques": 64,
+    "reacciona_pct": 43.8,
+    "uno_a_uno": {
+     "n": 64,
+     "R": -0.185,
+     "t": -1.48,
+     "mitad1": -0.239,
+     "mitad2": -0.1
+    },
+    "uno_a_dos": {
+     "n": 64,
+     "R": -0.122,
+     "t": -0.7,
+     "mitad1": -0.06,
+     "mitad2": -0.22
+    }
+   },
+   "Apertura medianoche NY": {
+    "toques": 1024,
+    "reacciona_pct": 51.5,
+    "uno_a_uno": {
+     "n": 1024,
+     "R": -0.03,
+     "t": -0.98,
+     "mitad1": 0.015,
+     "mitad2": -0.086
+    },
+    "uno_a_dos": {
+     "n": 1024,
+     "R": -0.036,
+     "t": -0.82,
+     "mitad1": 0.036,
+     "mitad2": -0.125
+    }
+   },
+   "Bajo de Asia": {
+    "toques": 920,
+    "reacciona_pct": 48.4,
+    "uno_a_uno": {
+     "n": 920,
+     "R": -0.092,
+     "t": -2.8,
+     "mitad1": -0.064,
+     "mitad2": -0.124
+    },
+    "uno_a_dos": {
+     "n": 920,
+     "R": -0.08,
+     "t": -1.73,
+     "mitad1": -0.023,
+     "mitad2": -0.145
+    }
+   },
+   "Bajo de Londres": {
+    "toques": 942,
+    "reacciona_pct": 46.1,
+    "uno_a_uno": {
+     "n": 942,
+     "R": -0.138,
+     "t": -4.26,
+     "mitad1": -0.072,
+     "mitad2": -0.217
+    },
+    "uno_a_dos": {
+     "n": 942,
+     "R": -0.078,
+     "t": -1.7,
+     "mitad1": -0.005,
+     "mitad2": -0.164
+    }
+   },
+   "Bajo mes anterior": {
+    "toques": 10,
+    "reacciona_pct": 50.0,
+    "uno_a_uno": {
+     "n": 10,
+     "R": -0.06,
+     "t": -0.18,
+     "mitad1": -0.393,
+     "mitad2": 0.083
+    },
+    "uno_a_dos": {
+     "n": 10,
+     "R": -0.16,
+     "t": -0.35,
+     "mitad1": -1.06,
+     "mitad2": 0.226
+    }
+   },
+   "Bajo semana anterior": {
+    "toques": 50,
+    "reacciona_pct": 36.0,
+    "uno_a_uno": {
+     "n": 50,
+     "R": -0.34,
+     "t": -2.48,
+     "mitad1": -0.538,
+     "mitad2": -0.171
+    },
+    "uno_a_dos": {
+     "n": 50,
+     "R": -0.34,
+     "t": -1.86,
+     "mitad1": -0.538,
+     "mitad2": -0.171
+    }
+   },
+   "CONTROL al azar": {
+    "toques": 854,
+    "reacciona_pct": 50.5,
+    "uno_a_uno": {
+     "n": 854,
+     "R": -0.05,
+     "t": -1.47,
+     "mitad1": 0.004,
+     "mitad2": -0.117
+    },
+    "uno_a_dos": {
+     "n": 854,
+     "R": -0.014,
+     "t": -0.29,
+     "mitad1": 0.047,
+     "mitad2": -0.088
+    }
+   },
+   "Equilibrio dia anterior": {
+    "toques": 902,
+    "reacciona_pct": 49.7,
+    "uno_a_uno": {
+     "n": 902,
+     "R": -0.066,
+     "t": -1.99,
+     "mitad1": -0.088,
+     "mitad2": -0.04
+    },
+    "uno_a_dos": {
+     "n": 902,
+     "R": -0.056,
+     "t": -1.2,
+     "mitad1": -0.066,
+     "mitad2": -0.045
+    }
+   },
+   "FVG alcista 1h": {
+    "toques": 2211,
+    "reacciona_pct": 51.3,
+    "uno_a_uno": {
+     "n": 2211,
+     "R": -0.034,
+     "t": -1.6,
+     "mitad1": -0.021,
+     "mitad2": -0.05
+    },
+    "uno_a_dos": {
+     "n": 2211,
+     "R": -0.009,
+     "t": -0.29,
+     "mitad1": 0.039,
+     "mitad2": -0.07
+    }
+   },
+   "FVG alcista 4h": {
+    "toques": 521,
+    "reacciona_pct": 49.1,
+    "uno_a_uno": {
+     "n": 521,
+     "R": -0.077,
+     "t": -1.76,
+     "mitad1": -0.003,
+     "mitad2": -0.177
+    },
+    "uno_a_dos": {
+     "n": 521,
+     "R": -0.06,
+     "t": -0.97,
+     "mitad1": 0.057,
+     "mitad2": -0.217
+    }
+   },
+   "FVG bajista 1h": {
+    "toques": 2037,
+    "reacciona_pct": 51.7,
+    "uno_a_uno": {
+     "n": 2037,
+     "R": -0.026,
+     "t": -1.17,
+     "mitad1": -0.039,
+     "mitad2": -0.01
+    },
+    "uno_a_dos": {
+     "n": 2037,
+     "R": -0.027,
+     "t": -0.87,
+     "mitad1": -0.051,
+     "mitad2": 0.0
+    }
+   },
+   "FVG bajista 4h": {
+    "toques": 499,
+    "reacciona_pct": 50.3,
+    "uno_a_uno": {
+     "n": 499,
+     "R": -0.054,
+     "t": -1.2,
+     "mitad1": -0.056,
+     "mitad2": -0.051
+    },
+    "uno_a_dos": {
+     "n": 499,
+     "R": -0.08,
+     "t": -1.27,
+     "mitad1": -0.015,
+     "mitad2": -0.155
+    }
+   },
+   "Numero redondo": {
+    "toques": 1865,
+    "reacciona_pct": 49.1,
+    "uno_a_uno": {
+     "n": 1865,
+     "R": -0.077,
+     "t": -3.35,
+     "mitad1": -0.068,
+     "mitad2": -0.089
+    },
+    "uno_a_dos": {
+     "n": 1865,
+     "R": -0.073,
+     "t": -2.24,
+     "mitad1": -0.063,
+     "mitad2": -0.086
+    }
+   },
+   "OB alcista 1h": {
+    "toques": 1120,
+    "reacciona_pct": 47.8,
+    "uno_a_uno": {
+     "n": 1120,
+     "R": -0.104,
+     "t": -3.5,
+     "mitad1": -0.126,
+     "mitad2": -0.075
+    },
+    "uno_a_dos": {
+     "n": 1120,
+     "R": -0.096,
+     "t": -2.3,
+     "mitad1": -0.077,
+     "mitad2": -0.123
+    }
+   },
+   "OB alcista 4h": {
+    "toques": 276,
+    "reacciona_pct": 43.5,
+    "uno_a_uno": {
+     "n": 276,
+     "R": -0.19,
+     "t": -3.18,
+     "mitad1": -0.067,
+     "mitad2": -0.319
+    },
+    "uno_a_dos": {
+     "n": 276,
+     "R": -0.219,
+     "t": -2.72,
+     "mitad1": -0.131,
+     "mitad2": -0.312
+    }
+   },
+   "OB bajista 1h": {
+    "toques": 977,
+    "reacciona_pct": 47.3,
+    "uno_a_uno": {
+     "n": 977,
+     "R": -0.114,
+     "t": -3.57,
+     "mitad1": -0.177,
+     "mitad2": -0.034
+    },
+    "uno_a_dos": {
+     "n": 977,
+     "R": -0.09,
+     "t": -2.02,
+     "mitad1": -0.179,
+     "mitad2": 0.021
+    }
+   },
+   "OB bajista 4h": {
+    "toques": 207,
+    "reacciona_pct": 49.3,
+    "uno_a_uno": {
+     "n": 207,
+     "R": -0.074,
+     "t": -1.07,
+     "mitad1": -0.198,
+     "mitad2": 0.083
+    },
+    "uno_a_dos": {
+     "n": 207,
+     "R": -0.011,
+     "t": -0.12,
+     "mitad1": -0.12,
+     "mitad2": 0.127
+    }
+   },
+   "PDH dia anterior": {
+    "toques": 771,
+    "reacciona_pct": 45.8,
+    "uno_a_uno": {
+     "n": 771,
+     "R": -0.144,
+     "t": -4.01,
+     "mitad1": -0.146,
+     "mitad2": -0.142
+    },
+    "uno_a_dos": {
+     "n": 771,
+     "R": -0.167,
+     "t": -3.39,
+     "mitad1": -0.175,
+     "mitad2": -0.157
+    }
+   },
+   "PDL dia anterior": {
+    "toques": 731,
+    "reacciona_pct": 43.8,
+    "uno_a_uno": {
+     "n": 731,
+     "R": -0.184,
+     "t": -5.02,
+     "mitad1": -0.096,
+     "mitad2": -0.28
+    },
+    "uno_a_dos": {
+     "n": 731,
+     "R": -0.208,
+     "t": -4.15,
+     "mitad1": -0.12,
+     "mitad2": -0.303
+    }
+   }
+  }
+ }
+}
