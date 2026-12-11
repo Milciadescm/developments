@@ -26,6 +26,7 @@ SPLIT = pd.Timestamp("2025-08-19").date()
 
 
 def trade(ny, e, stop, dr, sp, R=2):
+    if dr * (e - stop) <= 0: return None                # stop del lado equivocado (el precio ya cruzó): no se opera
     risk = abs(e - stop)
     if risk <= 2 * sp: return None
     tp = e + dr * R * risk

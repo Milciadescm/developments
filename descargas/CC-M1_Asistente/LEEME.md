@@ -42,3 +42,13 @@ Un plan = una instancia en un gráfico. Para un plan nuevo: cambia los niveles y
 
 Ninguna llega a t ≥ 2: el asistente es una herramienta de ejecución para el manual CC-M1, no una estrategia aprobada para el bot.
 (`python -m fibfvg.fomc_espera`)
+
+## Prueba 3: modo CC-AMD en la demo (Asia hace el rango, Londres lo toma, NY continúa)
+Presets: `Demo_IC_CC-AMD_NAS100.set` (gráfico NAS100) y `Demo_IC_CC-AMD_XAUUSD.set` (gráfico XAUUSD). Un gráfico por mercado, Magic distinto.
+Qué hace solo, cada día de lunes a viernes:
+1. 09:30–09:45 NY: mide Asia (20:00–24:00 NY del día anterior) y Londres (02:00–05:00 NY).
+2. Opera solo si Londres tomó **un solo** lado de Asia, el precio **sigue fuera** de Asia de ese lado y el sesgo semanal y diario apunta igual.
+3. Stop en el medio de Asia, objetivo 2R, riesgo `AMDRiskPct` (1 %), cierre a las 16:00 NY (nunca queda abierta de noche ni el fin de semana).
+4. Oro solo si el saldo es >= `AMDGoldMinBalance` ($5,000); con menos anota AMD SIN JUGADA.
+Revisa en el log: AMD ENTRADA (lote, stop y objetivo en pips), AMD SIN JUGADA (con el motivo) y AMD CIERRE 16:00.
+Hipotético (backtest corregido el 11 dic 2026): oro con sesgo W + D +0.17R, t 2.54; Nasdaq +0.16R, t 1.86. Es **opcional**: no supera al Bot 24 h.

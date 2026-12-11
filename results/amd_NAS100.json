@@ -30,30 +30,30 @@
    "stop_pips_mediana": 1233
   },
   "continuacion": {
-   "n": 587,
-   "R": 0.177,
-   "t": 3.65,
-   "gana": 0.51,
-   "mitad1": 0.213,
-   "mitad2": 0.088,
-   "caida_pct": 9.1,
-   "pips_media": 136.0,
-   "stop_pips_mediana": 931
+   "n": 491,
+   "R": 0.023,
+   "t": 0.41,
+   "gana": 0.42,
+   "mitad1": 0.041,
+   "mitad2": -0.018,
+   "caida_pct": 15.0,
+   "pips_media": -12.3,
+   "stop_pips_mediana": 1014
   },
   "continuacion + sesgo": {
-   "n": 308,
-   "R": 0.237,
-   "t": 3.46,
-   "gana": 0.54,
-   "mitad1": 0.307,
-   "mitad2": 0.079,
-   "caida_pct": 11.9,
-   "pips_media": 151.1,
-   "stop_pips_mediana": 1015
+   "n": 258,
+   "R": 0.096,
+   "t": 1.22,
+   "gana": 0.45,
+   "mitad1": 0.157,
+   "mitad2": -0.029,
+   "caida_pct": 14.5,
+   "pips_media": -20.2,
+   "stop_pips_mediana": 1060
   }
  },
  "lectura_0930_acierta_pct": {
   "manipulacion": 41.9,
-  "continuacion": 51.3
+  "continuacion": 55.8
  }
 }

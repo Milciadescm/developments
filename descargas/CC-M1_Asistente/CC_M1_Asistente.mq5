@@ -15,6 +15,10 @@
 //|   6. Lote por riesgo; si sale menos que el mínimo, no opera.     |
 //|   7. Stop bloqueado: si alguien lo aleja, lo devuelve.           |
 //|   8. Avisa (o cierra) operaciones manuales que rompen la regla.  |
+//|  Modo CC-AMD (Mode=1): Asia (20-24 NY) crea el rango; si Londres |
+//|  (02-05 NY) toma un solo lado y a las 09:30 NY el precio sigue   |
+//|  fuera de Asia de ese lado, opera a favor (con sesgo W y D),     |
+//|  stop en el medio de Asia, 2R, cierra a las 16:00 NY.            |
 //|  Log : MQL5\Files\CC_M1_Asistente_<cuenta>.csv                   |
 //|  Uso : primero en la demo de IC. Un plan = una instancia.        |
 //+------------------------------------------------------------------+
@@ -26,9 +30,12 @@ CTrade trade;
 
 enum ENUM_DIR  { DIR_SELL = -1,    // Venta (barrido del alto)
                  DIR_BUY  = 1 };   // Compra (barrido del bajo)
+enum ENUM_MODE { MODE_CC_M1 = 0,   // CC-M1: plan manual (tú marcas los niveles)
+                 MODE_CC_AMD = 1 }; // CC-AMD: Asia -> Londres -> NY, automático (prueba en demo)
 enum ENUM_WAIT { WAIT_NEXT_DAY_17NY = 0,   // Noticia: esperar a las 17:00 NY del día siguiente (probada, variante B)
                  WAIT_MINUTES = 1 };       // Noticia: esperar N minutos después (no probada)
 
+input ENUM_MODE Mode            = MODE_CC_M1;   // qué hace esta instancia
 input string    PlanName        = "SWING";      // nombre del plan (aparece en el log)
 input ENUM_DIR  Direction       = DIR_SELL;
 input double    RangeHigh       = 0;            // HH del rango (marcado por el trader)
@@ -47,6 +54,10 @@ input int       WindowHoursAfterWait = 24;      // tiempo para entrar después d
 input double    BufferATR       = 0.10;         // colchón del stop = spread + esta fracción del ATR diario de 14 días
 input double    BreakevenAtR    = 0;            // 0 = no mover el stop (como la prueba); 1 = breakeven en +1R
 input int       MaxHoldDays     = 5;            // salida por tiempo (como la prueba)
+input double    AMDRiskPct      = 1.0;          // CC-AMD: % del saldo por operación (probado 1 % y 2 %)
+input double    AMDTargetR      = 2.0;          // CC-AMD: objetivo en R (probado 2R)
+input bool      AMDUseBias      = true;         // CC-AMD: solo a favor del sesgo semanal y diario (probado)
+input double    AMDGoldMinBalance = 5000;       // CC-AMD: en oro solo con la cuenta >= este saldo (regla de cuentas pequeñas)
 input bool      LockStop        = true;         // devolver el stop si alguien lo aleja
 input bool      GuardManual     = true;         // revisar operaciones manuales del mismo símbolo
 input bool      CloseManualViolations = false;  // true = cerrar las manuales que rompen la regla (false = solo avisar)
@@ -317,7 +328,7 @@ void Manage()
       if(trade.PositionModify(tk, NormalizeDouble(e, (int)SymbolInfoInteger(S, SYMBOL_DIGITS)), tp)) { SetGV("stop0", e); Say("BREAKEVEN", StringFormat("stop a %.2f en +%.1fR", e, BreakevenAtR)); }
    // salida por tiempo
    datetime t0 = (datetime)GV("t0", (double)PositionGetInteger(POSITION_TIME));
-   if(MaxHoldDays > 0 && TimeTradeServer() - t0 > MaxHoldDays * 86400)
+   if(Mode == MODE_CC_M1 && MaxHoldDays > 0 && TimeTradeServer() - t0 > MaxHoldDays * 86400)
    {
       double pnl = PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
       if(trade.PositionClose(tk)) Say("SALIDA TIEMPO", StringFormat("%d días; %.1f pips; $%.2f", MaxHoldDays, Pips(d * (e - cur)), pnl));
@@ -355,10 +366,100 @@ void GuardManualTrades()
    }
 }
 
+//=============================================================== CC-AMD
+bool RangeNY(datetime nyFrom, datetime nyTo, double &hi, double &lo)
+{
+   MqlRates r[];
+   int n = CopyRates(S, PERIOD_M15, NYToServer(nyFrom), NYToServer(nyTo) - 1, r);
+   if(n < 4) return false;
+   hi = -DBL_MAX; lo = DBL_MAX;
+   for(int i = 0; i < n; i++) { hi = MathMax(hi, r[i].high); lo = MathMin(lo, r[i].low); }
+   return true;
+}
+int BiasW()
+{
+   double c[]; ArraySetAsSeries(c, true);
+   if(CopyClose(S, PERIOD_W1, 1, 4, c) < 4) return 0;
+   double m = (c[0] + c[1] + c[2] + c[3]) / 4.0;
+   return c[0] > m ? 1 : c[0] < m ? -1 : 0;
+}
+int BiasD()
+{
+   double c[]; ArraySetAsSeries(c, true);
+   if(CopyClose(S, PERIOD_D1, 1, 20, c) < 20) return 0;
+   double m = 0; for(int i = 0; i < 20; i++) m += c[i]; m /= 20.0;
+   return c[0] > m ? 1 : c[0] < m ? -1 : 0;
+}
+bool IsGold() { string u = S; StringToUpper(u); return StringFind(u, "XAU") == 0 || StringFind(u, "GOLD") == 0; }
+void AMDLogic()
+{
+   datetime ny = ServerToNY(TimeTradeServer());
+   MqlDateTime t; TimeToStruct(ny, t);
+   ulong tk; int open = MyPositions(tk);
+   int mins = t.hour * 60 + t.min;
+   if(open > 0)
+   {
+      if(mins >= 16 * 60 && PositionSelectByTicket(tk))
+      {
+         double e = PositionGetDouble(POSITION_PRICE_OPEN), pnl = PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
+         long type = PositionGetInteger(POSITION_TYPE);
+         double cur = type == POSITION_TYPE_BUY ? SymbolInfoDouble(S, SYMBOL_BID) : SymbolInfoDouble(S, SYMBOL_ASK);
+         if(trade.PositionClose(tk)) Say("AMD CIERRE 16:00", StringFormat("%.1f pips; $%.2f", Pips((type == POSITION_TYPE_BUY ? 1 : -1) * (cur - e)), pnl));
+      }
+      estado = "CC-AMD: operación abierta; cierra a las 16:00 NY si no toca stop u objetivo.";
+      return;
+   }
+   if(t.day_of_week == 0 || t.day_of_week == 6) { estado = "CC-AMD: fin de semana."; return; }
+   int hoy = t.year * 10000 + t.mon * 100 + t.day;
+   if((int)GV("amdDay") == hoy) { estado = "CC-AMD: hoy ya se evaluó. Mañana a las 09:30 NY."; return; }
+   if(mins < 9 * 60 + 30) { estado = "CC-AMD: esperando las 09:30 NY (Asia y Londres se están formando)."; return; }
+   if(mins >= 9 * 60 + 45) { SetGV("amdDay", hoy); estado = "CC-AMD: pasó la ventana de las 09:30; mañana."; return; }
+   SetGV("amdDay", hoy);
+   MqlDateTime d0 = t; d0.hour = 0; d0.min = 0; d0.sec = 0;
+   datetime medianoche = StructToTime(d0);
+   double ah, al, lh, ll;
+   if(!RangeNY(medianoche - 4 * 3600, medianoche, ah, al) || !RangeNY(medianoche + 2 * 3600, medianoche + 5 * 3600, lh, ll))
+   { Say("AMD SIN DATOS", "faltan velas M15 de Asia o Londres"); return; }
+   bool arriba = lh > ah, abajo = ll < al;
+   if(arriba == abajo) { Say("AMD SIN JUGADA", StringFormat("Londres %s Asia (Asia %.2f-%.2f, Londres %.2f-%.2f)", arriba ? "tomó ambos lados de" : "se quedó dentro de", al, ah, ll, lh)); return; }
+   int dir = arriba ? 1 : -1;
+   MqlTick q; if(!SymbolInfoTick(S, q)) return;
+   double e = dir == 1 ? q.ask : q.bid;
+   if(e > al && e < ah) { Say("AMD SIN JUGADA", StringFormat("Londres tomó el %s de Asia pero a las 09:30 el precio %.2f volvió dentro (manipulación: sin ventaja probada)", arriba ? "alto" : "bajo", e)); return; }
+   if((dir == 1 && e < ah) || (dir == -1 && e > al)) { Say("AMD SIN JUGADA", "el precio cruzó al otro lado de Asia"); return; }
+   if(AMDUseBias)
+   {
+      int bw = BiasW(), bd = BiasD();
+      if(bw != dir || bd != dir) { Say("AMD SIN JUGADA", StringFormat("contra el sesgo (semanal %d, diario %d, jugada %d)", bw, bd, dir)); return; }
+   }
+   if(IsGold() && AccountInfoDouble(ACCOUNT_BALANCE) < AMDGoldMinBalance) { Say("AMD SIN JUGADA", StringFormat("oro solo con la cuenta >= $%.0f", AMDGoldMinBalance)); return; }
+   int dg = (int)SymbolInfoInteger(S, SYMBOL_DIGITS);
+   double stop = NormalizeDouble((ah + al) / 2.0, dg);
+   double dist = MathAbs(e - stop);
+   double sp = SymbolInfoInteger(S, SYMBOL_SPREAD) * SymbolInfoDouble(S, SYMBOL_POINT);
+   if(dist <= 2 * sp) { Say("AMD SIN JUGADA", "stop demasiado cerca del precio"); return; }
+   double tp = NormalizeDouble(e + dir * AMDTargetR * dist, dg);
+   double lots = LotsFor(S, AccountInfoDouble(ACCOUNT_BALANCE) * AMDRiskPct / 100.0, dist);
+   if(lots <= 0) { Say("AMD SIN JUGADA", StringFormat("0.01 lote arriesga más de %.2f %% (stop %.1f pips)", AMDRiskPct, Pips(dist))); return; }
+   trade.SetExpertMagicNumber(Magic); trade.SetDeviationInPoints(30);
+   bool ok = dir == 1 ? trade.Buy(lots, S, 0, stop, tp, "CC-AMD") : trade.Sell(lots, S, 0, stop, tp, "CC-AMD");
+   if(!ok) { Say("ERROR", StringFormat("orden rechazada: %d %s", trade.ResultRetcode(), trade.ResultRetcodeDescription())); return; }
+   double fill = trade.ResultPrice() > 0 ? trade.ResultPrice() : e;
+   SetGV("stop0", stop); SetGV("risk0", MathAbs(fill - stop)); SetGV("entry0", fill); SetGV("t0", (double)TimeTradeServer());
+   Say("AMD ENTRADA", StringFormat("%s %.2f lotes en %.2f | Asia %.2f-%.2f | Londres tomó el %s | stop %.2f (%.1f pips) | objetivo %.2f (%.1f pips) | riesgo $%.2f",
+       dir == 1 ? "compra" : "venta", lots, fill, al, ah, arriba ? "alto" : "bajo", stop, Pips(MathAbs(fill - stop)), tp, Pips(MathAbs(tp - fill)), lots * MathAbs(fill - stop) * MoneyPerPrice(S)));
+}
+
 //=============================================================== panel
 void Panel()
 {
    if(!ShowPanel) return;
+   if(Mode == MODE_CC_AMD)
+   {
+      Comment(StringFormat("CC-AMD  |  %s  |  riesgo %.2f %%  |  objetivo %.1fR  |  sesgo W+D: %s\nSesgo semanal %d   diario %d\nEstado: %s\nPaciencia: el EA entra solo a las 09:30 NY y cierra a las 16:00.",
+              S, AMDRiskPct, AMDTargetR, AMDUseBias ? "sí" : "no", BiasW(), BiasD(), estado));
+      return;
+   }
    string t = StringFormat("CC-M1 Asistente  |  %s  |  %s %s\n", PlanName, Direction == DIR_SELL ? "VENTA" : "COMPRA", S);
    t += StringFormat("HH %.2f   Equilibrio %.2f   LL %.2f%s\n", RangeHigh, Eq(), RangeLow, OBOrigin > 0 ? StringFormat("   OB origen %.2f", OBOrigin) : "");
    t += StringFormat("Riesgo %.2f %%   Objetivo %s   Entradas %d/%d\n", RiskPct, TakeProfit > 0 ? DoubleToString(TakeProfit, 2) : DoubleToString(TargetR, 1) + "R", (int)GV("entries"), MaxEntries);
@@ -379,10 +480,10 @@ int OnInit()
    else PIPSZ = 0.1;
    gvp = StringFormat("CCM1_%I64d_", Magic);
    string why;
-   if(!InputsOK(why)) { Alert("CC-M1 Asistente: ", why); return INIT_PARAMETERS_INCORRECT; }
+   if(Mode == MODE_CC_M1 && !InputsOK(why)) { Alert("CC-M1 Asistente: ", why); return INIT_PARAMETERS_INCORRECT; }
    if(ResetPlan)
    {
-      string ks[] = {"swept", "ext", "entries", "cancelled", "lastBar", "stop0", "risk0", "entry0", "t0", "warnHalf"};
+      string ks[] = {"swept", "ext", "entries", "cancelled", "lastBar", "stop0", "risk0", "entry0", "t0", "warnHalf", "amdDay"};
       for(int i = 0; i < ArraySize(ks); i++) GlobalVariableDel(gvp + ks[i]);
    }
    if(NewsTimeNY != "")
@@ -412,8 +513,8 @@ void OnTimer()
 {
    estado = "";
    Manage();
-   GuardManualTrades();
-   Evaluate();
+   if(Mode == MODE_CC_AMD) AMDLogic();
+   else { GuardManualTrades(); Evaluate(); }
    Panel();
 }
 //+------------------------------------------------------------------+

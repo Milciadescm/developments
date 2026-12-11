@@ -83,31 +83,32 @@ Días en que Londres toma **un solo** lado del rango de Asia (oro 838, S&P 790, 
 **Regla en vivo (lectura a las 09:30 NY):** si el precio sigue fuera del rango de Asia, del lado que tomó Londres → operar a favor
 (continuación), stop en el medio de Asia, objetivo 2R, cierre a las 16:00 (cabe en GFT). Si volvió dentro de Asia → operar en contra (manipulación).
 
-| Lectura | Mercado | Operaciones | R | t | Mitad 1 / mitad 2 | Caída $100K al 0.75 % |
-|---|---|---|---|---|---|---|
-| **Continuación** | Oro | 567 | **+0.21** | **5.57** | +0.22 / +0.18 | 4.9 % |
-| **Continuación** | Nasdaq | 587 | +0.18 | 3.65 | +0.21 / +0.09 | 9.1 % |
-| **Continuación** | S&P 500 | 572 | +0.13 | 2.81 | +0.13 / +0.14 | 8.1 % |
-| **Continuación** | BTC | 456 | +0.10 | 2.24 | +0.07 / +0.14 | 7.4 % |
-| Continuación + sesgo diario | Oro | 291 | +0.26 | 5.06 | +0.28 / +0.21 | 3.6 % |
-| Manipulación | los 4 | 217–271 | −0.08 a +0.09 | < 1.1 | — | — |
+> **Corrección del 11 dic 2026 (error en la prueba).** La primera versión de esta prueba contaba como "continuación" días en que, a las
+> 09:30, el precio ya había cruzado al otro lado de Asia: el stop (medio de Asia) quedaba del lado equivocado y la operación salía como
+> ganancia falsa de ~+1R (≈15 % de las operaciones). Los números de t 5.57 / +0.21R publicados antes eran **falsos**. Corregido en
+> `fibfvg/amd.py` (`trade()` rechaza stops del lado equivocado). Estas son las cifras corregidas (hipotéticas, backtest):
 
-Robustez (oro): positiva con objetivo 1.5R, 2R, 3R o sin objetivo; entrando 09:30 o 10:00; en largos (+0.13R) **y en cortos (+0.30R)**
-(no es solo la tendencia alcista del oro). Con el doble de spread por deslizamiento en la apertura: oro +0.18R, Nasdaq +0.15R, S&P +0.09R, BTC +0.05R.
+| Lectura | Mercado | Operaciones | R | t | Mitad 1 / mitad 2 | Caída $100K al 0.75 % | Stop mediano |
+|---|---|---|---|---|---|---|---|
+| Continuación | Oro | 484 | +0.08 | 2.02 | +0.07 / +0.11 | 9.2 % | 178 pips |
+| Continuación + sesgo diario | Oro | 246 | +0.14 | 2.36 | +0.12 / +0.16 | 6.4 % | 183 pips |
+| **Continuación + sesgo W (media 4 sem.) + D** | **Oro** | **197** | **+0.17** | **2.54** | +0.19 / +0.13 | — | — |
+| Continuación | Nasdaq | 491 | +0.02 | 0.41 | +0.04 / −0.02 | 15.0 % | 1,014 pips |
+| Continuación + sesgo W + D | Nasdaq | 224 | +0.16 | 1.86 | +0.21 / +0.05 | — | — |
+| Continuación (con o sin sesgo) | S&P 500 | 469 / 219 | −0.04 / 0.00 | < 0.1 | — | 15–25 % | 206 pips |
+| Continuación (con o sin sesgo) | BTC | 394 / 205 | −0.03 / +0.04 | < 0.6 | — | 5–17 % | 1,032 pips |
+| Manipulación | los 4 | 217–271 | −0.08 a +0.09 | < 1.1 | — | — | — |
 
-Cartera (ene 2024 – dic 2026, doble spread): oro solo al 0.75 % → ~22 % al año, peor caída 5.3 %; oro + Nasdaq + BTC al 0.33 % c/u → ~19 % al año, caída 4.7 %.
+**Lectura corregida:** lo que Londres empieza, NY lo continúa un poco más de lo que lo voltea, pero la ventaja es **pequeña** y solo
+se sostiene en **oro** (y algo en Nasdaq con sesgo W + D, t < 2). S&P y BTC no tienen ventaja. La manipulación existe (19–30 % de los
+días) pero a las 09:30 no se distingue.
 
-**Lectura:** el día típico es **continuación**, no manipulación: lo que Londres empieza, NY lo termina más veces de las que lo voltea.
-La manipulación existe (19–30 % de los días) pero a las 09:30 no se distingue bien (la lectura acierta solo el 22–42 %).
+**Los 4 controles contra el Bot 24 h (+0.46R, t 2.12) — oro con sesgo W + D:** (1) R por operación: **falla** (+0.17 < +0.46);
+(2) ambas mitades: pasa; (3) t ≥ 2: pasa (2.54); (4) caída < 5 %: **falla** (6.4 % con sesgo diario al 0.75 %).
+→ **No reemplaza al Bot 24 h.** CC-AMD queda como **opcional en demo** (oro con sesgo W + D; Nasdaq solo en observación), fuera del preset por defecto.
 
-**Los 4 controles contra el Bot 24 h (+0.46R, t 2.12):** (1) R por operación: **falla** (+0.21 < +0.46); (2) ambas mitades: pasa;
-(3) t ≥ 2: pasa (5.57); (4) caída < 5 %: pasa en oro (4.9 %), falla en índices y BTC al 0.75 %.
-→ **No reemplaza al Bot 24 h.** Queda como candidato **CC-AMD** (complemento, no sustituto) a decidir por el usuario; el siguiente paso es
-subir su R por operación con confluencias (sesgo diario ya lo sube a +0.26R; MSS en H1; OB sin mitigar).
-
-### Sesgo semanal y diario sobre CC-AMD (11 dic 2026) — `python -m fibfvg.amd_sesgo`
-- **El sesgo NO dice de antemano qué lado de Asia tomará Londres:** vela semanal 49–53 %, semana vs media de 4 semanas 51–52 %,
-  diario 51–53 %, día anterior 50–57 %. Antes de Londres es casi una moneda.
-- **Después de Londres, el sesgo sí ayuda** (continuación a favor de W y D): oro +0.29R (t 4.9, 233 ops, mitades +0.35/+0.16),
-  Nasdaq +0.27R (t 3.5). En S&P no mejora (+0.15R) y en BTC empeora (+0.08R).
-- Sigue por debajo del +0.46R del Bot 24 h por operación.
+### Sesgo semanal y diario sobre CC-AMD (11 dic 2026, corregido) — `python -m fibfvg.amd_sesgo`
+- **El sesgo NO dice de antemano qué lado de Asia tomará Londres:** 49–57 % en todos los mercados. Antes de Londres es casi una moneda.
+- **Después de Londres, el sesgo sí filtra:** oro todas +0.08R → con W + D +0.17R (t 2.54); Nasdaq +0.03R → +0.16R (t 1.86, mitad 2 solo +0.05).
+  Operar **contra** W y D no sirve (oro +0.03R, Nasdaq −0.02R). S&P y BTC: nada.
+- Sigue muy por debajo del +0.46R del Bot 24 h por operación.
