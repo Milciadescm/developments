@@ -87,7 +87,7 @@ todas con el mismo stop, y cerrar todo en el equilibrio del rango. Prueba: `pyth
 Lo que muestra:
 1. La escalera gana casi siempre (17 de 21), pero gana poco: el stop tiene que quedar muy lejos (3 ATR, hoy ~3,270 pips) para
    que la mecha no lo saque, y eso achica el R.
-2. Depende de un solo evento: sin el 28 ene 2026 (+1.77R) la mejor escalera baja a +0.13R. El 18 mar 2026 las 5 unidades
+2. Depende de un solo evento: sin el 28 ene 2026 (+1.77R) la mejor escalera baja a +0.12R (t 1.57). El 18 mar 2026 las 5 unidades
    tocaron el stop (−1R, −12,825 pips sumando unidades).
 3. Con 15 combinaciones probadas, la mejor tiene suerte de selección; casi todas pierden en la segunda mitad.
 4. Cartera mínima (ATR de oro ~109): 5 unidades de 0.01 lote arriesgan ~$1,090. Al 0.5 % de la Billetera 2 hace falta
