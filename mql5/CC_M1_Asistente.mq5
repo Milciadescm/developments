@@ -1,0 +1,419 @@
+//+------------------------------------------------------------------+
+//|                                            CC_M1_Asistente.mq5    |
+//|  Cueto & Co. - asistente de ejecución de las reglas manuales     |
+//|  CC-M1 (docs/CC-M1_REGLAS.md).                                   |
+//|                                                                  |
+//|  El ojo lo pone el trader: dirección, alto y bajo del rango,     |
+//|  OB de origen, hora de la noticia y objetivo.                    |
+//|  La disciplina la pone el EA:                                    |
+//|   1. Solo vende en la mitad cara del rango (compra en la barata).|
+//|   2. Exige el barrido de la liquidez (precio fuera del rango).   |
+//|   3. En noticias espera a que termine la mecha (variante B       |
+//|      probada en 33 FOMC: hasta las 17:00 NY del día siguiente).  |
+//|   4. Entra al cierre M15 de vuelta dentro del rango.             |
+//|   5. Stop fuera de toda la mecha + spread + colchón de ATR.      |
+//|   6. Lote por riesgo; si sale menos que el mínimo, no opera.     |
+//|   7. Stop bloqueado: si alguien lo aleja, lo devuelve.           |
+//|   8. Avisa (o cierra) operaciones manuales que rompen la regla.  |
+//|  Log : MQL5\Files\CC_M1_Asistente_<cuenta>.csv                   |
+//|  Uso : primero en la demo de IC. Un plan = una instancia.        |
+//+------------------------------------------------------------------+
+#property copyright "Cueto & Co."
+#property version   "1.00"
+#property strict
+#include <Trade/Trade.mqh>
+CTrade trade;
+
+enum ENUM_DIR  { DIR_SELL = -1,    // Venta (barrido del alto)
+                 DIR_BUY  = 1 };   // Compra (barrido del bajo)
+enum ENUM_WAIT { WAIT_NEXT_DAY_17NY = 0,   // Noticia: esperar a las 17:00 NY del día siguiente (probada, variante B)
+                 WAIT_MINUTES = 1 };       // Noticia: esperar N minutos después (no probada)
+
+input string    PlanName        = "SWING";      // nombre del plan (aparece en el log)
+input ENUM_DIR  Direction       = DIR_SELL;
+input double    RangeHigh       = 0;            // HH del rango (marcado por el trader)
+input double    RangeLow        = 0;            // LL del rango
+input double    OBOrigin        = 0;            // OB de origen (0 = no usar). Si el precio lo pasa antes de entrar, el plan se cancela
+input double    TakeProfit      = 0;            // objetivo del trader (0 = usar TargetR)
+input double    TargetR         = 3.0;          // objetivo en R si TakeProfit = 0 (3R fue el probado)
+input double    MinRR           = 2.0;          // no entra si el objetivo da menos de esto
+input double    RiskPct         = 0.5;          // % del saldo por entrada
+input int       MaxEntries      = 2;            // entrada + una reentrada
+input string    NewsTimeNY      = "";           // hora de la noticia en NY, p. ej. "2027.01.27 14:00" ("" = sin noticia)
+input int       BlockBeforeMin  = 15;           // sin entradas desde N minutos antes de la noticia
+input ENUM_WAIT WaitMode        = WAIT_NEXT_DAY_17NY;
+input int       WaitMinutes     = 180;          // si WaitMode = WAIT_MINUTES
+input int       WindowHoursAfterWait = 24;      // tiempo para entrar después de la espera; luego el plan vence
+input double    BufferATR       = 0.10;         // colchón del stop = spread + esta fracción del ATR diario de 14 días
+input double    BreakevenAtR    = 0;            // 0 = no mover el stop (como la prueba); 1 = breakeven en +1R
+input int       MaxHoldDays     = 5;            // salida por tiempo (como la prueba)
+input bool      LockStop        = true;         // devolver el stop si alguien lo aleja
+input bool      GuardManual     = true;         // revisar operaciones manuales del mismo símbolo
+input bool      CloseManualViolations = false;  // true = cerrar las manuales que rompen la regla (false = solo avisar)
+input int       ServerGMTOffset = 99;           // horas del servidor sobre GMT (99 = automático; en el Probador de Estrategias pon 2 para IC)
+input bool      WriteLog        = true;
+input bool      ShowPanel       = true;
+input bool      ResetPlan       = false;        // poner true una vez para reiniciar el estado del plan
+input long      Magic           = 7713100;
+
+string   S;
+double   PIPSZ = 0.1;
+string   gvp;
+datetime newsSrv = 0, waitEndSrv = 0;
+string   estado = "";
+
+//=============================================================== tiempo NY
+int NthSunday(int y, int mon, int n)
+{
+   MqlDateTime t; t.year = y; t.mon = mon; t.day = 1; t.hour = 0; t.min = 0; t.sec = 0;
+   datetime d = StructToTime(t); TimeToStruct(d, t);
+   int first = 1 + (7 - t.day_of_week) % 7;
+   return first + 7 * (n - 1);
+}
+int NYOffsetForLocal(datetime ny)        // horas a sumar al tiempo NY para obtener GMT
+{
+   MqlDateTime t; TimeToStruct(ny, t);
+   int y = t.year;
+   MqlDateTime a; a.year = y; a.mon = 3;  a.day = NthSunday(y, 3, 2);  a.hour = 2; a.min = 0; a.sec = 0;
+   MqlDateTime b; b.year = y; b.mon = 11; b.day = NthSunday(y, 11, 1); b.hour = 2; b.min = 0; b.sec = 0;
+   bool dst = ny >= StructToTime(a) && ny < StructToTime(b);
+   return dst ? 4 : 5;
+}
+long SrvOffset()
+{
+   if(ServerGMTOffset != 99) return (long)ServerGMTOffset * 3600;
+   long o = (long)TimeTradeServer() - (long)TimeGMT();
+   return (long)MathRound(o / 1800.0) * 1800;
+}
+datetime NYToServer(datetime ny)
+{
+   datetime gmt = ny + NYOffsetForLocal(ny) * 3600;
+   long srvMinusGmt = SrvOffset();
+   return (datetime)(gmt + srvMinusGmt);
+}
+datetime ServerToNY(datetime srv)
+{
+   long srvMinusGmt = SrvOffset();
+   datetime gmt = (datetime)(srv - srvMinusGmt);
+   datetime ny = gmt - 5 * 3600;
+   return gmt - NYOffsetForLocal(ny) * 3600;
+}
+
+//=============================================================== utilidades
+double MoneyPerPrice(string s)
+{
+   double tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE_LOSS), ts = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_SIZE);
+   if(tv <= 0) tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE);
+   return ts > 0 ? tv / ts : 0;
+}
+double LotsFor(string s, double riskMoney, double dist)
+{
+   double mpp = MoneyPerPrice(s), step = SymbolInfoDouble(s, SYMBOL_VOLUME_STEP), vmin = SymbolInfoDouble(s, SYMBOL_VOLUME_MIN), vmax = SymbolInfoDouble(s, SYMBOL_VOLUME_MAX);
+   if(mpp <= 0 || dist <= 0 || step <= 0 || riskMoney <= 0) return 0;
+   double lots = MathFloor(riskMoney / (dist * mpp) / step) * step;
+   if(lots < vmin) return 0;
+   return NormalizeDouble(MathMin(lots, vmax), 2);
+}
+double ATRDaily()
+{
+   MqlRates r[]; ArraySetAsSeries(r, true);
+   if(CopyRates(S, PERIOD_D1, 1, 15, r) < 15) return 0;
+   double sum = 0;
+   for(int i = 0; i < 14; i++)
+   {
+      double tr = MathMax(r[i].high - r[i].low, MathMax(MathAbs(r[i].high - r[i + 1].close), MathAbs(r[i].low - r[i + 1].close)));
+      sum += tr;
+   }
+   return sum / 14;
+}
+double Eq() { return (RangeHigh + RangeLow) / 2.0; }
+double Pips(double d) { return d / PIPSZ; }
+
+string LogName() { return StringFormat("CC_M1_Asistente_%I64d.csv", AccountInfoInteger(ACCOUNT_LOGIN)); }
+void Log(string ev, string detail)
+{
+   if(!WriteLog) return;
+   int h = FileOpen(LogName(), FILE_READ | FILE_WRITE | FILE_CSV | FILE_ANSI | FILE_SHARE_READ | FILE_SHARE_WRITE, ',');
+   if(h == INVALID_HANDLE) return;
+   bool fresh = FileSize(h) == 0;
+   FileSeek(h, 0, SEEK_END);
+   StringReplace(detail, ",", ";");
+   if(fresh) FileWrite(h, "server_time", "ny_time", "plan", "symbol", "event", "detail");
+   FileWrite(h, TimeToString(TimeTradeServer(), TIME_DATE | TIME_SECONDS), TimeToString(ServerToNY(TimeTradeServer()), TIME_DATE | TIME_MINUTES),
+             PlanName, S, ev, detail);
+   FileClose(h);
+}
+void Say(string ev, string detail) { Log(ev, detail); Print("[CC-M1 ", PlanName, "] ", ev, ": ", detail); }
+
+//=============================================================== estado persistente
+double GV(string k, double def = 0) { string n = gvp + k; return GlobalVariableCheck(n) ? GlobalVariableGet(n) : def; }
+void   SetGV(string k, double v)    { GlobalVariableSet(gvp + k, v); }
+
+// swept: 0/1 ; ext: extremo de la mecha ; entries ; cancelled ; lastBar (tiempo de la última vela M15 revisada)
+
+//=============================================================== posiciones del EA
+int MyPositions(ulong &tk)
+{
+   int n = 0; tk = 0;
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = PositionGetTicket(i);
+      if(!PositionSelectByTicket(t)) continue;
+      if(PositionGetString(POSITION_SYMBOL) != S || PositionGetInteger(POSITION_MAGIC) != Magic) continue;
+      n++; tk = t;
+   }
+   return n;
+}
+
+//=============================================================== validación de entradas
+bool InputsOK(string &why)
+{
+   if(RangeHigh <= 0 || RangeLow <= 0 || RangeHigh <= RangeLow) { why = "marca RangeHigh y RangeLow (HH > LL)"; return false; }
+   if(OBOrigin > 0 && Direction == DIR_SELL && OBOrigin <= RangeHigh) { why = "en venta el OB de origen va por encima del HH"; return false; }
+   if(OBOrigin > 0 && Direction == DIR_BUY && OBOrigin >= RangeLow) { why = "en compra el OB de origen va por debajo del LL"; return false; }
+   if(TakeProfit > 0 && Direction == DIR_SELL && TakeProfit >= Eq()) { why = "en venta el objetivo va por debajo del equilibrio"; return false; }
+   if(TakeProfit > 0 && Direction == DIR_BUY && TakeProfit <= Eq()) { why = "en compra el objetivo va por encima del equilibrio"; return false; }
+   if(RiskPct <= 0 || RiskPct > 2) { why = "RiskPct entre 0 y 2"; return false; }
+   return true;
+}
+
+//=============================================================== lógica del plan
+void TryEntry(double closePx, double ext, double atr, double sp);
+double LastResult()                       // resultado de la última operación cerrada del EA en este símbolo
+{
+   if(!HistorySelect(TimeTradeServer() - 60 * 86400, TimeTradeServer() + 60)) return 0;
+   for(int i = HistoryDealsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = HistoryDealGetTicket(i);
+      if(HistoryDealGetString(t, DEAL_SYMBOL) != S || HistoryDealGetInteger(t, DEAL_MAGIC) != Magic) continue;
+      if(HistoryDealGetInteger(t, DEAL_ENTRY) != DEAL_ENTRY_OUT) continue;
+      return HistoryDealGetDouble(t, DEAL_PROFIT) + HistoryDealGetDouble(t, DEAL_SWAP) + HistoryDealGetDouble(t, DEAL_COMMISSION);
+   }
+   return 0;
+}
+void Evaluate()
+{
+   if(GV("cancelled") > 0) { estado = "Plan cancelado (ver log). ResetPlan=true para reiniciar."; return; }
+   int entries = (int)GV("entries");
+   ulong tk; int open = MyPositions(tk);
+   if(open > 0) { estado = "Operación abierta: gestionando (stop bloqueado)."; return; }
+   if(entries >= MaxEntries) { estado = StringFormat("Plan completo (%d entradas).", entries); return; }
+   if(entries > 0 && LastResult() > 0) { estado = "Plan cumplido: la operación cerró en ganancia. No se reentra."; return; }
+
+   datetime now = TimeTradeServer();
+   if(newsSrv > 0)
+   {
+      if(now >= newsSrv - BlockBeforeMin * 60 && now < newsSrv) { estado = "Bloqueado: noticia a las " + NewsTimeNY + " NY. No se entra antes de la decisión."; }
+      if(now > waitEndSrv + WindowHoursAfterWait * 3600)
+      {
+         SetGV("cancelled", 1); Say("VENCIDO", "pasó la ventana de entrada sin señal válida"); return;
+      }
+   }
+
+   // revisar velas M15 cerradas que faltan
+   MqlRates r[]; ArraySetAsSeries(r, false);
+   datetime last = (datetime)GV("lastBar");
+   datetime from = last > 0 ? last + 1 : (newsSrv > 0 ? newsSrv : now - 15 * 60 * 4);
+   int n = CopyRates(S, PERIOD_M15, from, now, r);
+   if(n <= 0) { if(estado == "") estado = "Esperando datos M15."; return; }
+   double atr = ATRDaily();
+   double sp = SymbolInfoInteger(S, SYMBOL_SPREAD) * SymbolInfoDouble(S, SYMBOL_POINT);
+   int d = (int)Direction;
+   for(int i = 0; i < n; i++)
+   {
+      if(r[i].time + PeriodSeconds(PERIOD_M15) > now) break;      // vela aún abierta
+      SetGV("lastBar", (double)r[i].time);
+      bool swept = GV("swept") > 0;
+      double ext = GV("ext", d == DIR_SELL ? 0 : 1e12);
+      // en noticias, el barrido cuenta desde la hora de la noticia
+      if(newsSrv > 0 && r[i].time < newsSrv) continue;
+      // OB de origen: si lo pasa antes de entrar, la estructura cambió
+      if(OBOrigin > 0 && ((d == DIR_SELL && r[i].high > OBOrigin) || (d == DIR_BUY && r[i].low < OBOrigin)))
+      {
+         SetGV("cancelled", 1);
+         Say("CANCELADO", StringFormat("el precio pasó el OB de origen %.2f (%s %.2f). La tesis ya no aplica.", OBOrigin, d == DIR_SELL ? "alto" : "bajo", d == DIR_SELL ? r[i].high : r[i].low));
+         return;
+      }
+      if(d == DIR_SELL && r[i].high > RangeHigh) { if(!swept) Say("BARRIDO", StringFormat("alto %.2f pasó el HH %.2f", r[i].high, RangeHigh)); swept = true; ext = MathMax(ext, r[i].high); }
+      if(d == DIR_BUY  && r[i].low  < RangeLow)  { if(!swept) Say("BARRIDO", StringFormat("bajo %.2f pasó el LL %.2f", r[i].low, RangeLow)); swept = true; ext = MathMin(ext, r[i].low); }
+      SetGV("swept", swept ? 1 : 0); SetGV("ext", ext);
+      if(!swept) continue;
+      bool inside = d == DIR_SELL ? r[i].close < RangeHigh : r[i].close > RangeLow;
+      if(!inside) continue;
+      if(newsSrv > 0 && r[i].time + PeriodSeconds(PERIOD_M15) < waitEndSrv) continue;   // la mecha aún se está formando
+      // vela de confirmación: intentar la entrada
+      TryEntry(r[i].close, ext, atr, sp);
+      if(GV("cancelled") > 0 || (int)GV("entries") >= MaxEntries) return;
+      ulong t2; if(MyPositions(t2) > 0) return;
+   }
+   if(estado == "")
+   {
+      bool swept = GV("swept") > 0;
+      if(newsSrv > 0 && now < waitEndSrv)
+         estado = StringFormat("Esperando que termine la mecha hasta %s (hora servidor). Barrido: %s.", TimeToString(waitEndSrv, TIME_DATE | TIME_MINUTES), swept ? "sí" : "todavía no");
+      else
+         estado = swept ? "Barrido hecho: esperando cierre M15 de vuelta dentro del rango." : "Esperando el barrido de la liquidez.";
+   }
+}
+
+void TryEntry(double closePx, double ext, double atr, double sp)
+{
+   int d = (int)Direction;
+   MqlTick tk; if(!SymbolInfoTick(S, tk)) return;
+   double px = d == DIR_SELL ? tk.bid : tk.ask;
+   // 1. mitad correcta del rango
+   if((d == DIR_SELL && px < Eq()) || (d == DIR_BUY && px > Eq()))
+   {
+      if(GV("warnHalf") == 0) Say("BLOQUEADO", StringFormat("precio %.2f en la mitad equivocada del rango (equilibrio %.2f). No se persigue el precio; se espera a que vuelva.", px, Eq()));
+      SetGV("warnHalf", 1); return;
+   }
+   // 2. stop fuera de toda la mecha
+   double stop = d == DIR_SELL ? ext + sp + BufferATR * atr : ext - sp - BufferATR * atr;
+   stop = NormalizeDouble(stop, (int)SymbolInfoInteger(S, SYMBOL_DIGITS));
+   double dist = MathAbs(px - stop);
+   if(dist <= 0) return;
+   // 3. objetivo
+   double tp = TakeProfit > 0 ? TakeProfit : px - d * TargetR * dist;
+   double rr = MathAbs(tp - px) / dist;
+   if(d * (tp - px) <= 0 || rr < MinRR)
+   {
+      Say("SIN ENTRADA", StringFormat("objetivo %.2f da %.2fR (< %.1fR) con stop %.2f", tp, rr, MinRR, stop));
+      return;
+   }
+   tp = NormalizeDouble(tp, (int)SymbolInfoInteger(S, SYMBOL_DIGITS));
+   // 4. lote por riesgo
+   double risk = AccountInfoDouble(ACCOUNT_BALANCE) * RiskPct / 100.0;
+   double lots = LotsFor(S, risk, dist);
+   if(lots <= 0) { Say("SIN ENTRADA", StringFormat("lote mínimo arriesga más de %.2f %% (stop %.1f pips)", RiskPct, Pips(dist))); SetGV("cancelled", 1); return; }
+   trade.SetExpertMagicNumber(Magic);
+   trade.SetDeviationInPoints(30);
+   string cm = StringFormat("CC-M1 %s", PlanName);
+   bool ok = d == DIR_SELL ? trade.Sell(lots, S, 0, stop, tp, cm) : trade.Buy(lots, S, 0, stop, tp, cm);
+   if(!ok) { Say("ERROR", StringFormat("orden rechazada: %d %s", trade.ResultRetcode(), trade.ResultRetcodeDescription())); return; }
+   double fill = trade.ResultPrice() > 0 ? trade.ResultPrice() : px;
+   SetGV("entries", GV("entries") + 1);
+   SetGV("stop0", stop); SetGV("risk0", MathAbs(fill - stop)); SetGV("entry0", fill); SetGV("t0", (double)TimeTradeServer());
+   SetGV("swept", 0); SetGV("ext", d == DIR_SELL ? 0 : 1e12);    // una reentrada necesita un barrido nuevo
+   Say("ENTRADA", StringFormat("%s %.2f lotes en %.2f | stop %.2f (%.1f pips) | objetivo %.2f (%.1f pips, %.2fR) | riesgo $%.2f | mecha %.2f",
+       d == DIR_SELL ? "venta" : "compra", lots, fill, stop, Pips(MathAbs(fill - stop)), tp, Pips(MathAbs(tp - fill)), rr, lots * MathAbs(fill - stop) * MoneyPerPrice(S), ext));
+}
+
+//=============================================================== gestión
+void Manage()
+{
+   ulong tk; if(MyPositions(tk) == 0 || !PositionSelectByTicket(tk)) return;
+   int d = (int)Direction;
+   double sl = PositionGetDouble(POSITION_SL), tp = PositionGetDouble(POSITION_TP), e = PositionGetDouble(POSITION_PRICE_OPEN);
+   double stop0 = GV("stop0", sl), risk0 = GV("risk0", MathAbs(e - sl));
+   double cur = d == DIR_SELL ? SymbolInfoDouble(S, SYMBOL_ASK) : SymbolInfoDouble(S, SYMBOL_BID);
+   // stop bloqueado: nunca más lejos que el original; sin stop no se queda
+   if(LockStop && (sl == 0 || (d == DIR_SELL && sl > stop0 + _Point) || (d == DIR_BUY && sl < stop0 - _Point)))
+   {
+      if(trade.PositionModify(tk, stop0, tp)) Say("STOP DEVUELTO", StringFormat("alguien movió el stop a %.2f; vuelve a %.2f", sl, stop0));
+      return;
+   }
+   // breakeven opcional
+   if(BreakevenAtR > 0 && risk0 > 0 && d * (e - cur) >= BreakevenAtR * risk0 && ((d == DIR_SELL && sl > e) || (d == DIR_BUY && sl < e)))
+      if(trade.PositionModify(tk, NormalizeDouble(e, (int)SymbolInfoInteger(S, SYMBOL_DIGITS)), tp)) { SetGV("stop0", e); Say("BREAKEVEN", StringFormat("stop a %.2f en +%.1fR", e, BreakevenAtR)); }
+   // salida por tiempo
+   datetime t0 = (datetime)GV("t0", (double)PositionGetInteger(POSITION_TIME));
+   if(MaxHoldDays > 0 && TimeTradeServer() - t0 > MaxHoldDays * 86400)
+   {
+      double pnl = PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
+      if(trade.PositionClose(tk)) Say("SALIDA TIEMPO", StringFormat("%d días; %.1f pips; $%.2f", MaxHoldDays, Pips(d * (e - cur)), pnl));
+   }
+}
+
+//=============================================================== guardián de las operaciones manuales
+void GuardManualTrades()
+{
+   if(!GuardManual) return;
+   datetime now = TimeTradeServer();
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = PositionGetTicket(i);
+      if(!PositionSelectByTicket(t)) continue;
+      if(PositionGetString(POSITION_SYMBOL) != S || PositionGetInteger(POSITION_MAGIC) == Magic) continue;
+      string k = "warn_" + (string)t;
+      if(GV(k) > 0) continue;
+      long type = PositionGetInteger(POSITION_TYPE);
+      double e = PositionGetDouble(POSITION_PRICE_OPEN), sl = PositionGetDouble(POSITION_SL);
+      datetime ot = (datetime)PositionGetInteger(POSITION_TIME);
+      string why = "";
+      if(type == POSITION_TYPE_SELL && e < Eq()) why += StringFormat("venta en la mitad barata (%.2f < equilibrio %.2f); ", e, Eq());
+      if(type == POSITION_TYPE_BUY  && e > Eq()) why += StringFormat("compra en la mitad cara (%.2f > equilibrio %.2f); ", e, Eq());
+      if(sl == 0) why += "sin stop; ";
+      if(type == POSITION_TYPE_SELL && sl > 0 && sl <= RangeHigh) why += StringFormat("stop %.2f dentro del rango (HH %.2f): ahí está la liquidez; ", sl, RangeHigh);
+      if(type == POSITION_TYPE_BUY  && sl > 0 && sl >= RangeLow)  why += StringFormat("stop %.2f dentro del rango (LL %.2f): ahí está la liquidez; ", sl, RangeLow);
+      if(newsSrv > 0 && ot >= newsSrv - BlockBeforeMin * 60 && ot < waitEndSrv) why += "abierta antes de que termine la mecha de la noticia; ";
+      if(why == "") { SetGV(k, 1); continue; }
+      SetGV(k, 1);
+      string msg = StringFormat("ticket %I64u: %s", t, why);
+      Say("REGLA ROTA", msg);
+      Alert("CC-M1 ", PlanName, ": operación manual rompe la regla - ", why);
+      if(CloseManualViolations && trade.PositionClose(t)) Say("MANUAL CERRADA", msg);
+   }
+}
+
+//=============================================================== panel
+void Panel()
+{
+   if(!ShowPanel) return;
+   string t = StringFormat("CC-M1 Asistente  |  %s  |  %s %s\n", PlanName, Direction == DIR_SELL ? "VENTA" : "COMPRA", S);
+   t += StringFormat("HH %.2f   Equilibrio %.2f   LL %.2f%s\n", RangeHigh, Eq(), RangeLow, OBOrigin > 0 ? StringFormat("   OB origen %.2f", OBOrigin) : "");
+   t += StringFormat("Riesgo %.2f %%   Objetivo %s   Entradas %d/%d\n", RiskPct, TakeProfit > 0 ? DoubleToString(TakeProfit, 2) : DoubleToString(TargetR, 1) + "R", (int)GV("entries"), MaxEntries);
+   if(newsSrv > 0) t += StringFormat("Noticia %s NY   Fin de la espera %s (servidor)\n", NewsTimeNY, TimeToString(waitEndSrv, TIME_DATE | TIME_MINUTES));
+   t += "Estado: " + estado + "\n";
+   t += "Paciencia: el EA entra solo. No muevas el stop.";
+   Comment(t);
+}
+
+//=============================================================== eventos
+int OnInit()
+{
+   S = _Symbol;
+   string u = S; StringToUpper(u);
+   if(StringFind(u, "XAU") == 0 || StringFind(u, "GOLD") == 0) PIPSZ = 0.1;
+   else if(StringFind(u, "XAG") == 0 || StringFind(u, "SILVER") == 0) PIPSZ = 0.01;
+   else if(StringFind(u, "BTC") == 0) PIPSZ = 1.0;
+   else PIPSZ = 0.1;
+   gvp = StringFormat("CCM1_%I64d_", Magic);
+   string why;
+   if(!InputsOK(why)) { Alert("CC-M1 Asistente: ", why); return INIT_PARAMETERS_INCORRECT; }
+   if(ResetPlan)
+   {
+      string ks[] = {"swept", "ext", "entries", "cancelled", "lastBar", "stop0", "risk0", "entry0", "t0", "warnHalf"};
+      for(int i = 0; i < ArraySize(ks); i++) GlobalVariableDel(gvp + ks[i]);
+   }
+   if(NewsTimeNY != "")
+   {
+      datetime ny = StringToTime(NewsTimeNY);
+      if(ny <= 0) { Alert("CC-M1 Asistente: NewsTimeNY con formato AAAA.MM.DD HH:MM"); return INIT_PARAMETERS_INCORRECT; }
+      newsSrv = NYToServer(ny);
+      if(WaitMode == WAIT_NEXT_DAY_17NY)
+      {
+         MqlDateTime t; TimeToStruct(ny + 86400, t);
+         if(t.day_of_week == 6) TimeToStruct(ny + 3 * 86400, t);       // viernes -> lunes
+         else if(t.day_of_week == 0) TimeToStruct(ny + 2 * 86400, t);
+         t.hour = 17; t.min = 0; t.sec = 0;
+         waitEndSrv = NYToServer(StructToTime(t));
+      }
+      else waitEndSrv = newsSrv + WaitMinutes * 60;
+   }
+   Say("INICIO", StringFormat("%s HH %.2f LL %.2f eq %.2f OB %.2f TP %.2f riesgo %.2f%% noticia '%s' (servidor %s, espera hasta %s)",
+       Direction == DIR_SELL ? "venta" : "compra", RangeHigh, RangeLow, Eq(), OBOrigin, TakeProfit, RiskPct, NewsTimeNY,
+       newsSrv > 0 ? TimeToString(newsSrv, TIME_DATE | TIME_MINUTES) : "-", waitEndSrv > 0 ? TimeToString(waitEndSrv, TIME_DATE | TIME_MINUTES) : "-"));
+   EventSetTimer(5);
+   return INIT_SUCCEEDED;
+}
+void OnDeinit(const int r) { EventKillTimer(); Comment(""); Log("FIN", StringFormat("razón %d", r)); }
+void OnTick() {}
+void OnTimer()
+{
+   estado = "";
+   Manage();
+   GuardManualTrades();
+   Evaluate();
+   Panel();
+}
+//+------------------------------------------------------------------+
