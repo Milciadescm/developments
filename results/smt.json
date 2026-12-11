@@ -1,0 +1,537 @@
+{
+ "pares": {
+  "NAS100/US500": {
+   "PDH/PDL | SMT | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   }
+  },
+  "XAUUSD/XAGUSD": {
+   "PDH/PDL | SMT | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   }
+  },
+  "BTCUSDT/ETHUSDT": {
+   "PDH/PDL | SMT | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   }
+  },
+  "BTCUSDT/BNBUSDT": {
+   "PDH/PDL | SMT | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   }
+  },
+  "ETHUSDT/BNBUSDT": {
+   "PDH/PDL | SMT | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "PDH/PDL | SMT | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "PDH/PDL | control (los dos barrieron) | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "Asia | SMT | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió | alto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que barrió | bajo": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto | alto": {
+    "n": 0
+   },
+   "Asia | control (los dos barrieron) | vender/comprar el que se quedó corto | bajo": {
+    "n": 0
+   }
+  }
+ },
+ "correlacion_diaria": {
+  "XAUUSD": {
+   "XAUUSD": 1.0,
+   "XAGUSD": 0.79,
+   "NAS100": 0.21,
+   "US500": 0.21,
+   "BTCUSDT": 0.17,
+   "ETHUSDT": 0.16,
+   "BNBUSDT": 0.15
+  },
+  "XAGUSD": {
+   "XAUUSD": 0.79,
+   "XAGUSD": 1.0,
+   "NAS100": 0.34,
+   "US500": 0.33,
+   "BTCUSDT": 0.25,
+   "ETHUSDT": 0.24,
+   "BNBUSDT": 0.21
+  },
+  "NAS100": {
+   "XAUUSD": 0.21,
+   "XAGUSD": 0.34,
+   "NAS100": 1.0,
+   "US500": 0.95,
+   "BTCUSDT": 0.42,
+   "ETHUSDT": 0.48,
+   "BNBUSDT": 0.35
+  },
+  "US500": {
+   "XAUUSD": 0.21,
+   "XAGUSD": 0.33,
+   "NAS100": 0.95,
+   "US500": 1.0,
+   "BTCUSDT": 0.43,
+   "ETHUSDT": 0.48,
+   "BNBUSDT": 0.34
+  },
+  "BTCUSDT": {
+   "XAUUSD": 0.17,
+   "XAGUSD": 0.25,
+   "NAS100": 0.42,
+   "US500": 0.43,
+   "BTCUSDT": 1.0,
+   "ETHUSDT": 0.82,
+   "BNBUSDT": 0.73
+  },
+  "ETHUSDT": {
+   "XAUUSD": 0.16,
+   "XAGUSD": 0.24,
+   "NAS100": 0.48,
+   "US500": 0.48,
+   "BTCUSDT": 0.82,
+   "ETHUSDT": 1.0,
+   "BNBUSDT": 0.71
+  },
+  "BNBUSDT": {
+   "XAUUSD": 0.15,
+   "XAGUSD": 0.21,
+   "NAS100": 0.35,
+   "US500": 0.34,
+   "BTCUSDT": 0.73,
+   "ETHUSDT": 0.71,
+   "BNBUSDT": 1.0
+  }
+ },
+ "quien_primero": {
+  "NAS100 vs US500 alto": {
+   "dias": 936,
+   "primero_A_pct": 21.6,
+   "mismo_15m_pct": 54.4,
+   "primero_B_pct": 24.0
+  },
+  "NAS100 vs US500 bajo": {
+   "dias": 940,
+   "primero_A_pct": 16.8,
+   "mismo_15m_pct": 65.7,
+   "primero_B_pct": 17.4
+  },
+  "XAUUSD vs XAGUSD alto": {
+   "dias": 817,
+   "primero_A_pct": 33.4,
+   "mismo_15m_pct": 32.1,
+   "primero_B_pct": 34.5
+  },
+  "XAUUSD vs XAGUSD bajo": {
+   "dias": 824,
+   "primero_A_pct": 26.5,
+   "mismo_15m_pct": 43.1,
+   "primero_B_pct": 30.5
+  },
+  "BTCUSDT vs ETHUSDT alto": {
+   "dias": 842,
+   "primero_A_pct": 26.6,
+   "mismo_15m_pct": 41.7,
+   "primero_B_pct": 31.7
+  },
+  "BTCUSDT vs ETHUSDT bajo": {
+   "dias": 880,
+   "primero_A_pct": 20.5,
+   "mismo_15m_pct": 52.7,
+   "primero_B_pct": 26.8
+  },
+  "BTCUSDT vs BNBUSDT alto": {
+   "dias": 760,
+   "primero_A_pct": 36.6,
+   "mismo_15m_pct": 31.2,
+   "primero_B_pct": 32.2
+  },
+  "BTCUSDT vs BNBUSDT bajo": {
+   "dias": 816,
+   "primero_A_pct": 24.1,
+   "mismo_15m_pct": 44.5,
+   "primero_B_pct": 31.4
+  },
+  "ETHUSDT vs BNBUSDT alto": {
+   "dias": 771,
+   "primero_A_pct": 38.4,
+   "mismo_15m_pct": 33.5,
+   "primero_B_pct": 28.1
+  },
+  "ETHUSDT vs BNBUSDT bajo": {
+   "dias": 816,
+   "primero_A_pct": 26.0,
+   "mismo_15m_pct": 48.4,
+   "primero_B_pct": 25.6
+  },
+  "XAUUSD vs NAS100 alto": {
+   "dias": 575,
+   "primero_A_pct": 49.0,
+   "mismo_15m_pct": 10.6,
+   "primero_B_pct": 40.3
+  },
+  "XAUUSD vs NAS100 bajo": {
+   "dias": 564,
+   "primero_A_pct": 49.1,
+   "mismo_15m_pct": 13.7,
+   "primero_B_pct": 37.2
+  },
+  "NAS100 vs BTCUSDT alto": {
+   "dias": 432,
+   "primero_A_pct": 38.0,
+   "mismo_15m_pct": 10.6,
+   "primero_B_pct": 51.4
+  },
+  "NAS100 vs BTCUSDT bajo": {
+   "dias": 456,
+   "primero_A_pct": 36.6,
+   "mismo_15m_pct": 18.4,
+   "primero_B_pct": 45.0
+  },
+  "XAUUSD vs BTCUSDT alto": {
+   "dias": 385,
+   "primero_A_pct": 45.2,
+   "mismo_15m_pct": 6.5,
+   "primero_B_pct": 48.3
+  },
+  "XAUUSD vs BTCUSDT bajo": {
+   "dias": 381,
+   "primero_A_pct": 47.2,
+   "mismo_15m_pct": 5.5,
+   "primero_B_pct": 47.2
+  }
+ }
+}

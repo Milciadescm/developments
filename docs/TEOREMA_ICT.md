@@ -144,3 +144,22 @@ tendencia**, y la ventaja es pequeña (2–6 puntos sobre el azar). Ningún PD A
   Marcas: -OB 10 dic ~3,805 (bajo el Alto de Londres), FOMC 9 dic alto 3,854.375, bajo 3,630.720, +OB 4 dic ~3,630, PWL ~3,570,
   11 dic: bajo de Asia ~3,650 tomado, rally a ~3,740 (alto de Londres / NYPM), regreso a ~3,695 (cierre/PWL/PDL).
   Narrativa del usuario: hay PD Arrays (16 según ICT) donde el precio reacciona, consolida o distribuye, desde y hacia esos niveles.
+
+## SMT y quién marca el tono (11 dic 2026) — `python -m fibfvg.smt`
+Gráficas de referencia del 11 dic: `docs/graficas/2026-12-11_{NAS100,US500,BTCUSDT,ETHUSDT,BNBUSDT,XAGUSD}_15m_KZP_LuxAlgo.png`.
+Datos: IC (oro, plata, Nasdaq, S&P desde 2022) y Binance M15 (BTC, ETH, BNB desde 2024, `fibfvg/binance_m15.py`). Hipotético.
+
+**Familias (correlación de retornos diarios):** Nasdaq–S&P 0.95; BTC–ETH 0.82, BTC–BNB 0.73, ETH–BNB 0.71; oro–plata 0.79.
+Entre familias es débil: oro–Nasdaq 0.21, oro–BTC 0.17, Nasdaq–BTC 0.42. Cada familia se lee junta; las familias no se guían entre sí.
+
+**¿Quién hace primero el alto/bajo del día?** Dentro de cada familia casi siempre en la misma vela de 15 min (Nasdaq/S&P 54–66 %,
+BTC/ETH 42–53 %) y cuando no, mitad y mitad: **no hay un líder fijo**. Oro hace su extremo antes que Nasdaq (49 % vs 37–40 %) y BTC
+antes que Nasdaq (51 % vs 38 %) por horario (abren antes), no porque los anticipen.
+
+**SMT mecánica** (uno barre el PDH/PDL o el rango de Asia antes de las 12:00 NY y el otro no; entrada cuando el que barrió cierra de
+vuelta; stop en el extremo del día; 2R; cierre 16:00 NY): **pierde en los 5 pares** — Nasdaq/S&P −0.09 a −0.11R, oro/plata −0.12 a
+−0.16R (t −3.6), BTC/ETH −0.01 a −0.11R, con BNB −0.03 a −0.13R — y no mejora al barrido sin divergencia (control −0.04 a −0.22R).
+La divergencia es muy común (oro/plata: 823 días con SMT en el PDH/PDL), por eso sola no distingue la manipulación.
+
+**Regreso al rango de Asia:** si el día cierra fuera del rango de Asia, el precio vuelve a tocar ese borde en 1 día 52–58 % y en
+3 días 61–70 % (oro 63 %, Nasdaq 61 %, BTC 69 %, ETH 70 %). Es probable, pero no más que cualquier nivel cercano (ver PD Arrays).
