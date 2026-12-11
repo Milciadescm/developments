@@ -60,7 +60,7 @@ Nuestra primera venta (3,772) tenía la dirección correcta, pero entró antes d
 | Control: la regla A en días normales | — | 386 | −0.18 a −0.29 | −2.6 a −2.9 | negativa | — |
 
 **Conclusiones:**
-1. Entrar en el **primer** barrido pierde: en 9 de 18 casos el precio siguió subiendo y no se movió a favor (MFE ≈ 0R). La primera
+1. Entrar en el **primer** barrido pierde: en 10 de 18 casos el stop llegó antes de que el precio avanzara 1R a favor (en 5 casi no se movió a favor: menos de 0.2R). La primera
    mecha no es el techo. Es la trampa: hace creer que hay alto nuevo.
 2. **Esperar a que se forme la mecha completa** y entrar cuando el precio vuelve dentro del rango es lo que funciona (variante B):
    10 de 19 ganan con objetivo 3R, y el promedio es +545 pips por operación.
