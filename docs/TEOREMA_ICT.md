@@ -68,3 +68,39 @@ Asia → Londres → NY AM; NY PM cierra el día y arranca el siguiente. ~1,080 
 
 **Pendiente (observación del usuario):** el OB del 16 nov (~3,881) siguió activo: el precio ni siquiera llegó a 3,880, y el nivel
 de 60 (3,860) se respetó con sesgo de venta. Prueba siguiente: los OB de 4h/diarios sin mitigar y los niveles redondos como resistencia.
+
+## Poder de 3 por sesiones: Asia acumula, Londres continúa o manipula, NY distribuye (11 dic 2026) — `python -m fibfvg.amd`
+
+Días en que Londres toma **un solo** lado del rango de Asia (oro 838, S&P 790, Nasdaq 804, BTC 727). Cómo cierra NY (16:00):
+
+| Mercado | Continuación (más allá de Londres) | Manipulación (cruza todo Asia) | Sin resolver |
+|---|---|---|---|
+| Oro | 38.5 % | 19.1 % | 42.4 % |
+| S&P 500 | 45.3 % | 29.7 % | 24.9 % |
+| Nasdaq | 45.4 % | 30.1 % | 24.5 % |
+| BTC | 37.3 % | 18.2 % | 44.6 % |
+
+**Regla en vivo (lectura a las 09:30 NY):** si el precio sigue fuera del rango de Asia, del lado que tomó Londres → operar a favor
+(continuación), stop en el medio de Asia, objetivo 2R, cierre a las 16:00 (cabe en GFT). Si volvió dentro de Asia → operar en contra (manipulación).
+
+| Lectura | Mercado | Operaciones | R | t | Mitad 1 / mitad 2 | Caída $100K al 0.75 % |
+|---|---|---|---|---|---|---|
+| **Continuación** | Oro | 567 | **+0.21** | **5.57** | +0.22 / +0.18 | 4.9 % |
+| **Continuación** | Nasdaq | 587 | +0.18 | 3.65 | +0.21 / +0.09 | 9.1 % |
+| **Continuación** | S&P 500 | 572 | +0.13 | 2.81 | +0.13 / +0.14 | 8.1 % |
+| **Continuación** | BTC | 456 | +0.10 | 2.24 | +0.07 / +0.14 | 7.4 % |
+| Continuación + sesgo diario | Oro | 291 | +0.26 | 5.06 | +0.28 / +0.21 | 3.6 % |
+| Manipulación | los 4 | 217–271 | −0.08 a +0.09 | < 1.1 | — | — |
+
+Robustez (oro): positiva con objetivo 1.5R, 2R, 3R o sin objetivo; entrando 09:30 o 10:00; en largos (+0.13R) **y en cortos (+0.30R)**
+(no es solo la tendencia alcista del oro). Con el doble de spread por deslizamiento en la apertura: oro +0.18R, Nasdaq +0.15R, S&P +0.09R, BTC +0.05R.
+
+Cartera (ene 2024 – dic 2026, doble spread): oro solo al 0.75 % → ~22 % al año, peor caída 5.3 %; oro + Nasdaq + BTC al 0.33 % c/u → ~19 % al año, caída 4.7 %.
+
+**Lectura:** el día típico es **continuación**, no manipulación: lo que Londres empieza, NY lo termina más veces de las que lo voltea.
+La manipulación existe (19–30 % de los días) pero a las 09:30 no se distingue bien (la lectura acierta solo el 22–42 %).
+
+**Los 4 controles contra el Bot 24 h (+0.46R, t 2.12):** (1) R por operación: **falla** (+0.21 < +0.46); (2) ambas mitades: pasa;
+(3) t ≥ 2: pasa (5.57); (4) caída < 5 %: pasa en oro (4.9 %), falla en índices y BTC al 0.75 %.
+→ **No reemplaza al Bot 24 h.** Queda como candidato **CC-AMD** (complemento, no sustituto) a decidir por el usuario; el siguiente paso es
+subir su R por operación con confluencias (sesgo diario ya lo sube a +0.26R; MSS en H1; OB sin mitigar).

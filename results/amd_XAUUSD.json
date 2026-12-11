@@ -1,0 +1,59 @@
+{
+ "simbolo": "XAUUSD",
+ "dias_un_lado": 838,
+ "resultado_pct": {
+  "sin_resolver": 42.4,
+  "continuacion": 38.5,
+  "manipulacion": 19.1
+ },
+ "operaciones": {
+  "manipulacion": {
+   "n": 271,
+   "R": 0.01,
+   "t": 0.19,
+   "gana": 0.46,
+   "mitad1": -0.019,
+   "mitad2": 0.065,
+   "caida_pct": 10.7,
+   "pips_media": 10.5,
+   "stop_pips_mediana": 165
+  },
+  "manipulacion + sesgo": {
+   "n": 122,
+   "R": -0.002,
+   "t": -0.03,
+   "gana": 0.43,
+   "mitad1": -0.012,
+   "mitad2": 0.017,
+   "caida_pct": 6.2,
+   "pips_media": -8.7,
+   "stop_pips_mediana": 166
+  },
+  "continuacion": {
+   "n": 567,
+   "R": 0.212,
+   "t": 5.57,
+   "gana": 0.57,
+   "mitad1": 0.223,
+   "mitad2": 0.182,
+   "caida_pct": 4.9,
+   "pips_media": 43.2,
+   "stop_pips_mediana": 162
+  },
+  "continuacion + sesgo": {
+   "n": 291,
+   "R": 0.261,
+   "t": 5.06,
+   "gana": 0.61,
+   "mitad1": 0.282,
+   "mitad2": 0.212,
+   "caida_pct": 3.6,
+   "pips_media": 43.9,
+   "stop_pips_mediana": 164
+  }
+ },
+ "lectura_0930_acierta_pct": {
+  "manipulacion": 29.5,
+  "continuacion": 49.9
+ }
+}

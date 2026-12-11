@@ -1,0 +1,59 @@
+{
+ "simbolo": "BTCUSD",
+ "dias_un_lado": 727,
+ "resultado_pct": {
+  "sin_resolver": 44.6,
+  "continuacion": 37.3,
+  "manipulacion": 18.2
+ },
+ "operaciones": {
+  "manipulacion": {
+   "n": 271,
+   "R": -0.053,
+   "t": -0.96,
+   "gana": 0.45,
+   "mitad1": -0.075,
+   "mitad2": -0.029,
+   "caida_pct": 17.3,
+   "pips_media": -15.5,
+   "stop_pips_mediana": 1000
+  },
+  "manipulacion + sesgo": {
+   "n": 132,
+   "R": -0.036,
+   "t": -0.46,
+   "gana": 0.45,
+   "mitad1": -0.146,
+   "mitad2": 0.056,
+   "caida_pct": 10.4,
+   "pips_media": -5.4,
+   "stop_pips_mediana": 995
+  },
+  "continuacion": {
+   "n": 456,
+   "R": 0.102,
+   "t": 2.24,
+   "gana": 0.52,
+   "mitad1": 0.067,
+   "mitad2": 0.143,
+   "caida_pct": 7.4,
+   "pips_media": 96.0,
+   "stop_pips_mediana": 966
+  },
+  "continuacion + sesgo": {
+   "n": 231,
+   "R": 0.137,
+   "t": 2.1,
+   "gana": 0.52,
+   "mitad1": 0.142,
+   "mitad2": 0.13,
+   "caida_pct": 5.1,
+   "pips_media": 136.6,
+   "stop_pips_mediana": 1023
+  }
+ },
+ "lectura_0930_acierta_pct": {
+  "manipulacion": 21.8,
+  "continuacion": 45.0
+ }
+}

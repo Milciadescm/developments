@@ -1,0 +1,59 @@
+{
+ "simbolo": "US500",
+ "dias_un_lado": 790,
+ "resultado_pct": {
+  "continuacion": 45.3,
+  "manipulacion": 29.7,
+  "sin_resolver": 24.9
+ },
+ "operaciones": {
+  "manipulacion": {
+   "n": 218,
+   "R": -0.078,
+   "t": -1.0,
+   "gana": 0.38,
+   "mitad1": -0.1,
+   "mitad2": -0.041,
+   "caida_pct": 16.3,
+   "pips_media": -7.1,
+   "stop_pips_mediana": 229
+  },
+  "manipulacion + sesgo": {
+   "n": 115,
+   "R": -0.094,
+   "t": -0.93,
+   "gana": 0.39,
+   "mitad1": -0.096,
+   "mitad2": -0.092,
+   "caida_pct": 12.7,
+   "pips_media": -7.1,
+   "stop_pips_mediana": 234
+  },
+  "continuacion": {
+   "n": 572,
+   "R": 0.134,
+   "t": 2.81,
+   "gana": 0.5,
+   "mitad1": 0.13,
+   "mitad2": 0.142,
+   "caida_pct": 8.1,
+   "pips_media": 30.5,
+   "stop_pips_mediana": 192
+  },
+  "continuacion + sesgo": {
+   "n": 302,
+   "R": 0.16,
+   "t": 2.42,
+   "gana": 0.52,
+   "mitad1": 0.188,
+   "mitad2": 0.093,
+   "caida_pct": 9.5,
+   "pips_media": 41.1,
+   "stop_pips_mediana": 185
+  }
+ },
+ "lectura_0930_acierta_pct": {
+  "manipulacion": 35.8,
+  "continuacion": 49.1
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "simbolo": "NAS100",
+ "dias_un_lado": 804,
+ "resultado_pct": {
+  "continuacion": 45.4,
+  "manipulacion": 30.1,
+  "sin_resolver": 24.5
+ },
+ "operaciones": {
+  "manipulacion": {
+   "n": 217,
+   "R": 0.087,
+   "t": 1.07,
+   "gana": 0.45,
+   "mitad1": 0.085,
+   "mitad2": 0.09,
+   "caida_pct": 11.4,
+   "pips_media": 119.6,
+   "stop_pips_mediana": 1192
+  },
+  "manipulacion + sesgo": {
+   "n": 99,
+   "R": -0.029,
+   "t": -0.24,
+   "gana": 0.4,
+   "mitad1": -0.035,
+   "mitad2": -0.018,
+   "caida_pct": 12.7,
+   "pips_media": -70.5,
+   "stop_pips_mediana": 1233
+  },
+  "continuacion": {
+   "n": 587,
+   "R": 0.177,
+   "t": 3.65,
+   "gana": 0.51,
+   "mitad1": 0.213,
+   "mitad2": 0.088,
+   "caida_pct": 9.1,
+   "pips_media": 136.0,
+   "stop_pips_mediana": 931
+  },
+  "continuacion + sesgo": {
+   "n": 308,
+   "R": 0.237,
+   "t": 3.46,
+   "gana": 0.54,
+   "mitad1": 0.307,
+   "mitad2": 0.079,
+   "caida_pct": 11.9,
+   "pips_media": 151.1,
+   "stop_pips_mediana": 1015
+  }
+ },
+ "lectura_0930_acierta_pct": {
+  "manipulacion": 41.9,
+  "continuacion": 51.3
+ }
+}
