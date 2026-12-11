@@ -42,3 +42,31 @@ Luego volvió a ~3,782.
 
 Entrada con la regla de FOMC (esperar la mecha): venta en ~3,840 tras el rechazo, stop 3,886 (460 pips, $782 con 0.17).
 A 3,782.5: +574.9 pips, +$977.41 (+1.25R). Objetivo FVG/+OB ~3,720: 1,200 pips, +$2,040 (2.6R).
+
+## Lógica del comportamiento en noticias (11 dic 2026)
+
+**Lo que se observó (9–11 dic):** el día del FOMC el mercado *hace creer* que va a romper a un alto nuevo: barre la liquidez de
+arriba del rango, atrae a los compradores de ruptura y saca los stops de los vendedores tempranos. Después se desploma.
+El **alto del día de la noticia** fue el mejor precio de venta (3,843.08 → 3,659.37 el 11 dic, −1,837 pips).
+Nuestra primera venta (3,772) tenía la dirección correcta, pero entró antes de la mecha y con el stop dentro del rango.
+
+**Prueba (`python -m fibfvg.fomc_barrido`, oro M15, 33 FOMC de sep 2022 a oct 2026, hipotética):**
+
+| Variante | Entrada | Operaciones | R por operación | t | Mitad 1 / mitad 2 | Peor caída $100K |
+|---|---|---|---|---|---|---|
+| A: primer cierre de vuelta dentro del rango | En cuanto barre y cierra dentro | 18 | +0.17 (3R) | 0.4 | +0.33 / −0.25 | 6.9 % |
+| C: como A, stop sobre la resistencia de 20 días | Igual que A | 18 | 0.00 (2R) | 0.0 | −0.06 / +0.18 | 4.8 % |
+| **B: esperar a que la mecha termine** (17:00 NY del día siguiente) | Cierre dentro del rango, stop sobre toda la mecha | 19 | **+0.70 (3R)** | **1.84** | +0.82 / +0.26 | 2.5 % |
+| Control: la regla A en días normales | — | 386 | −0.18 a −0.29 | −2.6 a −2.9 | negativa | — |
+
+**Conclusiones:**
+1. Entrar en el **primer** barrido pierde: en 9 de 18 casos el precio siguió subiendo y no se movió a favor (MFE ≈ 0R). La primera
+   mecha no es el techo. Es la trampa: hace creer que hay alto nuevo.
+2. **Esperar a que se forme la mecha completa** y entrar cuando el precio vuelve dentro del rango es lo que funciona (variante B):
+   10 de 19 ganan con objetivo 3R, y el promedio es +545 pips por operación.
+3. El FOMC es especial: la misma regla en días normales pierde con fuerza (t −2.9).
+4. Con stop muy amplio (resistencia de 20 días) el R se diluye: el stop del OB de origen sirve como *referencia* para no entrar
+   demasiado pronto, no como stop fijo.
+
+**Estado:** variante B pasa 3 de los 4 controles (R, ambas mitades, caída). **Falla t ≥ 2 (1.84)** porque solo hay 19 eventos.
+Queda como regla **opcional** del manual CC-M1, no entra al bot. Se vuelve a medir con cada FOMC nuevo (el próximo: enero 2027).
