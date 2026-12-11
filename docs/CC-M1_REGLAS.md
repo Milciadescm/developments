@@ -70,3 +70,28 @@ Nuestra primera venta (3,772) tenía la dirección correcta, pero entró antes d
 
 **Estado:** variante B pasa 3 de los 4 controles (R, ambas mitades, caída). **Falla t ≥ 2 (1.84)** porque solo hay 19 eventos.
 Queda como regla **opcional** del manual CC-M1, no entra al bot. Se vuelve a medir con cada FOMC nuevo (el próximo: enero 2027).
+
+## Escalera de ventas en la mecha del FOMC (idea del 11 dic 2026) — opcional, no aprobada
+
+Idea: con una cartera grande, vender desde el alto del rango y seguir agregando ventas mientras la mecha sube (al revés en compras),
+todas con el mismo stop, y cerrar todo en el equilibrio del rango. Prueba: `python -m fibfvg.fomc_escalera` (oro M15, 33 FOMC,
+15 combinaciones de unidades, paso y colchón; 1R = riesgo de la escalera completa).
+
+| Escalera | Operaciones | Ganadoras | R por operación | t | Mitad 1 / mitad 2 | Peor caída $100K |
+|---|---|---|---|---|---|---|
+| 1 unidad, stop a 1 ATR | 21 | 12 | +0.19 | 0.86 | +0.31 / −0.21 | 2.3 % |
+| 3 unidades cada 0.25 ATR, stop +0.25 ATR | 21 | 13 | +0.59 | 1.82 | +0.87 / −0.31 | 2.1 % |
+| **5 unidades cada 0.5 ATR, stop +1 ATR (la mejor)** | 21 | 17 | +0.20 | 1.87 | +0.21 / +0.18 | 0.8 % |
+| Comparación: variante B (esperar la mecha, objetivo 3R) | 19 | 10 | **+0.70** | 1.84 | +0.82 / +0.26 | 2.5 % |
+
+Lo que muestra:
+1. La escalera gana casi siempre (17 de 21), pero gana poco: el stop tiene que quedar muy lejos (3 ATR, hoy ~3,270 pips) para
+   que la mecha no lo saque, y eso achica el R.
+2. Depende de un solo evento: sin el 28 ene 2026 (+1.77R) la mejor escalera baja a +0.13R. El 18 mar 2026 las 5 unidades
+   tocaron el stop (−1R, −12,825 pips sumando unidades).
+3. Con 15 combinaciones probadas, la mejor tiene suerte de selección; casi todas pierden en la segunda mitad.
+4. Cartera mínima (ATR de oro ~109): 5 unidades de 0.01 lote arriesgan ~$1,090. Al 0.5 % de la Billetera 2 hace falta
+   ~$218,000; al 0.75 %, ~$145,000. Mantiene posiciones hasta 5 días: no sirve en GFT (Billetera 1), solo en dinero real.
+
+**Decisión:** la escalera no supera a la variante B (menos R por operación) y falla t ≥ 2. Queda registrada como opcional y fuera
+de todo preset. Si se usa a mano, el riesgo de la escalera completa no pasa del riesgo de una sola entrada.
