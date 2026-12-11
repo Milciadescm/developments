@@ -182,3 +182,24 @@ Equilibrio = mitad del rango de la semana anterior. Expectativa ICT: comprar PD 
 - Nasdaq, S&P y BTC: discount vs premium casi no cambia (48–50 % en compras, 47–49 % en ventas).
 - En los 4 mercados las compras reaccionan mejor que las ventas (2022–26 fue alcista). El premium/discount de la semana anterior
   **no mejora** la reacción; lo que manda es la tendencia.
+
+## Premium/discount con el rango del impulso (11 dic 2026)
+Rango = último alto y último bajo de fractal H4 confirmados al momento del toque; OTE = 62–79 % del retroceso.
+Oro: compras en discount 50.4 % vs en premium 52.0 %; ventas en premium 46.3 % vs en discount 46.8 %; OTE compra 50.1 %, venta 46.4 %.
+Nasdaq, S&P, BTC: 46–52 % en todas las zonas, y la OTE no mejora (45–48 %). **Con el impulso tampoco cambia nada:** la zona del
+rango no predice la reacción; las compras ganan a las ventas por la tendencia de 2022–26.
+
+## La sacudida diaria (11 dic 2026) — `python -m fibfvg.sacudida`
+Día de 00:00 a 16:00 NY; control = las mismas velas M15 del día barajadas (misma volatilidad, sin horario).
+| | Oro | Plata | Nasdaq | S&P | BTC | ETH |
+|---|---|---|---|---|---|---|
+| Judas (el extremo contrario llega primero) | 87 % | 88 % | 88 % | 89 % | 89 % | 89 % |
+| Mismo con velas barajadas (azar) | 88 % | 89 % | 89 % | 89 % | 88 % | 87 % |
+| Toma los dos lados de Asia | 49 % | 49 % | 71 % | 73 % | 43 % | 38 % |
+| Azar | 51 % | 52 % | 70 % | 71 % | 45 % | 45 % |
+| A las 09:30 ya tomó un lado de Asia → toma el otro | 25 % | 25 % | 49 % | 48 % | 28 % | 25 % |
+| … → cierra del lado que barrió | 74 % | 70 % | 66 % | 65 % | 68 % | 72 % |
+**La sacudida es real pero es la volatilidad, no un guion:** un mercado con las mismas velas en orden al azar sacude igual (88 %).
+Lo que sí tiene horario: el extremo contrario se hace casi siempre antes de NY (oro: madrugada 33 %, Londres 23 %, 05–09:30 26 %,
+NY AM 14 %, NY PM 5 %). Si a las 09:30 ya se tomó un lado de Asia, el día casi nunca va a buscar el otro en metales y cripto (25–28 %)
+y cierra de ese lado 68–74 % → es la continuación de CC-AMD (+0.08R en oro, +0.17R con sesgo W + D), no una reversa.

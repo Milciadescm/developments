@@ -1,0 +1,158 @@
+{
+ "XAUUSD": {
+  "simbolo": "XAUUSD",
+  "dias": 842,
+  "toma_los_dos_lados_de_Asia_pct": 48.7,
+  "azar": 51.0,
+  "toma_PDH_y_PDL_pct": 9.9,
+  "azar_pd": 8.7,
+  "judas_pct": 87.2,
+  "azar_judas": 88.2,
+  "judas_mitades": [
+   87.5,
+   86.5
+  ],
+  "hora_del_extremo_contrario": {
+   "madrugada (00-02)": 32.8,
+   "05-09:30": 25.7,
+   "Londres (02-05)": 22.7,
+   "NY AM (09:30-12)": 13.9,
+   "NY PM (12-16)": 5.0
+  },
+  "a_las_0930_ya_tomo_un_lado_de_Asia": {
+   "dias": 551,
+   "toma_el_otro_lado_pct": 24.9,
+   "cierra_del_lado_que_barrio_pct": 74.0
+  }
+ },
+ "XAGUSD": {
+  "simbolo": "XAGUSD",
+  "dias": 851,
+  "toma_los_dos_lados_de_Asia_pct": 48.5,
+  "azar": 52.4,
+  "toma_PDH_y_PDL_pct": 9.0,
+  "azar_pd": 9.9,
+  "judas_pct": 88.4,
+  "azar_judas": 88.9,
+  "judas_mitades": [
+   87.3,
+   90.7
+  ],
+  "hora_del_extremo_contrario": {
+   "madrugada (00-02)": 32.8,
+   "05-09:30": 26.6,
+   "Londres (02-05)": 23.4,
+   "NY AM (09:30-12)": 12.8,
+   "NY PM (12-16)": 4.5
+  },
+  "a_las_0930_ya_tomo_un_lado_de_Asia": {
+   "dias": 555,
+   "toma_el_otro_lado_pct": 24.9,
+   "cierra_del_lado_que_barrio_pct": 69.5
+  }
+ },
+ "NAS100": {
+  "simbolo": "NAS100",
+  "dias": 833,
+  "toma_los_dos_lados_de_Asia_pct": 71.3,
+  "azar": 69.7,
+  "toma_PDH_y_PDL_pct": 10.8,
+  "azar_pd": 12.0,
+  "judas_pct": 87.8,
+  "azar_judas": 88.8,
+  "judas_mitades": [
+   87.4,
+   88.6
+  ],
+  "hora_del_extremo_contrario": {
+   "NY AM (09:30-12)": 26.3,
+   "05-09:30": 23.4,
+   "Londres (02-05)": 21.7,
+   "madrugada (00-02)": 18.0,
+   "NY PM (12-16)": 10.6
+  },
+  "a_las_0930_ya_tomo_un_lado_de_Asia": {
+   "dias": 451,
+   "toma_el_otro_lado_pct": 48.8,
+   "cierra_del_lado_que_barrio_pct": 65.9
+  }
+ },
+ "US500": {
+  "simbolo": "US500",
+  "dias": 829,
+  "toma_los_dos_lados_de_Asia_pct": 73.0,
+  "azar": 70.9,
+  "toma_PDH_y_PDL_pct": 13.1,
+  "azar_pd": 11.9,
+  "judas_pct": 88.7,
+  "azar_judas": 88.5,
+  "judas_mitades": [
+   89.4,
+   87.1
+  ],
+  "hora_del_extremo_contrario": {
+   "NY AM (09:30-12)": 24.5,
+   "05-09:30": 23.8,
+   "Londres (02-05)": 22.7,
+   "madrugada (00-02)": 16.5,
+   "NY PM (12-16)": 12.5
+  },
+  "a_las_0930_ya_tomo_un_lado_de_Asia": {
+   "dias": 421,
+   "toma_el_otro_lado_pct": 47.7,
+   "cierra_del_lado_que_barrio_pct": 64.6
+  }
+ },
+ "BTCUSDT": {
+  "simbolo": "BTCUSDT",
+  "dias": 1074,
+  "toma_los_dos_lados_de_Asia_pct": 43.4,
+  "azar": 44.9,
+  "toma_PDH_y_PDL_pct": 7.0,
+  "azar_pd": 6.6,
+  "judas_pct": 89.1,
+  "azar_judas": 88.4,
+  "judas_mitades": [
+   89.1,
+   89.1
+  ],
+  "hora_del_extremo_contrario": {
+   "madrugada (00-02)": 33.9,
+   "Londres (02-05)": 22.6,
+   "05-09:30": 20.7,
+   "NY AM (09:30-12)": 17.0,
+   "NY PM (12-16)": 5.8
+  },
+  "a_las_0930_ya_tomo_un_lado_de_Asia": {
+   "dias": 770,
+   "toma_el_otro_lado_pct": 28.3,
+   "cierra_del_lado_que_barrio_pct": 67.5
+  }
+ },
+ "ETHUSDT": {
+  "simbolo": "ETHUSDT",
+  "dias": 1074,
+  "toma_los_dos_lados_de_Asia_pct": 38.4,
+  "azar": 44.9,
+  "toma_PDH_y_PDL_pct": 6.0,
+  "azar_pd": 5.9,
+  "judas_pct": 88.5,
+  "azar_judas": 87.1,
+  "judas_mitades": [
+   87.9,
+   89.4
+  ],
+  "hora_del_extremo_contrario": {
+   "madrugada (00-02)": 36.0,
+   "Londres (02-05)": 23.6,
+   "05-09:30": 20.6,
+   "NY AM (09:30-12)": 13.1,
+   "NY PM (12-16)": 6.7
+  },
+  "a_las_0930_ya_tomo_un_lado_de_Asia": {
+   "dias": 785,
+   "toma_el_otro_lado_pct": 24.5,
+   "cierra_del_lado_que_barrio_pct": 71.7
+  }
+ }
+}

@@ -155,7 +155,41 @@ def main(sym, seed=7):
         tt = (pd.Timestamp(x["t"], tz="UTC").tz_convert(NY) + pd.Timedelta(hours=7)).tz_localize(None).normalize()
         k = sem.index.searchsorted(tt - pd.Timedelta(days=tt.dayofweek), side="left") - 1
         x["zona"] = None if k < 0 else ("premium" if x["p"] > (sem.H.iloc[k] + sem.L.iloc[k]) / 2 else "discount")
-    res = dict(simbolo=sym, X=round(X, 2), X_pips=round(X / PIP[sym]), arrays={}, zona={})
+    # rango del impulso: último alto y último bajo de fractal H4 (2 velas a cada lado) ya confirmados al momento del toque
+    v = d.resample("4h", offset="2h").agg(AGG).dropna()
+    H4, L4, i4 = v.High.values, v.Low.values, v.index.asi8 + pd.Timedelta("4h").value
+    sh = [(i4[i + 2], H4[i]) for i in range(2, len(v) - 2) if H4[i] == H4[i - 2:i + 3].max()]
+    sl = [(i4[i + 2], L4[i]) for i in range(2, len(v) - 2) if L4[i] == L4[i - 2:i + 3].min()]
+    sht, shp = np.array([a for a, _ in sh]), np.array([b for _, b in sh])
+    slt, slp = np.array([a for a, _ in sl]), np.array([b for _, b in sl])
+    for x in z:
+        a, b = np.searchsorted(sht, x["t"]) - 1, np.searchsorted(slt, x["t"]) - 1
+        if a < 0 or b < 0: x["zona_imp"] = None; continue
+        hi, lo = shp[a], slp[b]
+        if hi <= lo or x["p"] > hi or x["p"] < lo: x["zona_imp"] = "fuera del impulso"; continue
+        f = (x["p"] - lo) / (hi - lo)
+        x["zona_imp"] = "premium" if f > 0.5 else "discount"
+        x["ote"] = (f <= 0.38) if x["r"] == 1 else (f >= 0.62)      # zona OTE (61.8-79 % del retroceso, aprox.)
+    res_imp = {}
+    for zona in ("discount", "premium", "fuera del impulso"):
+        for r in (1, -1):
+            for ctrl in (False, True):
+                q = [x for x in z if x.get("zona_imp") == zona and x["r"] == r and (x["nombre"] == "CONTROL al azar") == ctrl]
+                if len(q) >= 10:
+                    res_imp[f"{'CONTROL' if ctrl else 'TODOS'} | {zona} | {'compra' if r == 1 else 'venta'}"] = dict(
+                        toques=len(q), reacciona_pct=round(100 * np.mean([x["gana11"] for x in q]), 1), uno_a_dos=st(q, "r12"))
+    for r in (1, -1):
+        q = [x for x in z if x.get("ote") and x["r"] == r and x["nombre"] != "CONTROL al azar"]
+        res_imp[f"TODOS | OTE del impulso | {'compra' if r == 1 else 'venta'}"] = dict(
+            toques=len(q), reacciona_pct=round(100 * np.mean([x["gana11"] for x in q]), 1), uno_a_dos=st(q, "r12"))
+    for nom in sorted({x["nombre"] for x in z}):
+        for zona in ("discount", "premium"):
+            for r in (1, -1):
+                q = [x for x in z if x["nombre"] == nom and x.get("zona_imp") == zona and x["r"] == r]
+                if len(q) >= 20:
+                    res_imp[f"{nom} | {zona} | {'compra' if r == 1 else 'venta'}"] = dict(
+                        toques=len(q), reacciona_pct=round(100 * np.mean([x["gana11"] for x in q]), 1), uno_a_dos=st(q, "r12"))
+    res = dict(simbolo=sym, X=round(X, 2), X_pips=round(X / PIP[sym]), arrays={}, zona={}, zona_impulso=res_imp)
     for nom in sorted({x["nombre"] for x in z}):
         for zona in ("discount", "premium"):
             for r in (1, -1):
@@ -187,6 +221,8 @@ if __name__ == "__main__":
         for k, v in sorted(r["arrays"].items(), key=lambda kv: -kv[1]["reacciona_pct"]):
             print("  ", k.ljust(26), v["toques"], f'{v["reacciona_pct"]}%', "1:1", v["uno_a_uno"].get("R"), v["uno_a_uno"].get("t"),
                   "| 1:2", v["uno_a_dos"].get("R"), v["uno_a_dos"].get("t"), v["uno_a_dos"].get("mitad1"), v["uno_a_dos"].get("mitad2"))
+        for k, v in r["zona_impulso"].items():
+            if k.startswith(("TODOS", "CONTROL")): print("   IMPULSO", k.ljust(40), v["toques"], f'{v["reacciona_pct"]}%', v["uno_a_dos"])
         for k, v in r["zona"].items():
-            if k.startswith(("TODOS", "CONTROL")): print("   ", k.ljust(30), v["toques"], f'{v["reacciona_pct"]}%', v.get("uno_a_uno", {}).get("R"), v["uno_a_dos"] if "uno_a_dos" in v else "")
+            if k.startswith(("TODOS", "CONTROL")) and False: print("   ", k.ljust(30), v["toques"], f'{v["reacciona_pct"]}%', v.get("uno_a_uno", {}).get("R"), v["uno_a_dos"] if "uno_a_dos" in v else "")
     json.dump(todo, open("results/pdarrays.json", "w"), indent=1, ensure_ascii=False, default=float)
