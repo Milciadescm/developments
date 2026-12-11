@@ -163,3 +163,22 @@ La divergencia es muy común (oro/plata: 823 días con SMT en el PDH/PDL), por e
 
 **Regreso al rango de Asia:** si el día cierra fuera del rango de Asia, el precio vuelve a tocar ese borde en 1 día 52–58 % y en
 3 días 61–70 % (oro 63 %, Nasdaq 61 %, BTC 69 %, ETH 70 %). Es probable, pero no más que cualquier nivel cercano (ver PD Arrays).
+
+## SMT con noticia y barrido de nivel grande (11 dic 2026) — `python -m fibfvg.smt_noticia`
+FOMC (2022–26), CPI y NFP (2024–26); niveles grandes: día, semana y mes anteriores; ventana hasta las 17:00 NY del día siguiente.
+| Par | SMT (solo uno barre) 2R 24 h | Sin SMT (los dos barren) 2R 24 h |
+|---|---|---|
+| Nasdaq / S&P | 47 ops, −0.26 a −0.30R | 58 ops, 0.00 a +0.04R (3R: +0.21 a +0.24R) |
+| Oro / plata | 67 ops, −0.10 a −0.19R | 59 ops, +0.06 a +0.07R |
+| BTC / ETH | 59 ops, −0.09 a +0.14R | 44 ops, +0.22R (3R, 5 días: +0.46R, t 1.68) |
+SMT en el nivel **semanal** tras el FOMC: 13 operaciones, 12 pérdidas (−0.95R). **Con noticia la SMT empeora:** cuando solo uno
+barre el nivel grande, el otro casi siempre lo alcanza después (la divergencia se resuelve con continuación, no con reversa).
+Lo que funciona un poco mejor es el barrido **de los dos** (FOMC + nivel mensual, sin SMT: 10 ops, +0.66R, t 1.82). Muestras chicas.
+
+## Premium / discount de los PD Arrays (11 dic 2026)
+Equilibrio = mitad del rango de la semana anterior. Expectativa ICT: comprar PD Arrays en discount y vender en premium.
+- Oro: comprar en discount 49.8 %, vender en premium 45.2 % (peor que el azar en premium, 41.9 %). **Comprar FVG alcista H1 en
+  premium**: 1,582 toques, 53.3 %, 1:2 +0.18R, t 4.84, mitades +0.22 / +0.09 (tendencia alcista del oro; < +0.46R del Bot 24 h).
+- Nasdaq, S&P y BTC: discount vs premium casi no cambia (48–50 % en compras, 47–49 % en ventas).
+- En los 4 mercados las compras reaccionan mejor que las ventas (2022–26 fue alcista). El premium/discount de la semana anterior
+  **no mejora** la reacción; lo que manda es la tendencia.

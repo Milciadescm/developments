@@ -128,7 +128,7 @@ def medir(arr, lv, X, sp):
     if res1 is None: return None
     if res2 is None: res2 = 0
     c = sp / X
-    return dict(nombre=nom, mitad=1 if ts[k] < SPLIT else 2, r11=res1 - c, r12=res2 - c, gana11=res1 > 0)
+    return dict(nombre=nom, mitad=1 if ts[k] < SPLIT else 2, r11=res1 - c, r12=res2 - c, gana11=res1 > 0, t=int(ts[k]), p=p, r=r)
 
 
 def st(z, key):
@@ -148,7 +148,30 @@ def main(sym, seed=7):
     X = 100 * PIP[sym] if sym == "XAUUSD" else 0.25 * atr
     sp = SYMBOLS[sym].spread
     z = [m for m in (medir(arr, lv, X, sp) for lv in niveles(d, sym, rng)) if m]
-    res = dict(simbolo=sym, X=round(X, 2), X_pips=round(X / PIP[sym]), arrays={})
+    # premium / discount: ¿el toque está arriba o abajo del equilibrio de la semana anterior (rango de trading)?
+    dia = (d.index + pd.Timedelta(hours=7)).tz_localize(None).normalize()
+    sem = d.groupby(dia - pd.to_timedelta(dia.dayofweek, unit="D")).agg(H=("High", "max"), L=("Low", "min"))
+    for x in z:
+        tt = (pd.Timestamp(x["t"], tz="UTC").tz_convert(NY) + pd.Timedelta(hours=7)).tz_localize(None).normalize()
+        k = sem.index.searchsorted(tt - pd.Timedelta(days=tt.dayofweek), side="left") - 1
+        x["zona"] = None if k < 0 else ("premium" if x["p"] > (sem.H.iloc[k] + sem.L.iloc[k]) / 2 else "discount")
+    res = dict(simbolo=sym, X=round(X, 2), X_pips=round(X / PIP[sym]), arrays={}, zona={})
+    for nom in sorted({x["nombre"] for x in z}):
+        for zona in ("discount", "premium"):
+            for r in (1, -1):
+                q = [x for x in z if x["nombre"] == nom and x["zona"] == zona and x["r"] == r]
+                if len(q) >= 10:
+                    res["zona"][f"{nom} | {zona} | {'compra' if r == 1 else 'venta'}"] = dict(
+                        toques=len(q), reacciona_pct=round(100 * np.mean([x["gana11"] for x in q]), 1),
+                        uno_a_dos=st(q, "r12"))
+    for zona in ("discount", "premium"):
+        for r in (1, -1):
+            q = [x for x in z if x["zona"] == zona and x["r"] == r and x["nombre"] != "CONTROL al azar"]
+            res["zona"][f"TODOS | {zona} | {'compra' if r == 1 else 'venta'}"] = dict(
+                toques=len(q), reacciona_pct=round(100 * np.mean([x["gana11"] for x in q]), 1), uno_a_uno=st(q, "r11"), uno_a_dos=st(q, "r12"))
+            q = [x for x in z if x["zona"] == zona and x["r"] == r and x["nombre"] == "CONTROL al azar"]
+            if q: res["zona"][f"CONTROL | {zona} | {'compra' if r == 1 else 'venta'}"] = dict(
+                toques=len(q), reacciona_pct=round(100 * np.mean([x["gana11"] for x in q]), 1), uno_a_uno=st(q, "r11"))
     for nom in sorted({x["nombre"] for x in z}):
         q = [x for x in z if x["nombre"] == nom]
         res["arrays"][nom] = dict(toques=len(q), reacciona_pct=round(100 * np.mean([x["gana11"] for x in q]), 1),
@@ -164,4 +187,6 @@ if __name__ == "__main__":
         for k, v in sorted(r["arrays"].items(), key=lambda kv: -kv[1]["reacciona_pct"]):
             print("  ", k.ljust(26), v["toques"], f'{v["reacciona_pct"]}%', "1:1", v["uno_a_uno"].get("R"), v["uno_a_uno"].get("t"),
                   "| 1:2", v["uno_a_dos"].get("R"), v["uno_a_dos"].get("t"), v["uno_a_dos"].get("mitad1"), v["uno_a_dos"].get("mitad2"))
+        for k, v in r["zona"].items():
+            if k.startswith(("TODOS", "CONTROL")): print("   ", k.ljust(30), v["toques"], f'{v["reacciona_pct"]}%', v.get("uno_a_uno", {}).get("R"), v["uno_a_dos"] if "uno_a_dos" in v else "")
     json.dump(todo, open("results/pdarrays.json", "w"), indent=1, ensure_ascii=False, default=float)
