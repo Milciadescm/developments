@@ -52,3 +52,19 @@ diario a favor, marco de 1 hora o después de una noticia. Ninguna pasa t ≥ 2 
 en 65–92 % de los días (oro: Asia 82/77 %, Londres 84/80 %, NY AM 75/67 %, NY PM 77/69 %). Son **imanes** (objetivos de liquidez), no puntos de giro:
 vender el barrido del alto de Asia durante Londres pierde (oro −0.15R, t −2.95; BTC −0.12R; S&P −0.05R; Nasdaq 0.00R).
 Uso correcto: el lado de la killzone que no se ha tocado es el objetivo; la entrada necesita otra confluencia (MSS en H1, sesgo, noticia).
+
+## Piedra, papel o tijera entre sesiones (11 dic 2026) — `python -m fibfvg.sesiones_rps`
+
+Asia → Londres → NY AM; NY PM cierra el día y arranca el siguiente. ~1,080 días por mercado (oro, S&P, Nasdaq, BTC).
+- **Londres casi siempre juega contra Asia:** toma el alto o el bajo de Asia el 78–87 % de los días (oro: alto 42 %, bajo 36 %).
+- **NY AM tiende a seguir a Londres, no a voltearlo:** si Londres tomó el alto de Asia, NY AM toma el alto previo el 40–48 % de las
+  veces y el bajo solo el 19–29 % (igual al revés).
+- **La dirección de NY (09:30–16:00) no depende de lo que hizo Londres:** 47–56 % de días alcistas en todas las jugadas (t < 1.4).
+- Una sola combinación sobresale en oro: Londres dentro de Asia + NY AM toma el alto → de las 11:00 a las 16:00 sube el 77 % de los días
+  (+0.09 ATR, t 2.93, ambas mitades positivas, 47 días). Pero son 64 combinaciones probadas; una con t ≈ 3 puede salir por azar.
+  Queda como **candidata a vigilar**, no como regla.
+- Conclusión: las sesiones solas no son un juego con ganador fijo; la ventaja aparece cuando se juntan con el sesgo de marco alto,
+  el OB de origen sin mitigar y la noticia (como el 9–10 dic).
+
+**Pendiente (observación del usuario):** el OB del 16 nov (~3,881) siguió activo: el precio ni siquiera llegó a 3,880, y el nivel
+de 60 (3,860) se respetó con sesgo de venta. Prueba siguiente: los OB de 4h/diarios sin mitigar y los niveles redondos como resistencia.
