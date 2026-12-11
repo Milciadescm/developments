@@ -95,3 +95,32 @@ Lo que muestra:
 
 **Decisión:** la escalera no supera a la variante B (menos R por operación) y falla t ≥ 2. Queda registrada como opcional y fuera
 de todo preset. Si se usa a mano, el riesgo de la escalera completa no pasa del riesgo de una sola entrada.
+
+## Anatomía del 9–10 dic 2026: dónde estaba la liquidez (análisis del 11 dic)
+
+Fuente: oro futuro (COMEX, M15) pasado a spot restando la diferencia medida con IC (~$25; en la mecha llegó a ~$38).
+Precios spot aproximados (±$10), salvo los que vienen del gráfico del usuario (3,843.08 y 3,694.16).
+
+| Hora NY | Spot aprox. | Qué pasó con la liquidez |
+|---|---|---|
+| 4–8 dic | 3,745–3,823 | Rango de acumulación. Liquidez compradora (stops de vendedores) arriba del HH 3,823.34; liquidez vendedora abajo de ~3,745. |
+| Antes del 9 dic | 3,772 (promedio) | **Nuestra venta**: dirección correcta (venta en el techo del rango), pero entró por debajo del equilibrio (~3,784), en la zona barata, con el stop en 3,815, *dentro* del rango y justo debajo de la liquidez. |
+| 9 dic 10:00 | ~3,817 | Primer empuje antes de la noticia hacia el HH. Ya llega a la zona de nuestro stop. |
+| 9 dic 14:00 (FOMC) | ~3,715 | Primera trampa **hacia abajo**: barre la liquidez vendedora del bajo del rango (~3,745). Quien vendió aquí, perdió después. |
+| 9 dic 14:30–16:00 | 3,843.08 | Segunda trampa **hacia arriba**: barre el HH 3,823 y todos los stops de vendedores (incluido el nuestro). Hace creer que hay alto nuevo. Es el alto del día de la noticia. |
+| 9 dic 20:00–20:30 | ~3,753 | Primer desplome. El precio vuelve dentro del rango: la ruptura era falsa. |
+| 10 dic 08:30 | ~3,833 | **Alto más bajo** (no supera 3,843): segunda oportunidad de venta, con el stop sobre la mecha del FOMC. |
+| 10 dic 10:00–16:00 | 3,694 | Rompe el equilibrio, el bajo del rango y la FVG; cae en línea. |
+| 11 dic 08:42 | 3,659.37 | A ~5 puntos del TP original 3,654. |
+
+**Por qué decidimos vender en ese nivel:** el rango llevaba días acumulando bajo una resistencia mayor y el OB de origen del 16 nov (~3,881);
+la tesis era distribución y vuelta al equilibrio y al bajo del rango (TP 3,654). La tesis era correcta.
+**Qué falló en la ejecución:** (1) la venta se tomó en la mitad barata del rango, no en la cara; (2) el stop quedó donde estaba la liquidez
+que el mercado iba a buscar; (3) se entró antes de la noticia. Las tres cosas son de ejecución, no de lectura.
+
+**Las dos ventas que el plan sí permitía (hipotético, 0.17 lotes, a 3,659.37):**
+
+| Entrada | Stop | Riesgo | Resultado |
+|---|---|---|---|
+| ~3,840 tras la mecha del FOMC (barrió y volvió a cerrar dentro) | 3,886 (sobre el OB de origen) | 460 pips, $782 | +1,806 pips, +$3,071 (+3.9R) |
+| ~3,782 al cierre de la vela del alto más bajo (10 dic 08:30) | ~3,854 (mecha 3,843.08 + colchón) | ~720 pips, ~$1,224 | ~+1,226 pips, ~+$2,084 (+1.7R) |
