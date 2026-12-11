@@ -1,0 +1,88 @@
+{
+ "simbolo": "NAS100",
+ "datos": "2022-08-31 a 2026-12-04",
+ "toque_pct": {
+  "ASIA": {
+   "alto": 91.0,
+   "bajo": 87.1
+  },
+  "LNDN": {
+   "alto": 88.1,
+   "bajo": 85.1
+  },
+  "NYAM": {
+   "alto": 72.1,
+   "bajo": 64.5
+  },
+  "NYPM": {
+   "alto": 66.9,
+   "bajo": 63.1
+  }
+ },
+ "judas_londres": {
+  "2R": {
+   "todas": {
+    "n": 715,
+    "R": 0.002,
+    "t": 0.03,
+    "gana": 0.36,
+    "mitad1": -0.029,
+    "mitad2": 0.082,
+    "caida_pct": 26.1,
+    "pips_media": 11.8
+   },
+   "con_sesgo": {
+    "n": 330,
+    "R": -0.031,
+    "t": -0.4,
+    "gana": 0.35,
+    "mitad1": -0.097,
+    "mitad2": 0.164,
+    "caida_pct": 24.6,
+    "pips_media": 3.4
+   },
+   "contra_sesgo": {
+    "n": 385,
+    "R": 0.029,
+    "t": 0.41,
+    "gana": 0.37,
+    "mitad1": 0.032,
+    "mitad2": 0.022,
+    "caida_pct": 13.3,
+    "pips_media": 19.0
+   }
+  },
+  "asia_opuesto": {
+   "todas": {
+    "n": 713,
+    "R": -0.028,
+    "t": -0.71,
+    "gana": 0.52,
+    "mitad1": -0.031,
+    "mitad2": -0.022,
+    "caida_pct": 24.2,
+    "pips_media": -8.9
+   },
+   "con_sesgo": {
+    "n": 329,
+    "R": -0.085,
+    "t": -1.5,
+    "gana": 0.5,
+    "mitad1": -0.122,
+    "mitad2": 0.021,
+    "caida_pct": 24.2,
+    "pips_media": -32.3
+   },
+   "contra_sesgo": {
+    "n": 384,
+    "R": 0.021,
+    "t": 0.38,
+    "gana": 0.54,
+    "mitad1": 0.052,
+    "mitad2": -0.054,
+    "caida_pct": 10.3,
+    "pips_media": 11.2
+   }
+  }
+ }
+}

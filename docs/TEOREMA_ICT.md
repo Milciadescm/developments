@@ -32,3 +32,23 @@ manual CC-M1 y en el asistente de ejecución (`mql5/CC_M1_Asistente.mq5`).
 2. Confluencia 9: definir "marca débil" en M y W y medir si el precio la visita antes de girar.
 3. CPI y NFP con un calendario real.
 4. Puntaje de confluencias: ¿más confluencias = más R por operación? Solo si cada una pasa sola.
+
+## Resultados del 11 dic 2026 (hipotéticos, oro M15 sep 2022 – dic 2026)
+
+**Entrada en el MSS / -OB** (`python -m fibfvg.ob_mss XAUUSD 1h`; lógica propia escrita desde ICT, no copia del indicador):
+
+| Contexto | Marco | Operaciones | R (2R) | t | Mitad 1 / mitad 2 | Caída $100K |
+|---|---|---|---|---|---|---|
+| Todo MSS | M15 | 1,338 | −0.01 | −0.35 | −0.04 / +0.05 | 37 % |
+| MSS + barrido + sesgo diario | M15 | 212 | +0.04 | 0.43 | −0.05 / +0.29 | 23 % |
+| MSS + barrido + sesgo diario | **H1** | 34 | **+0.26** | 1.46 | +0.11 / +0.49 | 2.3 % |
+| MSS + barrido, 48 h después del FOMC | **H1** | 12 | **+0.52** | 1.57 | +0.31 / +0.82 | 0.8 % |
+| Reentrada en el -OB (orden límite) | M15 / H1 | 155 / 37 | −0.04 / −0.19 | < 0 | — | — |
+
+Lectura: el MSS por sí solo no da ventaja (en M15 hay demasiados). Funciona **con contexto**: barrido de liquidez antes, sesgo
+diario a favor, marco de 1 hora o después de una noticia. Ninguna pasa t ≥ 2 todavía (pocas operaciones).
+
+**Killzones (KZP)** (`python -m fibfvg.killzones`): el alto y el bajo de cada killzone se tocan otra vez antes del cierre del día siguiente
+en 65–92 % de los días (oro: Asia 82/77 %, Londres 84/80 %, NY AM 75/67 %, NY PM 77/69 %). Son **imanes** (objetivos de liquidez), no puntos de giro:
+vender el barrido del alto de Asia durante Londres pierde (oro −0.15R, t −2.95; BTC −0.12R; S&P −0.05R; Nasdaq 0.00R).
+Uso correcto: el lado de la killzone que no se ha tocado es el objetivo; la entrada necesita otra confluencia (MSS en H1, sesgo, noticia).
