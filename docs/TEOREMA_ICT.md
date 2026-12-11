@@ -104,3 +104,10 @@ La manipulación existe (19–30 % de los días) pero a las 09:30 no se distingu
 (3) t ≥ 2: pasa (5.57); (4) caída < 5 %: pasa en oro (4.9 %), falla en índices y BTC al 0.75 %.
 → **No reemplaza al Bot 24 h.** Queda como candidato **CC-AMD** (complemento, no sustituto) a decidir por el usuario; el siguiente paso es
 subir su R por operación con confluencias (sesgo diario ya lo sube a +0.26R; MSS en H1; OB sin mitigar).
+
+### Sesgo semanal y diario sobre CC-AMD (11 dic 2026) — `python -m fibfvg.amd_sesgo`
+- **El sesgo NO dice de antemano qué lado de Asia tomará Londres:** vela semanal 49–53 %, semana vs media de 4 semanas 51–52 %,
+  diario 51–53 %, día anterior 50–57 %. Antes de Londres es casi una moneda.
+- **Después de Londres, el sesgo sí ayuda** (continuación a favor de W y D): oro +0.29R (t 4.9, 233 ops, mitades +0.35/+0.16),
+  Nasdaq +0.27R (t 3.5). En S&P no mejora (+0.15R) y en BTC empeora (+0.08R).
+- Sigue por debajo del +0.46R del Bot 24 h por operación.
