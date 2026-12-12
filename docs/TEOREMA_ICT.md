@@ -203,3 +203,29 @@ Día de 00:00 a 16:00 NY; control = las mismas velas M15 del día barajadas (mis
 Lo que sí tiene horario: el extremo contrario se hace casi siempre antes de NY (oro: madrugada 33 %, Londres 23 %, 05–09:30 26 %,
 NY AM 14 %, NY PM 5 %). Si a las 09:30 ya se tomó un lado de Asia, el día casi nunca va a buscar el otro en metales y cripto (25–28 %)
 y cierra de ese lado 68–74 % → es la continuación de CC-AMD (+0.08R en oro, +0.17R con sesgo W + D), no una reversa.
+
+## Quarterly Theory / secuencia de cuartos (12 dic 2026) — `python -m fibfvg.cuartos`
+Referencia del usuario: video "Quarterly Theory / Quarter sequence / The Enigma" (Q1 acumulación, Q2 manipulación, Q3 distribución,
+Q4 continuación o reversa; true open = apertura de Q2). Escalas: semana (lun–jue), día (18–00, 00–06, 06–12, 12–18 NY) y sesión
+(6 h en 4 de 90 min). Control: los mismos 4 cuartos en orden al azar. Hipotético.
+
+**Día (% de días, real vs azar):**
+| | Oro | Nasdaq | S&P | BTC |
+|---|---|---|---|---|
+| Extremo contrario en Q2 (00–06) | 22 vs 25 | 20 vs 28 | 22 vs 27 | 20 vs 26 |
+| Extremo contrario en Q3 (06–12) | **23 vs 15** | **36 vs 15** | **34 vs 15** | 21 vs 14 |
+| Extremo a favor en Q3 | **44 vs 22** | 30 vs 22 | 26 vs 22 | 26 vs 21 |
+| Extremo a favor en Q4 (12–18) | 41 vs 57 | **65 vs 56** | **70 vs 54** | 58 vs 55 |
+| Extremo a favor en Q1 o Q2 | 15 vs 21 | **5 vs 22** | **5 vs 24** | 16 vs 24 |
+| Vuelve al true open (00:00) en Q3/Q4 | 67 vs 61 | **77 vs 61** | **77 vs 62** | 71 vs 62 |
+
+**Lectura:** el orden de los cuartos sí importa (el real se aparta del azar), pero no como dice la teoría: la manipulación del día no
+está en Q2 sino en **Q3 (06–12, la apertura de NY)**, y la distribución es Q3 en oro y **Q4 (12–18)** en índices. En índices el
+extremo a favor casi nunca se hace antes de las 06:00 (5 %). Sesión de 90 min: en metales el extremo contrario sí cae algo más en
+Q2 (31 % vs 26 %). Semana: en índices el extremo a favor cae el jueves 69–70 % (azar 61–62 %); en cripto el contrario el lunes 64–66 % (azar 54 %).
+
+**Operaciones (día):** reversa de lo que barrió Q2 a las 06:00 (la teoría): oro −0.10R (t −2.1), plata −0.19R, índices y cripto ≈ 0 a −0.06R.
+Continuación: oro **+0.08R, t 2.25** (mitades +0.07 / +0.11; es la misma ventaja de CC-AMD), resto ≈ 0 o negativo.
+Imán del true open (a las 06:00 ir hacia la apertura de medianoche, 1:1): −0.03 a −0.06R en los 6 mercados.
+→ El tiempo ordena el día, pero ninguna regla de cuartos pasa los 4 controles. Sirve para la narrativa: **en índices no buscar el
+extremo del día antes de las 06:00; la manipulación llega en la apertura de NY y el movimiento se completa en la tarde.**
