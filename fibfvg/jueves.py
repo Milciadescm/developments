@@ -46,6 +46,10 @@ def main(sym):
     x, g = dias(d)
     tr = pd.concat([g.H - g.L, (g.H - g.C.shift()).abs(), (g.L - g.C.shift()).abs()], axis=1).max(axis=1)
     atr = tr.rolling(14).mean().shift()
+    # sesgo diario: cierre de ayer vs media de 20 días; sesgo semanal: cierre de la semana anterior vs media de 4 cierres semanales
+    g["sD"] = np.where(g.C > g.C.rolling(20).mean(), 1, -1); g["sD"] = g.sD.shift(1)
+    wc = g.groupby("sem").C.last(); sw = pd.Series(np.where(wc > wc.rolling(4).mean(), 1, -1), index=wc.index).shift(1)
+    g["sW"] = g["sem"].map(sw)
     semanas = {k: v for k, v in g.groupby("sem")}
     claves = sorted(semanas)
     ext, ops = [], []
@@ -72,7 +76,7 @@ def main(sym):
                 tp = e + dr * 2 * risk if obj == "2R" else (hi if dr == 1 else lo)
                 if dr * (tp - e) <= sp: continue
                 r = simular(x, hoy.name, e, stop, dr, tp) - sp / risk
-                ops.append(dict(dia=NOMBRE[D], obj=obj, R=r, sesgo=dr == sesgo_prev, mitad=1 if hoy.name < SPLIT else 2,
+                ops.append(dict(dia=NOMBRE[D], obj=obj, R=r, sesgo=dr == sesgo_prev, W=dr == hoy.sW, Dd=dr == hoy.sD, mitad=1 if hoy.name < SPLIT else 2,
                                 lado="compra" if dr == 1 else "venta", fecha=str(hoy.name.date())))
     e = pd.DataFrame(ext)
     res = {"extremos": {dn: dict(semanas=int((e.dia == dn).sum()),
@@ -82,7 +86,11 @@ def main(sym):
     for dn in NOMBRE.values():
         for obj in ("2R", "extremo semana"):
             for f, fn in (("todas", lambda z: True), ("+sesgo semana anterior", lambda z: z["sesgo"]),
-                          ("compra", lambda z: z["lado"] == "compra"), ("venta", lambda z: z["lado"] == "venta")):
+                          ("+W", lambda z: z["W"]), ("+D", lambda z: z["Dd"]), ("+W+D", lambda z: z["W"] and z["Dd"]),
+                          ("contra W y D", lambda z: not z["W"] and not z["Dd"]),
+                          ("compra", lambda z: z["lado"] == "compra"), ("venta", lambda z: z["lado"] == "venta"),
+                          ("compra +W+D", lambda z: z["lado"] == "compra" and z["W"] and z["Dd"]),
+                          ("venta +W+D", lambda z: z["lado"] == "venta" and z["W"] and z["Dd"])):
                 res["operaciones"][f"{dn} | {obj} | {f}"] = st([z for z in ops if z["dia"] == dn and z["obj"] == obj and fn(z)])
     return res
 

@@ -243,3 +243,18 @@ stop al otro lado del día anterior, objetivo 2R o el extremo de la semana, cier
 | Jueves + sesgo de la semana anterior, 2R | −0.06R | 0.00R | +0.04R | +0.14R (77 ops) |
 **El 69–70 % del jueves de la prueba de cuartos era a posteriori** (la dirección se definía con el cierre del jueves). Sabiendo solo lo
 que se sabe al abrir el jueves, el jueves es el día que MENOS continúa de los tres y operarlo pierde en índices. Rechazado.
+
+## Viernes con sesgo W + D, confluencia y regreso al origen (13 dic 2026)
+- Viernes a favor de la semana con sesgo W + D:
+  - S&P +0.08R, 68 % de aciertos con objetivo en el extremo de la semana, t 0.9.
+  - Nasdaq +0.02R.
+  - Oro −0.02R (venta con W + D −0.35R, t −3.4).
+  - Ninguno pasa (`fibfvg/jueves.py`).
+- Confluencia a las 09:30 (5 señales: lado de Asia, true open del día, true open de la semana, sesgo W, sesgo D), acierto de la
+  dirección hasta las 16:00:
+  - con las 5 a favor: Nasdaq 58.7 %, BTC 60.5 %, oro 55.9 %;
+  - S&P 49.6 %;
+  - el 100 % no existe (`fibfvg/confluencia.py`).
+- Regreso al punto de origen en la semana: pasa 20–25 % de las veces y la ruptura sigue más de lo que regresa
+  (`fibfvg/origen_semanal.py`).
+- Detalle por mercado: `docs/CONOCIMIENTO_MERCADOS.md`.

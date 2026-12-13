@@ -1,0 +1,129 @@
+# Conocimiento por mercado — base para los bots futuros
+
+Última actualización: 13 dic 2026. Todo es backtest **hipotético** con datos de IC (oro, plata, Nasdaq, S&P desde 2022) y Binance
+(BTC, ETH, BNB desde 2024), M15, hora de Nueva York. División en mitades: 19 ago 2025.
+
+Regla de este archivo (pedida el 13 dic 2026): guardar **todo lo que se repite 58 % o más**, pero separado en tres niveles, porque
+repetirse mucho no es lo mismo que dar dinero:
+
+| Nivel | Qué significa | Uso en un bot |
+|---|---|---|
+| **A. Se repite ≥ 58 %** | Pasa seguido, pero puede ser igual de frecuente en un mercado al azar | Solo descripción |
+| **B. Supera al azar** | Pasa más que con las mismas velas barajadas o un nivel al azar | Narrativa, objetivos, horarios, filtros |
+| **C. Se puede operar** | Pasa los 4 controles (R, mitades, t ≥ 2, caída < 5 %) | Regla del bot |
+
+Hoy el único sistema en nivel C es el **Bot 24 h** (+0.46R por operación, t 2.12). Todo lo de abajo es A o B salvo que se diga.
+
+---
+
+## S&P 500 (US500) — sección pedida para bots futuros
+
+### Familia y tono
+- Se mueve con el Nasdaq: correlación diaria **0.95**. Hacen el alto del día en la misma vela de 15 min el 54 % de los días y el
+  bajo el 66 %; cuando no, cada uno va primero la mitad de las veces (no hay líder). → Leer S&P y Nasdaq juntos. (B)
+- Con oro 0.21, con BTC 0.43: no guiarse por ellos.
+
+### Horario del día (cuartos: 18–00, 00–06, 06–12, 12–18 NY) — `fibfvg/cuartos.py`
+- Vuelve al true open (apertura de medianoche) entre 06:00 y 18:00: **77 %** (azar 62 %). (B) — pero ir a buscarlo 1:1 pierde (−0.06R).
+- El extremo a favor del día se hace entre 12:00 y 18:00: **70 %** (azar 54 %). (B)
+- El extremo a favor casi nunca se hace antes de las 06:00: solo **5 %** (azar 24 %) → el 95 % de las veces el movimiento bueno
+  del día todavía no ha empezado a las 06:00. (B)
+- El extremo contrario (la "sacudida") se hace entre 06:00 y 12:00: 34 % (azar 15 %). La apertura de NY es la manipulación. (B)
+- Toma los dos lados de Asia: 73 % (azar 71 %). (A)
+- A las 09:30, si ya tomó un solo lado de Asia: cierra de ese lado **65 %**, toma el otro lado 48 %. (A) — CC-AMD en S&P no da ventaja.
+
+### Semana — `fibfvg/jueves.py`
+- Dirección conocida al abrir el día (precio vs true open del martes): el miércoles pasa el extremo de la semana a favor **70 %**,
+  el jueves **62 %**, el viernes **60 %**. (A)
+- El 70 % del jueves (extremo a favor de la semana cae en jueves) es **a posteriori**: no se puede usar para operar.
+- Viernes a favor de la semana con objetivo = extremo de la semana: gana 62–74 % de las veces pero solo +0.06 a +0.11R (t < 1.1).
+  Con sesgo W + D: 68 % de aciertos, +0.08R, t 0.89. (A) → acierto alto con poca ganancia: el objetivo está cerca.
+
+### Niveles (PD Arrays) — `fibfvg/pdarrays.py`
+- Ningún PD Array reacciona más de ~52 %. Altos de la semana anterior: se rompen **64.5 %** (reacciona 35.5 %). (A/B: imán)
+- PDH se rompe 54 %, alto de Londres 55 %, números redondos 54 %.
+- Premium/discount (semana o impulso H4): no cambia la reacción.
+
+### Lo que NO funciona en S&P (rechazado)
+MSS M15 (ventas −0.12R t −2.4), OB 4h (−0.03 a −0.24R), SMT con Nasdaq (−0.04 a −0.11R; con noticia −0.26 a −0.30R),
+segundo -OB tras FOMC (−0.38R), CC-AMD (0.00R), confluencia de 5 señales a las 09:30 (49.6 % de acierto).
+Lo único positivo sin llegar a t 2: OB diario con objetivo 5R, +0.26R, t 1.29 (100 operaciones).
+
+---
+
+## Nasdaq (NAS100)
+- Igual que el S&P en horario: vuelve al true open **77 %** (azar 61 %); extremo a favor entre 12 y 18 h **65 %** (azar 56 %);
+  extremo a favor antes de las 06:00 solo 5 %. (B)
+- Toma los dos lados de Asia 71 %. A las 09:30 con un lado tomado: cierra de ese lado 66 %. (A)
+- Semana: miércoles pasa el extremo a favor 66 %, jueves 58 %. Operar el jueves pierde (−0.11/−0.12R, t −2.2).
+- Alto de la semana anterior se rompe 60 %; bajo 61 %. (A/B)
+- 5 de 5 señales a favor a las 09:30: **58.7 %** de acierto en 126 días (mitades 60.5 / 55.0). (A, poca muestra)
+- CC-AMD con sesgo W + D: +0.16R, t 1.86 (en observación).
+
+## Oro (XAUUSD) — solo Billetera 2 (dinero real ≥ $5K) y cuentas de fondeo no
+- Los altos son imanes: PDH se rompe **60 %**, alto de la semana **62 %**, alto del mes **82 %**, número redondo de $50 **59 %**. (B)
+- A las 09:30 con un lado de Asia tomado: no toma el otro **75 %**, cierra de ese lado **74 %**. (A) → CC-AMD continuación +0.08R
+  (t 2.02); con sesgo W + D +0.17R, t 2.54 (opcional en demo; falla controles 1 y 4).
+- Cuartos del día: el extremo a favor cae en 06–12 el 44 % (azar 22 %); vuelve al true open 67 % (azar 61 %). (B)
+- Sacudida (va primero al lado contrario): 87 % = azar 88 %. (A, no sirve)
+- MSS verde (compra) M15, 3R: +0.18R, t 2.72, ambas mitades; MSS rojo pierde (−0.20R). Depende de la tendencia alcista. (B)
+- FVG alcista H1 comprado en premium de la semana: 53.3 %, 1:2 +0.18R, t 4.84, mitades +0.22/+0.09. (B, depende de tendencia)
+- Segundo -OB/+OB tras el FOMC (retest, 2R): +1.06R, t 1.95, 5 de 7. (B, muy pocos casos; regla manual CC-M1)
+
+## Plata (XAGUSD)
+- Correlación con oro 0.79. A las 09:30 con un lado de Asia tomado: no toma el otro 75 %, cierra de ese lado 70 %. (A)
+- SMT oro/plata pierde (−0.12 a −0.16R, t −3.6).
+
+## BTC y ETH (cripto)
+- BTC–ETH 0.82, BTC–BNB 0.73. Sin líder fijo.
+- La semana: el extremo contrario cae el lunes **64–66 %** (azar 54 %). (B)
+- A las 09:30 con un lado de Asia tomado: no toma el otro **72–75 %**, cierra de ese lado **68–72 %**. (A)
+- Regreso al borde de Asia en 3 días: 69–70 %. (A)
+- 5 de 5 señales a favor a las 09:30 en BTC: 60.5 % en 86 días (pocos). ETH: por debajo de 50 %.
+
+---
+
+## Acierto de dirección y el "100 %" — `fibfvg/confluencia.py`
+Prueba del 13 dic 2026: a las 09:30 NY, 5 señales que el bot conoce (lado de Asia tomado, true open del día, true open de la semana,
+sesgo W, sesgo D). Acierto de la dirección 09:30 → 16:00:
+| | Oro | Plata | Nasdaq | S&P | BTC | ETH |
+|---|---|---|---|---|---|---|
+| Mejor señal sola | 54.6 % (Asia) | 51.3 % | 52.9 % (Asia) | 51.9 % (W) | 54.1 % (Asia) | 48.9 % |
+| 3 o más a favor, ninguna en contra | 55.4 % | 51.9 % | 54.8 % | 52.4 % | 52.2 % | 44.9 % |
+| Las 5 a favor | 55.9 % | 49.2 % | **58.7 %** | 49.6 % | **60.5 %** | 45.8 % |
+| Días con las 5 a favor | 13.5 % | 12.1 % | 12.2 % | 11.6 % | 11.6 % | 12.9 % |
+
+**Lección:** juntar señales sube el acierto unos pocos puntos y deja muy pocos días; **no existe el 100 %** (ni el 70 %) en la
+dirección del día. Los sistemas que ganan no aciertan más: ganan **más cuando aciertan que lo que pierden cuando fallan**
+(Bot 24 h +0.46R por operación). El camino para "acercarnos" es:
+1. operar solo donde la ventaja medida existe (nivel C), 2. objetivo en la liquidez (imanes: PDH/PWH/Asia), 3. stop donde la idea se
+invalida, 4. horario (en índices el movimiento bueno empieza después de las 06:00 y termina en la tarde), 5. no operar lo que da 50 %.
+
+---
+
+## Regreso al punto de origen en la semana — `fibfvg/origen_semanal.py` (13 dic 2026)
+**Caso real (oro, de 4 al 10 dic 2026, GC=F menos $23 ≈ spot):** el impulso sale del bajo del viernes 4 dic, 03:00 NY (**3,630.9**,
++OB). La semana nueva abre en 3,797.8 y toma el alto de la semana anterior (3,798.8) el domingo a las 19:30. Hace el alto de la
+semana con el FOMC del miércoles 9 (**3,858.2**, 16:00). El jueves 10 cae 1,782 pips, de 3,858 a **3,639.3** (23:00). Queda a
+**84 pips del origen** y rebota a 3,740 el viernes.
+
+**Prueba general:** se toman todas las semanas en las que el precio rompe el alto o el bajo de la semana anterior. En la ruptura se
+mide una carrera: ¿llega primero al nivel de regreso o sigue la misma distancia a favor de la ruptura? Si el precio fuera al azar,
+cada lado ganaría la mitad de las veces.
+
+| Mercado | Regresa a la apertura semanal primero | Sigue primero | Regresa al origen (2 días) primero | Sigue primero | Vender el regreso al origen |
+|---|---|---|---|---|---|
+| Oro | 33 % | **43 %** | 19.5 % | **28 %** | −0.08R |
+| Plata | 33 % | 43 % | 23 % | 24 % | −0.08R |
+| Nasdaq | 35 % | 44 % | 24 % | 21 % | −0.01R |
+| S&P | 37 % | 45 % | **25 %** | 20 % | −0.02R |
+| BTC | 35 % | 42 % | 21 % | 24 % | +0.01R |
+| ETH | 37 % | 36 % | 20 % | 28 % | −0.05R |
+
+Columnas: la ruptura llega primero a la apertura semanal o sigue la misma distancia; la ruptura llega primero al origen o sigue la
+misma distancia; venta en la ruptura con objetivo el origen, hasta el viernes.
+
+**Lección:** el regreso al origen dentro de la misma semana pasa solo 20–25 % de las veces. En oro y plata la ruptura sigue más de
+lo que regresa: vender el regreso a la apertura semanal pierde −0.14R (oro, t −2.2) y −0.20R (plata, t −2.9). Esta semana fue el caso
+que sí regresó, y aun así no tocó el origen. Nivel A: es descripción, no regla. Se confirma la lección de siempre: los niveles son
+imanes y la ruptura tiende a seguir.
