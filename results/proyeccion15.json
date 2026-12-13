@@ -1,5 +1,6 @@
 {
  "Pesimista": {
+  "cuota_anual_por_10_cuentas_de_clientes": 0,
   "solo_real_2500": {
    "2027": 2810,
    "2028": 2810,
@@ -141,6 +142,7 @@
   ]
  },
  "Conservador": {
+  "cuota_anual_por_10_cuentas_de_clientes": 6760,
   "solo_real_2500": {
    "2027": 2810,
    "2028": 3158,
@@ -177,111 +179,112 @@
    },
    {
     "anio": 2029,
-    "cuentas": 26,
+    "cuentas": 10,
     "pagos_del_anio": 29102,
-    "billetera2": 15356,
+    "billetera2": 27516,
     "cripto": 10571,
-    "total": 25927
+    "total": 38087
    },
    {
     "anio": 2030,
-    "cuentas": 50,
-    "pagos_del_anio": 90412,
-    "billetera2": 65309,
-    "cripto": 33174,
-    "total": 98483
+    "cuentas": 10,
+    "pagos_del_anio": 36332,
+    "billetera2": 57417,
+    "cripto": 19654,
+    "total": 77071
    },
    {
     "anio": 2031,
-    "cuentas": 50,
-    "pagos_del_anio": 169250,
-    "billetera2": 196546,
-    "cripto": 75486,
-    "total": 272032
+    "cuentas": 10,
+    "pagos_del_anio": 36078,
+    "billetera2": 90836,
+    "cripto": 28673,
+    "total": 119509
    },
    {
     "anio": 2032,
-    "cuentas": 50,
-    "pagos_del_anio": 169225,
-    "billetera2": 331850,
-    "cripto": 117793,
-    "total": 449643
+    "cuentas": 10,
+    "pagos_del_anio": 35851,
+    "billetera2": 128227,
+    "cripto": 37636,
+    "total": 165863
    },
    {
     "anio": 2033,
-    "cuentas": 50,
-    "pagos_del_anio": 169203,
-    "billetera2": 475527,
-    "cripto": 160094,
-    "total": 635621
+    "cuentas": 10,
+    "pagos_del_anio": 35646,
+    "billetera2": 162152,
+    "cripto": 46548,
+    "total": 208699
    },
    {
     "anio": 2034,
-    "cuentas": 50,
-    "pagos_del_anio": 169183,
-    "billetera2": 628097,
-    "cripto": 202389,
-    "total": 830486
+    "cuentas": 10,
+    "pagos_del_anio": 35461,
+    "billetera2": 198041,
+    "cripto": 55413,
+    "total": 253453
    },
    {
     "anio": 2035,
-    "cuentas": 50,
-    "pagos_del_anio": 169164,
-    "billetera2": 790112,
-    "cripto": 244680,
-    "total": 1034792
+    "cuentas": 10,
+    "pagos_del_anio": 35295,
+    "billetera2": 236030,
+    "cripto": 64236,
+    "total": 300267
    },
    {
     "anio": 2036,
-    "cuentas": 50,
-    "pagos_del_anio": 169148,
-    "billetera2": 962160,
-    "cripto": 286967,
-    "total": 1249127
+    "cuentas": 10,
+    "pagos_del_anio": 35145,
+    "billetera2": 276263,
+    "cripto": 73023,
+    "total": 349286
    },
    {
     "anio": 2037,
-    "cuentas": 50,
-    "pagos_del_anio": 169133,
-    "billetera2": 1144864,
-    "cripto": 329251,
-    "total": 1474114
+    "cuentas": 10,
+    "pagos_del_anio": 35011,
+    "billetera2": 318890,
+    "cripto": 81776,
+    "total": 400665
    },
    {
     "anio": 2038,
-    "cuentas": 50,
-    "pagos_del_anio": 169120,
-    "billetera2": 1338885,
-    "cripto": 371530,
-    "total": 1710416
+    "cuentas": 10,
+    "pagos_del_anio": 34890,
+    "billetera2": 364068,
+    "cripto": 90498,
+    "total": 454566
    },
    {
     "anio": 2039,
-    "cuentas": 50,
-    "pagos_del_anio": 169108,
-    "billetera2": 1544927,
-    "cripto": 413807,
-    "total": 1958734
+    "cuentas": 10,
+    "pagos_del_anio": 34781,
+    "billetera2": 411966,
+    "cripto": 99193,
+    "total": 511159
    },
    {
     "anio": 2040,
-    "cuentas": 50,
-    "pagos_del_anio": 169097,
-    "billetera2": 1763735,
-    "cripto": 456082,
-    "total": 2219817
+    "cuentas": 10,
+    "pagos_del_anio": 34683,
+    "billetera2": 462760,
+    "cripto": 107864,
+    "total": 570624
    },
    {
     "anio": 2041,
-    "cuentas": 50,
-    "pagos_del_anio": 169087,
-    "billetera2": 1996102,
-    "cripto": 498354,
-    "total": 2494456
+    "cuentas": 10,
+    "pagos_del_anio": 34594,
+    "billetera2": 516637,
+    "cripto": 116512,
+    "total": 633150
    }
   ]
  },
  "Base": {
+  "cuota_anual_por_10_cuentas_de_clientes": 12870,
   "solo_real_2500": {
    "2027": 3048,
    "2028": 3715,
@@ -310,119 +313,120 @@
    },
    {
     "anio": 2028,
-    "cuentas": 24,
+    "cuentas": 10,
     "pagos_del_anio": 31853,
-    "billetera2": 14582,
+    "billetera2": 25222,
     "cripto": 9572,
-    "total": 24154
+    "total": 34794
    },
    {
     "anio": 2029,
-    "cuentas": 50,
-    "pagos_del_anio": 158961,
-    "billetera2": 116476,
-    "cripto": 49312,
-    "total": 165788
+    "cuentas": 10,
+    "pagos_del_anio": 68871,
+    "billetera2": 78955,
+    "cripto": 26790,
+    "total": 109316
    },
    {
     "anio": 2030,
-    "cuentas": 50,
-    "pagos_del_anio": 324758,
-    "billetera2": 370519,
-    "cripto": 130502,
-    "total": 501020
+    "cuentas": 10,
+    "pagos_del_anio": 64350,
+    "billetera2": 143749,
+    "cripto": 42877,
+    "total": 190197
    },
    {
     "anio": 2031,
-    "cuentas": 50,
-    "pagos_del_anio": 327825,
-    "billetera2": 655439,
-    "cripto": 212458,
-    "total": 867897
+    "cuentas": 10,
+    "pagos_del_anio": 67568,
+    "billetera2": 209405,
+    "cripto": 59769,
+    "total": 272745
    },
    {
     "anio": 2032,
-    "cuentas": 50,
-    "pagos_del_anio": 324303,
-    "billetera2": 968157,
-    "cripto": 293534,
-    "total": 1261691
+    "cuentas": 10,
+    "pagos_del_anio": 70624,
+    "billetera2": 281772,
+    "cripto": 77425,
+    "total": 366623
    },
    {
     "anio": 2033,
-    "cuentas": 50,
-    "pagos_del_anio": 327393,
-    "billetera2": 1318195,
-    "cripto": 375382,
-    "total": 1693577
+    "cuentas": 10,
+    "pagos_del_anio": 64350,
+    "billetera2": 360129,
+    "cripto": 93513,
+    "total": 461067
    },
    {
     "anio": 2034,
-    "cuentas": 50,
-    "pagos_del_anio": 323894,
-    "billetera2": 1703178,
-    "cripto": 456355,
-    "total": 2159533
+    "cuentas": 10,
+    "pagos_del_anio": 67568,
+    "billetera2": 449478,
+    "cripto": 110404,
+    "total": 567309
    },
    {
     "anio": 2035,
-    "cuentas": 50,
-    "pagos_del_anio": 327004,
-    "billetera2": 2133409,
-    "cripto": 538106,
-    "total": 2671515
+    "cuentas": 10,
+    "pagos_del_anio": 70624,
+    "billetera2": 548133,
+    "cripto": 128061,
+    "total": 687475
    },
    {
     "anio": 2036,
-    "cuentas": 50,
-    "pagos_del_anio": 323524,
-    "billetera2": 2607380,
-    "cripto": 618987,
-    "total": 3226367
+    "cuentas": 10,
+    "pagos_del_anio": 64350,
+    "billetera2": 655656,
+    "cripto": 144148,
+    "total": 811085
    },
    {
     "anio": 2037,
-    "cuentas": 50,
-    "pagos_del_anio": 326653,
-    "billetera2": 3136357,
-    "cripto": 700650,
-    "total": 3837008
+    "cuentas": 10,
+    "pagos_del_anio": 67568,
+    "billetera2": 777366,
+    "cripto": 161040,
+    "total": 949687
    },
    {
     "anio": 2038,
-    "cuentas": 50,
-    "pagos_del_anio": 323190,
-    "billetera2": 3719901,
-    "cripto": 781448,
-    "total": 4501349
+    "cuentas": 10,
+    "pagos_del_anio": 70624,
+    "billetera2": 911924,
+    "cripto": 178696,
+    "total": 1105757
    },
    {
     "anio": 2039,
-    "cuentas": 50,
-    "pagos_del_anio": 326335,
-    "billetera2": 4370461,
-    "cripto": 863032,
-    "total": 5233493
+    "cuentas": 10,
+    "pagos_del_anio": 64350,
+    "billetera2": 1059283,
+    "cripto": 194783,
+    "total": 1269202
    },
    {
     "anio": 2040,
-    "cuentas": 50,
-    "pagos_del_anio": 322889,
-    "billetera2": 5088913,
-    "cripto": 943754,
-    "total": 6032667
+    "cuentas": 10,
+    "pagos_del_anio": 67568,
+    "billetera2": 1225190,
+    "cripto": 211675,
+    "total": 1452001
    },
    {
     "anio": 2041,
-    "cuentas": 50,
-    "pagos_del_anio": 326049,
-    "billetera2": 5889166,
-    "cripto": 1025266,
-    "total": 6914433
+    "cuentas": 10,
+    "pagos_del_anio": 70624,
+    "billetera2": 1408785,
+    "cripto": 229331,
+    "total": 1657108
    }
   ]
  },
  "Optimista": {
+  "cuota_anual_por_10_cuentas_de_clientes": 14560,
   "solo_real_2500": {
    "2027": 3345,
    "2028": 4476,
@@ -451,115 +455,115 @@
    },
    {
     "anio": 2028,
-    "cuentas": 27,
+    "cuentas": 10,
     "pagos_del_anio": 36254,
-    "billetera2": 17424,
+    "billetera2": 30344,
     "cripto": 10884,
-    "total": 28308
+    "total": 41228
    },
    {
     "anio": 2029,
-    "cuentas": 50,
-    "pagos_del_anio": 202969,
-    "billetera2": 158061,
-    "cripto": 61626,
-    "total": 219687
+    "cuentas": 10,
+    "pagos_del_anio": 79209,
+    "billetera2": 96047,
+    "cripto": 30686,
+    "total": 131197
    },
    {
     "anio": 2030,
-    "cuentas": 50,
-    "pagos_del_anio": 366350,
-    "billetera2": 458776,
-    "cripto": 153213,
-    "total": 611989
+    "cuentas": 10,
+    "pagos_del_anio": 72800,
+    "billetera2": 182351,
+    "cripto": 48886,
+    "total": 235701
    },
    {
     "anio": 2031,
-    "cuentas": 50,
-    "pagos_del_anio": 366303,
-    "billetera2": 810276,
-    "cripto": 244789,
-    "total": 1055065
+    "cuentas": 10,
+    "pagos_del_anio": 78624,
+    "billetera2": 268205,
+    "cripto": 68542,
+    "total": 345587
    },
    {
     "anio": 2032,
-    "cuentas": 50,
-    "pagos_del_anio": 366257,
-    "billetera2": 1221145,
-    "cripto": 336353,
-    "total": 1557498
+    "cuentas": 10,
+    "pagos_del_anio": 72800,
+    "billetera2": 367372,
+    "cripto": 86742,
+    "total": 462953
    },
    {
     "anio": 2033,
-    "cuentas": 50,
-    "pagos_del_anio": 366212,
-    "billetera2": 1701417,
-    "cripto": 427906,
-    "total": 2129324
+    "cuentas": 10,
+    "pagos_del_anio": 78624,
+    "billetera2": 484495,
+    "cripto": 106398,
+    "total": 604107
    },
    {
     "anio": 2034,
-    "cuentas": 50,
-    "pagos_del_anio": 366167,
-    "billetera2": 2262822,
-    "cripto": 519448,
-    "total": 2782271
+    "cuentas": 10,
+    "pagos_del_anio": 72800,
+    "billetera2": 620214,
+    "cripto": 124598,
+    "total": 758027
    },
    {
     "anio": 2035,
-    "cuentas": 50,
-    "pagos_del_anio": 366124,
-    "billetera2": 2919073,
-    "cripto": 610979,
-    "total": 3530052
+    "cuentas": 10,
+    "pagos_del_anio": 78624,
+    "billetera2": 780068,
+    "cripto": 144254,
+    "total": 941911
    },
    {
     "anio": 2036,
-    "cuentas": 50,
-    "pagos_del_anio": 366082,
-    "billetera2": 3686197,
-    "cripto": 702500,
-    "total": 4388697
+    "cuentas": 10,
+    "pagos_del_anio": 72800,
+    "billetera2": 965739,
+    "cripto": 162454,
+    "total": 1145782
    },
    {
     "anio": 2037,
-    "cuentas": 50,
-    "pagos_del_anio": 366040,
-    "billetera2": 4582934,
-    "cripto": 794010,
-    "total": 5376944
+    "cuentas": 10,
+    "pagos_del_anio": 78624,
+    "billetera2": 1183986,
+    "cripto": 182110,
+    "total": 1388060
    },
    {
     "anio": 2038,
-    "cuentas": 50,
-    "pagos_del_anio": 365999,
-    "billetera2": 5631190,
-    "cripto": 885509,
-    "total": 6516699
+    "cuentas": 10,
+    "pagos_del_anio": 72800,
+    "billetera2": 1437919,
+    "cripto": 200310,
+    "total": 1660193
    },
    {
     "anio": 2039,
-    "cuentas": 50,
-    "pagos_del_anio": 365959,
-    "billetera2": 6856570,
-    "cripto": 976999,
-    "total": 7833570
+    "cuentas": 10,
+    "pagos_del_anio": 78624,
+    "billetera2": 1735964,
+    "cripto": 219966,
+    "total": 1982270
    },
    {
     "anio": 2040,
-    "cuentas": 50,
-    "pagos_del_anio": 365920,
-    "billetera2": 8289011,
-    "cripto": 1068479,
-    "total": 9357490
+    "cuentas": 10,
+    "pagos_del_anio": 72800,
+    "billetera2": 2083182,
+    "cripto": 238166,
+    "total": 2347688
    },
    {
     "anio": 2041,
-    "cuentas": 50,
-    "pagos_del_anio": 365882,
-    "billetera2": 9963505,
-    "cripto": 1159950,
-    "total": 11123454
+    "cuentas": 10,
+    "pagos_del_anio": 78624,
+    "billetera2": 2490277,
+    "cripto": 257822,
+    "total": 2778813
    }
   ]
  }

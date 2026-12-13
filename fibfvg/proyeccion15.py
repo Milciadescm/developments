@@ -8,8 +8,10 @@ Dos carteras, separadas y luego juntas, año por año.
    (fibfvg/balance.py: Monte Carlo 10 % peor, mediana, mitad 1). Lo que cobra Cueto & Co. = 65 % de esa ganancia
    (relación observada entre los pagos del backtest de GFT, $6,654 al año, y la ganancia de la cuenta, 10.2 %).
    Cuentas quemadas al año: 10 % / 5 % / 2 % (la caída del 95 % bajó de 7.6 % a 4.9 %).
-   Reparto de los pagos (CLAUDE.md): con menos de 50 cuentas 50 % compra cuentas ($760), 25 % Billetera 2, 25 % cripto;
-   con 50: 70 % Billetera 2, 25 % cripto, 5 % reserva para reponer quemadas.
+   Reparto de los pagos (CLAUDE.md): con menos del máximo 50 % compra cuentas ($760), 25 % Billetera 2, 25 % cripto;
+   en el máximo: 70 % Billetera 2, 25 % cripto, 5 % reserva para reponer quemadas.
+   Máximo: 10 cuentas a nombre del usuario (decisión del 13 dic 2026). Otras personas operan sus propias cuentas con el bot y
+   pagan el 20 % anual de lo que cobran; se muestra aparte por cada 10 cuentas de clientes (no se suma al total).
 Escenario pesimista: la ventaja desaparece en vivo después del primer año (todo rinde 0 % desde 2028).
 Sin impuestos ni retiros personales. Cripto (Billetera 3) se deja sin rendimiento.
     python -m fibfvg.proyeccion15 -> results/proyeccion15.json
@@ -23,6 +25,8 @@ ESC = {
     "Optimista": dict(real=[0.338] * 15, prop=[0.112] * 15, quema=0.02),
 }
 COSTO, PARTE, CUENTA = 760, 0.65, 100_000
+MAXC = 10        # máximo de cuentas GFT a nombre del usuario (13 dic 2026)
+CUOTA = 0.20     # cobro anual a otras personas: 20 % de lo que cobran de sus cuentas (requiere asesoría legal)
 HITOS = (2027, 2028, 2029, 2031, 2036, 2041)
 
 
@@ -45,16 +49,17 @@ def main():
             quem = acc * e["quema"] if e["prop"][y] > 0 else acc
             acc -= quem
             b2 = crecer(b2, e["real"][y])
-            if pago > 0 and acc + 0.01 < 50:
+            if pago > 0 and acc + 0.01 < MAXC:
                 compra = 0.5 * pago; b2 += 0.25 * pago; b3 += 0.25 * pago
-                nuevas = min(compra // COSTO, 50 - int(acc)); acc += nuevas; b2 += compra - nuevas * COSTO
+                nuevas = min(compra // COSTO, MAXC - int(acc)); acc += nuevas; b2 += compra - nuevas * COSTO
             elif pago > 0:
                 b2 += 0.70 * pago; b3 += 0.25 * pago; res += 0.05 * pago
-                rep = min(50 - acc, res // COSTO); acc += rep; res -= rep * COSTO
+                rep = min(MAXC - acc, res // COSTO); acc += rep; res -= rep * COSTO
             filas.append(dict(anio=2027 + y, cuentas=int(acc), pagos_del_anio=round(pago), billetera2=round(b2), cripto=round(b3),
                               total=round(b2 + b3 + res)))
-        out[nom] = dict(solo_real_2500={2027 + y: fil_solo[y] for y in range(15)}, plan_completo=filas)
-        print(f"\n{nom}")
+        cuota10 = round(10 * CUENTA * e["prop"][1] * PARTE * CUOTA) if e["prop"][1] > 0 else 0
+        out[nom] = dict(cuota_anual_por_10_cuentas_de_clientes=cuota10, solo_real_2500={2027 + y: fil_solo[y] for y in range(15)}, plan_completo=filas)
+        print(f"\n{nom}  | cuota 20 % por cada 10 cuentas de clientes: ${cuota10:,}/año")
         print("  solo la cuenta real de $2,500:", {a: f"${fil_solo[a - 2027]:,}" for a in HITOS})
         for f in filas:
             if f["anio"] in HITOS:
