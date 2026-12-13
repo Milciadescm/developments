@@ -24,11 +24,16 @@
 //|  anterior), stop bajo la zona - 0.1 ATR, objetivo = alto de las  |
 //|  últimas 20 velas H4 (>= 1.5R), máximo 5 días. Sin venta de      |
 //|  vuelta (la prueba la rechazó). fibfvg/vuelta.py, 13 dic 2026.   |
+//|  Modo BSL (Mode=3, BTC): el precio barre un alto fractal H4 en   |
+//|  premium; si en las 2 h siguientes una vela M15 cierra bajo el    |
+//|  mínimo de las 8 velas previas al barrido (MSS), vende; stop en  |
+//|  el alto desde el barrido, objetivo 2R, cierre a las 24 h.       |
+//|  fibfvg/framework.py, 13 dic 2026.                               |
 //|  Log : MQL5\Files\CC_M1_Asistente_<cuenta>.csv                   |
 //|  Uso : primero en la demo de IC. Un plan = una instancia.        |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.10"
+#property version   "1.20"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -37,7 +42,8 @@ enum ENUM_DIR  { DIR_SELL = -1,    // Venta (barrido del alto)
                  DIR_BUY  = 1 };   // Compra (barrido del bajo)
 enum ENUM_MODE { MODE_CC_M1 = 0,   // CC-M1: plan manual (tú marcas los niveles)
                  MODE_CC_AMD = 1,   // CC-AMD: Asia -> Londres -> NY, automático (prueba en demo)
-                 MODE_ORIGEN = 2 }; // Origen: compra el regreso al OB/RB/FVG H4 en discount (oro, prueba en demo)
+                 MODE_ORIGEN = 2,   // Origen: compra el regreso al OB/RB/FVG H4 en discount (oro, prueba en demo)
+                 MODE_BSL = 3 };    // BSL: barrido del alto H4 en premium + MSS M15 -> venta 2R, 24 h (BTC, prueba en demo)
 enum ENUM_WAIT { WAIT_NEXT_DAY_17NY = 0,   // Noticia: esperar a las 17:00 NY del día siguiente (probada, variante B)
                  WAIT_MINUTES = 1 };       // Noticia: esperar N minutos después (no probada)
 
@@ -71,6 +77,11 @@ input int       OrigenMaxOpen   = 2;            // Origen: máximo de compras ab
 input int       OrigenDays      = 5;            // Origen: vida de la zona y salida por tiempo (días, probado 5)
 input double    OrigenMinBalance = 5000;        // Origen: solo con la cuenta >= este saldo (oro, regla de cuentas pequeñas)
 input bool      OrigenOnlyGold  = true;         // Origen: solo en oro (solo se probó positivo en oro)
+input double    BSLRiskPct      = 0.75;         // BSL: % del saldo por operación (cuenta de fondeo)
+input double    BSLTargetR      = 2.0;          // BSL: objetivo en R (probado 2R)
+input int       BSLMaxHours     = 24;           // BSL: cierre por tiempo (probado 24 h = 96 velas M15)
+input bool      BSLNoWeekend    = true;         // BSL: sin entradas del viernes 16:00 al domingo 18:00 NY y cierre el viernes 16:45 (regla GFT; no estaba en la prueba)
+input bool      BSLOnlyBTC      = true;         // BSL: solo en BTC (solo se probó positivo en BTC)
 input bool      LockStop        = true;         // devolver el stop si alguien lo aleja
 input bool      GuardManual     = true;         // revisar operaciones manuales del mismo símbolo
 input bool      CloseManualViolations = false;  // true = cerrar las manuales que rompen la regla (false = solo avisar)
@@ -713,10 +724,123 @@ void OrigenLogic()
                          abiertas, vivas, PendientesOrigen(), tp, atr, resumen);
 }
 
+
+//=============================================================== BSL (Mode=3)
+bool IsBTC() { string u = S; StringToUpper(u); return StringFind(u, "BTC") == 0; }
+bool YaOperado(string id)
+{
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = PositionGetTicket(i);
+      if(PositionSelectByTicket(t) && PositionGetInteger(POSITION_MAGIC) == Magic && PositionGetString(POSITION_COMMENT) == id) return true;
+   }
+   if(!HistorySelect(TimeTradeServer() - 15 * 86400, TimeTradeServer() + 60)) return false;
+   for(int i = HistoryDealsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = HistoryDealGetTicket(i);
+      if(HistoryDealGetInteger(t, DEAL_MAGIC) == Magic && HistoryDealGetString(t, DEAL_COMMENT) == id) return true;
+   }
+   return false;
+}
+bool FinDeSemanaNY(datetime ny, int &mins)
+{
+   MqlDateTime t; TimeToStruct(ny, t); mins = t.hour * 60 + t.min;
+   if(t.day_of_week == 6) return true;
+   if(t.day_of_week == 5 && mins >= 16 * 60) return true;
+   if(t.day_of_week == 0 && mins < 18 * 60) return true;
+   return false;
+}
+datetime lastBSLBar = 0;
+void BSLLogic()
+{
+   datetime nowNY = ServerToNY(TimeTradeServer());
+   int mins; bool finde = FinDeSemanaNY(nowNY, mins);
+   MqlDateTime tn; TimeToStruct(nowNY, tn);
+   // 1) cierres: 24 h, o viernes 16:45 NY
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = PositionGetTicket(i);
+      if(!PositionSelectByTicket(t) || PositionGetInteger(POSITION_MAGIC) != Magic || PositionGetString(POSITION_SYMBOL) != S) continue;
+      bool porTiempo = TimeTradeServer() - (datetime)PositionGetInteger(POSITION_TIME) >= BSLMaxHours * 3600;
+      bool viernes = BSLNoWeekend && tn.day_of_week == 5 && mins >= 16 * 60 + 45;
+      if(porTiempo || viernes)
+      {
+         double e = PositionGetDouble(POSITION_PRICE_OPEN), pnl = PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
+         if(trade.PositionClose(t)) Say(porTiempo ? "BSL SALIDA 24H" : "BSL CIERRE VIERNES", StringFormat("%.1f pips; $%.2f", Pips(e - SymbolInfoDouble(S, SYMBOL_ASK)), pnl));
+      }
+   }
+   ulong tk; int abiertas = MyPositions(tk);
+   if(BSLOnlyBTC && !IsBTC()) { estado = "BSL: solo en BTC (BSLOnlyBTC=true)."; return; }
+   datetime bar = iTime(S, PERIOD_M15, 0);
+   if(bar == lastBSLBar) return;
+   lastBSLBar = bar;
+   Bar4 b[]; int n = BuildH4(b, 24 * 40);
+   if(n < 30) { estado = "BSL: faltan velas H1."; return; }
+   // velas M15 cerradas de los últimos 6 días (hora NY)
+   MqlRates r[];
+   int nr = CopyRates(S, PERIOD_M15, 1, 4 * 24 * 7, r);
+   if(nr < 100) { estado = "BSL: faltan velas M15."; return; }
+   datetime tny[]; ArrayResize(tny, nr);
+   for(int q = 0; q < nr; q++) tny[q] = ServerToNY(r[q].time);
+   int dg = (int)SymbolInfoInteger(S, SYMBOL_DIGITS);
+   string resumen = ""; int vivos = 0;
+   for(int i = 2; i < n - 2; i++)
+   {
+      bool sh = b[i].h > MathMax(b[i - 2].h, b[i - 1].h) && b[i].h >= MathMax(b[i + 1].h, b[i + 2].h);
+      if(!sh) continue;
+      double nivel = b[i].h;
+      datetime tav = b[i + 2].t + 4 * 3600;
+      if(nowNY - tav >= 5 * 86400 || tav > nowNY) continue;
+      if(b[i + 2].c >= nivel) continue;                          // el precio debe estar debajo cuando el alto aparece
+      // primer toque desde tav
+      int j = -1;
+      for(int q = 0; q < nr; q++) if(tny[q] >= tav && r[q].high >= nivel) { j = q; break; }
+      if(j < 0) { vivos++; resumen += StringFormat("\n  alto %.2f (desde %s NY): esperando el barrido", nivel, TimeToString(tav, TIME_DATE | TIME_MINUTES)); continue; }
+      if(j < 8) continue;
+      double eq = PrevWeekEQ(tny[j]);
+      if(eq <= 0 || nivel <= eq) continue;                       // solo premium
+      string id = StringFormat("BSL %I64d", (long)tav);
+      if(YaOperado(id)) continue;
+      double ref = DBL_MAX; for(int q = j - 8; q < j; q++) ref = MathMin(ref, r[q].low);
+      int ultima = nr - 1;                                       // última vela M15 cerrada
+      if(ultima > j + 7) continue;                               // ventana de 2 h pasada
+      // ¿alguna vela desde el toque ya cerró bajo ref antes de la última? Entonces la entrada era entonces (ya pasó)
+      bool antes = false;
+      for(int q = j; q < ultima; q++) if(r[q].close < ref) { antes = true; break; }
+      if(antes) continue;
+      vivos++;
+      if(r[ultima].close >= ref) { resumen += StringFormat("\n  alto %.2f barrido; esperando MSS: cierre M15 bajo %.2f (hasta %s NY)", nivel, ref, TimeToString(tny[j] + 2 * 3600, TIME_DATE | TIME_MINUTES)); continue; }
+      // MSS en la última vela cerrada: vender
+      if(BSLNoWeekend && finde) { Say("BSL SIN JUGADA", id + ": fin de semana (regla GFT)"); continue; }
+      if(abiertas > 0) { Say("BSL SIN JUGADA", id + ": ya hay una venta abierta"); continue; }
+      double stop = -DBL_MAX; for(int q = j; q <= ultima; q++) stop = MathMax(stop, r[q].high);
+      double bid = SymbolInfoDouble(S, SYMBOL_BID);
+      double risk = stop - bid;
+      if(risk <= 0) { Say("BSL SIN JUGADA", id + ": el precio ya está sobre el stop"); continue; }
+      stop = NormalizeDouble(stop, dg);
+      double tp = NormalizeDouble(bid - BSLTargetR * risk, dg);
+      double lots = LotsFor(S, AccountInfoDouble(ACCOUNT_BALANCE) * BSLRiskPct / 100.0, risk);
+      if(lots <= 0) { Say("BSL SIN JUGADA", StringFormat("%s: 0.01 lote arriesga más de %.2f %% (stop %.0f pips)", id, BSLRiskPct, Pips(risk))); continue; }
+      trade.SetExpertMagicNumber(Magic); trade.SetDeviationInPoints(300);
+      if(!trade.Sell(lots, S, 0, stop, tp, id)) { Say("ERROR", StringFormat("orden rechazada: %d %s", trade.ResultRetcode(), trade.ResultRetcodeDescription())); continue; }
+      double fill = trade.ResultPrice() > 0 ? trade.ResultPrice() : bid;
+      abiertas++;
+      Say("BSL ENTRADA", StringFormat("venta %.2f lotes en %.2f | alto H4 barrido %.2f (equilibrio sem. anterior %.2f) | MSS: cierre %.2f bajo %.2f | stop %.2f (%.0f pips) | objetivo %.2f (%.0f pips) | riesgo $%.2f",
+          lots, fill, nivel, eq, r[ultima].close, ref, stop, Pips(stop - fill), tp, Pips(fill - tp), lots * (stop - fill) * MoneyPerPrice(S)));
+   }
+   estado = StringFormat("BSL: %d ventas abiertas, %d altos vigilados.%s", abiertas, vivos, resumen);
+}
+
 //=============================================================== panel
 void Panel()
 {
    if(!ShowPanel) return;
+   if(Mode == MODE_BSL)
+   {
+      Comment(StringFormat("BSL (BTC)  |  %s  |  riesgo %.2f %%  |  objetivo %.1fR  |  cierre %d h  |  fin de semana: %s\nEstado: %s\nPaciencia: el EA vende solo si el alto H4 en premium se barre y llega el MSS en M15 en 2 h.",
+              S, BSLRiskPct, BSLTargetR, BSLMaxHours, BSLNoWeekend ? "no opera" : "opera", estado));
+      return;
+   }
    if(Mode == MODE_ORIGEN)
    {
       Comment(StringFormat("ORIGEN (oro)  |  %s  |  riesgo %.2f %%  |  mínimo %.1fR  |  máximo %d compras  |  %d días\nEstado: %s\nPaciencia: el EA pone compras limitadas en el borde alto de la zona; sin venta de vuelta.",
@@ -781,8 +905,9 @@ void OnTick() {}
 void OnTimer()
 {
    estado = "";
-   if(Mode != MODE_ORIGEN) Manage();
-   if(Mode == MODE_ORIGEN) OrigenLogic();
+   if(Mode == MODE_CC_M1 || Mode == MODE_CC_AMD) Manage();
+   if(Mode == MODE_BSL) BSLLogic();
+   else if(Mode == MODE_ORIGEN) OrigenLogic();
    else if(Mode == MODE_CC_AMD) AMDLogic();
    else { GuardManualTrades(); Evaluate(); }
    Panel();

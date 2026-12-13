@@ -87,3 +87,29 @@ Hipotético (`fibfvg/vuelta.py`): oro +0.20R por operación, t 1.45, mitades +0.
 - Es **opcional y en observación**: no supera al Bot 24 h y no llega a t 2.
 - Solo para la Billetera 2 (dinero real con $5K o más). No aplica a GFT: oro y operaciones de más de 24 h.
 - Diferencia con la prueba: la compra limitada se llena con el precio ask, la prueba con el bid. Habrá algunos toques justos sin llenarse.
+
+## Prueba 5: modo BSL en la demo (BTC: barrido del alto H4 en premium + MSS M15)
+Preset: `Demo_IC_BSL_BTCUSD.set` en un gráfico **BTCUSD**, Magic 7713204. Vuelve a compilar (F7): versión 1.20, que ya incluye
+Origen, CC-AMD y CC-M1.
+
+Qué hace solo, al cierre de cada vela M15:
+1. Vigila los altos fractales H4 de los últimos 5 días (velas de 18, 22, 02, 06, 10 y 14 h NY) que quedaron **arriba** del precio.
+2. Cuando el precio **barre** uno de esos altos, el alto debe estar en **premium** (arriba del equilibrio de la semana anterior).
+3. Si en las siguientes **2 horas** una vela M15 cierra **debajo del mínimo de las 8 velas previas al barrido** (MSS), vende
+   a mercado:
+   - stop = el alto desde el barrido;
+   - objetivo = 2R;
+   - riesgo 0.75 %;
+   - cierre a las 24 h.
+4. Solo una venta a la vez.
+5. Regla GFT (no estaba en la prueba): no entra del viernes 16:00 al domingo 18:00 NY y cierra el viernes a las 16:45 NY.
+
+Revisa en el log:
+- BSL ENTRADA: alto barrido, equilibrio, MSS, stop y objetivo en pips, riesgo en $.
+- BSL SIN JUGADA: anota el motivo.
+- BSL SALIDA 24H y BSL CIERRE VIERNES.
+- En el panel: los altos vigilados.
+
+Hipotético (`fibfvg/framework.py`, datos de Binance 2024–2026): 52 operaciones (~18 al año), +0.39R, t 2.48,
+mitades +0.38 / +0.41, gana 23 % de las veces a 2R. El control al azar da −0.04R. Stop mediano ~1,034 pips (BTC, 1 pip = $1).
+Es **opcional y en observación**: no supera los +0.46R del Bot 24 h.
