@@ -19,11 +19,16 @@
 //|  (02-05 NY) toma un solo lado y a las 09:30 NY el precio sigue   |
 //|  fuera de Asia de ese lado, opera a favor (con sesgo W y D),     |
 //|  stop en el medio de Asia, 2R, cierra a las 16:00 NY.            |
+//|  Modo Origen (Mode=2, solo oro): compra el primer regreso a un   |
+//|  +OB, +RB o +FVG H4 en discount (bajo el equilibrio de la semana |
+//|  anterior), stop bajo la zona - 0.1 ATR, objetivo = alto de las  |
+//|  últimas 20 velas H4 (>= 1.5R), máximo 5 días. Sin venta de      |
+//|  vuelta (la prueba la rechazó). fibfvg/vuelta.py, 13 dic 2026.   |
 //|  Log : MQL5\Files\CC_M1_Asistente_<cuenta>.csv                   |
 //|  Uso : primero en la demo de IC. Un plan = una instancia.        |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.00"
+#property version   "1.10"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -31,7 +36,8 @@ CTrade trade;
 enum ENUM_DIR  { DIR_SELL = -1,    // Venta (barrido del alto)
                  DIR_BUY  = 1 };   // Compra (barrido del bajo)
 enum ENUM_MODE { MODE_CC_M1 = 0,   // CC-M1: plan manual (tú marcas los niveles)
-                 MODE_CC_AMD = 1 }; // CC-AMD: Asia -> Londres -> NY, automático (prueba en demo)
+                 MODE_CC_AMD = 1,   // CC-AMD: Asia -> Londres -> NY, automático (prueba en demo)
+                 MODE_ORIGEN = 2 }; // Origen: compra el regreso al OB/RB/FVG H4 en discount (oro, prueba en demo)
 enum ENUM_WAIT { WAIT_NEXT_DAY_17NY = 0,   // Noticia: esperar a las 17:00 NY del día siguiente (probada, variante B)
                  WAIT_MINUTES = 1 };       // Noticia: esperar N minutos después (no probada)
 
@@ -58,6 +64,13 @@ input double    AMDRiskPct      = 1.0;          // CC-AMD: % del saldo por opera
 input double    AMDTargetR      = 2.0;          // CC-AMD: objetivo en R (probado 2R)
 input bool      AMDUseBias      = true;         // CC-AMD: solo a favor del sesgo semanal y diario (probado)
 input double    AMDGoldMinBalance = 5000;       // CC-AMD: en oro solo con la cuenta >= este saldo (regla de cuentas pequeñas)
+input double    OrigenRiskPct   = 0.5;          // Origen: % del saldo por operación (Billetera 2)
+input double    OrigenMinRR     = 1.5;          // Origen: objetivo mínimo en R (probado 1.5)
+input double    OrigenStopATR   = 0.10;         // Origen: stop = bajo de la zona - esta fracción del ATR diario (probado 0.10)
+input int       OrigenMaxOpen   = 2;            // Origen: máximo de compras abiertas a la vez
+input int       OrigenDays      = 5;            // Origen: vida de la zona y salida por tiempo (días, probado 5)
+input double    OrigenMinBalance = 5000;        // Origen: solo con la cuenta >= este saldo (oro, regla de cuentas pequeñas)
+input bool      OrigenOnlyGold  = true;         // Origen: solo en oro (solo se probó positivo en oro)
 input bool      LockStop        = true;         // devolver el stop si alguien lo aleja
 input bool      GuardManual     = true;         // revisar operaciones manuales del mismo símbolo
 input bool      CloseManualViolations = false;  // true = cerrar las manuales que rompen la regla (false = solo avisar)
@@ -450,10 +463,266 @@ void AMDLogic()
        dir == 1 ? "compra" : "venta", lots, fill, al, ah, arriba ? "alto" : "bajo", stop, Pips(MathAbs(fill - stop)), tp, Pips(MathAbs(tp - fill)), lots * MathAbs(fill - stop) * MoneyPerPrice(S)));
 }
 
+
+//=============================================================== Origen (Mode=2)
+// Velas H4 propias desde H1, alineadas como la prueba: 18, 22, 02, 06, 10, 14 h NY.
+struct Bar4 { datetime t; double o, h, l, c; };   // t = inicio en hora NY
+int BuildH4(Bar4 &b[], int nH1)
+{
+   MqlRates r[];
+   int n = CopyRates(S, PERIOD_H1, 0, nH1, r);
+   ArrayResize(b, 0);
+   if(n < 50) return 0;
+   datetime nowNY = ServerToNY(TimeTradeServer());
+   long cur = -1; int k = -1;
+   for(int i = 0; i < n; i++)
+   {
+      datetime ny = ServerToNY(r[i].time);
+      long key = ((long)ny + 6 * 3600) / (4 * 3600);
+      if(key != cur)
+      {
+         cur = key; k++; ArrayResize(b, k + 1);
+         b[k].t = (datetime)(key * 4 * 3600 - 6 * 3600);
+         b[k].o = r[i].open; b[k].h = r[i].high; b[k].l = r[i].low; b[k].c = r[i].close;
+      }
+      else { b[k].h = MathMax(b[k].h, r[i].high); b[k].l = MathMin(b[k].l, r[i].low); b[k].c = r[i].close; }
+   }
+   int m = k + 1;
+   if(m > 0 && nowNY < b[m - 1].t + 4 * 3600) m--;          // la vela en curso no cuenta
+   ArrayResize(b, m);
+   return m;
+}
+// Equilibrio de la semana anterior a la semana que contiene tNY (semana = domingo 18:00 a viernes 18:00 NY)
+double PrevWeekEQ(datetime tNY)
+{
+   long sh = (long)tNY + 6 * 3600;                           // domingo 18:00 -> lunes 00:00
+   MqlDateTime d; TimeToStruct((datetime)sh, d);
+   int dow = d.day_of_week == 0 ? 7 : d.day_of_week;         // lunes = 1
+   long lunes = sh - (sh % 86400) - (dow - 1) * 86400L;
+   datetime ws = (datetime)(lunes - 6 * 3600);               // domingo 18:00 NY
+   MqlRates r[];
+   int n = CopyRates(S, PERIOD_H1, NYToServer(ws - 7 * 86400), NYToServer(ws) - 1, r);
+   if(n < 20) return 0;
+   double hi = -DBL_MAX, lo = DBL_MAX;
+   for(int i = 0; i < n; i++) { hi = MathMax(hi, r[i].high); lo = MathMin(lo, r[i].low); }
+   return (hi + lo) / 2.0;
+}
+// ATR diario como la prueba: promedio del rango (alto - bajo) de los 14 días de trading anteriores (día = 18:00 a 18:00 NY)
+double ATRTrading()
+{
+   MqlRates r[];
+   int n = CopyRates(S, PERIOD_H1, 0, 24 * 25, r);
+   if(n < 24 * 15) return 0;
+   datetime nowNY = ServerToNY(TimeTradeServer());
+   long hoy = ((long)nowNY + 6 * 3600) / 86400;
+   double hs[], ls[]; long ks[]; int m = 0;
+   for(int i = 0; i < n; i++)
+   {
+      long key = ((long)ServerToNY(r[i].time) + 6 * 3600) / 86400;
+      if(key >= hoy) continue;
+      MqlDateTime d; TimeToStruct((datetime)(key * 86400), d);
+      if(d.day_of_week == 0 || d.day_of_week == 6) continue;
+      if(m == 0 || ks[m - 1] != key)
+      { m++; ArrayResize(hs, m); ArrayResize(ls, m); ArrayResize(ks, m); ks[m - 1] = key; hs[m - 1] = r[i].high; ls[m - 1] = r[i].low; }
+      else { hs[m - 1] = MathMax(hs[m - 1], r[i].high); ls[m - 1] = MathMin(ls[m - 1], r[i].low); }
+   }
+   if(m < 14) return 0;
+   double s = 0; for(int i = m - 14; i < m; i++) s += hs[i] - ls[i];
+   return s / 14.0;
+}
+struct Zona { string tipo; double lo, hi; datetime tav; };   // tav = hora NY en que la zona existe
+int ZonasCompra(Bar4 &b[], int n, Zona &z[])
+{
+   ArrayResize(z, 0); int k = 0;
+   bool sh[], sl[]; ArrayResize(sh, n); ArrayResize(sl, n);
+   for(int i = 0; i < n; i++) { sh[i] = false; sl[i] = false; }
+   for(int i = 2; i < n - 2; i++)
+   {
+      sh[i] = b[i].h > MathMax(b[i - 2].h, b[i - 1].h) && b[i].h >= MathMax(b[i + 1].h, b[i + 2].h);
+      sl[i] = b[i].l < MathMin(b[i - 2].l, b[i - 1].l) && b[i].l <= MathMin(b[i + 1].l, b[i + 2].l);
+   }
+   for(int i = 2; i < n - 2; i++)
+      if(sl[i])
+      {
+         double rng = b[i].h - b[i].l, cuerpo = MathMin(b[i].o, b[i].c);
+         if(rng > 0 && cuerpo - b[i].l >= 0.5 * rng)
+         { ArrayResize(z, k + 1); z[k].tipo = "RB"; z[k].lo = b[i].l; z[k].hi = cuerpo; z[k].tav = b[i + 2].t + 4 * 3600; k++; }
+      }
+   bool hay = false; double ult = 0;
+   for(int i = 3; i < n; i++)
+   {
+      if(sh[i - 2]) { hay = true; ult = b[i - 2].h; }
+      datetime tav = b[i].t + 4 * 3600;
+      if(hay && b[i].c > ult)
+      {
+         for(int j = i - 1; j > MathMax(i - 6, 0); j--)
+            if(b[j].c < b[j].o) { ArrayResize(z, k + 1); z[k].tipo = "OB"; z[k].lo = b[j].l; z[k].hi = b[j].o; z[k].tav = tav; k++; break; }
+         hay = false;
+      }
+      if(b[i - 2].h < b[i].l) { ArrayResize(z, k + 1); z[k].tipo = "FVG"; z[k].lo = b[i - 2].h; z[k].hi = b[i].l; z[k].tav = tav; k++; }
+   }
+   return k;
+}
+// cierre H4 de la vela que termina en tav (precio cuando la zona aparece)
+double CloseAt(Bar4 &b[], int n, datetime tav)
+{
+   for(int i = n - 1; i >= 0; i--) if(b[i].t + 4 * 3600 == tav) return b[i].c;
+   return 0;
+}
+string ZonaId(Zona &z) { return StringFormat("OR %s %I64d", z.tipo, (long)z.tav); }
+bool TieneOrdenOPos(string id, ulong &ord)
+{
+   ord = 0;
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      ulong t = OrderGetTicket(i);
+      if(OrderSelect(t) && OrderGetInteger(ORDER_MAGIC) == Magic && OrderGetString(ORDER_SYMBOL) == S && OrderGetString(ORDER_COMMENT) == id) { ord = t; return true; }
+   }
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = PositionGetTicket(i);
+      if(PositionSelectByTicket(t) && PositionGetInteger(POSITION_MAGIC) == Magic && PositionGetString(POSITION_SYMBOL) == S && PositionGetString(POSITION_COMMENT) == id) return true;
+   }
+   return false;
+}
+int PendientesOrigen()
+{
+   int n = 0;
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      ulong t = OrderGetTicket(i);
+      if(OrderSelect(t) && OrderGetInteger(ORDER_MAGIC) == Magic && OrderGetString(ORDER_SYMBOL) == S) n++;
+   }
+   return n;
+}
+void BorrarPendientes(string motivo)
+{
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      ulong t = OrderGetTicket(i);
+      if(!OrderSelect(t) || OrderGetInteger(ORDER_MAGIC) != Magic || OrderGetString(ORDER_SYMBOL) != S) continue;
+      string c = OrderGetString(ORDER_COMMENT);
+      if(trade.OrderDelete(t)) Say("ORIGEN BORRADA", c + ": " + motivo);
+   }
+}
+datetime lastOrigenBar = 0;
+void OrigenLogic()
+{
+   ulong tk; int abiertas = MyPositions(tk);
+   // 1) salida por tiempo de las compras abiertas
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = PositionGetTicket(i);
+      if(!PositionSelectByTicket(t) || PositionGetInteger(POSITION_MAGIC) != Magic || PositionGetString(POSITION_SYMBOL) != S) continue;
+      if(TimeTradeServer() - (datetime)PositionGetInteger(POSITION_TIME) > OrigenDays * 86400)
+      {
+         double e = PositionGetDouble(POSITION_PRICE_OPEN), pnl = PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
+         if(trade.PositionClose(t)) Say("ORIGEN SALIDA TIEMPO", StringFormat("%d días; %.1f pips; $%.2f", OrigenDays, Pips(SymbolInfoDouble(S, SYMBOL_BID) - e), pnl));
+      }
+      else if(PositionGetDouble(POSITION_SL) == 0 && LockStop)
+         Say("ORIGEN SIN STOP", "la compra no tiene stop; revisa");
+   }
+   abiertas = MyPositions(tk);
+   if(abiertas >= OrigenMaxOpen) { if(PendientesOrigen() > 0) BorrarPendientes("máximo de compras abiertas"); estado = StringFormat("Origen: %d compras abiertas (máximo %d).", abiertas, OrigenMaxOpen); return; }
+   // 2) reglas de la cuenta
+   if(OrigenOnlyGold && !IsGold()) { estado = "Origen: solo en oro (OrigenOnlyGold=true)."; return; }
+   if(AccountInfoDouble(ACCOUNT_BALANCE) < OrigenMinBalance) { if(PendientesOrigen() > 0) BorrarPendientes("saldo bajo"); estado = StringFormat("Origen: saldo menor a $%.0f; no opera oro.", OrigenMinBalance); return; }
+   // 3) se recalcula al cerrar cada vela M15
+   datetime bar = iTime(S, PERIOD_M15, 0);
+   if(bar == lastOrigenBar) return;
+   lastOrigenBar = bar;
+   Bar4 b[]; int n = BuildH4(b, 24 * 60);
+   if(n < 40) { estado = "Origen: faltan velas H1."; return; }
+   double atr = ATRTrading();
+   if(atr <= 0) { estado = "Origen: falta el ATR diario."; return; }
+   double tp = -DBL_MAX; for(int i = n - 20; i < n; i++) tp = MathMax(tp, b[i].h);
+   Zona z[]; int nz = ZonasCompra(b, n, z);
+   datetime nowNY = ServerToNY(TimeTradeServer());
+   int dg = (int)SymbolInfoInteger(S, SYMBOL_DIGITS);
+   int vivas = 0, puestas = 0;
+   string resumen = "";
+   for(int i = 0; i < nz; i++)
+   {
+      if(z[i].tav > nowNY || nowNY - z[i].tav >= OrigenDays * 86400) continue;
+      string id = ZonaId(z[i]);
+      ulong ord; bool mia = TieneOrdenOPos(id, ord);
+      double top = NormalizeDouble(z[i].hi, dg);
+      // el precio debe estar arriba de la zona cuando aparece
+      double c0 = CloseAt(b, n, z[i].tav);
+      if(c0 <= top) continue;
+      // discount: mitad de la zona bajo el equilibrio de la semana anterior
+      double eq = PrevWeekEQ(z[i].tav);
+      if(eq <= 0 || (z[i].lo + z[i].hi) / 2.0 >= eq) continue;
+      // ¿ya la tocó desde que existe? (primer toque solamente)
+      MqlRates r[];
+      int nr = CopyRates(S, PERIOD_M15, NYToServer(z[i].tav), TimeTradeServer(), r);
+      bool tocada = false;
+      for(int q = 0; q < nr; q++) if(r[q].low <= top) { tocada = true; break; }
+      if(tocada && !mia) continue;                           // ya pasó su primer toque
+      if(tocada && mia && ord == 0) continue;                // ya es una compra abierta
+      vivas++;
+      double stop = NormalizeDouble(z[i].lo - OrigenStopATR * atr, dg);
+      double risk = top - stop;
+      double rr = risk > 0 ? (tp - top) / risk : 0;
+      if(rr < OrigenMinRR)
+      {
+         if(ord > 0 && trade.OrderDelete(ord)) Say("ORIGEN BORRADA", StringFormat("%s: objetivo %.2f da %.2fR (< %.1fR)", id, tp, rr, OrigenMinRR));
+         resumen += StringFormat("\n  %s %.2f-%.2f: objetivo %.2f = %.1fR, no alcanza %.1fR", z[i].tipo, z[i].lo, z[i].hi, tp, rr, OrigenMinRR);
+         continue;
+      }
+      double tpN = NormalizeDouble(tp, dg);
+      double ask = SymbolInfoDouble(S, SYMBOL_ASK);
+      if(ord > 0)
+      {
+         if(OrderSelect(ord) && (MathAbs(OrderGetDouble(ORDER_TP) - tpN) > _Point || MathAbs(OrderGetDouble(ORDER_SL) - stop) > _Point))
+            if(trade.OrderModify(ord, top, stop, tpN, (ENUM_ORDER_TYPE_TIME)OrderGetInteger(ORDER_TYPE_TIME), (datetime)OrderGetInteger(ORDER_TIME_EXPIRATION)))
+               Say("ORIGEN AJUSTE", StringFormat("%s: stop %.2f, objetivo %.2f (%.1f pips, %.1fR)", id, stop, tpN, Pips(tpN - top), rr));
+         puestas++;
+         resumen += StringFormat("\n  %s %.2f-%.2f: compra limitada %.2f, stop %.2f (%.0f pips), objetivo %.2f (%.0f pips, %.1fR)", z[i].tipo, z[i].lo, z[i].hi, top, stop, Pips(risk), tpN, Pips(tpN - top), rr);
+         continue;
+      }
+      if(ask <= top) continue;                               // el precio ya está dentro: la prueba entra en el borde, no después
+      if(abiertas + puestas >= OrigenMaxOpen) { resumen += StringFormat("\n  %s %.2f-%.2f: en espera (máximo de órdenes)", z[i].tipo, z[i].lo, z[i].hi); continue; }
+      double lots = LotsFor(S, AccountInfoDouble(ACCOUNT_BALANCE) * OrigenRiskPct / 100.0, risk);
+      if(lots <= 0) { Say("ORIGEN SIN JUGADA", StringFormat("%s: 0.01 lote arriesga más de %.2f %% (stop %.0f pips)", id, OrigenRiskPct, Pips(risk))); continue; }
+      trade.SetExpertMagicNumber(Magic); trade.SetDeviationInPoints(30);
+      datetime vence = NYToServer(z[i].tav + OrigenDays * 86400);
+      if(trade.BuyLimit(lots, top, S, stop, tpN, ORDER_TIME_SPECIFIED, vence, id))
+      {
+         puestas++;
+         Say("ORIGEN ORDEN", StringFormat("%s: compra limitada %.2f lotes en %.2f | zona %.2f-%.2f | stop %.2f (%.0f pips) | objetivo %.2f (%.0f pips, %.1fR) | riesgo $%.2f | vence %s",
+             id, lots, top, z[i].lo, z[i].hi, stop, Pips(risk), tpN, Pips(tpN - top), rr, lots * risk * MoneyPerPrice(S), TimeToString(vence, TIME_DATE | TIME_MINUTES)));
+      }
+      else if(trade.ResultRetcode() == TRADE_RETCODE_INVALID_EXPIRATION && trade.BuyLimit(lots, top, S, stop, tpN, ORDER_TIME_GTC, 0, id))
+      {
+         puestas++;
+         Say("ORIGEN ORDEN", StringFormat("%s: compra limitada (sin vencimiento del broker; el EA la borra a los %d días) %.2f lotes en %.2f | stop %.2f | objetivo %.2f", id, OrigenDays, lots, top, stop, tpN));
+      }
+      else Say("ERROR", StringFormat("orden rechazada: %d %s", trade.ResultRetcode(), trade.ResultRetcodeDescription()));
+   }
+   // 4) borrar órdenes de zonas vencidas (si el broker no admite vencimiento)
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      ulong t = OrderGetTicket(i);
+      if(!OrderSelect(t) || OrderGetInteger(ORDER_MAGIC) != Magic || OrderGetString(ORDER_SYMBOL) != S) continue;
+      string c = OrderGetString(ORDER_COMMENT); string p[];
+      if(StringSplit(c, ' ', p) == 3 && nowNY - (datetime)StringToInteger(p[2]) >= OrigenDays * 86400)
+         if(trade.OrderDelete(t)) Say("ORIGEN VENCIDA", c);
+   }
+   estado = StringFormat("Origen: %d compras abiertas, %d zonas vivas, %d órdenes. Objetivo (alto 20 velas H4) %.2f. ATR %.2f.%s",
+                         abiertas, vivas, PendientesOrigen(), tp, atr, resumen);
+}
+
 //=============================================================== panel
 void Panel()
 {
    if(!ShowPanel) return;
+   if(Mode == MODE_ORIGEN)
+   {
+      Comment(StringFormat("ORIGEN (oro)  |  %s  |  riesgo %.2f %%  |  mínimo %.1fR  |  máximo %d compras  |  %d días\nEstado: %s\nPaciencia: el EA pone compras limitadas en el borde alto de la zona; sin venta de vuelta.",
+              S, OrigenRiskPct, OrigenMinRR, OrigenMaxOpen, OrigenDays, estado));
+      return;
+   }
    if(Mode == MODE_CC_AMD)
    {
       Comment(StringFormat("CC-AMD  |  %s  |  riesgo %.2f %%  |  objetivo %.1fR  |  sesgo W+D: %s\nSesgo semanal %d   diario %d\nEstado: %s\nPaciencia: el EA entra solo a las 09:30 NY y cierra a las 16:00.",
@@ -512,8 +781,9 @@ void OnTick() {}
 void OnTimer()
 {
    estado = "";
-   Manage();
-   if(Mode == MODE_CC_AMD) AMDLogic();
+   if(Mode != MODE_ORIGEN) Manage();
+   if(Mode == MODE_ORIGEN) OrigenLogic();
+   else if(Mode == MODE_CC_AMD) AMDLogic();
    else { GuardManualTrades(); Evaluate(); }
    Panel();
 }

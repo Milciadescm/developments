@@ -52,3 +52,38 @@ Qué hace solo, cada día de lunes a viernes:
 4. Oro solo si el saldo es >= `AMDGoldMinBalance` ($5,000); con menos anota AMD SIN JUGADA.
 Revisa en el log: AMD ENTRADA (lote, stop y objetivo en pips), AMD SIN JUGADA (con el motivo) y AMD CIERRE 16:00.
 Hipotético (backtest corregido el 11 dic 2026): oro con sesgo W + D +0.17R, t 2.54; Nasdaq +0.16R, t 1.86. Es **opcional**: no supera al Bot 24 h.
+
+
+## Prueba 4: modo Origen en la demo (oro: compra el regreso al OB de origen)
+Preset: `Demo_IC_Origen_XAUUSD.set` en un gráfico **XAUUSD** (cualquier temporalidad), Magic 7713203. Vuelve a compilar (F7):
+el archivo `CC_M1_Asistente.mq5` es nuevo (versión 1.10).
+
+Qué hace solo, al cierre de cada vela M15:
+1. Arma velas H4 de 18, 22, 02, 06, 10 y 14 h NY (como la prueba; las H4 del servidor de IC empiezan una hora antes).
+2. Busca zonas de compra recientes (últimos 5 días): +OB, +RB y +FVG.
+3. Solo usa zonas en **discount** (debajo del equilibrio de la semana anterior) y con el precio **arriba** de la zona cuando aparece.
+4. Pone una **compra limitada** en el borde alto de la zona:
+   - stop = bajo de la zona − 0.1 × ATR diario;
+   - objetivo = alto de las últimas 20 velas H4;
+   - si el objetivo da menos de 1.5R, no pone la orden; si ya la había puesto, la quita;
+   - riesgo 0.5 % del saldo;
+   - máximo 2 compras a la vez.
+5. Cada vela ajusta el objetivo. La orden vence a los 5 días de la zona; una compra abierta se cierra a los 5 días.
+6. **No vende de vuelta** al llegar al objetivo: la prueba lo rechazó (oro −0.47R).
+7. Solo opera con saldo de $5,000 o más (oro, regla de cuentas pequeñas).
+
+Revisa en el log:
+- ORIGEN ORDEN: zona, lote, stop y objetivo en pips, riesgo en $ y vencimiento.
+- ORIGEN AJUSTE: el EA cambió el stop o el objetivo.
+- ORIGEN BORRADA y ORIGEN VENCIDA: el EA quitó una orden.
+- ORIGEN SALIDA TIEMPO: cerró una compra a los 5 días.
+- En el panel: las zonas vivas.
+
+Al 13 dic no hay zonas vivas: el +OB 3,775–3,795 era premium y el +FVG 3,668–3,688 ya se tocó. Es normal que pasen días sin
+órdenes; en el backtest hubo unas 80 compras al año.
+
+Hipotético (`fibfvg/vuelta.py`): oro +0.20R por operación, t 1.45, mitades +0.21 / +0.19, 342 operaciones.
+- Stop mediano 94 pips; objetivo mediano 412 pips; gana solo el 26 % de las veces.
+- Es **opcional y en observación**: no supera al Bot 24 h y no llega a t 2.
+- Solo para la Billetera 2 (dinero real con $5K o más). No aplica a GFT: oro y operaciones de más de 24 h.
+- Diferencia con la prueba: la compra limitada se llena con el precio ask, la prueba con el bid. Habrá algunos toques justos sin llenarse.
