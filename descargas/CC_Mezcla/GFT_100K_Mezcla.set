@@ -1,0 +1,36 @@
+; CC MEZCLA - GOAT FUNDED TRADER $100K (Cueto & Co. Prop). Hipotetico: ~+10 % al año con caida 95 % de 4.9 % (vs 7.6 % del V2 al 0.9 %).
+; Bot 24 h 0.6 % + BSL BTC 0.3 % fijos sobre $100K. Flotante total <= 0.9 % (regla GFT 1 %), diario 3 %, trailing 6 %.
+; Todo cerrado en 24 h y el viernes 16:00 NY; BSL sin entradas el fin de semana.
+RiskProfile=GFT-Mezcla
+RiskPct=0.6
+StartBalance=100000
+MaxLossPct=6
+TrailingMaxLoss=true
+TrailOnEquity=true
+GuardBufferPct=1
+DailyLossPct=3
+MaxOpenRiskPct=1
+KeepAliveDays=0
+CompoundOnBalance=false
+MinLotIfBelow=false
+MaxRiskPctAtMinLot=3
+BrakeAfterLosses=0
+BrakeFactor=0.5
+DDBrakePct=0
+DDBrakeRiskPct=1
+SymbolsToTrade=AUTO
+UseDailySetups=true
+UseH4Setups=true
+MaxHoldHours=24
+FridayCloseHourNY=16
+WriteLog=true
+ShowPanel=true
+Magic=7714400
+EntryFromHourNY=8
+EntryToHourNY=18
+MaxOpenTrades=0
+TesterServerNYplus7=true
+UseBSL=true
+BSLRiskPct=0.3
+BSLTargetR=2.0
+BSLNoWeekend=true
