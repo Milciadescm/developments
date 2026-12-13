@@ -1,3 +1,34 @@
+# CC Mezcla v3.10 — versión ULTIMATE para la cuenta real (13 dic 2026)
+
+**Hipotético (backtest jul 2024 - dic 2026), lotes reales desde $2,500.** Script: `fibfvg/ultimate_real.py`, resultados en `results/ultimate_real.json`.
+
+Tres instancias en la misma cuenta real:
+
+| Gráfico | EA | Preset | Qué hace | Cuándo opera |
+|---|---|---|---|---|
+| US500 H1 | `CC_Mezcla.mq5` | `Real_2500_Ultimate.set` | Bot 24 h 4 % + BSL BTC 4.5 %, con freno | Siempre |
+| XAUUSD M15 | `CC_M1_Asistente.mq5` | `Ultimate_Oro_Origen_XAUUSD.set` | Compra en el regreso al OB/RB/FVG H4 en discount, 1 % | Solo con saldo de $5,000 o más |
+| XAUUSD M15 (otro gráfico) | `CC_M1_Asistente.mq5` | `Ultimate_Oro_AMD_XAUUSD.set` | CC-AMD oro con sesgo W + D, 0.5 % | Solo con saldo de $5,000 o más |
+
+**Freno (si pasa esto, entonces aquello):**
+- Tras 2 pérdidas seguidas, la mitad del riesgo.
+- Si la cuenta cae 20 % desde su máximo, el riesgo baja a 0.8 % (una quinta parte). Desde v3.10 el BSL también se reduce.
+- Si cae 30 %, el bot se detiene (HALT).
+
+Los presets de oro no tienen freno. En la simulación sí lo tenían, así que en vivo el oro arriesga un poco más que en la prueba.
+
+| Desde $2,500 | 10 % peor | Mediana | 10 % mejor |
+|---|---|---|---|
+| 12 meses | $2,801 | $4,596 | $8,581 |
+| 24 meses | $3,975 | $8,957 | $21,371 |
+| 36 meses | $6,427 | $17,593 | $51,620 |
+
+**Caídas:** la peor caída histórica fue de 20.4 %. En 1 de cada 20 caminos del Monte Carlo llega a 25.9 %, y 5.5 % de los caminos terminan el año 1 en pérdida.
+
+Para instalarlo, sigue los mismos pasos de abajo con `Real_2500_Ultimate.set`. Para el oro, abre dos gráficos XAUUSD y carga el Asistente con cada preset.
+
+---
+
 # CC Mezcla: un solo bot, dos perfiles (13 dic 2026)
 
 **Qué es:** el Bot 24 h V2 (diario y 4 horas, BTC, S&P 500 y Nasdaq, entradas de 08:00 a 18:00 NY, todo cerrado en 24 h y el

@@ -32,7 +32,7 @@
 //|     seguidas y riesgo mínimo si el saldo cae X % desde su máximo. |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "3.00"
+#property version   "3.10"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -671,7 +671,8 @@ void BSLTick()
       double bid = SymbolInfoDouble(s, SYMBOL_BID);
       double dist = stop - bid;
       if(dist <= 3 * (SymbolInfoDouble(s, SYMBOL_ASK) - bid)) { Log("SKIP", s, "setup=BSL-btc; reason=stop too close"); continue; }
-      double riskMoney = RiskBase() * BSLRiskPct / 100.0;
+      // v3.10: el freno (racha de pérdidas y caída desde el máximo) también reduce el BSL en la misma proporción
+      double riskMoney = RiskBase() * BSLRiskPct / 100.0 * (RiskPct > 0 ? EffRiskPct() / RiskPct : 1.0);
       if(MaxOpenRiskPct > 0)
       {
          double left = (MaxOpenRiskPct - 0.1) / 100.0 * RiskBase() - OpenRisk();
@@ -705,7 +706,7 @@ int OnInit()
    if(!GlobalVariableCheck(GV("last_open"))) GlobalVariableSet(GV("last_open"), (double)TimeCurrent());
    EventSetTimer(5);
    string list = ""; for(int k = 0; k < NS; k++) list += (k ? " " : "") + Sym[k];
-   Log("START", "", StringFormat("bsl=%s %.2f%% noweekend=%s; profile=%s; risk=%.2f%%; start=%.0f; symbols=%s; server_offset_h=%.1f; entry_hours_NY=%d-%d; brake=%d losses x%.2f, dd %.0f%% -> %.2f%%; max_open_trades=%d; version=3-mezcla", UseBSL ? "on" : "off", BSLRiskPct, BSLNoWeekend ? "yes" : "no", RiskProfile, RiskPct, startBal, list, ServerOffset() / 3600.0, EntryFromHourNY, EntryToHourNY, BrakeAfterLosses, BrakeFactor, DDBrakePct, DDBrakeRiskPct, MaxOpenTrades));
+   Log("START", "", StringFormat("bsl=%s %.2f%% noweekend=%s; profile=%s; risk=%.2f%%; start=%.0f; symbols=%s; server_offset_h=%.1f; entry_hours_NY=%d-%d; brake=%d losses x%.2f, dd %.0f%% -> %.2f%%; max_open_trades=%d; version=3.10-mezcla", UseBSL ? "on" : "off", BSLRiskPct, BSLNoWeekend ? "yes" : "no", RiskProfile, RiskPct, startBal, list, ServerOffset() / 3600.0, EntryFromHourNY, EntryToHourNY, BrakeAfterLosses, BrakeFactor, DDBrakePct, DDBrakeRiskPct, MaxOpenTrades));
    if(NS < 3) Print("FibFVG Prop24: only ", NS, " of 3 markets found. Set SymbolsToTrade to your broker's names.");
    return INIT_SUCCEEDED;
 }
