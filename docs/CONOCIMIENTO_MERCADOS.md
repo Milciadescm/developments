@@ -164,3 +164,29 @@ compara contra niveles al azar.
 - El bajo final, **3,639.3**, cayó dentro del **+RB del 4 dic (3,630.9–3,645.9)**, el punto de origen, y rebotó 1,008 pips.
 
 Resultado: 6 de 10, igual que una moneda. El ojo ve el caso bonito; la estadística pone las dos caras.
+
+---
+
+## Ida y vuelta: comprar el OB de origen, cerrar en la liquidez y vender de regreso — `fibfvg/vuelta.py` (13 dic 2026)
+Reglas en tiempo real:
+- **Pierna 1 (compra):** primer regreso a un +OB, +RB o +FVG H4 en discount.
+  - Entrada en el borde alto de la zona; stop bajo la zona − 0.1 ATR.
+  - Objetivo: el alto de las últimas 20 velas H4. Se exige al menos 1.5R.
+- **Pierna 2 (venta, al cerrar la compra en su objetivo):** objetivo de regreso a la entrada de la compra (el origen).
+  - Variante A: stop + 0.5 ATR.
+  - Variante B: espera un MSS M15.
+
+| Mercado | Pierna 1 compra | Llega al objetivo | Pierna 2A venta | Las 2 ganan |
+|---|---|---|---|---|
+| **Oro** | **+0.20R, t 1.45, mitades +0.21/+0.19** (342 ops, stop 94 pips, objetivo 412 pips) | 20 % | **−0.47R, t −3.5** | 3.8 % |
+| Plata | −0.18R | 19 % | −0.27R | 6.4 % |
+| Nasdaq | +0.14R, t 0.9 (2.ª mitad −0.10) | 19 % | −0.30R | 4.9 % |
+| S&P | −0.01R | 18 % | −0.11R | 6.5 % |
+| BTC | 0.00R | 22 % | −0.12R | 7.1 % |
+
+**Lección:** la compra en el origen hacia la liquidez de arriba es la mejor candidata nueva en oro. Le falta t ≥ 2 y queda en
+observación. La venta al llegar a la liquidez pierde en todos los mercados porque, al tomar la liquidez, el precio sigue. La
+semana del 4 al 11 dic fue la excepción.
+
+El bot tampoco podía comprar en 3,630.9: el +RB/+OB del 4 dic solo existe después de que el precio se va (confirmación a las
+14:00). Su primer regreso fue el 11 dic (3,639.3), día 7, fuera de la ventana de 5 días.

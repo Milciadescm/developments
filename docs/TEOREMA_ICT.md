@@ -265,3 +265,8 @@ que se sabe al abrir el jueves, el jueves es el día que MENOS continúa de los 
   bajista. La excepción es BTC: 63 % bajista.
 - Candidata: BTC, barrido del alto H4 en premium + MSS M15: +0.39R, t 2.48. No pasa el control 1. Queda en observación.
 - Detalle y entrenamiento visual: `docs/CONOCIMIENTO_MERCADOS.md`.
+
+## Ida y vuelta OB de origen → liquidez → origen (13 dic 2026)
+- La compra en un OB/RB/FVG H4 en discount con objetivo en el BSL de 20 velas H4 da en oro +0.20R, t 1.45, positivo en ambas
+  mitades (stop 94 pips, objetivo 412 pips). Es candidata en observación.
+- La venta al llegar al objetivo para volver al origen pierde (oro −0.47R, t −3.5). Las dos ganan solo 4–7 % de las veces.
