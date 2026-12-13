@@ -127,3 +127,40 @@ misma distancia; venta en la ruptura con objetivo el origen, hasta el viernes.
 lo que regresa: vender el regreso a la apertura semanal pierde −0.14R (oro, t −2.2) y −0.20R (plata, t −2.9). Esta semana fue el caso
 que sí regresó, y aun así no tocó el origen. Nivel A: es descripción, no regla. Se confirma la lección de siempre: los niveles son
 imanes y la ruptura tiende a seguir.
+
+---
+
+## Framework "draw on liquidity + PD arrays H4" con confirmación M15 — `fibfvg/framework.py` (13 dic 2026)
+Se detectan cinco estructuras en H4, implementación propia: external high/low (BSL/SSL), rejection block, order block, breaker y FVG.
+Cada una se clasifica en premium o discount según el equilibrio de la semana anterior. Se mide qué pasa en el primer toque y se
+compara contra niveles al azar.
+
+| Mercado | Toques | Reacciona 100 pips o 0.25 ATR antes de ir en contra | Control al azar | Con MSS M15 (2R) |
+|---|---|---|---|---|
+| Oro | 3,438 | 49.2 % | 51.0 % | −0.05R (en su zona −0.18R, t −2.1) |
+| Plata | 3,529 | 52.5 % | 51.8 % | −0.29R (t −4.6) |
+| Nasdaq | 3,601 | 50.5 % | 51.0 % | 0.00R |
+| S&P | 3,591 | 51.1 % | 51.7 % | 0.00R |
+| BTC | 3,564 | 49.2 % | 50.1 % | +0.04R |
+
+- Poner cada array en su zona (bajista en premium, alcista en discount) no mejora nada.
+- Única candidata: **BTC, barrido de un external high H4 en premium + MSS M15 bajista**. Dio 52 operaciones, +0.39R, t 2.48,
+  mitades +0.38/+0.41; su control da −0.04R. No pasa el control 1 (+0.39R < +0.46R). Queda en observación.
+- Lunes-martes en arrays de premium = semana bajista: **al revés en oro e índices**. Después de esos lunes-martes:
+  - el oro hace un nuevo alto de miércoles a viernes 72 % de las veces y un nuevo bajo solo 38 %;
+  - el S&P hace un nuevo alto 78 % de las veces y cierra abajo 41 % (base 43 %);
+  - en BTC sí: 63 % bajista (base 55 %, 49 semanas).
+  Tocar premium el lunes-martes anuncia continuación, no giro.
+
+**Entrenamiento visual, oro, semana del 7 al 11 dic** (GC=F − $23):
+- Mar 09:30: barrido del alto de la semana anterior, 3,797.9 → bajó 100 pips ✔.
+- Mar 20:00: barrido del bajo del lunes, 3,748.6, en Asia → subió ✔.
+- Mié 10:00, alto de 3,803.3 → siguió subiendo ✗.
+- Mié 14:00, FOMC, bajo de 3,737.5 → MSS M15 fallido ✗.
+- Mié 15:30, alto de 3,824.8 → bajó 100 pips ✔ (luego hizo el alto de 3,858.2).
+- Mié 20:00, +OB de 3,775–3,795 → subió ✔.
+- Jue 12:15, bajo de 3,717 → subió 100 pips ✔ y después colapsó.
+- Vie 02:00–03:30, tres -FVG → los tres fallaron ✗.
+- El bajo final, **3,639.3**, cayó dentro del **+RB del 4 dic (3,630.9–3,645.9)**, el punto de origen, y rebotó 1,008 pips.
+
+Resultado: 6 de 10, igual que una moneda. El ojo ve el caso bonito; la estadística pone las dos caras.

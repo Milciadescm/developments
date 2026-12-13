@@ -258,3 +258,10 @@ que se sabe al abrir el jueves, el jueves es el día que MENOS continúa de los 
 - Regreso al punto de origen en la semana: pasa 20–25 % de las veces y la ruptura sigue más de lo que regresa
   (`fibfvg/origen_semanal.py`).
 - Detalle por mercado: `docs/CONOCIMIENTO_MERCADOS.md`.
+
+## Framework de 5 PD arrays H4 + MSS M15 (13 dic 2026)
+- Las estructuras BSL/SSL, RB, OB, BRK y FVG en H4 reaccionan 49–52 %, igual que niveles al azar. Premium/discount no ayuda.
+- Lunes-martes en premium anuncia continuación al alza en oro e índices (nuevo alto miércoles-viernes 72–78 %), no una semana
+  bajista. La excepción es BTC: 63 % bajista.
+- Candidata: BTC, barrido del alto H4 en premium + MSS M15: +0.39R, t 2.48. No pasa el control 1. Queda en observación.
+- Detalle y entrenamiento visual: `docs/CONOCIMIENTO_MERCADOS.md`.
