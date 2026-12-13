@@ -83,7 +83,7 @@ def mercado(sym):
         else:
             R1, m, ok = sim(H, L, C, j, np.searchsorted(T, T[j] + 5 * DIA), e, stop, tp, dr)
         sp = spread(sym, e)
-        fila = dict(dr=dr, tipo=tipo, R1=R1 - sp / r1, ok1=ok, stop1_pips=r1 / pip, obj1_pips=abs(tp - e) / pip,
+        fila = dict(t=T[j], dr=dr, tipo=tipo, R1=R1 - sp / r1, ok1=ok, stop1_pips=r1 / pip, obj1_pips=abs(tp - e) / pip,
                     mitad=1 if T[j] < SPLIT else 2, R2A=np.nan, R2B=np.nan)
         if ok:
             # pierna 2A: venta en el objetivo, stop +0.5 ATR, objetivo = origen (entrada de la pierna 1)

@@ -190,3 +190,31 @@ semana del 4 al 11 dic fue la excepción.
 
 El bot tampoco podía comprar en 3,630.9: el +RB/+OB del 4 dic solo existe después de que el precio se va (confirmación a las
 14:00). Su primer regreso fue el 11 dic (3,639.3), día 7, fuera de la ventana de 5 días.
+
+---
+
+## Balance de estrategias — `fibfvg/balance.py` (13 dic 2026)
+Periodo común: jul 2024 – dic 2026. Riesgo por estrategia en pasos gruesos. Se exigen las dos mitades positivas y los límites de
+caída (histórica y Monte Carlo 95 %).
+
+**Prop (GFT $100K, operaciones de menos de 24 h):**
+
+| Mezcla | Al año | Peor caída | MC 95 % | Peor día | Operaciones al año | t meses |
+|---|---|---|---|---|---|---|
+| Actual: Bot 24 h 0.75 % | 10.2 % | 3.3 % | **6.4 %** (pasa la línea de 6 %) | −1.5 % | 29 | 1.77 |
+| **Bot 24 h 0.75 % + BSL BTC 0.25 %** | **11.9 %** | 3.3 % | 5.97 % | −1.5 % | 43 | 2.02 |
+| Bot 24 h 0.5 % + BSL BTC 0.75 % | 11.6 % | 2.8 % | 5.4 % | −1.5 % | 43 | 2.62 |
+| Bot 24 h 0.5 % + BSL BTC 0.5 % | 10.0 % | 2.6 % | 4.6 % | −1.0 % | 43 | 2.42 |
+
+**Real (Billetera 2, >= $5K):**
+
+| Mezcla | Al año | Peor caída | MC 95 % | Operaciones al año | t meses |
+|---|---|---|---|---|---|
+| Actual: Bot 24 h 0.5 % | 6.8 % | 2.2 % | 4.3 % | 29 | 1.77 |
+| Bot 24 h solo 1.25 % (mismo riesgo que la mezcla) | 17.3 % | 5.4 % | 10.5 % | 29 | 1.76 |
+| **Bot 24 h 1 % + Bot 24 h oro 0.5 % + plata 1 % + CC-AMD Nasdaq 0.25 % + CC-AMD oro 0.5 % + BSL BTC 1 %** | **28.7 %** | 4.6 % | 9.6 % | 164 | 3.2 |
+
+Origen oro recibe 0 % de riesgo: en el periodo común da +0.21R, pero con t 1.0 (mucha variación).
+
+**Lección:** con el mismo riesgo, combinar estrategias que operan en momentos distintos casi duplica la ganancia anual (17 % → 29 %)
+y sube el t de los meses de 1.8 a 3.2. Los riesgos se escogieron con los mismos datos, así que primero hay que confirmarlo en la demo.

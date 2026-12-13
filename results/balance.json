@@ -1,0 +1,278 @@
+{
+ "estrategias": {
+  "B24": {
+   "n": 70,
+   "por_anio": 28.8,
+   "R": 0.464,
+   "t": 2.12
+  },
+  "B24oro": {
+   "n": 22,
+   "por_anio": 9.1,
+   "R": 0.141,
+   "t": 0.7
+  },
+  "B24plata": {
+   "n": 20,
+   "por_anio": 8.2,
+   "R": 0.174,
+   "t": 0.91
+  },
+  "AMDnas": {
+   "n": 131,
+   "por_anio": 53.9,
+   "R": 0.085,
+   "t": 0.75
+  },
+  "AMDoro": {
+   "n": 121,
+   "por_anio": 49.8,
+   "R": 0.137,
+   "t": 1.76
+  },
+  "BSLbtc": {
+   "n": 34,
+   "por_anio": 14.0,
+   "R": 0.426,
+   "t": 2.03
+  },
+  "ORIoro": {
+   "n": 175,
+   "por_anio": 72.1,
+   "R": 0.215,
+   "t": 1.02
+  }
+ },
+ "prop_actual (B24 al 0.75 %)": {
+  "riesgos": {
+   "B24": 0.75,
+   "AMDnas": 0,
+   "BSLbtc": 0
+  },
+  "anual_pct": 10.2,
+  "caida_pct": 3.29,
+  "peor_dia_pct": -1.53,
+  "operaciones_anio": 28.8,
+  "mitad1_anual_pct": 11.6,
+  "mitad2_anual_pct": 9.1,
+  "t_meses": 1.77,
+  "mc_caida_95_pct": 6.4,
+  "mc_anual_mediana_pct": 9.7,
+  "mc_anual_peor10_pct": 4.3
+ },
+ "prop_mejores": [
+  {
+   "riesgos": {
+    "B24": 0.75,
+    "AMDnas": 0.0,
+    "BSLbtc": 0.25
+   },
+   "anual_pct": 11.9,
+   "caida_pct": 3.33,
+   "peor_dia_pct": -1.53,
+   "operaciones_anio": 42.8,
+   "mitad1_anual_pct": 13.2,
+   "mitad2_anual_pct": 10.8,
+   "t_meses": 2.02,
+   "mc_caida_95_pct": 5.97,
+   "mc_anual_mediana_pct": 11.7,
+   "mc_anual_peor10_pct": 5.8
+  },
+  {
+   "riesgos": {
+    "B24": 0.5,
+    "AMDnas": 0.0,
+    "BSLbtc": 0.75
+   },
+   "anual_pct": 11.6,
+   "caida_pct": 2.82,
+   "peor_dia_pct": -1.53,
+   "operaciones_anio": 42.8,
+   "mitad1_anual_pct": 12.4,
+   "mitad2_anual_pct": 10.9,
+   "t_meses": 2.62,
+   "mc_caida_95_pct": 5.44,
+   "mc_anual_mediana_pct": 11.4,
+   "mc_anual_peor10_pct": 6.5
+  },
+  {
+   "riesgos": {
+    "B24": 0.5,
+    "AMDnas": 0.25,
+    "BSLbtc": 0.5
+   },
+   "anual_pct": 11.2,
+   "caida_pct": 2.95,
+   "peor_dia_pct": -1.02,
+   "operaciones_anio": 96.8,
+   "mitad1_anual_pct": 13.0,
+   "mitad2_anual_pct": 9.7,
+   "t_meses": 2.49,
+   "mc_caida_95_pct": 5.7,
+   "mc_anual_mediana_pct": 11.2,
+   "mc_anual_peor10_pct": 6.3
+  },
+  {
+   "riesgos": {
+    "B24": 0.5,
+    "AMDnas": 0.0,
+    "BSLbtc": 0.5
+   },
+   "anual_pct": 10.0,
+   "caida_pct": 2.57,
+   "peor_dia_pct": -1.02,
+   "operaciones_anio": 42.8,
+   "mitad1_anual_pct": 10.8,
+   "mitad2_anual_pct": 9.2,
+   "t_meses": 2.42,
+   "mc_caida_95_pct": 4.55,
+   "mc_anual_mediana_pct": 9.8,
+   "mc_anual_peor10_pct": 5.5
+  },
+  {
+   "riesgos": {
+    "B24": 0.5,
+    "AMDnas": 0.25,
+    "BSLbtc": 0.25
+   },
+   "anual_pct": 9.6,
+   "caida_pct": 2.86,
+   "peor_dia_pct": -1.02,
+   "operaciones_anio": 96.8,
+   "mitad1_anual_pct": 11.4,
+   "mitad2_anual_pct": 8.1,
+   "t_meses": 2.25,
+   "mc_caida_95_pct": 5.56,
+   "mc_anual_mediana_pct": 9.5,
+   "mc_anual_peor10_pct": 5.0
+  }
+ ],
+ "real_actual (B24 al 0.5 %)": {
+  "riesgos": {
+   "B24": 0.5,
+   "B24oro": 0,
+   "B24plata": 0,
+   "AMDnas": 0,
+   "AMDoro": 0,
+   "BSLbtc": 0,
+   "ORIoro": 0
+  },
+  "anual_pct": 6.8,
+  "caida_pct": 2.2,
+  "peor_dia_pct": -1.02,
+  "operaciones_anio": 28.8,
+  "mitad1_anual_pct": 7.7,
+  "mitad2_anual_pct": 6.0,
+  "t_meses": 1.77,
+  "mc_caida_95_pct": 4.3,
+  "mc_anual_mediana_pct": 6.5,
+  "mc_anual_peor10_pct": 2.9
+ },
+ "real_mejores": [
+  {
+   "riesgos": {
+    "B24": 1.0,
+    "B24oro": 0.5,
+    "B24plata": 1.0,
+    "AMDnas": 0.25,
+    "AMDoro": 0.5,
+    "BSLbtc": 1.0,
+    "ORIoro": 0.0
+   },
+   "anual_pct": 28.7,
+   "caida_pct": 4.58,
+   "peor_dia_pct": -2.63,
+   "operaciones_anio": 163.9,
+   "mitad1_anual_pct": 29.5,
+   "mitad2_anual_pct": 28.0,
+   "t_meses": 3.2,
+   "mc_caida_95_pct": 9.58,
+   "mc_anual_mediana_pct": 28.7,
+   "mc_anual_peor10_pct": 17.4
+  },
+  {
+   "riesgos": {
+    "B24": 1.0,
+    "B24oro": 1.0,
+    "B24plata": 0.5,
+    "AMDnas": 0.25,
+    "AMDoro": 0.5,
+    "BSLbtc": 1.0,
+    "ORIoro": 0.0
+   },
+   "anual_pct": 28.6,
+   "caida_pct": 5.45,
+   "peor_dia_pct": -2.11,
+   "operaciones_anio": 163.9,
+   "mitad1_anual_pct": 32.1,
+   "mitad2_anual_pct": 25.6,
+   "t_meses": 3.11,
+   "mc_caida_95_pct": 9.84,
+   "mc_anual_mediana_pct": 28.7,
+   "mc_anual_peor10_pct": 17.3
+  },
+  {
+   "riesgos": {
+    "B24": 1.0,
+    "B24oro": 0.25,
+    "B24plata": 1.0,
+    "AMDnas": 0.25,
+    "AMDoro": 0.5,
+    "BSLbtc": 1.0,
+    "ORIoro": 0.0
+   },
+   "anual_pct": 28.3,
+   "caida_pct": 4.56,
+   "peor_dia_pct": -2.63,
+   "operaciones_anio": 163.9,
+   "mitad1_anual_pct": 28.7,
+   "mitad2_anual_pct": 28.0,
+   "t_meses": 3.18,
+   "mc_caida_95_pct": 9.43,
+   "mc_anual_mediana_pct": 28.4,
+   "mc_anual_peor10_pct": 17.1
+  },
+  {
+   "riesgos": {
+    "B24": 1.0,
+    "B24oro": 1.0,
+    "B24plata": 0.25,
+    "AMDnas": 0.25,
+    "AMDoro": 0.5,
+    "BSLbtc": 1.0,
+    "ORIoro": 0.0
+   },
+   "anual_pct": 28.2,
+   "caida_pct": 5.63,
+   "peor_dia_pct": -2.04,
+   "operaciones_anio": 163.9,
+   "mitad1_anual_pct": 32.5,
+   "mitad2_anual_pct": 24.5,
+   "t_meses": 3.05,
+   "mc_caida_95_pct": 9.81,
+   "mc_anual_mediana_pct": 28.2,
+   "mc_anual_peor10_pct": 16.9
+  },
+  {
+   "riesgos": {
+    "B24": 1.0,
+    "B24oro": 1.0,
+    "B24plata": 1.0,
+    "AMDnas": 0.0,
+    "AMDoro": 0.5,
+    "BSLbtc": 1.0,
+    "ORIoro": 0.0
+   },
+   "anual_pct": 28.1,
+   "caida_pct": 5.68,
+   "peor_dia_pct": -2.63,
+   "operaciones_anio": 109.9,
+   "mitad1_anual_pct": 28.8,
+   "mitad2_anual_pct": 27.4,
+   "t_meses": 3.07,
+   "mc_caida_95_pct": 9.49,
+   "mc_anual_mediana_pct": 27.9,
+   "mc_anual_peor10_pct": 16.6
+  }
+ ]
+}
