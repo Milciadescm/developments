@@ -229,3 +229,17 @@ Continuación: oro **+0.08R, t 2.25** (mitades +0.07 / +0.11; es la misma ventaj
 Imán del true open (a las 06:00 ir hacia la apertura de medianoche, 1:1): −0.03 a −0.06R en los 6 mercados.
 → El tiempo ordena el día, pero ninguna regla de cuartos pasa los 4 controles. Sirve para la narrativa: **en índices no buscar el
 extremo del día antes de las 06:00; la manipulación llega en la apertura de NY y el movimiento se completa en la tarde.**
+
+## Cuartos semanales: el jueves en índices (13 dic 2026) — `python -m fibfvg.jueves`
+Dirección de la semana conocida AL ABRIR el día (precio vs true open semanal = apertura del martes). Entrada a la apertura del día,
+stop al otro lado del día anterior, objetivo 2R o el extremo de la semana, cierre a las 18:00 NY (cabe en 24 h). Hipotético.
+| | Nasdaq | S&P | Oro | BTC |
+|---|---|---|---|---|
+| Miércoles pasa el extremo de la semana a favor | 66 % | 70 % | 65 % | 55 % |
+| **Jueves** pasa el extremo de la semana a favor | 58 % | 62 % | 52 % | 43 % |
+| Viernes | 56 % | 60 % | 48 % | 50 % |
+| Operar el jueves a favor de la semana, 2R | **−0.11R** (t −1.7) | −0.10R | −0.05R | +0.03R |
+| Jueves, objetivo = extremo de la semana | **−0.12R** (t −2.2) | −0.05R | −0.04R | −0.03R |
+| Jueves + sesgo de la semana anterior, 2R | −0.06R | 0.00R | +0.04R | +0.14R (77 ops) |
+**El 69–70 % del jueves de la prueba de cuartos era a posteriori** (la dirección se definía con el cierre del jueves). Sabiendo solo lo
+que se sabe al abrir el jueves, el jueves es el día que MENOS continúa de los tres y operarlo pierde en índices. Rechazado.
