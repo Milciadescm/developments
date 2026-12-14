@@ -1,0 +1,1830 @@
+{
+ "Conservador": {
+  "50/25/25 fijo": [
+   {
+    "anio": 2027,
+    "cuentas": 2,
+    "pagos_gft": 3380,
+    "broker": 3595,
+    "banco": 845,
+    "patrimonio": 4440,
+    "gastos_del_anio": 845,
+    "gastos_acumulados": 845
+   },
+   {
+    "anio": 2028,
+    "cuentas": 8,
+    "pagos_gft": 9802,
+    "broker": 5266,
+    "banco": 3321,
+    "patrimonio": 8587,
+    "gastos_del_anio": 2450,
+    "gastos_acumulados": 3296
+   },
+   {
+    "anio": 2029,
+    "cuentas": 10,
+    "pagos_gft": 29102,
+    "broker": 19486,
+    "banco": 10696,
+    "patrimonio": 30181,
+    "gastos_del_anio": 7275,
+    "gastos_acumulados": 10571
+   },
+   {
+    "anio": 2030,
+    "cuentas": 10,
+    "pagos_gft": 36332,
+    "broker": 44101,
+    "banco": 20100,
+    "patrimonio": 64201,
+    "gastos_del_anio": 9083,
+    "gastos_acumulados": 19654
+   },
+   {
+    "anio": 2031,
+    "cuentas": 10,
+    "pagos_gft": 36078,
+    "broker": 77698,
+    "banco": 29722,
+    "patrimonio": 107420,
+    "gastos_del_anio": 9020,
+    "gastos_acumulados": 28673
+   },
+   {
+    "anio": 2032,
+    "cuentas": 10,
+    "pagos_gft": 35851,
+    "broker": 117165,
+    "banco": 42546,
+    "patrimonio": 159712,
+    "gastos_del_anio": 8963,
+    "gastos_acumulados": 37636
+   },
+   {
+    "anio": 2033,
+    "cuentas": 10,
+    "pagos_gft": 35646,
+    "broker": 117063,
+    "banco": 82451,
+    "patrimonio": 199513,
+    "gastos_del_anio": 8911,
+    "gastos_acumulados": 46548
+   },
+   {
+    "anio": 2034,
+    "cuentas": 10,
+    "pagos_gft": 35461,
+    "broker": 124382,
+    "banco": 116277,
+    "patrimonio": 240660,
+    "gastos_del_anio": 8865,
+    "gastos_acumulados": 55413
+   },
+   {
+    "anio": 2035,
+    "cuentas": 10,
+    "pagos_gft": 35295,
+    "broker": 146385,
+    "banco": 138322,
+    "patrimonio": 284707,
+    "gastos_del_anio": 8824,
+    "gastos_acumulados": 64236
+   },
+   {
+    "anio": 2036,
+    "cuentas": 10,
+    "pagos_gft": 35145,
+    "broker": 170009,
+    "banco": 161983,
+    "patrimonio": 331992,
+    "gastos_del_anio": 8786,
+    "gastos_acumulados": 73023
+   },
+   {
+    "anio": 2037,
+    "cuentas": 10,
+    "pagos_gft": 35011,
+    "broker": 195383,
+    "banco": 187390,
+    "patrimonio": 382773,
+    "gastos_del_anio": 8753,
+    "gastos_acumulados": 81776
+   },
+   {
+    "anio": 2038,
+    "cuentas": 10,
+    "pagos_gft": 34890,
+    "broker": 222644,
+    "banco": 214681,
+    "patrimonio": 437325,
+    "gastos_del_anio": 8722,
+    "gastos_acumulados": 90498
+   },
+   {
+    "anio": 2039,
+    "cuentas": 10,
+    "pagos_gft": 34781,
+    "broker": 251940,
+    "banco": 244005,
+    "patrimonio": 495945,
+    "gastos_del_anio": 8695,
+    "gastos_acumulados": 99193
+   },
+   {
+    "anio": 2040,
+    "cuentas": 10,
+    "pagos_gft": 34683,
+    "broker": 283430,
+    "banco": 275519,
+    "patrimonio": 558949,
+    "gastos_del_anio": 8671,
+    "gastos_acumulados": 107864
+   },
+   {
+    "anio": 2041,
+    "cuentas": 10,
+    "pagos_gft": 34594,
+    "broker": 317284,
+    "banco": 309395,
+    "patrimonio": 626679,
+    "gastos_del_anio": 8649,
+    "gastos_acumulados": 116512
+   }
+  ],
+  "60/25/15 fijo": [
+   {
+    "anio": 2027,
+    "cuentas": 2,
+    "pagos_gft": 3380,
+    "broker": 3933,
+    "banco": 845,
+    "patrimonio": 4778,
+    "gastos_del_anio": 507,
+    "gastos_acumulados": 507
+   },
+   {
+    "anio": 2028,
+    "cuentas": 9,
+    "pagos_gft": 9802,
+    "broker": 5949,
+    "banco": 3321,
+    "patrimonio": 9270,
+    "gastos_del_anio": 1470,
+    "gastos_acumulados": 1977
+   },
+   {
+    "anio": 2029,
+    "cuentas": 10,
+    "pagos_gft": 32482,
+    "broker": 26120,
+    "banco": 11541,
+    "patrimonio": 37661,
+    "gastos_del_anio": 4872,
+    "gastos_acumulados": 6850
+   },
+   {
+    "anio": 2030,
+    "cuentas": 10,
+    "pagos_gft": 35994,
+    "broker": 56620,
+    "banco": 20886,
+    "patrimonio": 77506,
+    "gastos_del_anio": 5399,
+    "gastos_acumulados": 12249
+   },
+   {
+    "anio": 2031,
+    "cuentas": 10,
+    "pagos_gft": 35774,
+    "broker": 98274,
+    "banco": 30456,
+    "patrimonio": 128730,
+    "gastos_del_anio": 5366,
+    "gastos_acumulados": 17615
+   },
+   {
+    "anio": 2032,
+    "cuentas": 10,
+    "pagos_gft": 35577,
+    "broker": 120586,
+    "banco": 52076,
+    "patrimonio": 172662,
+    "gastos_del_anio": 5337,
+    "gastos_acumulados": 22951
+   },
+   {
+    "anio": 2033,
+    "cuentas": 10,
+    "pagos_gft": 35399,
+    "broker": 120479,
+    "banco": 95754,
+    "patrimonio": 216233,
+    "gastos_del_anio": 5310,
+    "gastos_acumulados": 28261
+   },
+   {
+    "anio": 2034,
+    "cuentas": 10,
+    "pagos_gft": 35239,
+    "broker": 136772,
+    "banco": 125198,
+    "patrimonio": 261970,
+    "gastos_del_anio": 5286,
+    "gastos_acumulados": 33547
+   },
+   {
+    "anio": 2035,
+    "cuentas": 10,
+    "pagos_gft": 35095,
+    "broker": 161267,
+    "banco": 149744,
+    "patrimonio": 311012,
+    "gastos_del_anio": 5264,
+    "gastos_acumulados": 38811
+   },
+   {
+    "anio": 2036,
+    "cuentas": 10,
+    "pagos_gft": 34966,
+    "broker": 187575,
+    "banco": 176097,
+    "patrimonio": 363673,
+    "gastos_del_anio": 5245,
+    "gastos_acumulados": 44056
+   },
+   {
+    "anio": 2037,
+    "cuentas": 10,
+    "pagos_gft": 34849,
+    "broker": 215839,
+    "banco": 204402,
+    "patrimonio": 420240,
+    "gastos_del_anio": 5227,
+    "gastos_acumulados": 49284
+   },
+   {
+    "anio": 2038,
+    "cuentas": 10,
+    "pagos_gft": 34744,
+    "broker": 246211,
+    "banco": 234810,
+    "patrimonio": 481021,
+    "gastos_del_anio": 5212,
+    "gastos_acumulados": 54495
+   },
+   {
+    "anio": 2039,
+    "cuentas": 10,
+    "pagos_gft": 34650,
+    "broker": 278856,
+    "banco": 267488,
+    "patrimonio": 546344,
+    "gastos_del_anio": 5197,
+    "gastos_acumulados": 59693
+   },
+   {
+    "anio": 2040,
+    "cuentas": 10,
+    "pagos_gft": 34565,
+    "broker": 313951,
+    "banco": 302613,
+    "patrimonio": 616564,
+    "gastos_del_anio": 5185,
+    "gastos_acumulados": 64877
+   },
+   {
+    "anio": 2041,
+    "cuentas": 10,
+    "pagos_gft": 34488,
+    "broker": 351685,
+    "banco": 340374,
+    "patrimonio": 692059,
+    "gastos_del_anio": 5173,
+    "gastos_acumulados": 70051
+   }
+  ],
+  "70/20/10 fijo": [
+   {
+    "anio": 2027,
+    "cuentas": 3,
+    "pagos_gft": 3380,
+    "broker": 3511,
+    "banco": 676,
+    "patrimonio": 4187,
+    "gastos_del_anio": 338,
+    "gastos_acumulados": 338
+   },
+   {
+    "anio": 2028,
+    "cuentas": 10,
+    "pagos_gft": 13182,
+    "broker": 8717,
+    "banco": 3333,
+    "patrimonio": 12050,
+    "gastos_del_anio": 1318,
+    "gastos_acumulados": 1656
+   },
+   {
+    "anio": 2029,
+    "cuentas": 10,
+    "pagos_gft": 35524,
+    "broker": 36050,
+    "banco": 10537,
+    "patrimonio": 46587,
+    "gastos_del_anio": 3552,
+    "gastos_acumulados": 5209
+   },
+   {
+    "anio": 2030,
+    "cuentas": 10,
+    "pagos_gft": 35351,
+    "broker": 73374,
+    "banco": 17924,
+    "patrimonio": 91298,
+    "gastos_del_anio": 3535,
+    "gastos_acumulados": 8744
+   },
+   {
+    "anio": 2031,
+    "cuentas": 10,
+    "pagos_gft": 35196,
+    "broker": 123877,
+    "banco": 26023,
+    "patrimonio": 149900,
+    "gastos_del_anio": 3520,
+    "gastos_acumulados": 12263
+   },
+   {
+    "anio": 2032,
+    "cuentas": 10,
+    "pagos_gft": 35057,
+    "broker": 123780,
+    "banco": 70496,
+    "patrimonio": 194275,
+    "gastos_del_anio": 3506,
+    "gastos_acumulados": 15769
+   },
+   {
+    "anio": 2033,
+    "cuentas": 10,
+    "pagos_gft": 34931,
+    "broker": 128341,
+    "banco": 111636,
+    "patrimonio": 239977,
+    "gastos_del_anio": 3493,
+    "gastos_acumulados": 19262
+   },
+   {
+    "anio": 2034,
+    "cuentas": 10,
+    "pagos_gft": 34818,
+    "broker": 152760,
+    "banco": 136111,
+    "patrimonio": 288871,
+    "gastos_del_anio": 3482,
+    "gastos_acumulados": 22744
+   },
+   {
+    "anio": 2035,
+    "cuentas": 10,
+    "pagos_gft": 34716,
+    "broker": 178995,
+    "banco": 162397,
+    "patrimonio": 341392,
+    "gastos_del_anio": 3472,
+    "gastos_acumulados": 26216
+   },
+   {
+    "anio": 2036,
+    "cuentas": 10,
+    "pagos_gft": 34624,
+    "broker": 207189,
+    "banco": 190637,
+    "patrimonio": 397825,
+    "gastos_del_anio": 3462,
+    "gastos_acumulados": 29678
+   },
+   {
+    "anio": 2037,
+    "cuentas": 10,
+    "pagos_gft": 34542,
+    "broker": 237494,
+    "banco": 220983,
+    "patrimonio": 458477,
+    "gastos_del_anio": 3454,
+    "gastos_acumulados": 33132
+   },
+   {
+    "anio": 2038,
+    "cuentas": 10,
+    "pagos_gft": 34468,
+    "broker": 270074,
+    "banco": 253600,
+    "patrimonio": 523674,
+    "gastos_del_anio": 3447,
+    "gastos_acumulados": 36579
+   },
+   {
+    "anio": 2039,
+    "cuentas": 10,
+    "pagos_gft": 34401,
+    "broker": 305105,
+    "banco": 288664,
+    "patrimonio": 593770,
+    "gastos_del_anio": 3440,
+    "gastos_acumulados": 40019
+   },
+   {
+    "anio": 2040,
+    "cuentas": 10,
+    "pagos_gft": 34341,
+    "broker": 342777,
+    "banco": 326366,
+    "patrimonio": 669143,
+    "gastos_del_anio": 3434,
+    "gastos_acumulados": 43453
+   },
+   {
+    "anio": 2041,
+    "cuentas": 10,
+    "pagos_gft": 34287,
+    "broker": 383292,
+    "banco": 366908,
+    "patrimonio": 750200,
+    "gastos_del_anio": 3429,
+    "gastos_acumulados": 46882
+   }
+  ],
+  "Escalonado A: 80/15/5 hasta 10 cuentas, luego 50/25/25": [
+   {
+    "anio": 2027,
+    "cuentas": 3,
+    "pagos_gft": 3380,
+    "broker": 3849,
+    "banco": 507,
+    "patrimonio": 4356,
+    "gastos_del_anio": 169,
+    "gastos_acumulados": 169
+   },
+   {
+    "anio": 2028,
+    "cuentas": 10,
+    "pagos_gft": 13182,
+    "broker": 10499,
+    "banco": 2500,
+    "patrimonio": 12998,
+    "gastos_del_anio": 659,
+    "gastos_acumulados": 828
+   },
+   {
+    "anio": 2029,
+    "cuentas": 10,
+    "pagos_gft": 35524,
+    "broker": 31385,
+    "banco": 11455,
+    "patrimonio": 42841,
+    "gastos_del_anio": 8881,
+    "gastos_acumulados": 9709
+   },
+   {
+    "anio": 2030,
+    "cuentas": 10,
+    "pagos_gft": 35351,
+    "broker": 59913,
+    "banco": 20637,
+    "patrimonio": 80550,
+    "gastos_del_anio": 8838,
+    "gastos_acumulados": 18547
+   },
+   {
+    "anio": 2031,
+    "cuentas": 10,
+    "pagos_gft": 35196,
+    "broker": 98919,
+    "banco": 30055,
+    "patrimonio": 128975,
+    "gastos_del_anio": 8799,
+    "gastos_acumulados": 27346
+   },
+   {
+    "anio": 2032,
+    "cuentas": 10,
+    "pagos_gft": 35057,
+    "broker": 116768,
+    "banco": 52214,
+    "patrimonio": 168982,
+    "gastos_del_anio": 8764,
+    "gastos_acumulados": 36110
+   },
+   {
+    "anio": 2033,
+    "cuentas": 10,
+    "pagos_gft": 34931,
+    "broker": 116705,
+    "banco": 91818,
+    "patrimonio": 208523,
+    "gastos_del_anio": 8733,
+    "gastos_acumulados": 44843
+   },
+   {
+    "anio": 2034,
+    "cuentas": 10,
+    "pagos_gft": 34818,
+    "broker": 128889,
+    "banco": 120945,
+    "patrimonio": 249834,
+    "gastos_del_anio": 8704,
+    "gastos_acumulados": 53547
+   },
+   {
+    "anio": 2035,
+    "cuentas": 10,
+    "pagos_gft": 34716,
+    "broker": 151032,
+    "banco": 143113,
+    "patrimonio": 294145,
+    "gastos_del_anio": 8679,
+    "gastos_acumulados": 62226
+   },
+   {
+    "anio": 2036,
+    "cuentas": 10,
+    "pagos_gft": 34624,
+    "broker": 174826,
+    "banco": 166930,
+    "patrimonio": 341756,
+    "gastos_del_anio": 8656,
+    "gastos_acumulados": 70883
+   },
+   {
+    "anio": 2037,
+    "cuentas": 10,
+    "pagos_gft": 34542,
+    "broker": 200402,
+    "banco": 192526,
+    "patrimonio": 392928,
+    "gastos_del_anio": 8636,
+    "gastos_acumulados": 79518
+   },
+   {
+    "anio": 2038,
+    "cuentas": 10,
+    "pagos_gft": 34468,
+    "broker": 227896,
+    "banco": 220039,
+    "patrimonio": 447935,
+    "gastos_del_anio": 8617,
+    "gastos_acumulados": 88135
+   },
+   {
+    "anio": 2039,
+    "cuentas": 10,
+    "pagos_gft": 34401,
+    "broker": 257458,
+    "banco": 249618,
+    "patrimonio": 507077,
+    "gastos_del_anio": 8600,
+    "gastos_acumulados": 96735
+   },
+   {
+    "anio": 2040,
+    "cuentas": 10,
+    "pagos_gft": 34341,
+    "broker": 289248,
+    "banco": 281423,
+    "patrimonio": 570671,
+    "gastos_del_anio": 8585,
+    "gastos_acumulados": 105320
+   },
+   {
+    "anio": 2041,
+    "cuentas": 10,
+    "pagos_gft": 34287,
+    "broker": 323437,
+    "banco": 315625,
+    "patrimonio": 639062,
+    "gastos_del_anio": 8572,
+    "gastos_acumulados": 113892
+   }
+  ],
+  "Escalonado B: 80/15/5 hasta 10 cuentas; 60/20/20 hasta $250K; 40/30/30 desde $250K": [
+   {
+    "anio": 2027,
+    "cuentas": 3,
+    "pagos_gft": 3380,
+    "broker": 3849,
+    "banco": 507,
+    "patrimonio": 4356,
+    "gastos_del_anio": 169,
+    "gastos_acumulados": 169
+   },
+   {
+    "anio": 2028,
+    "cuentas": 10,
+    "pagos_gft": 13182,
+    "broker": 10499,
+    "banco": 2500,
+    "patrimonio": 12998,
+    "gastos_del_anio": 659,
+    "gastos_acumulados": 828
+   },
+   {
+    "anio": 2029,
+    "cuentas": 10,
+    "pagos_gft": 35524,
+    "broker": 34938,
+    "banco": 9679,
+    "patrimonio": 44617,
+    "gastos_del_anio": 7105,
+    "gastos_acumulados": 7933
+   },
+   {
+    "anio": 2030,
+    "cuentas": 10,
+    "pagos_gft": 35351,
+    "broker": 68315,
+    "banco": 17040,
+    "patrimonio": 85355,
+    "gastos_del_anio": 7070,
+    "gastos_acumulados": 15003
+   },
+   {
+    "anio": 2031,
+    "cuentas": 10,
+    "pagos_gft": 35196,
+    "broker": 113950,
+    "banco": 24590,
+    "patrimonio": 138540,
+    "gastos_del_anio": 7039,
+    "gastos_acumulados": 22042
+   },
+   {
+    "anio": 2032,
+    "cuentas": 10,
+    "pagos_gft": 35057,
+    "broker": 120274,
+    "banco": 58720,
+    "patrimonio": 178994,
+    "gastos_del_anio": 7011,
+    "gastos_acumulados": 29054
+   },
+   {
+    "anio": 2033,
+    "cuentas": 10,
+    "pagos_gft": 34931,
+    "broker": 120199,
+    "banco": 100409,
+    "patrimonio": 220608,
+    "gastos_del_anio": 6986,
+    "gastos_acumulados": 36040
+   },
+   {
+    "anio": 2034,
+    "cuentas": 10,
+    "pagos_gft": 34818,
+    "broker": 138863,
+    "banco": 125696,
+    "patrimonio": 264559,
+    "gastos_del_anio": 6964,
+    "gastos_acumulados": 43004
+   },
+   {
+    "anio": 2035,
+    "cuentas": 10,
+    "pagos_gft": 34716,
+    "broker": 155493,
+    "banco": 152781,
+    "patrimonio": 308274,
+    "gastos_del_anio": 10415,
+    "gastos_acumulados": 53418
+   },
+   {
+    "anio": 2036,
+    "cuentas": 10,
+    "pagos_gft": 34624,
+    "broker": 178956,
+    "banco": 176253,
+    "patrimonio": 355209,
+    "gastos_del_anio": 10387,
+    "gastos_acumulados": 63806
+   },
+   {
+    "anio": 2037,
+    "cuentas": 10,
+    "pagos_gft": 34542,
+    "broker": 204175,
+    "banco": 201481,
+    "patrimonio": 405656,
+    "gastos_del_anio": 10363,
+    "gastos_acumulados": 74168
+   },
+   {
+    "anio": 2038,
+    "cuentas": 10,
+    "pagos_gft": 34468,
+    "broker": 231287,
+    "banco": 228601,
+    "patrimonio": 459888,
+    "gastos_del_anio": 10340,
+    "gastos_acumulados": 84509
+   },
+   {
+    "anio": 2039,
+    "cuentas": 10,
+    "pagos_gft": 34401,
+    "broker": 260439,
+    "banco": 257759,
+    "patrimonio": 518198,
+    "gastos_del_anio": 10320,
+    "gastos_acumulados": 94829
+   },
+   {
+    "anio": 2040,
+    "cuentas": 10,
+    "pagos_gft": 34341,
+    "broker": 291788,
+    "banco": 289114,
+    "patrimonio": 580901,
+    "gastos_del_anio": 10302,
+    "gastos_acumulados": 105131
+   },
+   {
+    "anio": 2041,
+    "cuentas": 10,
+    "pagos_gft": 34287,
+    "broker": 325502,
+    "banco": 322833,
+    "patrimonio": 648336,
+    "gastos_del_anio": 10286,
+    "gastos_acumulados": 115417
+   }
+  ],
+  "Escalonado C: como B + desde $500K de patrimonio, gastar 4 % del banco al a\u00f1o": [
+   {
+    "anio": 2027,
+    "cuentas": 3,
+    "pagos_gft": 3380,
+    "broker": 3849,
+    "banco": 507,
+    "patrimonio": 4356,
+    "gastos_del_anio": 169,
+    "gastos_acumulados": 169
+   },
+   {
+    "anio": 2028,
+    "cuentas": 10,
+    "pagos_gft": 13182,
+    "broker": 10499,
+    "banco": 2500,
+    "patrimonio": 12998,
+    "gastos_del_anio": 659,
+    "gastos_acumulados": 828
+   },
+   {
+    "anio": 2029,
+    "cuentas": 10,
+    "pagos_gft": 35524,
+    "broker": 34938,
+    "banco": 9679,
+    "patrimonio": 44617,
+    "gastos_del_anio": 7105,
+    "gastos_acumulados": 7933
+   },
+   {
+    "anio": 2030,
+    "cuentas": 10,
+    "pagos_gft": 35351,
+    "broker": 68315,
+    "banco": 17040,
+    "patrimonio": 85355,
+    "gastos_del_anio": 7070,
+    "gastos_acumulados": 15003
+   },
+   {
+    "anio": 2031,
+    "cuentas": 10,
+    "pagos_gft": 35196,
+    "broker": 113950,
+    "banco": 24590,
+    "patrimonio": 138540,
+    "gastos_del_anio": 7039,
+    "gastos_acumulados": 22042
+   },
+   {
+    "anio": 2032,
+    "cuentas": 10,
+    "pagos_gft": 35057,
+    "broker": 120274,
+    "banco": 58720,
+    "patrimonio": 178994,
+    "gastos_del_anio": 7011,
+    "gastos_acumulados": 29054
+   },
+   {
+    "anio": 2033,
+    "cuentas": 10,
+    "pagos_gft": 34931,
+    "broker": 120199,
+    "banco": 100409,
+    "patrimonio": 220608,
+    "gastos_del_anio": 6986,
+    "gastos_acumulados": 36040
+   },
+   {
+    "anio": 2034,
+    "cuentas": 10,
+    "pagos_gft": 34818,
+    "broker": 138863,
+    "banco": 125696,
+    "patrimonio": 264559,
+    "gastos_del_anio": 6964,
+    "gastos_acumulados": 43004
+   },
+   {
+    "anio": 2035,
+    "cuentas": 10,
+    "pagos_gft": 34716,
+    "broker": 155493,
+    "banco": 152781,
+    "patrimonio": 308274,
+    "gastos_del_anio": 10415,
+    "gastos_acumulados": 53418
+   },
+   {
+    "anio": 2036,
+    "cuentas": 10,
+    "pagos_gft": 34624,
+    "broker": 178956,
+    "banco": 176253,
+    "patrimonio": 355209,
+    "gastos_del_anio": 10387,
+    "gastos_acumulados": 63806
+   },
+   {
+    "anio": 2037,
+    "cuentas": 10,
+    "pagos_gft": 34542,
+    "broker": 204175,
+    "banco": 201481,
+    "patrimonio": 405656,
+    "gastos_del_anio": 10363,
+    "gastos_acumulados": 74168
+   },
+   {
+    "anio": 2038,
+    "cuentas": 10,
+    "pagos_gft": 34468,
+    "broker": 231287,
+    "banco": 228601,
+    "patrimonio": 459888,
+    "gastos_del_anio": 10340,
+    "gastos_acumulados": 84509
+   },
+   {
+    "anio": 2039,
+    "cuentas": 10,
+    "pagos_gft": 34401,
+    "broker": 260439,
+    "banco": 247449,
+    "patrimonio": 507888,
+    "gastos_del_anio": 20631,
+    "gastos_acumulados": 105139
+   },
+   {
+    "anio": 2040,
+    "cuentas": 10,
+    "pagos_gft": 34341,
+    "broker": 286261,
+    "banco": 272243,
+    "patrimonio": 558504,
+    "gastos_del_anio": 21646,
+    "gastos_acumulados": 126785
+   },
+   {
+    "anio": 2041,
+    "cuentas": 10,
+    "pagos_gft": 34287,
+    "broker": 313474,
+    "banco": 298373,
+    "patrimonio": 611847,
+    "gastos_del_anio": 22718,
+    "gastos_acumulados": 149503
+   }
+  ]
+ },
+ "Base": {
+  "50/25/25 fijo": [
+   {
+    "anio": 2027,
+    "cuentas": 4,
+    "pagos_gft": 6435,
+    "broker": 4967,
+    "banco": 1609,
+    "patrimonio": 6576,
+    "gastos_del_anio": 1609,
+    "gastos_acumulados": 1609
+   },
+   {
+    "anio": 2028,
+    "cuentas": 10,
+    "pagos_gft": 31853,
+    "broker": 20884,
+    "banco": 9620,
+    "patrimonio": 30505,
+    "gastos_del_anio": 7963,
+    "gastos_acumulados": 9572
+   },
+   {
+    "anio": 2029,
+    "cuentas": 10,
+    "pagos_gft": 68871,
+    "broker": 72728,
+    "banco": 27127,
+    "patrimonio": 101704,
+    "gastos_del_anio": 17218,
+    "gastos_acumulados": 26790
+   },
+   {
+    "anio": 2030,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 131415,
+    "banco": 54753,
+    "patrimonio": 188017,
+    "gastos_del_anio": 16088,
+    "gastos_acumulados": 42877
+   },
+   {
+    "anio": 2031,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 137816,
+    "banco": 121684,
+    "patrimonio": 261348,
+    "gastos_del_anio": 16892,
+    "gastos_acumulados": 59769
+   },
+   {
+    "anio": 2032,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 179040,
+    "banco": 163150,
+    "patrimonio": 346129,
+    "gastos_del_anio": 17656,
+    "gastos_acumulados": 77425
+   },
+   {
+    "anio": 2033,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 223250,
+    "banco": 207923,
+    "patrimonio": 435111,
+    "gastos_del_anio": 16088,
+    "gastos_acumulados": 93513
+   },
+   {
+    "anio": 2034,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 274725,
+    "banco": 258593,
+    "patrimonio": 537256,
+    "gastos_del_anio": 16892,
+    "gastos_acumulados": 110404
+   },
+   {
+    "anio": 2035,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 332495,
+    "banco": 316605,
+    "patrimonio": 655129,
+    "gastos_del_anio": 17656,
+    "gastos_acumulados": 128061
+   },
+   {
+    "anio": 2036,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 395251,
+    "banco": 379923,
+    "patrimonio": 781202,
+    "gastos_del_anio": 16088,
+    "gastos_acumulados": 144148
+   },
+   {
+    "anio": 2037,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 467512,
+    "banco": 451380,
+    "patrimonio": 924921,
+    "gastos_del_anio": 16892,
+    "gastos_acumulados": 161040
+   },
+   {
+    "anio": 2038,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 548582,
+    "banco": 532692,
+    "patrimonio": 1089391,
+    "gastos_del_anio": 17656,
+    "gastos_acumulados": 178696
+   },
+   {
+    "anio": 2039,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 637452,
+    "banco": 622125,
+    "patrimonio": 1267695,
+    "gastos_del_anio": 16088,
+    "gastos_acumulados": 194783
+   },
+   {
+    "anio": 2040,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 738985,
+    "banco": 722853,
+    "patrimonio": 1469955,
+    "gastos_del_anio": 16892,
+    "gastos_acumulados": 211675
+   },
+   {
+    "anio": 2041,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 852863,
+    "banco": 836972,
+    "patrimonio": 1700042,
+    "gastos_del_anio": 17656,
+    "gastos_acumulados": 229331
+   }
+  ],
+  "60/25/15 fijo": [
+   {
+    "anio": 2027,
+    "cuentas": 5,
+    "pagos_gft": 6435,
+    "broker": 4851,
+    "banco": 1609,
+    "patrimonio": 6460,
+    "gastos_del_anio": 965,
+    "gastos_acumulados": 965
+   },
+   {
+    "anio": 2028,
+    "cuentas": 10,
+    "pagos_gft": 38288,
+    "broker": 28467,
+    "banco": 11229,
+    "patrimonio": 39697,
+    "gastos_del_anio": 5743,
+    "gastos_acumulados": 6708
+   },
+   {
+    "anio": 2029,
+    "cuentas": 10,
+    "pagos_gft": 68549,
+    "broker": 93617,
+    "banco": 28703,
+    "patrimonio": 124467,
+    "gastos_del_anio": 10282,
+    "gastos_acumulados": 16991
+   },
+   {
+    "anio": 2030,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 137850,
+    "banco": 66917,
+    "patrimonio": 206915,
+    "gastos_del_anio": 9652,
+    "gastos_acumulados": 26643
+   },
+   {
+    "anio": 2031,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 154817,
+    "banco": 131928,
+    "patrimonio": 288892,
+    "gastos_del_anio": 10135,
+    "gastos_acumulados": 36778
+   },
+   {
+    "anio": 2032,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 201045,
+    "banco": 178445,
+    "patrimonio": 384081,
+    "gastos_del_anio": 10594,
+    "gastos_acumulados": 47372
+   },
+   {
+    "anio": 2033,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 250616,
+    "banco": 228853,
+    "patrimonio": 484059,
+    "gastos_del_anio": 9652,
+    "gastos_acumulados": 57025
+   },
+   {
+    "anio": 2034,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 308573,
+    "banco": 285685,
+    "patrimonio": 598848,
+    "gastos_del_anio": 10135,
+    "gastos_acumulados": 67160
+   },
+   {
+    "anio": 2035,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 373384,
+    "banco": 350784,
+    "patrimonio": 731201,
+    "gastos_del_anio": 10594,
+    "gastos_acumulados": 77753
+   },
+   {
+    "anio": 2036,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 443782,
+    "banco": 422019,
+    "patrimonio": 872834,
+    "gastos_del_anio": 9652,
+    "gastos_acumulados": 87406
+   },
+   {
+    "anio": 2037,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 525084,
+    "banco": 502196,
+    "patrimonio": 1034313,
+    "gastos_del_anio": 10135,
+    "gastos_acumulados": 97541
+   },
+   {
+    "anio": 2038,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 616061,
+    "banco": 593461,
+    "patrimonio": 1218998,
+    "gastos_del_anio": 10594,
+    "gastos_acumulados": 108135
+   },
+   {
+    "anio": 2039,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 715788,
+    "banco": 694025,
+    "patrimonio": 1419288,
+    "gastos_del_anio": 9652,
+    "gastos_acumulados": 117787
+   },
+   {
+    "anio": 2040,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 829963,
+    "banco": 807074,
+    "patrimonio": 1646513,
+    "gastos_del_anio": 10135,
+    "gastos_acumulados": 127922
+   },
+   {
+    "anio": 2041,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 957785,
+    "banco": 935186,
+    "patrimonio": 1904889,
+    "gastos_del_anio": 10594,
+    "gastos_acumulados": 138516
+   }
+  ],
+  "70/20/10 fijo": [
+   {
+    "anio": 2027,
+    "cuentas": 5,
+    "pagos_gft": 6435,
+    "broker": 5494,
+    "banco": 1287,
+    "patrimonio": 6781,
+    "gastos_del_anio": 644,
+    "gastos_acumulados": 644
+   },
+   {
+    "anio": 2028,
+    "cuentas": 10,
+    "pagos_gft": 38288,
+    "broker": 33529,
+    "banco": 8983,
+    "patrimonio": 42512,
+    "gastos_del_anio": 3829,
+    "gastos_acumulados": 4472
+   },
+   {
+    "anio": 2029,
+    "cuentas": 10,
+    "pagos_gft": 68549,
+    "broker": 109827,
+    "banco": 22963,
+    "patrimonio": 135280,
+    "gastos_del_anio": 6855,
+    "gastos_acumulados": 11327
+   },
+   {
+    "anio": 2030,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 144285,
+    "banco": 67027,
+    "patrimonio": 213802,
+    "gastos_del_anio": 6435,
+    "gastos_acumulados": 17762
+   },
+   {
+    "anio": 2031,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 165266,
+    "banco": 132242,
+    "patrimonio": 299998,
+    "gastos_del_anio": 6757,
+    "gastos_acumulados": 24519
+   },
+   {
+    "anio": 2032,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 213826,
+    "banco": 180986,
+    "patrimonio": 400099,
+    "gastos_del_anio": 7062,
+    "gastos_acumulados": 31581
+   },
+   {
+    "anio": 2033,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 265678,
+    "banco": 234263,
+    "patrimonio": 505227,
+    "gastos_del_anio": 6435,
+    "gastos_acumulados": 38016
+   },
+   {
+    "anio": 2034,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 326841,
+    "banco": 293817,
+    "patrimonio": 625944,
+    "gastos_del_anio": 6757,
+    "gastos_acumulados": 44773
+   },
+   {
+    "anio": 2035,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 394928,
+    "banco": 362088,
+    "patrimonio": 765099,
+    "gastos_del_anio": 7062,
+    "gastos_acumulados": 51836
+   },
+   {
+    "anio": 2036,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 468667,
+    "banco": 437252,
+    "patrimonio": 914000,
+    "gastos_del_anio": 6435,
+    "gastos_acumulados": 58271
+   },
+   {
+    "anio": 2037,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 554362,
+    "banco": 521338,
+    "patrimonio": 1083781,
+    "gastos_del_anio": 6757,
+    "gastos_acumulados": 65027
+   },
+   {
+    "anio": 2038,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 649946,
+    "banco": 617106,
+    "patrimonio": 1277929,
+    "gastos_del_anio": 7062,
+    "gastos_acumulados": 72090
+   },
+   {
+    "anio": 2039,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 754504,
+    "banco": 723089,
+    "patrimonio": 1488470,
+    "gastos_del_anio": 6435,
+    "gastos_acumulados": 78525
+   },
+   {
+    "anio": 2040,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 874743,
+    "banco": 841719,
+    "patrimonio": 1727340,
+    "gastos_del_anio": 6757,
+    "gastos_acumulados": 85281
+   },
+   {
+    "anio": 2041,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 1009046,
+    "banco": 976206,
+    "patrimonio": 1998926,
+    "gastos_del_anio": 7062,
+    "gastos_acumulados": 92344
+   }
+  ],
+  "Escalonado A: 80/15/5 hasta 10 cuentas, luego 50/25/25": [
+   {
+    "anio": 2027,
+    "cuentas": 6,
+    "pagos_gft": 6435,
+    "broker": 5378,
+    "banco": 965,
+    "patrimonio": 6343,
+    "gastos_del_anio": 322,
+    "gastos_acumulados": 322
+   },
+   {
+    "anio": 2028,
+    "cuentas": 10,
+    "pagos_gft": 44723,
+    "broker": 43043,
+    "banco": 7703,
+    "patrimonio": 50746,
+    "gastos_del_anio": 2236,
+    "gastos_acumulados": 2558
+   },
+   {
+    "anio": 2029,
+    "cuentas": 10,
+    "pagos_gft": 68227,
+    "broker": 114878,
+    "banco": 24991,
+    "patrimonio": 141629,
+    "gastos_del_anio": 17057,
+    "gastos_acumulados": 19615
+   },
+   {
+    "anio": 2030,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 131415,
+    "banco": 77609,
+    "patrimonio": 210785,
+    "gastos_del_anio": 16088,
+    "gastos_acumulados": 35702
+   },
+   {
+    "anio": 2031,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 150378,
+    "banco": 134246,
+    "patrimonio": 286385,
+    "gastos_del_anio": 16892,
+    "gastos_acumulados": 52594
+   },
+   {
+    "anio": 2032,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 193121,
+    "banco": 177231,
+    "patrimonio": 374202,
+    "gastos_del_anio": 17656,
+    "gastos_acumulados": 70250
+   },
+   {
+    "anio": 2033,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 239033,
+    "banco": 223705,
+    "patrimonio": 466588,
+    "gastos_del_anio": 16088,
+    "gastos_acumulados": 86338
+   },
+   {
+    "anio": 2034,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 292415,
+    "banco": 276283,
+    "patrimonio": 572548,
+    "gastos_del_anio": 16892,
+    "gastos_acumulados": 103229
+   },
+   {
+    "anio": 2035,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 352323,
+    "banco": 336433,
+    "patrimonio": 694696,
+    "gastos_del_anio": 17656,
+    "gastos_acumulados": 120885
+   },
+   {
+    "anio": 2036,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 417475,
+    "banco": 402147,
+    "patrimonio": 825562,
+    "gastos_del_anio": 16088,
+    "gastos_acumulados": 136973
+   },
+   {
+    "anio": 2037,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 492422,
+    "banco": 476290,
+    "patrimonio": 974652,
+    "gastos_del_anio": 16892,
+    "gastos_acumulados": 153865
+   },
+   {
+    "anio": 2038,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 576502,
+    "banco": 560612,
+    "patrimonio": 1145143,
+    "gastos_del_anio": 17656,
+    "gastos_acumulados": 171521
+   },
+   {
+    "anio": 2039,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 668747,
+    "banco": 653419,
+    "patrimonio": 1330195,
+    "gastos_del_anio": 16088,
+    "gastos_acumulados": 187608
+   },
+   {
+    "anio": 2040,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 774061,
+    "banco": 757929,
+    "patrimonio": 1540020,
+    "gastos_del_anio": 16892,
+    "gastos_acumulados": 204500
+   },
+   {
+    "anio": 2041,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 892178,
+    "banco": 876288,
+    "patrimonio": 1778585,
+    "gastos_del_anio": 17656,
+    "gastos_acumulados": 222156
+   }
+  ],
+  "Escalonado B: 80/15/5 hasta 10 cuentas; 60/20/20 hasta $250K; 40/30/30 desde $250K": [
+   {
+    "anio": 2027,
+    "cuentas": 6,
+    "pagos_gft": 6435,
+    "broker": 5378,
+    "banco": 965,
+    "patrimonio": 6343,
+    "gastos_del_anio": 322,
+    "gastos_acumulados": 322
+   },
+   {
+    "anio": 2028,
+    "cuentas": 10,
+    "pagos_gft": 44723,
+    "broker": 43043,
+    "banco": 7703,
+    "patrimonio": 50746,
+    "gastos_del_anio": 2236,
+    "gastos_acumulados": 2558
+   },
+   {
+    "anio": 2029,
+    "cuentas": 10,
+    "pagos_gft": 68227,
+    "broker": 121360,
+    "banco": 21579,
+    "patrimonio": 145041,
+    "gastos_del_anio": 13645,
+    "gastos_acumulados": 16203
+   },
+   {
+    "anio": 2030,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 137850,
+    "banco": 77648,
+    "patrimonio": 217600,
+    "gastos_del_anio": 12870,
+    "gastos_acumulados": 29073
+   },
+   {
+    "anio": 2031,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 160788,
+    "banco": 134521,
+    "patrimonio": 297412,
+    "gastos_del_anio": 13514,
+    "gastos_acumulados": 42587
+   },
+   {
+    "anio": 2032,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 192440,
+    "banco": 186790,
+    "patrimonio": 383068,
+    "gastos_del_anio": 21187,
+    "gastos_acumulados": 63774
+   },
+   {
+    "anio": 2033,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 237533,
+    "banco": 231858,
+    "patrimonio": 473229,
+    "gastos_del_anio": 19305,
+    "gastos_acumulados": 83079
+   },
+   {
+    "anio": 2034,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 289349,
+    "banco": 283352,
+    "patrimonio": 576539,
+    "gastos_del_anio": 20270,
+    "gastos_acumulados": 103349
+   },
+   {
+    "anio": 2035,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 347817,
+    "banco": 342167,
+    "patrimonio": 695559,
+    "gastos_del_anio": 21187,
+    "gastos_acumulados": 124537
+   },
+   {
+    "anio": 2036,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 411688,
+    "banco": 406013,
+    "patrimonio": 823276,
+    "gastos_del_anio": 19305,
+    "gastos_acumulados": 143842
+   },
+   {
+    "anio": 2037,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 484551,
+    "banco": 478554,
+    "patrimonio": 968680,
+    "gastos_del_anio": 20270,
+    "gastos_acumulados": 164112
+   },
+   {
+    "anio": 2038,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 566611,
+    "banco": 560961,
+    "patrimonio": 1134883,
+    "gastos_del_anio": 21187,
+    "gastos_acumulados": 185299
+   },
+   {
+    "anio": 2039,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 656924,
+    "banco": 651249,
+    "patrimonio": 1315483,
+    "gastos_del_anio": 19305,
+    "gastos_acumulados": 204604
+   },
+   {
+    "anio": 2040,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 759424,
+    "banco": 753427,
+    "patrimonio": 1520162,
+    "gastos_del_anio": 20270,
+    "gastos_acumulados": 224874
+   },
+   {
+    "anio": 2041,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 874703,
+    "banco": 869053,
+    "patrimonio": 1752804,
+    "gastos_del_anio": 21187,
+    "gastos_acumulados": 246062
+   }
+  ],
+  "Escalonado C: como B + desde $500K de patrimonio, gastar 4 % del banco al a\u00f1o": [
+   {
+    "anio": 2027,
+    "cuentas": 6,
+    "pagos_gft": 6435,
+    "broker": 5378,
+    "banco": 965,
+    "patrimonio": 6343,
+    "gastos_del_anio": 322,
+    "gastos_acumulados": 322
+   },
+   {
+    "anio": 2028,
+    "cuentas": 10,
+    "pagos_gft": 44723,
+    "broker": 43043,
+    "banco": 7703,
+    "patrimonio": 50746,
+    "gastos_del_anio": 2236,
+    "gastos_acumulados": 2558
+   },
+   {
+    "anio": 2029,
+    "cuentas": 10,
+    "pagos_gft": 68227,
+    "broker": 121360,
+    "banco": 21579,
+    "patrimonio": 145041,
+    "gastos_del_anio": 13645,
+    "gastos_acumulados": 16203
+   },
+   {
+    "anio": 2030,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 137850,
+    "banco": 77648,
+    "patrimonio": 217600,
+    "gastos_del_anio": 12870,
+    "gastos_acumulados": 29073
+   },
+   {
+    "anio": 2031,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 160788,
+    "banco": 134521,
+    "patrimonio": 297412,
+    "gastos_del_anio": 13514,
+    "gastos_acumulados": 42587
+   },
+   {
+    "anio": 2032,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 192440,
+    "banco": 186790,
+    "patrimonio": 383068,
+    "gastos_del_anio": 21187,
+    "gastos_acumulados": 63774
+   },
+   {
+    "anio": 2033,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 237533,
+    "banco": 231858,
+    "patrimonio": 473229,
+    "gastos_del_anio": 19305,
+    "gastos_acumulados": 83079
+   },
+   {
+    "anio": 2034,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 289349,
+    "banco": 272018,
+    "patrimonio": 565205,
+    "gastos_del_anio": 31604,
+    "gastos_acumulados": 114683
+   },
+   {
+    "anio": 2035,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 341510,
+    "banco": 322426,
+    "patrimonio": 669510,
+    "gastos_del_anio": 34622,
+    "gastos_acumulados": 149305
+   },
+   {
+    "anio": 2036,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 397142,
+    "banco": 375809,
+    "patrimonio": 778526,
+    "gastos_del_anio": 34964,
+    "gastos_acumulados": 184269
+   },
+   {
+    "anio": 2037,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 459533,
+    "banco": 435395,
+    "patrimonio": 900503,
+    "gastos_del_anio": 38412,
+    "gastos_acumulados": 222680
+   },
+   {
+    "anio": 2038,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 528474,
+    "banco": 501911,
+    "patrimonio": 1037696,
+    "gastos_del_anio": 42100,
+    "gastos_acumulados": 264781
+   },
+   {
+    "anio": 2039,
+    "cuentas": 10,
+    "pagos_gft": 64350,
+    "broker": 602540,
+    "banco": 572990,
+    "patrimonio": 1182842,
+    "gastos_del_anio": 43180,
+    "gastos_acumulados": 307960
+   },
+   {
+    "anio": 2040,
+    "cuentas": 10,
+    "pagos_gft": 67568,
+    "broker": 685182,
+    "banco": 652018,
+    "patrimonio": 1344511,
+    "gastos_del_anio": 47438,
+    "gastos_acumulados": 355398
+   },
+   {
+    "anio": 2041,
+    "cuentas": 10,
+    "pagos_gft": 70624,
+    "broker": 776370,
+    "banco": 739891,
+    "patrimonio": 1525309,
+    "gastos_del_anio": 52016,
+    "gastos_acumulados": 407414
+   }
+  ]
+ }
+}
