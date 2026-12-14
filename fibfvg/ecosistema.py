@@ -12,6 +12,7 @@ Opciones:
     pasa al banco cada mes y nunca vuelve (menos dinero expuesto al broker).
   3 Banco + broker + disfrutar: como la 2, más un sueldo personal = 30 % de los pagos de GFT de cada año, y desde que el banco
     pasa de $250K, además el 4 % del banco al año.
+  4 Como la 3, pero el sueldo del 30 % empieza cuando ya hay 10 cuentas GFT (primero se completan las cuentas).
 Sin impuestos (apartarlos con un contador local). Escenarios: Pesimista, Conservador, Base (Optimista en el JSON).
     python -m fibfvg.ecosistema -> results/ecosistema.json
 """
@@ -36,7 +37,7 @@ def crecer_bot(b, bco, gu, gp, banco_anual):
 
 
 def correr(e, op):
-    acc, brk, bco, res, goce = 1.0, 2_500.0, 0.0, 0.0, 0.0
+    acc, brk, bco, res, goce, llego = 1.0, 2_500.0, 0.0, 0.0, 0.0, False
     filas = []
     for y in range(15):
         pago = acc * CUENTA * e["prop"][y] * PARTE
@@ -44,7 +45,8 @@ def correr(e, op):
         if op == 1: brk = crecer(brk, e["ult"][y], e["prud"][y])
         else: brk, bco = crecer_bot(brk, bco, e["ult"][y], e["prud"][y], BANCO)
         sueldo = 0.0
-        if op == 3 and pago > 0:
+        bruto = pago
+        if (op == 3 or (op == 4 and llego)) and pago > 0:
             sueldo = 0.30 * pago; pago -= sueldo
         if pago > 0 and acc + 0.01 < MAXC:
             compra = 0.5 * pago; n = min(compra // COSTO, MAXC - int(acc)); acc += n
@@ -56,10 +58,11 @@ def correr(e, op):
             rep = min(MAXC - acc, res // COSTO); acc += rep; res -= rep * COSTO
             if op == 1: brk += 0.95 * pago
             else: brk += 0.70 * pago; bco += 0.25 * pago
-        if op == 3 and bco > 250_000:
+        if op >= 3 and bco > 250_000:
             s2 = 0.04 * bco; bco -= s2; sueldo += s2
         goce += sueldo
-        filas.append(dict(anio=2027 + y, cuentas_gft=int(acc), pagos_gft=round(pago + (0.30 * pago / 0.70 if op == 3 and pago > 0 else 0)),
+        llego = llego or acc + 0.01 >= MAXC
+        filas.append(dict(anio=2027 + y, cuentas_gft=int(acc), pagos_gft=round(bruto),
                           broker=round(brk), banco=round(bco), reserva_quemadas=round(res), sueldo_del_anio=round(sueldo),
                           disfrutado_acumulado=round(goce), patrimonio=round(brk + bco + res)))
     return filas
@@ -67,7 +70,8 @@ def correr(e, op):
 
 def main():
     out = dict(banco_rinde=BANCO, nota="hipotético; sin impuestos; sin cripto")
-    nombres = {1: "1 Todo al broker", 2: "2 Banco + broker", 3: "3 Banco + broker + disfrutar"}
+    nombres = {1: "1 Todo al broker", 2: "2 Banco + broker", 3: "3 Banco + broker + disfrutar",
+                4: "4 Banco + broker + disfrutar desde 10 cuentas"}
     for esc in ("Pesimista", "Conservador", "Base", "Optimista"):
         out[esc] = {}
         for op, nom in nombres.items():

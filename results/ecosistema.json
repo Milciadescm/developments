@@ -502,6 +502,173 @@
     "disfrutado_acumulado": 1014,
     "patrimonio": 4709
    }
+  ],
+  "4 Banco + broker + disfrutar desde 10 cuentas": [
+   {
+    "anio": 2027,
+    "cuentas_gft": 2,
+    "pagos_gft": 3380,
+    "broker": 3815,
+    "banco": 845,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 4660
+   },
+   {
+    "anio": 2028,
+    "cuentas_gft": 0,
+    "pagos_gft": 0,
+    "broker": 3815,
+    "banco": 870,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 4685
+   },
+   {
+    "anio": 2029,
+    "cuentas_gft": 0,
+    "pagos_gft": 0,
+    "broker": 3815,
+    "banco": 896,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 4711
+   },
+   {
+    "anio": 2030,
+    "cuentas_gft": 0,
+    "pagos_gft": 0,
+    "broker": 3815,
+    "banco": 923,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 4738
+   },
+   {
+    "anio": 2031,
+    "cuentas_gft": 0,
+    "pagos_gft": 0,
+    "broker": 3815,
+    "banco": 951,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 4766
+   },
+   {
+    "anio": 2032,
+    "cuentas_gft": 0,
+    "pagos_gft": 0,
+    "broker": 3815,
+    "banco": 980,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 4795
+   },
+   {
+    "anio": 2033,
+    "cuentas_gft": 0,
+    "pagos_gft": 0,
+    "broker": 3815,
+    "banco": 1009,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 4824
+   },
+   {
+    "anio": 2034,
+    "cuentas_gft": 0,
+    "pagos_gft": 0,
+    "broker": 3815,
+    "banco": 1039,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 4854
+   },
+   {
+    "anio": 2035,
+    "cuentas_gft": 0,
+    "pagos_gft": 0,
+    "broker": 3815,
+    "banco": 1070,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 4885
+   },
+   {
+    "anio": 2036,
+    "cuentas_gft": 0,
+    "pagos_gft": 0,
+    "broker": 3815,
+    "banco": 1103,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 4918
+   },
+   {
+    "anio": 2037,
+    "cuentas_gft": 0,
+    "pagos_gft": 0,
+    "broker": 3815,
+    "banco": 1136,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 4951
+   },
+   {
+    "anio": 2038,
+    "cuentas_gft": 0,
+    "pagos_gft": 0,
+    "broker": 3815,
+    "banco": 1170,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 4985
+   },
+   {
+    "anio": 2039,
+    "cuentas_gft": 0,
+    "pagos_gft": 0,
+    "broker": 3815,
+    "banco": 1205,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 5020
+   },
+   {
+    "anio": 2040,
+    "cuentas_gft": 0,
+    "pagos_gft": 0,
+    "broker": 3815,
+    "banco": 1241,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 5056
+   },
+   {
+    "anio": 2041,
+    "cuentas_gft": 0,
+    "pagos_gft": 0,
+    "broker": 3815,
+    "banco": 1278,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 5093
+   }
   ]
  },
  "Conservador": {
@@ -1004,6 +1171,173 @@
     "sueldo_del_anio": 20834,
     "disfrutado_acumulado": 140728,
     "patrimonio": 526547
+   }
+  ],
+  "4 Banco + broker + disfrutar desde 10 cuentas": [
+   {
+    "anio": 2027,
+    "cuentas_gft": 2,
+    "pagos_gft": 3380,
+    "broker": 4440,
+    "banco": 845,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 5285
+   },
+   {
+    "anio": 2028,
+    "cuentas_gft": 8,
+    "pagos_gft": 9802,
+    "broker": 8874,
+    "banco": 3321,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 12195
+   },
+   {
+    "anio": 2029,
+    "cuentas_gft": 10,
+    "pagos_gft": 29102,
+    "broker": 31704,
+    "banco": 10696,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 42400
+   },
+   {
+    "anio": 2030,
+    "cuentas_gft": 10,
+    "pagos_gft": 36332,
+    "broker": 61749,
+    "banco": 17375,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 10899,
+    "disfrutado_acumulado": 10899,
+    "patrimonio": 79124
+   },
+   {
+    "anio": 2031,
+    "cuentas_gft": 10,
+    "pagos_gft": 36078,
+    "broker": 102777,
+    "banco": 24210,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 10824,
+    "disfrutado_acumulado": 21723,
+    "patrimonio": 126987
+   },
+   {
+    "anio": 2032,
+    "cuentas_gft": 10,
+    "pagos_gft": 35851,
+    "broker": 118062,
+    "banco": 45998,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 10755,
+    "disfrutado_acumulado": 32478,
+    "patrimonio": 164060
+   },
+   {
+    "anio": 2033,
+    "cuentas_gft": 10,
+    "pagos_gft": 35646,
+    "broker": 117954,
+    "banco": 84263,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 10694,
+    "disfrutado_acumulado": 43172,
+    "patrimonio": 202217
+   },
+   {
+    "anio": 2034,
+    "cuentas_gft": 10,
+    "pagos_gft": 35461,
+    "broker": 126722,
+    "banco": 115070,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 10638,
+    "disfrutado_acumulado": 53810,
+    "patrimonio": 241792
+   },
+   {
+    "anio": 2035,
+    "cuentas_gft": 10,
+    "pagos_gft": 35295,
+    "broker": 147884,
+    "banco": 136291,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 10588,
+    "disfrutado_acumulado": 64399,
+    "patrimonio": 284174
+   },
+   {
+    "anio": 2036,
+    "cuentas_gft": 10,
+    "pagos_gft": 35145,
+    "broker": 170608,
+    "banco": 159067,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 10544,
+    "disfrutado_acumulado": 74942,
+    "patrimonio": 329676
+   },
+   {
+    "anio": 2037,
+    "cuentas_gft": 10,
+    "pagos_gft": 35011,
+    "broker": 195019,
+    "banco": 183525,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 10503,
+    "disfrutado_acumulado": 85446,
+    "patrimonio": 378543
+   },
+   {
+    "anio": 2038,
+    "cuentas_gft": 10,
+    "pagos_gft": 34890,
+    "broker": 221247,
+    "banco": 209796,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 10467,
+    "disfrutado_acumulado": 95912,
+    "patrimonio": 431043
+   },
+   {
+    "anio": 2039,
+    "cuentas_gft": 10,
+    "pagos_gft": 34781,
+    "broker": 249436,
+    "banco": 238023,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 10434,
+    "disfrutado_acumulado": 106347,
+    "patrimonio": 487459
+   },
+   {
+    "anio": 2040,
+    "cuentas_gft": 10,
+    "pagos_gft": 34683,
+    "broker": 279738,
+    "banco": 257625,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 21139,
+    "disfrutado_acumulado": 127486,
+    "patrimonio": 537363
+   },
+   {
+    "anio": 2041,
+    "cuentas_gft": 10,
+    "pagos_gft": 34594,
+    "broker": 306563,
+    "banco": 283406,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 22187,
+    "disfrutado_acumulado": 149673,
+    "patrimonio": 589969
    }
   ]
  },
@@ -1508,6 +1842,173 @@
     "disfrutado_acumulado": 404653,
     "patrimonio": 1397625
    }
+  ],
+  "4 Banco + broker + disfrutar desde 10 cuentas": [
+   {
+    "anio": 2027,
+    "cuentas_gft": 4,
+    "pagos_gft": 6435,
+    "broker": 6576,
+    "banco": 1609,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 8185
+   },
+   {
+    "anio": 2028,
+    "cuentas_gft": 10,
+    "pagos_gft": 31853,
+    "broker": 31930,
+    "banco": 9620,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 41550
+   },
+   {
+    "anio": 2029,
+    "cuentas_gft": 10,
+    "pagos_gft": 68871,
+    "broker": 94925,
+    "banco": 21961,
+    "reserva_quemadas": 2538,
+    "sueldo_del_anio": 20661,
+    "disfrutado_acumulado": 20661,
+    "patrimonio": 119423
+   },
+   {
+    "anio": 2030,
+    "cuentas_gft": 10,
+    "pagos_gft": 64350,
+    "broker": 133024,
+    "banco": 52628,
+    "reserva_quemadas": 2538,
+    "sueldo_del_anio": 19305,
+    "disfrutado_acumulado": 39966,
+    "patrimonio": 188189
+   },
+   {
+    "anio": 2031,
+    "cuentas_gft": 10,
+    "pagos_gft": 67568,
+    "broker": 139243,
+    "banco": 116355,
+    "reserva_quemadas": 2538,
+    "sueldo_del_anio": 20270,
+    "disfrutado_acumulado": 60236,
+    "patrimonio": 258136
+   },
+   {
+    "anio": 2032,
+    "cuentas_gft": 10,
+    "pagos_gft": 70624,
+    "broker": 177940,
+    "banco": 155693,
+    "reserva_quemadas": 5333,
+    "sueldo_del_anio": 21187,
+    "disfrutado_acumulado": 81424,
+    "patrimonio": 338967
+   },
+   {
+    "anio": 2033,
+    "cuentas_gft": 10,
+    "pagos_gft": 64350,
+    "broker": 220088,
+    "banco": 198326,
+    "reserva_quemadas": 5333,
+    "sueldo_del_anio": 19305,
+    "disfrutado_acumulado": 100729,
+    "patrimonio": 423748
+   },
+   {
+    "anio": 2034,
+    "cuentas_gft": 10,
+    "pagos_gft": 67568,
+    "broker": 269289,
+    "banco": 246400,
+    "reserva_quemadas": 5333,
+    "sueldo_del_anio": 20270,
+    "disfrutado_acumulado": 120999,
+    "patrimonio": 521023
+   },
+   {
+    "anio": 2035,
+    "cuentas_gft": 10,
+    "pagos_gft": 70624,
+    "broker": 323702,
+    "banco": 289397,
+    "reserva_quemadas": 8129,
+    "sueldo_del_anio": 33245,
+    "disfrutado_acumulado": 154244,
+    "patrimonio": 621228
+   },
+   {
+    "anio": 2036,
+    "cuentas_gft": 10,
+    "pagos_gft": 64350,
+    "broker": 376756,
+    "banco": 340794,
+    "reserva_quemadas": 8129,
+    "sueldo_del_anio": 33505,
+    "disfrutado_acumulado": 187749,
+    "patrimonio": 725679
+   },
+   {
+    "anio": 2037,
+    "cuentas_gft": 10,
+    "pagos_gft": 67568,
+    "broker": 436988,
+    "banco": 397536,
+    "reserva_quemadas": 8129,
+    "sueldo_del_anio": 36834,
+    "disfrutado_acumulado": 224583,
+    "patrimonio": 842653
+   },
+   {
+    "anio": 2038,
+    "cuentas_gft": 10,
+    "pagos_gft": 70624,
+    "broker": 502451,
+    "banco": 460996,
+    "reserva_quemadas": 10925,
+    "sueldo_del_anio": 40395,
+    "disfrutado_acumulado": 264979,
+    "patrimonio": 974372
+   },
+   {
+    "anio": 2039,
+    "cuentas_gft": 10,
+    "pagos_gft": 64350,
+    "broker": 573128,
+    "banco": 529311,
+    "reserva_quemadas": 10925,
+    "sueldo_del_anio": 41360,
+    "disfrutado_acumulado": 306338,
+    "patrimonio": 1113364
+   },
+   {
+    "anio": 2040,
+    "cuentas_gft": 10,
+    "pagos_gft": 67568,
+    "broker": 652722,
+    "banco": 604640,
+    "reserva_quemadas": 10925,
+    "sueldo_del_anio": 45464,
+    "disfrutado_acumulado": 351802,
+    "patrimonio": 1268287
+   },
+   {
+    "anio": 2041,
+    "cuentas_gft": 10,
+    "pagos_gft": 70624,
+    "broker": 739454,
+    "banco": 688519,
+    "reserva_quemadas": 13721,
+    "sueldo_del_anio": 49876,
+    "disfrutado_acumulado": 401677,
+    "patrimonio": 1441694
+   }
   ]
  },
  "Optimista": {
@@ -2010,6 +2511,173 @@
     "sueldo_del_anio": 72125,
     "disfrutado_acumulado": 546375,
     "patrimonio": 2425596
+   }
+  ],
+  "4 Banco + broker + disfrutar desde 10 cuentas": [
+   {
+    "anio": 2027,
+    "cuentas_gft": 4,
+    "pagos_gft": 7280,
+    "broker": 9270,
+    "banco": 1820,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 11090
+   },
+   {
+    "anio": 2028,
+    "cuentas_gft": 10,
+    "pagos_gft": 36254,
+    "broker": 48031,
+    "banco": 10938,
+    "reserva_quemadas": 0,
+    "sueldo_del_anio": 0,
+    "disfrutado_acumulado": 0,
+    "patrimonio": 58969
+   },
+   {
+    "anio": 2029,
+    "cuentas_gft": 10,
+    "pagos_gft": 79209,
+    "broker": 138813,
+    "banco": 34821,
+    "reserva_quemadas": 3276,
+    "sueldo_del_anio": 23763,
+    "disfrutado_acumulado": 23763,
+    "patrimonio": 176910
+   },
+   {
+    "anio": 2030,
+    "cuentas_gft": 10,
+    "pagos_gft": 72800,
+    "broker": 140788,
+    "banco": 116068,
+    "reserva_quemadas": 3276,
+    "sueldo_del_anio": 21840,
+    "disfrutado_acumulado": 45603,
+    "patrimonio": 260133
+   },
+   {
+    "anio": 2031,
+    "cuentas_gft": 10,
+    "pagos_gft": 78624,
+    "broker": 189559,
+    "banco": 164792,
+    "reserva_quemadas": 6472,
+    "sueldo_del_anio": 23587,
+    "disfrutado_acumulado": 69190,
+    "patrimonio": 360823
+   },
+   {
+    "anio": 2032,
+    "cuentas_gft": 10,
+    "pagos_gft": 72800,
+    "broker": 245761,
+    "banco": 221041,
+    "reserva_quemadas": 6472,
+    "sueldo_del_anio": 21840,
+    "disfrutado_acumulado": 91030,
+    "patrimonio": 473274
+   },
+   {
+    "anio": 2033,
+    "cuentas_gft": 10,
+    "pagos_gft": 78624,
+    "broker": 312879,
+    "banco": 276588,
+    "reserva_quemadas": 9667,
+    "sueldo_del_anio": 35112,
+    "disfrutado_acumulado": 126142,
+    "patrimonio": 599134
+   },
+   {
+    "anio": 2034,
+    "cuentas_gft": 10,
+    "pagos_gft": 72800,
+    "broker": 383939,
+    "banco": 344850,
+    "reserva_quemadas": 9667,
+    "sueldo_del_anio": 36209,
+    "disfrutado_acumulado": 162350,
+    "patrimonio": 738456
+   },
+   {
+    "anio": 2035,
+    "cuentas_gft": 10,
+    "pagos_gft": 78624,
+    "broker": 466859,
+    "banco": 424409,
+    "reserva_quemadas": 12863,
+    "sueldo_del_anio": 41271,
+    "disfrutado_acumulado": 203621,
+    "patrimonio": 904131
+   },
+   {
+    "anio": 2036,
+    "cuentas_gft": 10,
+    "pagos_gft": 72800,
+    "broker": 561253,
+    "banco": 515072,
+    "reserva_quemadas": 12863,
+    "sueldo_del_anio": 43301,
+    "disfrutado_acumulado": 246923,
+    "patrimonio": 1089188
+   },
+   {
+    "anio": 2037,
+    "cuentas_gft": 10,
+    "pagos_gft": 78624,
+    "broker": 671044,
+    "banco": 620426,
+    "reserva_quemadas": 16059,
+    "sueldo_del_anio": 49438,
+    "disfrutado_acumulado": 296361,
+    "patrimonio": 1307529
+   },
+   {
+    "anio": 2038,
+    "cuentas_gft": 10,
+    "pagos_gft": 72800,
+    "broker": 796380,
+    "banco": 740794,
+    "reserva_quemadas": 16059,
+    "sueldo_del_anio": 52706,
+    "disfrutado_acumulado": 349067,
+    "patrimonio": 1553233
+   },
+   {
+    "anio": 2039,
+    "cuentas_gft": 10,
+    "pagos_gft": 78624,
+    "broker": 941802,
+    "banco": 880354,
+    "reserva_quemadas": 19254,
+    "sueldo_del_anio": 60269,
+    "disfrutado_acumulado": 409336,
+    "patrimonio": 1841410
+   },
+   {
+    "anio": 2040,
+    "cuentas_gft": 10,
+    "pagos_gft": 72800,
+    "broker": 1108169,
+    "banco": 1040111,
+    "reserva_quemadas": 19254,
+    "sueldo_del_anio": 65178,
+    "disfrutado_acumulado": 474514,
+    "patrimonio": 2167534
+   },
+   {
+    "anio": 2041,
+    "cuentas_gft": 10,
+    "pagos_gft": 78624,
+    "broker": 1300839,
+    "banco": 1225029,
+    "reserva_quemadas": 22450,
+    "sueldo_del_anio": 74630,
+    "disfrutado_acumulado": 549144,
+    "patrimonio": 2548318
    }
   ]
  }
