@@ -43,8 +43,11 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
 - Dinero real de Cueto & Co. (Billetera 2): se permite mantener posiciones. Solo oro y plata (+2.15R, t 6.4). Plan de posiciones del bot v3, 0.5 % por unidad, salida chandelier
   (+0.71R después de swaps, t = 4.0). Empieza cuando la Billetera 2 >= $100K, la mitad en el bot, stop duro del 10 % (`fibfvg/livefund.py`).
 - Cuentas pequeñas (pruebas del 23 nov, `fibfvg/onemarket.py`): por debajo de $5K solo BTC, S&P y Nasdaq; nada de oro ni plata (0.01 lote arriesga demasiado).
-- Billeteras (`fibfvg/wallets3.py`): una firma de fondeo a la vez hasta 50 cuentas; con menos de 50: 50 % compra cuentas,
-  25 % Billetera 2, 25 % Billetera 3 cripto; con 50: 70 % Billetera 2, 25 % cripto, 5 % reserva para cuentas quemadas (5 cuentas), luego a la Billetera 2.
+- Billeteras (decisión del 14 dic 2026, `fibfvg/ecosistema.py`): sin billetera cripto. Máximo 10 cuentas GFT propias. Los pagos llegan al banco local;
+  con menos de 10 cuentas: 50 % compra cuentas, 25 % broker de la cuenta real (Billetera 2), 25 % banco; con 10: 70 % broker, 25 % banco,
+  5 % reserva para cuentas quemadas. El broker guarda como máximo la mitad del patrimonio (o $100K); el exceso pasa al banco y no vuelve.
+- Cuenta real (13 dic 2026): perfil Ultimate de CC_Mezcla (Bot 24 h 4 % + BSL BTC 4.5 % con freno, oro desde $5K) por debajo de $100K;
+  desde $100K perfil prudente (1 % + 1.5 %, stop 10 %). En prueba de 1 año en demo antes de usarse en real.
 
 ## Reglas aprobadas el 9 dic 2026
 - Deuda total máxima: 1/3 del patrimonio guardado en el banco (garantía; ese patrimonio nunca se invierte).
