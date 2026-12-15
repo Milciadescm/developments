@@ -90,7 +90,9 @@ def kz(t):
     return any(a <= m < b for a, b in SES.values())
 
 
-def operaciones(sym, dr):
+def operaciones(sym, dr, retraso=2):
+    """retraso: velas después del MSS en que todavía cuenta un FVG nuevo (2 = prueba original; 0 = el EA pone la orden al cierre del MSS).
+    Con retraso > 0, 'tarde' marca las operaciones que el EA no alcanza (se llenan antes de que pase el retraso)."""
     d = cargar(sym)
     O, H, L, C = (d[c].values for c in ("Open", "High", "Low", "Close"))
     if dr == -1:
@@ -112,7 +114,7 @@ def operaciones(sym, dr):
         if p >= len(mss_idx) or mss_idx[p] > k + MSS_MAX: continue
         m = int(mss_idx[p]); js = mss[m]
         s_low = L[k:m + 1].min()
-        cands = fav[(fav >= k) & (fav <= m + 2)]
+        cands = fav[(fav >= k) & (fav <= m + retraso)]
         cands = [i for i in cands if H[i - 2] > s_low]
         seg = slice(min(js, k), m + 1)
         body_lo = np.minimum(O[seg], C[seg]); body_hi = np.maximum(O[seg], C[seg])
@@ -155,7 +157,7 @@ def operaciones(sym, dr):
                     if R is None: x = fin; R = (C[x] - px) / r
                 out.append(dict(sym=sym, dr=dr, en=en, obj=tn, t=T[j], t_barrido=T[k], salida=T[x], hit=hit, R=R - sp / r,
                                 stop_pips=r / pip, obj_pips=(tp - px) / pip, pips=R * r / pip - sp / pip, kz=kz(T[m]),
-                                mitad=1 if T[j] < SPLIT else 2, e=e, stop=stop, tp=tp, activa=T[j0], vence=T[min(j0 + ESPERA, n - 1)]))
+                                mitad=1 if T[j] < SPLIT else 2, tarde=bool(retraso > 0 and j <= m + retraso), e=e, stop=stop, tp=tp, activa=T[j0], vence=T[min(j0 + ESPERA, n - 1)]))
                 libre[(en, tn)] = x + 1
     return out
 
