@@ -82,12 +82,13 @@ def lista():
     fractal24.ENTRY_HOURS_NY = None
     ops = []
     Dp = {s: preparar(load_sym(s)[0]) for s in ("BTCUSD", "US500", "NAS100")}
+    ida = {id(t) for t in a}
     for t in a + b:
         if t.symbol not in Dp: continue
         R = net_r(t); r = abs(t.entry - t.stop)
         f = puntos(Dp[t.symbol], t.entry_time, t.direction, t.entry)
         if f is None: continue
-        ops.append(dict(est="P24", sym=t.symbol, t_in=t.entry_time.tz_convert("UTC"), t_out=t.exit_time.tz_convert("UTC"), R=R,
+        ops.append(dict(est="P24", setup="A" if id(t) in ida else "B", sym=t.symbol, t_in=t.entry_time.tz_convert("UTC"), t_out=t.exit_time.tz_convert("UTC"), R=R,
                         pips=R * r / PIP[t.symbol], stop_pips=r / PIP[t.symbol], **dict(zip(C, f))))
     for sym, ret in (("NAS100", 2), ("US500", 0), ("XAUUSD", 0)):
         D = preparar(diario_ic(sym))
@@ -96,7 +97,7 @@ def lista():
                 if o["en"] != "FVG-B" or o["obj"] != "LIQ" or o["tarde"]: continue
                 f = puntos(D, o["t"], dr, o["e"] * dr)
                 if f is None: continue
-                ops.append(dict(est="F2F", sym=sym, t_in=o["t"].tz_convert("UTC"), t_out=o["salida"].tz_convert("UTC"), R=o["R"],
+                ops.append(dict(est="F2F", setup="F2F", sym=sym, t_in=o["t"].tz_convert("UTC"), t_out=o["salida"].tz_convert("UTC"), R=o["R"],
                                 pips=o["pips"], stop_pips=o["stop_pips"], **dict(zip(C, f))))
     df = pd.DataFrame(ops).sort_values("t_in").reset_index(drop=True)
     df["puntaje"] = df[C].sum(axis=1)

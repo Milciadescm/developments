@@ -2,7 +2,7 @@
 a la cuenta real, hasta 10 cuentas. Hipotético (backtest re-muestreado), día por día.
 
 Supuestos:
-  * Bot de fondeo = Prop24 V2.02 (vela de ayer, 0.75 %) + FVG a FVG (0.2 %), 1 % flotante (fibfvg/confluencias.py).
+  * Bot de fondeo = Prop24 V2.02 (vela de ayer solo en el setup B, 0.75 %) + FVG a FVG (0.2 %), 1 % flotante (fibfvg/confluencias.py).
   * Cada cuenta GFT Instant Premium $100K ($760): 6 % trailing (se detiene al saldo inicial), pago cada 14 días con
     5 días rentables (>= +0.5 %), 80 % para nosotros; tras el pago el saldo vuelve a $100K. Una cuenta quemada se pierde.
   * Todas las cuentas operan el MISMO bot: mismas ganancias y pérdidas en % el mismo día (si una cae, caen juntas).
@@ -36,7 +36,7 @@ def meses_historicos():
         return pickle.load(open(CACHE, "rb"))
     from .confluencias import lista
     df = lista()
-    df = df[df.sym.isin(["BTCUSD", "US500", "NAS100"]) & ((df.est == "F2F") | (df["C3 día"] == 1))].sort_values("t_in")
+    df = df[df.sym.isin(["BTCUSD", "US500", "NAS100"]) & (df.setup.isin(["F2F", "A"]) | (df["C3 día"] == 1))].sort_values("t_in")
     ops = [dict(r) for _, r in df.iterrows() if gft.START <= r.t_in < gft.NOW]
     d, _, _ = dias(ops, {"P24": 0.0075, "F2F": 0.002})
     d.index = d.index.tz_localize(None)
