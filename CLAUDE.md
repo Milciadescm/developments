@@ -37,7 +37,8 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
 
 ## Dos tipos de dinero
 - Regla de mercados: un mercado se queda en una billetera solo si es rentable en ambas mitades de los datos.
-- Cuentas de fondeo (Billetera 1): ninguna operación más de 24 horas ni durante el fin de semana. Mercados BTC, US500, NAS100 al 0.75 %. Señales: `fibfvg/prop24.py`
+- Cuentas de fondeo (Billetera 1): ninguna operación más de 24 horas ni durante el fin de semana. Mercados US500 y NAS100 al 0.75 % + FVG a FVG (CC_FVG2FVG) al 0.2 %; BTC fuera desde el 16 dic 2026
+  (2018-2026: -0.16R, pierde en las dos mitades; `fibfvg/completo.py`: sin BTC pasa los 4 controles, con BTC no). Señales: `fibfvg/prop24.py`
   (señales diarias + 4 horas en 0.705, stop en el origen del impulso, cerrado en 24 h): 3 mercados +0.35R, t = 1.8, RR 1.42.
 - Calendario (fechas, hitos, puntos de revisión): `fibfvg/calendar3y.py`; prueba del 6 % al mes: `fibfvg/walletbook.py`.
 - Dinero real de Cueto & Co. (Billetera 2): se permite mantener posiciones. Solo oro y plata (+2.15R, t 6.4). Plan de posiciones del bot v3, 0.5 % por unidad, salida chandelier
@@ -57,8 +58,9 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   Recompra: una cuenta quemada se recompra desde la cuenta real (dejando al menos $2,500); si se queman todas dos veces en
   6 meses, 3 meses sin recomprar. Sigue así hasta que la cuenta real llegue a $500K o gane más de $10K al mes por sí sola;
   entonces se decide la estrategia siguiente (goteo, activos duros, distribuir el bot con nuestros resultados).
-- Cuenta real (13 dic 2026): perfil Ultimate de CC_Mezcla (Bot 24 h 4 % + BSL BTC 4.5 % con freno, oro desde $5K) por debajo de $100K;
-  desde $100K perfil prudente (1 % + 1.5 %, stop 10 %). En prueba de 1 año en demo antes de usarse en real.
+- Cuenta real (13 dic 2026; ajuste del 16 dic, `fibfvg/completo_real.py`): perfil Ultimate de CC_Mezcla 3.11 (Bot 24 h 4 % sin BTC +
+  BSL BTC 4.5 % con freno, oro desde $5K) + CC_FVG2FVG 1 % por debajo de $100K; desde $100K perfil prudente (1 % + 1.5 %, stop 10 %)
+  + CC_FVG2FVG 0.5 %. En prueba de 1 año en demo antes de usarse en real.
 
 ## Reglas aprobadas el 9 dic 2026
 - Deuda total máxima: 1/3 del patrimonio guardado en el banco (garantía; ese patrimonio nunca se invierte).
