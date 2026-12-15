@@ -30,10 +30,19 @@ FIN = pd.Timestamp("2026-12-05", tz="UTC")
 CAMINOS = 1000
 ULT = (dict(B24=4, BSLbtc=4.5, ORIoro=1.0, AMDoro=0.5, F2F=1.0), True, False)
 PRU = (dict(B24=1, BSLbtc=1.5, F2F=0.5), False, False)
+MED = (dict(B24=2, BSLbtc=2.25, ORIoro=0.5, AMDoro=0.25, F2F=1.0), True, False)   # mitad del riesgo del Ultimate (17 dic 2026)
+
+
+CAIDA = {}
+
+
+def cfg_nombre(cfg):
+    return {id(ULT): "ultimate", id(PRU): "prudente", id(MED): "media"}.get(id(cfg), "?")
 
 
 def rend_mensuales(U, ops, cfg):
     b, dd, mes, n = U.jugar(ops, cfg, start=100_000)
+    CAIDA[cfg_nombre(cfg)] = dd
     idx = pd.period_range("2022-11", "2026-11", freq="M").astype(str)
     s = pd.Series(mes).reindex(idx).ffill().fillna(100_000)
     return (s / s.shift(1).fillna(100_000) - 1).values
@@ -64,11 +73,13 @@ def main(carpeta):
     from .plan_cuentas import INICIO
     ops2, base, sin_btc, con_f2f = completo_real.construir()
     oo = [o for o in con_f2f if INI_GFT <= o[0] < FIN]
-    R = {"ultimate": rend_mensuales(U, oo, ULT), "prudente": rend_mensuales(U, oo, PRU)}
+    R = {"ultimate": rend_mensuales(U, oo, ULT), "prudente": rend_mensuales(U, oo, PRU), "media": rend_mensuales(U, oo, MED)}
     out = dict(nota="hipotético; ver encabezado de fibfvg/inyecciones.py",
                rend_mensual_hist={k: dict(media_pct=round(100 * float(v.mean()), 2), peor_mes_pct=round(100 * float(v.min()), 1),
                                           mejor_mes_pct=round(100 * float(v.max()), 1), meses_negativos=int((v < 0).sum()), meses=len(v),
-                                          anual_pct=round(100 * (float(np.prod(1 + v)) ** (12 / len(v)) - 1), 1)) for k, v in R.items()})
+                                          anual_pct=round(100 * (float(np.prod(1 + v)) ** (12 / len(v)) - 1), 1),
+                                          caida_backtest_pct=round(100 * float(CAIDA.get(k, 0)) if CAIDA.get(k, 0) < 1 else float(CAIDA.get(k, 0)), 1))
+                                 for k, v in R.items()})
     print(out["rend_mensual_hist"])
     # historia nov 2022 - dic 2026 con Ultimate siempre (inyecciones reales del backtest GFT P6)
     df = completo.construir()
@@ -108,6 +119,8 @@ def main(carpeta):
     out["escenarios"] = {}
     perfiles = {"ultimate": lambda c, b: R["ultimate"][c["ret_idx"]],
                 "regla": None,
+                "media": None,          # mitad del Ultimate por debajo de $100K, prudente desde $100K
+                "prudente": lambda c, b: R["prudente"][c["ret_idx"]],
                 "estres_0": lambda c, b: np.zeros(len(lista)),
                 "estres_20": lambda c, b: np.full(len(lista), 0.8 ** (1 / 12) - 1)}
     for nom in perfiles:
@@ -116,6 +129,7 @@ def main(carpeta):
             b, sal, rb = 2_500.0, [], []
             for k in range(len(lista)):
                 if nom == "regla": r = (R["ultimate"] if b < 100_000 else R["prudente"])[c["ret_idx"][k]]
+                elif nom == "media": r = (R["media"] if b < 100_000 else R["prudente"])[c["ret_idx"][k]]
                 else: r = perfiles[nom](c, b)[k]
                 b = max(b * (1 + r) + c["iny"][k], 0.0); sal.append(b); rb.append(r)
             res.append((sal, rb))
@@ -128,10 +142,18 @@ def main(carpeta):
             a = anual(lista, sal, caminos[i]["iny"], rb)
             for y in a: a[y]["retiros_gft"] = round(caminos[i]["pagado"].get(y, 0)); a[y]["gastos_vida"] = round(0.2 * caminos[i]["pagado"].get(y, 0))
             out["escenarios"][nom][et] = dict(anios=a, cuentas_quemadas=caminos[i]["quemadas"])
+        # peor caída del bot (sin contar inyecciones) en cada camino, 2027-2033
+        n33 = lista.index("2033-12") + 1
+        cai = []
+        for _, rb in res:
+            idx = np.cumprod(1 + np.array(rb[:n33])); cai.append(float(np.max(1 - idx / np.maximum.accumulate(np.r_[1.0, idx])[1:])))
+        cai = 100 * np.array(cai)
+        out["escenarios"][nom]["caida_bot_2027_2033"] = {q: round(float(np.percentile(cai, q)), 1) for q in (50, 95, 100)}
+        out["escenarios"][nom]["prob_caida_mayor_20_pct"] = round(100 * float((cai > 20).mean()), 1)
         y33 = np.array([s[lista.index("2033-12")] for s, _ in res])
         out["escenarios"][nom]["percentiles_2033"] = {q: round(float(np.percentile(y33, q))) for q in (0, 5, 50, 95, 100)}
         out["escenarios"][nom]["percentiles_2041"] = {q: round(float(np.percentile(fin, q))) for q in (0, 5, 50, 95, 100)}
-        print("\n==", nom, out["escenarios"][nom]["percentiles_2033"], out["escenarios"][nom]["percentiles_2041"])
+        print("\n==", nom, out["escenarios"][nom]["percentiles_2033"], out["escenarios"][nom]["percentiles_2041"], out["escenarios"][nom]["caida_bot_2027_2033"], out["escenarios"][nom]["prob_caida_mayor_20_pct"])
     json.dump(out, open(os.path.join(REPO, "results/inyecciones.json"), "w"), indent=1, ensure_ascii=False, default=str)
 
 

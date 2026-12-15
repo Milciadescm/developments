@@ -121,6 +121,27 @@ def graficos(c, p):
     ax.text(2033.15, ax.get_ylim()[0] * 1.3, "2033: lanzamiento del fondo", fontsize=8, color=GRIS)
     ax.set_xlim(2026.5, 2043.2); ax.legend(loc="upper left", fontsize=8)
     out["proy"] = svg(fig)
+    # 9) inyecciones año por año (fibfvg/inyecciones.py): saldo a fin de año por escenario, regla actual
+    I = json.load(open(os.path.join(REPO, "results/inyecciones.json")))["escenarios"]["regla"]
+    MDA = lambda v, _: f"${v / 1e6:,.0f} M" if v >= 1e6 else f"${v / 1e3:,.0f} K"
+    fig, ax = plt.subplots(figsize=(7.2, 2.9))
+    for k, col, lw, ls in (("mejor 5 %", AZUL, 1.6, (0, (4, 2))), ("mediana", AZUL, 2.4, "-"), ("peor 5 %", NARANJA, 1.8, "-"),
+                           ("peor de todos", GRIS, 1.2, (0, (2, 2)))):
+        a = I[k]["anios"]; x = [int(y) for y in a]; y = [max(a[i]["saldo_fin"], 1) for i in a]
+        ax.plot(x, y, color=col, lw=lw, ls=ls, marker="o", ms=3.5, mec="white", mew=0.8, label=k)
+        etiqueta(ax, x[-1], y[-1], f"{k}: {MDA(y[-1], 0)}")
+    ax.set_yscale("log"); ax.yaxis.set_major_formatter(mtick.FuncFormatter(MDA)); ax.yaxis.set_minor_formatter(mtick.NullFormatter())
+    ax.axvline(2033, color=GRIS, lw=1, ls=(0, (4, 3)))
+    ax.set_xlim(2026.5, 2045.5); ax.legend(loc="upper left", fontsize=8)
+    out["iny_saldo"] = svg(fig)
+    # 10) mediana: inyección del año vs ganancia del bot del año (dónde el bot pasa a pesar más)
+    a = I["mediana"]["anios"]; x = [int(y) for y in a]
+    fig, ax = plt.subplots(figsize=(7.2, 2.4))
+    ax.bar([i - 0.19 for i in x], [max(a[str(i)]["inyeccion_neta"], 1) for i in x], width=0.36, color=NARANJA, edgecolor="white", label="Inyección neta de GFT")
+    ax.bar([i + 0.19 for i in x], [max(a[str(i)]["ganancia_bot"], 1) for i in x], width=0.36, color=AZUL, edgecolor="white", label="Ganancia del bot")
+    ax.set_yscale("log"); ax.yaxis.set_major_formatter(mtick.FuncFormatter(MDA)); ax.yaxis.set_minor_formatter(mtick.NullFormatter())
+    ax.set_ylim(1e3, None); ax.set_xticks(x[::2]); ax.legend(loc="upper left", fontsize=8)
+    out["iny_vs_bot"] = svg(fig)
     return out
 
 
@@ -146,6 +167,25 @@ def html(c, p, G):
                    f"<td>${H['solo depósitos']['anual'][y]['real']:,}</td><td>${a['real']:,}</td></tr>" for y, a in H["con el bot real"]["anual"].items())
     nl = json.load(open(os.path.join(REPO, "results/nas_largo.json")))["presets"]
     p6l, p7l = nl["Sin setup B en Nasdaq desde 2017"], nl["Sin setup B desde 2017"]
+    INY = json.load(open(os.path.join(REPO, "results/inyecciones.json")))
+    E = INY["escenarios"]; R = E["regla"]; RM = INY["rend_mensual_hist"]
+    M = lambda v: f"${v / 1e6:,.2f} M" if abs(v) >= 1e6 else f"${v:,.0f}"
+    iny = ""
+    for y in ("2027", "2028", "2029", "2030", "2031", "2032", "2033", "2036", "2041"):
+        c5, md, b5 = (R[k]["anios"][y] for k in ("peor 5 %", "mediana", "mejor 5 %"))
+        iny += (f"<tr{' class=\"hito\"' if y == '2033' else ''}><td>{y}</td><td>{M(md['saldo_inicio'])}</td><td>{M(md['inyeccion_neta'])}</td>"
+                f"<td>{M(md['ganancia_bot'])}</td><td>{md['crecimiento_total_pct']:+.0f} %</td><td>{md['peor_caida_pct']:.0f} %</td>"
+                f"<td>{M(md['saldo_fin'])}</td><td>{M(c5['saldo_fin'])}</td><td>{M(b5['saldo_fin'])}</td></tr>")
+    pc = lambda k, y: E[k][f"percentiles_{y}"]
+    extremos = "".join(f"<tr><td>{n}</td><td>{M(pc(k, 2033)['0'])}</td><td>{M(pc(k, 2033)['5'])}</td><td>{M(pc(k, 2033)['50'])}</td>"
+                       f"<td>{M(pc(k, 2033)['95'])}</td><td>{M(pc(k, 2033)['100'])}</td>"
+                       f"<td>{E[k]['caida_bot_2027_2033']['50']:.0f} % / {E[k]['caida_bot_2027_2033']['95']:.0f} % / {E[k]['caida_bot_2027_2033']['100']:.0f} %</td></tr>"
+                       for k, n in (("regla", "Regla actual (Ultimate hasta $100K, prudente después)"),
+                                    ("media", "Mitad del Ultimate hasta $100K, prudente después"),
+                                    ("prudente", "Prudente siempre"),
+                                    ("estres_0", "Estrés: el bot de la cuenta real no gana nada"),
+                                    ("estres_20", "Estrés: el bot pierde 20 % cada año"),
+                                    ("ultimate", "Ultimate siempre (no realista sobre unos $5–10 M)")))
     aviso = ("<b>Rendimiento hipotético.</b> Todo lo que aparece aquí sale de un backtest: el bot aplicado a precios históricos, "
              "no operaciones reales. Los resultados hipotéticos tienen límites: se calculan después de conocer el pasado, no "
              "incluyen todo el deslizamiento ni las fallas de ejecución, y ningún resultado pasado garantiza resultados futuros. "
@@ -248,6 +288,47 @@ con IA</b>, con seis años de resultados en vivo verificados.</p>
 {pa['meta_500k']['mediana'][:7]} y {sc['meta_500k']['mediana'][:7]} según el escenario. Los gastos de vida se quedan cerca de
 $2,400 al mes porque las cuentas de fondeo tienen un tope de 10. Bot moderado: la cuenta real crece 48 % al año por debajo de
 $100,000 y 14 % por encima, muy por debajo del backtest de la sección 2.</p>
+
+<div class="pag"></div>
+<h2>6. Cuenta real año por año: inyecciones, ganancia del bot y escenarios (proyección)</h2>
+<p>Cada fila es un año por separado, no un acumulado: con cuánto empieza la cuenta real, cuánto entra de las cuentas de fondeo
+(80 % de los retiros menos lo que se gasta en comprar o recomprar cuentas de $760), cuánto gana o pierde el bot ese año y con
+cuánto cierra. Regla actual: perfil Ultimate por debajo de $100,000 y prudente desde $100,000. Rendimientos mensuales del backtest
+(nov 2022 – nov 2026): Ultimate {RM['ultimate']['media_pct']:+.1f} % al mes en promedio (peor mes {RM['ultimate']['peor_mes_pct']:.1f} %,
+{RM['ultimate']['meses_negativos']} de {RM['ultimate']['meses']} meses negativos); prudente {RM['prudente']['media_pct']:+.1f} %
+(peor mes {RM['prudente']['peor_mes_pct']:.1f} %). 1,000 simulaciones; cada escenario es un camino completo elegido por su saldo en 2041.</p>
+<h3>Saldo de la cuenta real a fin de cada año, por escenario</h3><div class="fig">{G['iny_saldo']}</div>
+<h3>Mediana: lo que entra de GFT contra lo que gana el bot, cada año</h3><div class="fig">{G['iny_vs_bot']}</div>
+<p class="nota">Hasta 2028 pesa más la inyección; desde 2029 el bot gana más de lo que entra de GFT. La inyección queda entre
+$20,000 y $180,000 al año porque el tope es de 10 cuentas; la ganancia del bot crece con el saldo. Las inyecciones sirven para
+arrancar y para sostener la cuenta en los años malos.</p>
+<table><tr><th>Año</th><th>Saldo inicio</th><th>Inyección neta</th><th>Ganancia del bot</th><th>Crecimiento del año</th><th>Peor caída en el año</th><th>Saldo fin (mediana)</th><th>Saldo fin (peor 5 %)</th><th>Saldo fin (mejor 5 %)</th></tr>{iny}</table>
+<p class="nota">Las cinco primeras columnas son de la mediana. Como los escenarios se eligen por el saldo de 2041, hasta 2031 el
+camino "mejor 5 %" va por debajo de la mediana.</p>
+<h3>Del peor al mejor caso: saldo de la cuenta real a fin de 2033</h3>
+<table><tr><th>Escenario</th><th>Peor de todos</th><th>Peor 5 %</th><th>Mediana</th><th>Mejor 5 %</th><th>Mejor de todos</th><th>Peor caída del bot 2027–2033 (típica / 1 de cada 20 / la peor)</th></tr>{extremos}</table>
+<p class="nota">La peor caída se mide con saldos de fin de mes y sin contar las inyecciones. En el backtest diario, la peor caída fue
+{RM['ultimate']['caida_backtest_pct']:.0f} % con Ultimate, {RM['media']['caida_backtest_pct']:.0f} % con la mitad del Ultimate y
+{RM['prudente']['caida_backtest_pct']:.0f} % con el perfil prudente. Bajar el riesgo cuesta poco: casi todo el crecimiento de los
+primeros años viene de las inyecciones, no del bot.</p>
+<p class="nota"><b>El peor caso de todo:</b> la primera cuenta de fondeo se quema antes del primer retiro y no hay con qué
+recomprarla; no hay inyecciones y la cuenta real depende solo de sus $2,500 iniciales. Aun si el bot de la cuenta real pierde 20 %
+cada año, las inyecciones de GFT la mantienen por encima de $250,000 en 2033 en el 95 % de las simulaciones.</p>
+
+<h2>7. Fondo de inversión con IA (plan 2033; no es una oferta)</h2>
+<p><b>El fondo no existe todavía y no se aceptan inversiones.</b> Se lanzará en 2033 solo después de obtener asesoría legal en
+Panamá y las licencias de la Superintendencia del Mercado de Valores (SMV), y se presentará con resultados en vivo verificados
+desde 2027, nunca con backtests. Estructura prevista: fondo privado (Acuerdo 5-2004 de la SMV) solo para inversionistas
+calificados (patrimonio de al menos $1,000,000 para una persona natural) con inversión inicial mínima de $100,000, administrado por
+una sociedad con licencia de Administrador de Inversiones.</p>
+<table><tr><th>Nivel</th><th>Ticket</th><th>Para quién</th></tr>
+<tr><td>Fundador</td><td>$100,000 – $249,999</td><td>Primeros inversionistas; comisión rebajada fija</td></tr>
+<tr><td>Estándar</td><td>$250,000 – $999,999</td><td>Inversionista calificado típico</td></tr>
+<tr><td>Ancla</td><td>$1,000,000 – $5,000,000</td><td>Pocos cupos; mejores comisiones, reportes mensuales, acceso directo</td></tr></table>
+<p class="nota">Ningún inversionista tendría más del 20 % del fondo, y el fondo tendría un tope total (por ejemplo, $50,000,000)
+por la capacidad de la estrategia. Más adelante podría existir un fondo registrado con tickets de $1,000 a $10,000 a través de
+puestos de bolsa locales (Latinex). Un fondo de ese tamaño operaría futuros (ES/NQ) con un broker institucional. Referencias: los
+fondos de gestores nuevos o cuantitativos suelen pedir entre $100,000 y $500,000. Todo sujeto a revisión legal.</p>
 
 <h2>Datos y método</h2>
 <p class="nota">Nasdaq 100: velas de 1 hora del broker desde febrero de 2016. S&amp;P 500, Nasdaq 100 y oro: velas de 15 minutos del
