@@ -52,6 +52,11 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   cuenta real; con 10 cuentas: 60/20/20 hasta $250K de
   patrimonio; 40/30/30 desde $250K; desde $500K además se gasta el 4 % del banco al año. Con 10 cuentas, 5 % de la inversión va a
   la reserva de cuentas quemadas.
+- Bola de nieve (decisión del 15 dic 2026, `fibfvg/bola_nieve.py`; manda sobre el Escalonado C y la regla de billeteras): TODO
+  pago de GFT se deposita en la cuenta real. Hasta 10 cuentas, la cuenta real compra cuentas con el 50-75 % de cada pago.
+  Recompra: una cuenta quemada se recompra desde la cuenta real (dejando al menos $2,500); si se queman todas dos veces en
+  6 meses, 3 meses sin recomprar. Sigue así hasta que la cuenta real llegue a $500K o gane más de $10K al mes por sí sola;
+  entonces se decide la estrategia siguiente (goteo, activos duros, distribuir el bot con nuestros resultados).
 - Cuenta real (13 dic 2026): perfil Ultimate de CC_Mezcla (Bot 24 h 4 % + BSL BTC 4.5 % con freno, oro desde $5K) por debajo de $100K;
   desde $100K perfil prudente (1 % + 1.5 %, stop 10 %). En prueba de 1 año en demo antes de usarse en real.
 
