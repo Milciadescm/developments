@@ -1,0 +1,338 @@
+//+------------------------------------------------------------------+
+//|                                                 CC_FVG2FVG.mq5    |
+//|  Cueto & Co. - De FVG a FVG (prueba en demo, 15 dic 2026)         |
+//|  Reglas de fibfvg/fvg2fvg.py, stop B, salida 24 h (hipotético:    |
+//|  NAS100 +0.61R t 2.18; US500 +0.26R; oro +0.16R; plata negativa). |
+//|  M15, velas cerradas, compras y ventas (espejo):                  |
+//|   1. Barrido: una vela hace un bajo menor que el de las 32 velas  |
+//|      anteriores (ventas: alto mayor).                             |
+//|   2. MSS: en las 16 velas siguientes una vela cierra encima del   |
+//|      alto de las 8 velas anteriores al barrido.                   |
+//|   3. FVG de entrada: el último FVG a favor entre el barrido y     |
+//|      2 velas después del MSS (por eso el EA evalúa 2 velas tarde).|
+//|   4. Orden límite en el borde del FVG, válida 32 velas; se borra  |
+//|      si antes el precio toca el stop.                             |
+//|   5. Stop B: borde lejano del FVG - spread.                       |
+//|   6. Objetivo: FVG contrario más cercano sin tocar (últimas 480   |
+//|      velas), >= MinRR; TargetCapR > 0 lo limita (3R = control).   |
+//|   7. Cierre a las 24 h y el viernes 16:00 NY (apto para GFT).     |
+//|   8. Una operación a la vez por mercado y dirección.              |
+//|  Riesgo por defecto 0.1 % (prueba de 3 meses en la demo de IC).   |
+//|  Log : MQL5\Files\CC_FVG2FVG_<cuenta>.csv                         |
+//+------------------------------------------------------------------+
+#property copyright "Cueto & Co."
+#property version   "1.00"
+#property strict
+#include <Trade/Trade.mqh>
+CTrade trade;
+
+input double RiskPct         = 0.1;     // % del saldo por operación (prueba: 0.1)
+input double MinRR           = 1.0;     // objetivo mínimo en R (probado 1R)
+input double TargetCapR      = 0;       // 0 = sin tope; 3 = objetivo máximo 3R (control del 15 dic)
+input int    MaxHoldHours    = 24;      // cierre por tiempo (probado 24 h)
+input int    FridayCloseNY   = 16;      // hora NY del viernes para cerrar todo y borrar órdenes
+input bool   AllowBuys       = true;
+input bool   AllowSells      = true;
+input int    SweepBars       = 32;      // barrido: velas M15 hacia atrás (8 h)
+input int    MSSBars         = 16;      // MSS: velas para el cierre de ruptura (4 h)
+input int    RefBars         = 8;       // MSS: velas antes del barrido que marcan el nivel
+input int    WaitBars        = 32;      // vida de la orden límite (8 h)
+input int    MemoryBars      = 480;     // FVG objetivo: velas hacia atrás (5 días)
+input int    ServerGMTOffset = 99;      // horas del servidor sobre GMT (99 = automático; Probador: 2 para IC)
+input bool   WriteLog        = true;
+input bool   ShowPanel       = true;
+input long   Magic           = 7714700;
+
+string   S;
+double   PIPSZ = 0.1;
+string   gvp;
+datetime lastBar = 0;
+string   estado = "esperando barrido";
+
+//=============================================================== tiempo NY
+int NthSunday(int y, int mon, int n)
+{
+   MqlDateTime t; t.year = y; t.mon = mon; t.day = 1; t.hour = 0; t.min = 0; t.sec = 0;
+   datetime d = StructToTime(t); TimeToStruct(d, t);
+   int first = 1 + (7 - t.day_of_week) % 7;
+   return first + 7 * (n - 1);
+}
+int NYOffsetForLocal(datetime ny)
+{
+   MqlDateTime t; TimeToStruct(ny, t);
+   int y = t.year;
+   MqlDateTime a; a.year = y; a.mon = 3;  a.day = NthSunday(y, 3, 2);  a.hour = 2; a.min = 0; a.sec = 0;
+   MqlDateTime b; b.year = y; b.mon = 11; b.day = NthSunday(y, 11, 1); b.hour = 2; b.min = 0; b.sec = 0;
+   bool dst = ny >= StructToTime(a) && ny < StructToTime(b);
+   return dst ? 4 : 5;
+}
+long SrvOffset()
+{
+   if(ServerGMTOffset != 99) return (long)ServerGMTOffset * 3600;
+   long o = (long)TimeTradeServer() - (long)TimeGMT();
+   return (long)MathRound(o / 1800.0) * 1800;
+}
+datetime ServerToNY(datetime srv)
+{
+   datetime gmt = (datetime)(srv - SrvOffset());
+   datetime ny = gmt - 5 * 3600;
+   return gmt - NYOffsetForLocal(ny) * 3600;
+}
+bool CierreViernes()                     // viernes desde FridayCloseNY, sábado o domingo antes de las 18:00 NY
+{
+   MqlDateTime t; TimeToStruct(ServerToNY(TimeTradeServer()), t);
+   if(t.day_of_week == 5 && t.hour >= FridayCloseNY) return true;
+   if(t.day_of_week == 6) return true;
+   if(t.day_of_week == 0 && t.hour < 18) return true;
+   return false;
+}
+
+//=============================================================== utilidades
+double MoneyPerPrice(string s)
+{
+   double tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE_LOSS), ts = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_SIZE);
+   if(tv <= 0) tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE);
+   return ts > 0 ? tv / ts : 0;
+}
+double LotsFor(string s, double riskMoney, double dist)
+{
+   double mpp = MoneyPerPrice(s), step = SymbolInfoDouble(s, SYMBOL_VOLUME_STEP), vmin = SymbolInfoDouble(s, SYMBOL_VOLUME_MIN), vmax = SymbolInfoDouble(s, SYMBOL_VOLUME_MAX);
+   if(mpp <= 0 || dist <= 0 || step <= 0 || riskMoney <= 0) return 0;
+   double lots = MathFloor(riskMoney / (dist * mpp) / step) * step;
+   if(lots < vmin) return 0;
+   return NormalizeDouble(MathMin(lots, vmax), 2);
+}
+double PipSize(string s)                 // fibfvg/pips.py: oro 0.10, plata 0.01, BTC 1.0, índices 0.1
+{
+   string u = s; StringToUpper(u);
+   if(StringFind(u, "XAU") == 0 || StringFind(u, "GOLD") == 0) return 0.1;
+   if(StringFind(u, "XAG") == 0 || StringFind(u, "SILVER") == 0) return 0.01;
+   if(StringFind(u, "BTC") == 0) return 1.0;
+   if(StringFind(u, "JPY") >= 0) return 0.01;
+   if(StringLen(u) >= 6 && SymbolInfoInteger(s, SYMBOL_DIGITS) >= 4) return 0.0001;
+   return 0.1;
+}
+double Pips(double d) { return d / PIPSZ; }
+double Np(double p) { return NormalizeDouble(p, (int)SymbolInfoInteger(S, SYMBOL_DIGITS)); }
+
+string LogName() { return StringFormat("CC_FVG2FVG_%I64d.csv", AccountInfoInteger(ACCOUNT_LOGIN)); }
+void Log(string ev, string detail)
+{
+   if(!WriteLog) return;
+   int h = FileOpen(LogName(), FILE_READ | FILE_WRITE | FILE_CSV | FILE_ANSI | FILE_SHARE_READ | FILE_SHARE_WRITE, ',');
+   if(h == INVALID_HANDLE) return;
+   bool fresh = FileSize(h) == 0;
+   FileSeek(h, 0, SEEK_END);
+   StringReplace(detail, ",", ";");
+   if(fresh) FileWrite(h, "server_time", "ny_time", "symbol", "event", "detail");
+   FileWrite(h, TimeToString(TimeTradeServer(), TIME_DATE | TIME_SECONDS), TimeToString(ServerToNY(TimeTradeServer()), TIME_DATE | TIME_MINUTES), S, ev, detail);
+   FileClose(h);
+}
+void Say(string ev, string detail) { Log(ev, detail); Print("[FVG2FVG ", S, "] ", ev, ": ", detail); }
+
+double GV(string k, double def = 0) { string n = gvp + k; return GlobalVariableCheck(n) ? GlobalVariableGet(n) : def; }
+void   SetGV(string k, double v)    { GlobalVariableSet(gvp + k, v); }
+
+//=============================================================== órdenes y posiciones del EA
+bool TieneDireccion(int dr)              // posición u orden pendiente del EA en esa dirección
+{
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = PositionGetTicket(i);
+      if(!PositionSelectByTicket(t)) continue;
+      if(PositionGetString(POSITION_SYMBOL) != S || PositionGetInteger(POSITION_MAGIC) != Magic) continue;
+      long ty = PositionGetInteger(POSITION_TYPE);
+      if((dr == 1 && ty == POSITION_TYPE_BUY) || (dr == -1 && ty == POSITION_TYPE_SELL)) return true;
+   }
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      ulong t = OrderGetTicket(i);
+      if(!OrderSelect(t)) continue;
+      if(OrderGetString(ORDER_SYMBOL) != S || OrderGetInteger(ORDER_MAGIC) != Magic) continue;
+      long ty = OrderGetInteger(ORDER_TYPE);
+      if((dr == 1 && ty == ORDER_TYPE_BUY_LIMIT) || (dr == -1 && ty == ORDER_TYPE_SELL_LIMIT)) return true;
+   }
+   return false;
+}
+
+//=============================================================== la regla (espejo: ventas = compras en el precio invertido)
+// Arreglos cronológicos (0 = vela más vieja, n-1 = última vela cerrada).
+bool Buscar(int dr, MqlRates &r[], int n, double sp, double &e, double &stop, double &tp, datetime &tMSS, string &info)
+{
+   double O[], H[], L[], C[];
+   ArrayResize(O, n); ArrayResize(H, n); ArrayResize(L, n); ArrayResize(C, n);
+   for(int q = 0; q < n; q++)
+   {
+      if(dr == 1) { O[q] = r[q].open; H[q] = r[q].high; L[q] = r[q].low; C[q] = r[q].close; }
+      else        { O[q] = -r[q].open; H[q] = -r[q].low; L[q] = -r[q].high; C[q] = -r[q].close; }
+   }
+   int m = n - 3;                         // el MSS fue hace 3 velas: el FVG puede formarse hasta m+2 = última cerrada
+   double ref0 = 0;
+   int k = -1;
+   for(int kk = MathMax(SweepBars + RefBars, m - MSSBars); kk < m; kk++)   // barrido más antiguo cuyo primer MSS es m
+   {
+      double mn = L[kk - SweepBars];
+      for(int q = kk - SweepBars; q < kk; q++) mn = MathMin(mn, L[q]);
+      if(!(L[kk] < mn)) continue;
+      double ref = H[kk - RefBars];
+      for(int q = kk - RefBars; q < kk; q++) ref = MathMax(ref, H[q]);
+      int first = -1;
+      for(int q = kk + 1; q <= MathMin(kk + MSSBars, n - 1); q++) if(C[q] > ref) { first = q; break; }
+      if(first == m) { k = kk; ref0 = ref; break; }
+   }
+   if(k < 0) return false;
+   double sLow = L[k];
+   for(int q = k; q <= m; q++) sLow = MathMin(sLow, L[q]);
+   int fi = -1;                            // último FVG a favor entre k+2 y m+2 con borde inferior sobre el bajo del barrido
+   for(int i = k + 2; i <= m + 2 && i < n; i++)
+      if(L[i] > H[i - 2] && H[i - 2] > sLow) fi = i;
+   tMSS = r[m].time;
+   if(fi < 0) { info = "MSS sin FVG"; return false; }
+   double fLo = H[fi - 2], fHi = L[fi];
+   double eM = fHi, stopM = fLo - sp, rr = eM - stopM;
+   if(rr <= sp) { info = "FVG demasiado pequeño"; return false; }
+   // objetivo: FVG en contra más cercano encima de la entrada, formado en las últimas MemoryBars velas y sin tocar
+   double tpM = 0; bool hay = false;
+   for(int c = MathMax(2, m - MemoryBars); c <= m; c++)
+   {
+      if(!(H[c] < L[c - 2])) continue;
+      double lo = H[c];
+      if(lo <= eM) continue;
+      double mx = -DBL_MAX;
+      for(int q = c + 1; q < n; q++) mx = MathMax(mx, H[q]);
+      if(mx >= lo) continue;
+      if(!hay || lo < tpM) { tpM = lo; hay = true; }
+   }
+   if(!hay) { info = "sin FVG objetivo"; return false; }
+   if(tpM - eM < MinRR * rr) { info = StringFormat("objetivo %.1fR < %.1fR", (tpM - eM) / rr, MinRR); return false; }
+   if(TargetCapR > 0) tpM = MathMin(tpM, eM + TargetCapR * rr);
+   // ¿ya se tocó la entrada o el stop desde que se formó? (el EA evalúa 2 velas tarde)
+   for(int q = MathMax(m, fi) + 1; q < n; q++)
+      if(L[q] <= eM) { info = "la entrada ya se tocó antes de poner la orden (se pierde)"; return false; }
+   e = dr == 1 ? eM : -eM; stop = dr == 1 ? stopM : -stopM; tp = dr == 1 ? tpM : -tpM;
+   info = StringFormat("barrido %s, MSS %s, FVG %s-%s", TimeToString(r[k].time, TIME_DATE | TIME_MINUTES), TimeToString(r[m].time, TIME_DATE | TIME_MINUTES),
+                       DoubleToString(dr == 1 ? fLo : -fHi, _Digits), DoubleToString(dr == 1 ? fHi : -fLo, _Digits));
+   return true;
+}
+
+void Evaluar()
+{
+   int need = MemoryBars + SweepBars + RefBars + MSSBars + 10;
+   MqlRates r[]; ArraySetAsSeries(r, false);
+   int n = CopyRates(S, PERIOD_M15, 1, need, r);
+   if(n < need) { estado = "faltan velas M15"; return; }
+   double sp = SymbolInfoDouble(S, SYMBOL_ASK) - SymbolInfoDouble(S, SYMBOL_BID);
+   if(sp <= 0) sp = SymbolInfoInteger(S, SYMBOL_SPREAD) * SymbolInfoDouble(S, SYMBOL_POINT);
+   for(int dr = 1; dr >= -1; dr -= 2)
+   {
+      if(dr == 1 && !AllowBuys) continue;
+      if(dr == -1 && !AllowSells) continue;
+      double e, stop, tp; datetime tM = 0; string info = "";
+      bool ok = Buscar(dr, r, n, sp, e, stop, tp, tM, info);
+      string nom = dr == 1 ? "compra" : "venta";
+      if(!ok) { if(tM > 0) Say("SIN ORDEN", nom + ": " + info); continue; }
+      string key = dr == 1 ? "mB" : "mS";
+      if(GV(key) == (double)tM) continue;               // este MSS ya se usó
+      SetGV(key, (double)tM);
+      if(TieneDireccion(dr)) { Say("SALTADA", nom + ": ya hay una " + nom + " del EA (" + info + ")"); continue; }
+      if(CierreViernes()) { Say("SALTADA", nom + ": fin de semana (" + info + ")"); continue; }
+      // precios de MT5: compra límite en el Ask = borde + spread (se llena cuando el Bid toca el borde, como la prueba);
+      // venta: stop y objetivo en el Ask = nivel + spread (se tocan cuando el Bid toca el nivel)
+      double px = dr == 1 ? e + sp : e;
+      double sl = dr == 1 ? stop : stop + sp;
+      double tgt = dr == 1 ? tp : tp + sp;
+      double dist = MathAbs(px - sl);
+      double lots = LotsFor(S, AccountInfoDouble(ACCOUNT_BALANCE) * RiskPct / 100.0, dist);
+      if(lots <= 0) { Say("SALTADA", StringFormat("%s: lote menor que el mínimo (stop %.0f pips)", nom, Pips(dist))); continue; }
+      datetime exp = TimeTradeServer() + (WaitBars - 2) * 15 * 60;
+      trade.SetExpertMagicNumber(Magic);
+      string cm = StringFormat("F2F %s %I64d", dr == 1 ? "B" : "S", (long)tM);
+      bool sent = dr == 1 ? trade.BuyLimit(lots, Np(px), S, Np(sl), Np(tgt), ORDER_TIME_SPECIFIED, exp, cm)
+                          : trade.SellLimit(lots, Np(px), S, Np(sl), Np(tgt), ORDER_TIME_SPECIFIED, exp, cm);
+      if(!sent)                                          // algunos brokers no aceptan vencimiento: se borra a mano en Gestionar
+         sent = dr == 1 ? trade.BuyLimit(lots, Np(px), S, Np(sl), Np(tgt), ORDER_TIME_GTC, 0, cm)
+                        : trade.SellLimit(lots, Np(px), S, Np(sl), Np(tgt), ORDER_TIME_GTC, 0, cm);
+      if(sent)
+      {
+         SetGV(key + "exp", (double)exp);
+         SetGV(key + "stop", sl);
+         Say("ORDEN", StringFormat("%s límite %s lote %.2f | entrada %s stop %s objetivo %s | stop %.0f pips, objetivo %.0f pips (%.1fR) | %s",
+             nom, DoubleToString(px, _Digits), lots, DoubleToString(px, _Digits), DoubleToString(sl, _Digits), DoubleToString(tgt, _Digits),
+             Pips(dist), Pips(MathAbs(tgt - px)), MathAbs(tgt - px) / dist, info));
+      }
+      else Say("ERROR", StringFormat("%s: la orden no salió (%d %s)", nom, trade.ResultRetcode(), trade.ResultRetcodeDescription()));
+   }
+}
+
+//=============================================================== gestión: borrar órdenes vencidas o con el stop tocado; cierres por tiempo
+void Gestionar()
+{
+   double bid = SymbolInfoDouble(S, SYMBOL_BID), ask = SymbolInfoDouble(S, SYMBOL_ASK);
+   bool viernes = CierreViernes();
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      ulong t = OrderGetTicket(i);
+      if(!OrderSelect(t)) continue;
+      if(OrderGetString(ORDER_SYMBOL) != S || OrderGetInteger(ORDER_MAGIC) != Magic) continue;
+      bool buy = OrderGetInteger(ORDER_TYPE) == ORDER_TYPE_BUY_LIMIT;
+      string key = buy ? "mB" : "mS";
+      double sl = OrderGetDouble(ORDER_SL);
+      string por = "";
+      if(viernes) por = "viernes " + IntegerToString(FridayCloseNY) + ":00 NY";
+      else if(buy && bid <= sl) por = "el precio tocó el stop antes de la entrada";
+      else if(!buy && ask >= sl) por = "el precio tocó el stop antes de la entrada";
+      else if(GV(key + "exp") > 0 && TimeTradeServer() >= (datetime)GV(key + "exp")) por = "venció (8 h)";
+      if(por != "" && trade.OrderDelete(t)) Say("ORDEN BORRADA", por);
+   }
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = PositionGetTicket(i);
+      if(!PositionSelectByTicket(t)) continue;
+      if(PositionGetString(POSITION_SYMBOL) != S || PositionGetInteger(POSITION_MAGIC) != Magic) continue;
+      datetime abierta = (datetime)PositionGetInteger(POSITION_TIME);
+      string por = "";
+      if(viernes) por = "viernes " + IntegerToString(FridayCloseNY) + ":00 NY";
+      else if(TimeTradeServer() - abierta >= MaxHoldHours * 3600) por = IntegerToString(MaxHoldHours) + " h";
+      if(por == "") continue;
+      double pe = PositionGetDouble(POSITION_PRICE_OPEN), sl = PositionGetDouble(POSITION_SL);
+      bool buy = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY;
+      double now = buy ? bid : ask;
+      double R = sl > 0 && MathAbs(pe - sl) > 0 ? (buy ? now - pe : pe - now) / MathAbs(pe - sl) : 0;
+      if(trade.PositionClose(t)) Say("CIERRE", StringFormat("%s: %.1f pips (%+.2fR)", por, Pips(buy ? now - pe : pe - now), R));
+   }
+}
+
+void Panel()
+{
+   if(!ShowPanel) return;
+   Comment(StringFormat("Cueto & Co. FVG a FVG v1.00 (demo) | %s | riesgo %.2f %% | tope %s | cierre %d h y viernes %d:00 NY\n%s",
+                        S, RiskPct, TargetCapR > 0 ? DoubleToString(TargetCapR, 1) + "R" : "no", MaxHoldHours, FridayCloseNY, estado));
+}
+
+int OnInit()
+{
+   S = _Symbol;
+   PIPSZ = PipSize(S);
+   gvp = StringFormat("F2F_%I64d_%s_%I64d_", AccountInfoInteger(ACCOUNT_LOGIN), S, Magic);
+   if(RiskPct <= 0 || RiskPct > 1) { Alert("CC_FVG2FVG: RiskPct entre 0 y 1 (prueba: 0.1)"); return INIT_PARAMETERS_INCORRECT; }
+   trade.SetExpertMagicNumber(Magic);
+   trade.SetTypeFillingBySymbol(S);
+   Say("START", StringFormat("version=1.00-fvg2fvg riesgo=%.2f tope=%.1f horas=%d magic=%I64d pip=%s", RiskPct, TargetCapR, MaxHoldHours, Magic, DoubleToString(PIPSZ, 4)));
+   EventSetTimer(5);
+   return INIT_SUCCEEDED;
+}
+void OnDeinit(const int reason) { EventKillTimer(); Comment(""); Log("FIN", StringFormat("razón %d", reason)); }
+void OnTick() {}
+void OnTimer()
+{
+   Gestionar();
+   datetime b = iTime(S, PERIOD_M15, 0);
+   if(b != 0 && b != lastBar)
+   {
+      lastBar = b;
+      Evaluar();
+      estado = StringFormat("última revisión %s NY", TimeToString(ServerToNY(TimeTradeServer()), TIME_DATE | TIME_MINUTES));
+   }
+   Panel();
+}
+//+------------------------------------------------------------------+
