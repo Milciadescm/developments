@@ -233,7 +233,6 @@ def main():
             ops += operaciones(sym, dr)
         print(sym, "listo", flush=True)
     df = cadena(ops)
-    df.to_csv("results/ciclo_ops.csv", index=False)
     out = dict(nota="hipotético; M15 IC; indicadores reimplementados; un spread por operación; pips nunca se suman entre mercados")
     for en in ("FVG-B", "FVG-A", "OB-A"):
         for obj in ("FVG", "LIQ"):
