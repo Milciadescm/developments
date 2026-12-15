@@ -67,7 +67,7 @@ def una_cuenta(serie, modo, ini):
     return dict(pagos=pagos, total=sum(x for _, x in pagos), n=len(pagos), quemada=quemada, queda_en_cuenta=round(SPLIT * c["bal"]))
 
 
-def bola(serie, ops, modo, cfg_u, cfg_p):
+def bola(serie, ops, modo, cfg_u, cfg_p, gasto_vida=0.0):
     """Historia completa: cuentas GFT + cuenta real con depósitos. Devuelve eventos en orden y resumen por año."""
     from .ultimate_real import riesgo
     from .v2_eval import step
@@ -94,14 +94,15 @@ def bola(serie, ops, modo, cfg_u, cfg_p):
             if x:
                 pago += x; ev.append(dict(fecha=str(f.date()), que=f"pago cuenta {c['id']}", monto=round(x)))
         if pago:
-            a["pagado"] += pago; real += pago; s["peak"] = max(s["peak"], real)
+            dep = (1 - gasto_vida) * pago; a["gastos_vida"] = a.get("gastos_vida", 0.0) + gasto_vida * pago
+            a["pagado"] += pago; real += dep; s["peak"] = max(s["peak"], real)
             if objetivo < MAXC:
-                n = int(0.5 * pago // COSTO)
-                if (n + 1) * COSTO <= 0.75 * pago: n += 1
+                n = int(0.5 * dep // COSTO)
+                if (n + 1) * COSTO <= 0.75 * dep: n += 1
                 n = min(n, MAXC - objetivo)
                 if n:
                     real -= n * COSTO; objetivo += n; pend += n; a["compras"] += n
-            ev.append(dict(fecha=str(f.date()), que="depósito en la cuenta real", monto=round(pago), real=round(real),
+            ev.append(dict(fecha=str(f.date()), que="depósito en la cuenta real", pago=round(pago), monto=round(dep), gastos_vida=round(pago - dep), real=round(real),
                            cuentas_compradas=objetivo))
         if i + 1 < len(fechas):
             vivas = sum(c["viva"] for c in cuentas)
@@ -113,7 +114,7 @@ def bola(serie, ops, modo, cfg_u, cfg_p):
                 cuentas.append(dict(id=nid, bal=0.0, peak=0.0, pdias=0, last=fechas[i + 1], viva=True, ini=fechas[i + 1]))
                 ev.append(dict(fecha=str(fechas[i + 1].date()), que=f"cuenta {nid} {tipo} ($760)", real=round(real)))
         if i + 1 == len(fechas) or fechas[i + 1].year != f.year:
-            a.update(real=round(real), vivas=sum(c["viva"] for c in cuentas), pagado=round(a["pagado"]),
+            a.update(gastos_vida=round(a.get('gastos_vida', 0.0)), real=round(real), vivas=sum(c["viva"] for c in cuentas), pagado=round(a["pagado"]),
                      colchon_en_cuentas=round(sum(SPLIT * c["bal"] for c in cuentas if c["viva"])))
     return dict(eventos=ev, anual=anual, real_final=round(real), pagado_total=round(sum(a["pagado"] for a in anual.values())))
 
@@ -151,6 +152,10 @@ def main(carpeta):
             out["bola"][f"{modo} | {nom}"] = r = bola(serie, ops, modo, cu, cp)
             print("\nBOLA", modo, nom, r["real_final"], r["pagado_total"])
             for y, a in r["anual"].items(): print("  ", y, a)
+    for nom, cu, cp in (("con el bot real", cfg_u, cfg_p), ("solo depósitos", sin, sin)):     # 16 dic 2026: 80 % real / 20 % gastos
+        out["bola"][f"colchon1000 80/20 | {nom}"] = r = bola(serie, ops, "colchon1000", cu, cp, 0.20)
+        print("\nBOLA 80/20", nom, r["real_final"], r["pagado_total"])
+        for y, a in r["anual"].items(): print("  ", y, a)
     # la cuenta real sola desde $2,500 (sin depósitos), para comparar
     vacia = pd.Series(0.0, index=serie.index)
     r = bola(vacia, ops, "todo", cfg_u, cfg_p)

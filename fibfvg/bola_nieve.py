@@ -30,7 +30,7 @@ from .proyeccion15_ultimate import ESC
 ANIOS, CAMINOS, BASE_REAL, META, META_MES = 10, 2000, 2_500.0, 500_000.0, 10_000.0
 
 
-def camino(meses, rng, gu, gp, fechas, nieve=True, modo="todo"):
+def camino(meses, rng, gu, gp, fechas, nieve=True, modo="todo", gasto_vida=0.0):
     from .retiros import dia, pagar
     r = np.concatenate([meses[i] for i in rng.integers(0, len(meses), ANIOS * 12 + 4)])
     while len(r) < len(fechas): r = np.concatenate([r, meses[rng.integers(0, len(meses))]])
@@ -65,11 +65,12 @@ def camino(meses, rng, gu, gp, fechas, nieve=True, modo="todo"):
             a["pagado"] += pago
             if primer is None: primer = (f, pago)
             if nieve:
-                real += pago
+                dep = (1 - gasto_vida) * pago; gastos += gasto_vida * pago     # 16 dic 2026: 80 % a la cuenta real, 20 % gastos de vida
+                real += dep
                 if objetivo < MAXC:
-                    gasto = 0.5 * pago
+                    gasto = 0.5 * dep
                     n = int(gasto // COSTO)
-                    if (n + 1) * COSTO <= 0.75 * pago: n += 1
+                    if (n + 1) * COSTO <= 0.75 * dep: n += 1
                     n = min(n, MAXC - objetivo)
                     real -= n * COSTO; objetivo += n; a["compras"] += n; pend += n
             else:                                           # plan anterior

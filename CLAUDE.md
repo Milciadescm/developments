@@ -53,8 +53,14 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   cuenta real; con 10 cuentas: 60/20/20 hasta $250K de
   patrimonio; 40/30/30 desde $250K; desde $500K además se gasta el 4 % del banco al año. Con 10 cuentas, 5 % de la inversión va a
   la reserva de cuentas quemadas.
+- Regla de retiro GFT (decisión del 16 dic 2026, `fibfvg/retiros.py`, modo `colchon1000`): cuando nuestro 80 % de la ganancia
+  llega a $3,000 (y pasaron 14 días con 5 días rentables), se retira todo menos $1,000 de nuestro 80 %, que se queda de colchón.
+- Reparto de cada pago (decisión del 16 dic 2026): 80 % a la cuenta real (bola de nieve) y 20 % a gastos de vida.
+- Fondo de inversión con IA (plan del 16 dic 2026): lanzamiento en 2033 con nuestros resultados verificados (Myfxbook/FX Blue
+  desde 2027). Tickets mínimo/máximo se definen después. Antes de recibir dinero de terceros: asesoría legal y licencia del
+  regulador que corresponda; los backtests nunca se usan como resultados en el material de venta.
 - Bola de nieve (decisión del 15 dic 2026, `fibfvg/bola_nieve.py`; manda sobre el Escalonado C y la regla de billeteras): TODO
-  pago de GFT se deposita en la cuenta real. Hasta 10 cuentas, la cuenta real compra cuentas con el 50-75 % de cada pago.
+  pago de GFT se deposita en la cuenta real (desde el 16 dic 2026: el 80 %; el 20 % es gasto de vida). Hasta 10 cuentas, la cuenta real compra cuentas con el 50-75 % de cada pago.
   Recompra: una cuenta quemada se recompra desde la cuenta real (dejando al menos $2,500); si se queman todas dos veces en
   6 meses, 3 meses sin recomprar. Sigue así hasta que la cuenta real llegue a $500K o gane más de $10K al mes por sí sola;
   entonces se decide la estrategia siguiente (goteo, activos duros, distribuir el bot con nuestros resultados).
