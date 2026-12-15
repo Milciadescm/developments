@@ -62,7 +62,7 @@ input int    BrakeAfterLosses  = 0;          // cuenta real: tras esta cantidad 
 input double BrakeFactor       = 0.5;        // ...multiplicador del riesgo durante el freno
 input double DDBrakePct        = 0;          // cuenta real: si el saldo cae este % desde su máximo, riesgo = DDBrakeRiskPct (0 = apagado)
 input double DDBrakeRiskPct    = 1;          // ...riesgo % durante esa caída
-input bool   DayCandleFilter   = true;       // v2.02, setup B: solo entra si la vela diaria de ayer cerró a favor (venta: roja; compra: verde)
+input bool   DayCandleFilter   = false;      // v2.02 OPCIONAL (falló en BTC 2018-2024), setup B: solo entra si la vela diaria de ayer cerró a favor (venta: roja; compra: verde)
 
 #define MAXS 6
 const string BOT = "Prop24V2";

@@ -12,7 +12,8 @@ Reglas simuladas:
     recompra durante 3 meses (el bot pasa a revisión).
   * Cuenta real: perfil Ultimate por debajo de $100K y prudente desde $100K (fibfvg/proyeccion15_ultimate.ESC): escenario
     conservador (+37 % / +12.4 % al año) y base (+91.6 % / +21.9 %); y sin crecimiento (solo depósitos).
-  * Meta: cuenta real >= $500K, o ingreso >= $10K al mes (pagos GFT + ganancia del bot, promedio de 3 meses). Ese día se
+  * Meta: cuenta real >= $500K, o la cuenta real gana >= $10K al mes por sí sola (ganancia del bot, promedio de 3 meses;
+    los pagos de GFT solos ya pasan de $10K al mes desde ~ago 2027, así que no cuentan para la meta). Ese día se
     decide la estrategia siguiente (goteo, activos duros, distribuir el bot).
   * Comparación: el plan anterior (sin recompra antes de 10 cuentas; con 10, Escalonado C 60/20/20).
   * 2,000 caminos re-muestreados por meses completos de la historia (ene 2024 - nov 2026), 10 años.
@@ -64,7 +65,6 @@ def camino(meses, rng, gu, gp, fechas, nieve=True):
             if len(ceros) >= 2: pausa_hasta = f + pd.Timedelta(days=91); ceros = []
         if pago > 0:
             a["pagado"] += pago
-            ingreso_mes[f.strftime("%Y-%m")] += pago
             if primer is None: primer = (f, pago)
             if nieve:
                 real += pago
@@ -104,7 +104,7 @@ def camino(meses, rng, gu, gp, fechas, nieve=True):
             meta = (f, "cuenta real $500K")
         if meta is None and mes != mes_actual and mes_actual is not None:
             ult = sorted(ingreso_mes)[-4:-1]
-            if len(ult) == 3 and np.mean([ingreso_mes[m] for m in ult]) >= META_MES: meta = (f, "ingreso > $10K al mes")
+            if len(ult) == 3 and np.mean([ingreso_mes[m] for m in ult]) >= META_MES: meta = (f, "la cuenta real gana > $10K al mes")
         mes_actual = mes
         if i + 1 == len(fechas) or fechas[i + 1].year != y:
             a.update(real=real, vivas=sum(c["viva"] for c in cuentas), banco=banco, gastos=gastos)

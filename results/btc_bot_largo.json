@@ -1,0 +1,175 @@
+{
+ "nota": "hipotético; BTCUSDT Binance; mitad = 2022-05-01",
+ "desde": "2018-03-01",
+ "setup_A": {
+  "n": 22,
+  "por_anio": 2.9,
+  "R": 0.015,
+  "t": 0.12,
+  "m1": -0.053,
+  "m2": 0.072,
+  "aciertos_pct": 50,
+  "stop_pips_mediana": 2029,
+  "pips_por_op": 94,
+  "pips_total": 2058
+ },
+ "setup_B_sin_filtro": {
+  "n": 64,
+  "por_anio": 7.9,
+  "R": -0.22,
+  "t": -1.68,
+  "m1": -0.409,
+  "m2": -0.098,
+  "aciertos_pct": 41,
+  "stop_pips_mediana": 868,
+  "pips_por_op": -68,
+  "pips_total": -4352
+ },
+ "setup_B_vela_a_favor": {
+  "n": 48,
+  "por_anio": 6.6,
+  "R": -0.298,
+  "t": -2.06,
+  "m1": -0.682,
+  "m2": -0.088,
+  "aciertos_pct": 35,
+  "stop_pips_mediana": 834,
+  "pips_por_op": -147,
+  "pips_total": -7072
+ },
+ "setup_B_vela_en_contra": {
+  "n": 16,
+  "por_anio": 2.0,
+  "R": 0.015,
+  "t": 0.05,
+  "m1": 0.17,
+  "m2": -0.14,
+  "aciertos_pct": 56,
+  "stop_pips_mediana": 932,
+  "pips_por_op": 170,
+  "pips_total": 2719
+ },
+ "bot_v201": {
+  "n": 86,
+  "por_anio": 10.7,
+  "R": -0.16,
+  "t": -1.55,
+  "m1": -0.307,
+  "m2": -0.058,
+  "aciertos_pct": 43,
+  "stop_pips_mediana": 1012,
+  "pips_por_op": -27,
+  "pips_total": -2294
+ },
+ "bot_v202": {
+  "n": 70,
+  "por_anio": 9.0,
+  "R": -0.2,
+  "t": -1.85,
+  "m1": -0.449,
+  "m2": -0.043,
+  "aciertos_pct": 40,
+  "stop_pips_mediana": 1035,
+  "pips_por_op": -72,
+  "pips_total": -5014
+ },
+ "control_desde_2024_11_24": {
+  "n": 23,
+  "por_anio": 12.4,
+  "R": 0.237,
+  "t": 0.94,
+  "m1": NaN,
+  "m2": 0.237,
+  "aciertos_pct": 61,
+  "stop_pips_mediana": 1215,
+  "pips_por_op": 628,
+  "pips_total": 14449
+ },
+ "control_v202_desde_2024_11_24": {
+  "n": 18,
+  "por_anio": 9.7,
+  "R": 0.184,
+  "t": 0.72,
+  "m1": NaN,
+  "m2": 0.184,
+  "aciertos_pct": 61,
+  "stop_pips_mediana": 1447,
+  "pips_por_op": 651,
+  "pips_total": 11711
+ },
+ "por_anio": {
+  "2018": {
+   "ops": 1,
+   "R_total": 0.21,
+   "pips": 82,
+   "gft_pagado": 0,
+   "gft_pagos": 0,
+   "gft_quemada": null
+  },
+  "2019": {
+   "ops": 6,
+   "R_total": -4.93,
+   "pips": -2163,
+   "gft_pagado": 0,
+   "gft_pagos": 0,
+   "gft_quemada": null
+  },
+  "2020": {
+   "ops": 7,
+   "R_total": -2.9,
+   "pips": -598,
+   "gft_pagado": 0,
+   "gft_pagos": 0,
+   "gft_quemada": null
+  },
+  "2021": {
+   "ops": 10,
+   "R_total": -2.86,
+   "pips": -5582,
+   "gft_pagado": 0,
+   "gft_pagos": 0,
+   "gft_quemada": null
+  },
+  "2022": {
+   "ops": 5,
+   "R_total": -0.98,
+   "pips": -1570,
+   "gft_pagado": 0,
+   "gft_pagos": 0,
+   "gft_quemada": null
+  },
+  "2023": {
+   "ops": 11,
+   "R_total": -4.53,
+   "pips": -2490,
+   "gft_pagado": 0,
+   "gft_pagos": 0,
+   "gft_quemada": null
+  },
+  "2024": {
+   "ops": 14,
+   "R_total": -2.09,
+   "pips": -6313,
+   "gft_pagado": 0,
+   "gft_pagos": 0,
+   "gft_quemada": null
+  },
+  "2025": {
+   "ops": 9,
+   "R_total": 4.45,
+   "pips": 12585,
+   "gft_pagado": 0,
+   "gft_pagos": 0,
+   "gft_quemada": null
+  },
+  "2026": {
+   "ops": 7,
+   "R_total": -0.35,
+   "pips": 1036,
+   "gft_pagado": 0,
+   "gft_pagos": 0,
+   "gft_quemada": null
+  }
+ },
+ "peor_caida_pct_0.75": 13.46
+}

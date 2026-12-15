@@ -34,4 +34,4 @@ Magic=7712400
 EntryFromHourNY=8
 EntryToHourNY=18
 MaxOpenTrades=1
-DayCandleFilter=true
+DayCandleFilter=false
