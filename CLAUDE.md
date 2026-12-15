@@ -37,7 +37,7 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
 
 ## Dos tipos de dinero
 - Regla de mercados: un mercado se queda en una billetera solo si es rentable en ambas mitades de los datos.
-- Cuentas de fondeo (Billetera 1): ninguna operación más de 24 horas ni durante el fin de semana. Mercados US500 y NAS100 al 0.75 % + FVG a FVG (CC_FVG2FVG) al 0.2 %; BTC fuera desde el 16 dic 2026
+- Cuentas de fondeo (Billetera 1): ninguna operación más de 24 horas ni durante el fin de semana. Mercados US500 y NAS100 al 0.75 % + FVG a FVG (CC_FVG2FVG) al 0.2 %; sin setup B (4 horas) en NAS100 desde el 16 dic 2026 (Prop24 v2.03, `fibfvg/nas_largo.py`: Nasdaq H1 2017-2026, el B pierde antes de 2022 y quemaba la cuenta en jul 2020; sin él +0.464R, t 4.0, caída 4.0 %); BTC fuera desde el 16 dic 2026
   (2018-2026: -0.16R, pierde en las dos mitades; `fibfvg/completo.py`: sin BTC pasa los 4 controles, con BTC no). Señales: `fibfvg/prop24.py`
   (señales diarias + 4 horas en 0.705, stop en el origen del impulso, cerrado en 24 h): 3 mercados +0.35R, t = 1.8, RR 1.42.
 - Calendario (fechas, hitos, puntos de revisión): `fibfvg/calendar3y.py`; prueba del 6 % al mes: `fibfvg/walletbook.py`.

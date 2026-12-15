@@ -27,9 +27,13 @@
 //|     setup B): la orden B solo puede estar viva si la vela diaria |
 //|     anterior cerró en su dirección; si no, se estaciona. Opcional.|
 //|     BTC fuera por defecto (TradeBTC=false): falló 2018-2026.     |
+//|  V2.03 (16 dic 2026): setup B apagado en Nasdaq por defecto      |
+//|     (H4SetupsOnNasdaq=false). Nasdaq H1 2017-2026: el B pierde   |
+//|     antes de 2025-08 y quemaba la cuenta en jul 2020; sin él     |
+//|     pasa los 4 controles (+0.464R, t 4.0, caída 4.0 %).          |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "2.02"
+#property version   "2.03"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -64,6 +68,7 @@ input double BrakeFactor       = 0.5;        // ...multiplicador del riesgo dura
 input double DDBrakePct        = 0;          // cuenta real: si el saldo cae este % desde su máximo, riesgo = DDBrakeRiskPct (0 = apagado)
 input double DDBrakeRiskPct    = 1;          // ...riesgo % durante esa caída
 input bool   TradeBTC          = false;      // v2.02: BTC fuera por defecto (2018-2026: -0.16R, pierde en las dos mitades)
+input bool   H4SetupsOnNasdaq  = false;      // v2.03: setup B en Nasdaq 100 (2017-2022 pierde: -0.13R; sin él pasa los 4 controles)
 input bool   DayCandleFilter   = false;      // v2.02 OPCIONAL (falló en BTC 2018-2024), setup B: solo entra si la vela diaria de ayer cerró a favor (venta: roja; compra: verde)
 
 #define MAXS 6
@@ -617,7 +622,7 @@ void OnTimer()
       datetime d1 = iTime(Sym[k], PERIOD_D1, 0), h4 = iTime(Sym[k], PERIOD_H4, 0);
       if(d1 == 0 || h4 == 0) continue;                                     // history still loading
       if(d1 != lastD1[k]) { bool first = lastD1[k] == 0; lastD1[k] = d1; if(UseDailySetups && !first) NewBar(k, PERIOD_D1, Magic); }
-      if(h4 != lastH4[k]) { bool first = lastH4[k] == 0; lastH4[k] = h4; if(UseH4Setups && !first) NewBar(k, PERIOD_H4, Magic + 1); }
+      if(h4 != lastH4[k]) { bool first = lastH4[k] == 0; lastH4[k] = h4; if(UseH4Setups && !first && (Fam[k] != 4 || H4SetupsOnNasdaq)) NewBar(k, PERIOD_H4, Magic + 1); }
    }
    if(ShowPanel) Panel();
 }

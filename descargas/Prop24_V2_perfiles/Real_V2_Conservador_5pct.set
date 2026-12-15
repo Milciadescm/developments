@@ -36,3 +36,4 @@ EntryToHourNY=18
 MaxOpenTrades=1
 DayCandleFilter=false
 TradeBTC=false
+H4SetupsOnNasdaq=false

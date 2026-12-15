@@ -1,0 +1,833 @@
+{
+ "nota": "hipotético; ver encabezado",
+ "piezas": {
+  "F2F F2F NAS100": {
+   "n": 321,
+   "desde": "2022-09-02",
+   "por_anio": 76.2,
+   "R": 0.502,
+   "t": 2.53,
+   "antes_2025_08_19": 0.294,
+   "despues": 0.92,
+   "mitad1": 0.257,
+   "mitad2": 0.724,
+   "aciertos_pct": 30,
+   "stop_pips": 145,
+   "pips_por_op": 78
+  },
+  "F2F F2F US500": {
+   "n": 447,
+   "desde": "2022-09-12",
+   "por_anio": 105.8,
+   "R": 0.449,
+   "t": 3.08,
+   "antes_2025_08_19": 0.266,
+   "despues": 0.868,
+   "mitad1": 0.17,
+   "mitad2": 0.752,
+   "aciertos_pct": 34,
+   "stop_pips": 32,
+   "pips_por_op": 14
+  },
+  "P24 A NAS100": {
+   "n": 34,
+   "desde": "2017-03-21",
+   "por_anio": 3.6,
+   "R": 0.218,
+   "t": 2.17,
+   "antes_2025_08_19": 0.225,
+   "despues": 0.178,
+   "mitad1": 0.239,
+   "mitad2": 0.192,
+   "aciertos_pct": 65,
+   "stop_pips": 3369,
+   "pips_por_op": 880
+  },
+  "P24 A US500": {
+   "n": 16,
+   "desde": "2022-10-24",
+   "por_anio": 4.3,
+   "R": 0.006,
+   "t": 0.05,
+   "antes_2025_08_19": -0.085,
+   "despues": 0.28,
+   "mitad1": 0.084,
+   "mitad2": -0.054,
+   "aciertos_pct": 56,
+   "stop_pips": 812,
+   "pips_por_op": -24
+  },
+  "P24 B NAS100": {
+   "n": 74,
+   "desde": "2017-07-27",
+   "por_anio": 8.0,
+   "R": 0.016,
+   "t": 0.08,
+   "antes_2025_08_19": -0.126,
+   "despues": 1.618,
+   "mitad1": -0.23,
+   "mitad2": 0.262,
+   "aciertos_pct": 39,
+   "stop_pips": 1112,
+   "pips_por_op": 148
+  },
+  "P24 B US500": {
+   "n": 33,
+   "desde": "2022-09-28",
+   "por_anio": 8.7,
+   "R": 0.135,
+   "t": 0.43,
+   "antes_2025_08_19": 0.268,
+   "despues": -0.17,
+   "mitad1": 0.145,
+   "mitad2": 0.125,
+   "aciertos_pct": 42,
+   "stop_pips": 254,
+   "pips_por_op": 15
+  },
+  "P24 A+B NAS100": {
+   "n": 108,
+   "desde": "2017-03-21",
+   "por_anio": 11.2,
+   "R": 0.08,
+   "t": 0.6,
+   "antes_2025_08_19": -0.021,
+   "despues": 0.964,
+   "mitad1": -0.054,
+   "mitad2": 0.224,
+   "aciertos_pct": 47,
+   "stop_pips": 1248,
+   "pips_por_op": 378
+  },
+  "P24 A+B NAS100 2017-ago 2022": {
+   "n": 60,
+   "desde": "2017-03-21",
+   "por_anio": 11.7,
+   "R": -0.098,
+   "t": -0.81,
+   "antes_2025_08_19": -0.098,
+   "despues": null,
+   "mitad1": -0.046,
+   "mitad2": -0.158,
+   "aciertos_pct": 42,
+   "stop_pips": 1028,
+   "pips_por_op": -127
+  }
+ },
+ "presets": {
+  "P2 completo desde 2017": {
+   "operaciones": {
+    "n": 899,
+    "desde": "2017-03-21",
+    "por_anio": 92.7,
+    "R": 0.408,
+    "t": 3.97,
+    "antes_2025_08_19": 0.228,
+    "despues": 0.852,
+    "mitad1": -0.054,
+    "mitad2": 0.439,
+    "aciertos_pct": 35,
+    "stop_pips": 76,
+    "pips_por_op": 77
+   },
+   "controles": {
+    "R_mayor_046": false,
+    "mitades_regla": true,
+    "mitades_serie": false,
+    "t_2": true,
+    "caida_5": false
+   },
+   "pasa_los_4": false,
+   "gft": {
+    "desde": "2017-03-21",
+    "total_pagado": 1512,
+    "por_mes": 13,
+    "pagos": 1,
+    "quemada": "2020-07-14",
+    "mediana_12m": 0,
+    "peor_12m": 0,
+    "quemadas_12m": "0 de 105",
+    "peor_caida_pct": 9.24
+   },
+   "por_anio": {
+    "2017": {
+     "ops": 10,
+     "R": 1.2,
+     "pips": {
+      "NAS100": 1754
+     }
+    },
+    "2018": {
+     "ops": 13,
+     "R": -2.9,
+     "pips": {
+      "NAS100": -3324
+     }
+    },
+    "2019": {
+     "ops": 10,
+     "R": 1.3,
+     "pips": {
+      "NAS100": 877
+     }
+    },
+    "2020": {
+     "ops": 13,
+     "R": -4.9,
+     "pips": {
+      "NAS100": -1337
+     }
+    },
+    "2021": {
+     "ops": 9,
+     "R": 2.4,
+     "pips": {
+      "NAS100": 2793
+     }
+    },
+    "2022": {
+     "ops": 77,
+     "R": -3.0,
+     "pips": {
+      "NAS100": -10001,
+      "US500": -178
+     }
+    },
+    "2023": {
+     "ops": 186,
+     "R": 57.5,
+     "pips": {
+      "NAS100": 5088,
+      "US500": 1402
+     }
+    },
+    "2024": {
+     "ops": 198,
+     "R": 34.6,
+     "pips": {
+      "NAS100": 7386,
+      "US500": -901
+     }
+    },
+    "2025": {
+     "ops": 204,
+     "R": 102.3,
+     "pips": {
+      "NAS100": 33052,
+      "US500": -775
+     }
+    },
+    "2026": {
+     "ops": 179,
+     "R": 178.7,
+     "pips": {
+      "NAS100": 29600,
+      "US500": 4203
+     }
+    }
+   },
+   "pagos_por_anio": {
+    "2017": 1512
+   }
+  },
+  "Solo Prop24 Nasdaq": {
+   "operaciones": {
+    "n": 108,
+    "desde": "2017-03-21",
+    "por_anio": 11.2,
+    "R": 0.08,
+    "t": 0.6,
+    "antes_2025_08_19": -0.021,
+    "despues": 0.964,
+    "mitad1": -0.054,
+    "mitad2": 0.224,
+    "aciertos_pct": 47,
+    "stop_pips": 1248,
+    "pips_por_op": 378
+   },
+   "controles": {
+    "R_mayor_046": false,
+    "mitades_regla": false,
+    "mitades_serie": false,
+    "t_2": false,
+    "caida_5": false
+   },
+   "pasa_los_4": false,
+   "gft": {
+    "desde": "2017-03-21",
+    "total_pagado": 1512,
+    "por_mes": 13,
+    "pagos": 1,
+    "quemada": "2020-07-14",
+    "mediana_12m": 0,
+    "peor_12m": 0,
+    "quemadas_12m": "0 de 105",
+    "peor_caida_pct": 11.52
+   },
+   "por_anio": {
+    "2017": {
+     "ops": 10,
+     "R": 1.2,
+     "pips": {
+      "NAS100": 1754
+     }
+    },
+    "2018": {
+     "ops": 13,
+     "R": -2.9,
+     "pips": {
+      "NAS100": -3324
+     }
+    },
+    "2019": {
+     "ops": 10,
+     "R": 1.3,
+     "pips": {
+      "NAS100": 877
+     }
+    },
+    "2020": {
+     "ops": 13,
+     "R": -4.9,
+     "pips": {
+      "NAS100": -1337
+     }
+    },
+    "2021": {
+     "ops": 9,
+     "R": 2.4,
+     "pips": {
+      "NAS100": 2793
+     }
+    },
+    "2022": {
+     "ops": 11,
+     "R": -4.4,
+     "pips": {
+      "NAS100": -9531
+     }
+    },
+    "2023": {
+     "ops": 9,
+     "R": -2.2,
+     "pips": {
+      "NAS100": -982
+     }
+    },
+    "2024": {
+     "ops": 13,
+     "R": 6.3,
+     "pips": {
+      "NAS100": 4393
+     }
+    },
+    "2025": {
+     "ops": 14,
+     "R": 6.6,
+     "pips": {
+      "NAS100": 22666
+     }
+    },
+    "2026": {
+     "ops": 6,
+     "R": 5.2,
+     "pips": {
+      "NAS100": 23553
+     }
+    }
+   },
+   "pagos_por_anio": {
+    "2017": 1512
+   }
+  },
+  "P2 desde nov 2022 (referencia)": {
+   "operaciones": {
+    "n": 801,
+    "desde": "2022-11-02",
+    "por_anio": 196.1,
+    "R": 0.461,
+    "t": 4.07,
+    "antes_2025_08_19": 0.273,
+    "despues": 0.852,
+    "mitad1": 0.194,
+    "mitad2": 0.724,
+    "aciertos_pct": 34,
+    "stop_pips": 68,
+    "pips_por_op": 100
+   },
+   "controles": {
+    "R_mayor_046": true,
+    "mitades_regla": true,
+    "mitades_serie": true,
+    "t_2": true,
+    "caida_5": true
+   },
+   "pasa_los_4": true,
+   "gft": {
+    "desde": "2022-11-02",
+    "total_pagado": 60369,
+    "por_mes": 1230,
+    "pagos": 22,
+    "quemada": null,
+    "mediana_12m": 12973,
+    "peor_12m": 2409,
+    "quemadas_12m": "0 de 37",
+    "peor_caida_pct": 4.72
+   },
+   "por_anio": {
+    "2022": {
+     "ops": 34,
+     "R": -3.7,
+     "pips": {
+      "NAS100": 958,
+      "US500": 245
+     }
+    },
+    "2023": {
+     "ops": 186,
+     "R": 57.5,
+     "pips": {
+      "NAS100": 5088,
+      "US500": 1402
+     }
+    },
+    "2024": {
+     "ops": 198,
+     "R": 34.6,
+     "pips": {
+      "NAS100": 7386,
+      "US500": -901
+     }
+    },
+    "2025": {
+     "ops": 204,
+     "R": 102.3,
+     "pips": {
+      "NAS100": 33052,
+      "US500": -775
+     }
+    },
+    "2026": {
+     "ops": 179,
+     "R": 178.7,
+     "pips": {
+      "NAS100": 29600,
+      "US500": 4203
+     }
+    }
+   },
+   "pagos_por_anio": {
+    "2023": 10733,
+    "2024": 7601,
+    "2025": 16006,
+    "2026": 26029
+   }
+  },
+  "Sin setup B desde 2017": {
+   "operaciones": {
+    "n": 811,
+    "desde": "2017-03-21",
+    "por_anio": 83.6,
+    "R": 0.456,
+    "t": 4.05,
+    "antes_2025_08_19": 0.268,
+    "despues": 0.88,
+    "mitad1": 0.224,
+    "mitad2": 0.462,
+    "aciertos_pct": 34,
+    "stop_pips": 65,
+    "pips_por_op": 75
+   },
+   "controles": {
+    "R_mayor_046": false,
+    "mitades_regla": true,
+    "mitades_serie": true,
+    "t_2": true,
+    "caida_5": true
+   },
+   "pasa_los_4": false,
+   "gft": {
+    "desde": "2017-03-21",
+    "total_pagado": 60137,
+    "por_mes": 516,
+    "pagos": 22,
+    "quemada": null,
+    "mediana_12m": 0,
+    "peor_12m": 0,
+    "quemadas_12m": "0 de 105",
+    "peor_caida_pct": 4.21
+   },
+   "por_anio": {
+    "2017": {
+     "ops": 4,
+     "R": 3.4,
+     "pips": {
+      "NAS100": 2244
+     }
+    },
+    "2018": {
+     "ops": 6,
+     "R": -0.9,
+     "pips": {
+      "NAS100": -2145
+     }
+    },
+    "2019": {
+     "ops": 3,
+     "R": 0.2,
+     "pips": {
+      "NAS100": 196
+     }
+    },
+    "2020": {
+     "ops": 3,
+     "R": 1.0,
+     "pips": {
+      "NAS100": 4292
+     }
+    },
+    "2021": {
+     "ops": 3,
+     "R": 0.8,
+     "pips": {
+      "NAS100": 2361
+     }
+    },
+    "2022": {
+     "ops": 68,
+     "R": 2.2,
+     "pips": {
+      "NAS100": -2001,
+      "US500": 356
+     }
+    },
+    "2023": {
+     "ops": 175,
+     "R": 57.4,
+     "pips": {
+      "NAS100": 4239,
+      "US500": 1203
+     }
+    },
+    "2024": {
+     "ops": 183,
+     "R": 25.9,
+     "pips": {
+      "NAS100": 2945,
+      "US500": -1253
+     }
+    },
+    "2025": {
+     "ops": 193,
+     "R": 102.4,
+     "pips": {
+      "NAS100": 28748,
+      "US500": 405
+     }
+    },
+    "2026": {
+     "ops": 173,
+     "R": 177.3,
+     "pips": {
+      "NAS100": 14428,
+      "US500": 4551
+     }
+    }
+   },
+   "pagos_por_anio": {
+    "2018": 1500,
+    "2022": 2189,
+    "2023": 8886,
+    "2024": 4422,
+    "2025": 15174,
+    "2026": 27969
+   }
+  },
+  "Sin setup B desde nov 2022": {
+   "operaciones": {
+    "n": 757,
+    "desde": "2022-11-02",
+    "por_anio": 185.3,
+    "R": 0.473,
+    "t": 3.99,
+    "antes_2025_08_19": 0.274,
+    "despues": 0.88,
+    "mitad1": 0.183,
+    "mitad2": 0.753,
+    "aciertos_pct": 34,
+    "stop_pips": 64,
+    "pips_por_op": 73
+   },
+   "controles": {
+    "R_mayor_046": true,
+    "mitades_regla": true,
+    "mitades_serie": true,
+    "t_2": true,
+    "caida_5": true
+   },
+   "pasa_los_4": true,
+   "gft": {
+    "desde": "2022-11-02",
+    "total_pagado": 56449,
+    "por_mes": 1150,
+    "pagos": 20,
+    "quemada": null,
+    "mediana_12m": 9015,
+    "peor_12m": 3289,
+    "quemadas_12m": "0 de 37",
+    "peor_caida_pct": 4.21
+   },
+   "por_anio": {
+    "2022": {
+     "ops": 33,
+     "R": -4.6,
+     "pips": {
+      "NAS100": -231,
+      "US500": 245
+     }
+    },
+    "2023": {
+     "ops": 175,
+     "R": 57.4,
+     "pips": {
+      "NAS100": 4239,
+      "US500": 1203
+     }
+    },
+    "2024": {
+     "ops": 183,
+     "R": 25.9,
+     "pips": {
+      "NAS100": 2945,
+      "US500": -1253
+     }
+    },
+    "2025": {
+     "ops": 193,
+     "R": 102.4,
+     "pips": {
+      "NAS100": 28748,
+      "US500": 405
+     }
+    },
+    "2026": {
+     "ops": 173,
+     "R": 177.3,
+     "pips": {
+      "NAS100": 14428,
+      "US500": 4551
+     }
+    }
+   },
+   "pagos_por_anio": {
+    "2023": 8886,
+    "2024": 4422,
+    "2025": 15174,
+    "2026": 27969
+   }
+  },
+  "Sin setup B en Nasdaq desde 2017": {
+   "operaciones": {
+    "n": 840,
+    "desde": "2017-03-21",
+    "por_anio": 86.6,
+    "R": 0.446,
+    "t": 4.08,
+    "antes_2025_08_19": 0.268,
+    "despues": 0.848,
+    "mitad1": 0.224,
+    "mitad2": 0.451,
+    "aciertos_pct": 34,
+    "stop_pips": 68,
+    "pips_por_op": 75
+   },
+   "controles": {
+    "R_mayor_046": false,
+    "mitades_regla": true,
+    "mitades_serie": true,
+    "t_2": true,
+    "caida_5": true
+   },
+   "pasa_los_4": false,
+   "gft": {
+    "desde": "2017-03-21",
+    "total_pagado": 60415,
+    "por_mes": 519,
+    "pagos": 23,
+    "quemada": null,
+    "mediana_12m": 0,
+    "peor_12m": 0,
+    "quemadas_12m": "0 de 105",
+    "peor_caida_pct": 4.03
+   },
+   "por_anio": {
+    "2017": {
+     "ops": 4,
+     "R": 3.4,
+     "pips": {
+      "NAS100": 2244
+     }
+    },
+    "2018": {
+     "ops": 6,
+     "R": -0.9,
+     "pips": {
+      "NAS100": -2145
+     }
+    },
+    "2019": {
+     "ops": 3,
+     "R": 0.2,
+     "pips": {
+      "NAS100": 196
+     }
+    },
+    "2020": {
+     "ops": 3,
+     "R": 1.0,
+     "pips": {
+      "NAS100": 4292
+     }
+    },
+    "2021": {
+     "ops": 3,
+     "R": 0.8,
+     "pips": {
+      "NAS100": 2361
+     }
+    },
+    "2022": {
+     "ops": 71,
+     "R": 1.6,
+     "pips": {
+      "NAS100": -2001,
+      "US500": 37
+     }
+    },
+    "2023": {
+     "ops": 181,
+     "R": 55.6,
+     "pips": {
+      "NAS100": 4239,
+      "US500": 982
+     }
+    },
+    "2024": {
+     "ops": 191,
+     "R": 37.0,
+     "pips": {
+      "NAS100": 5406,
+      "US500": 442
+     }
+    },
+    "2025": {
+     "ops": 201,
+     "R": 99.7,
+     "pips": {
+      "NAS100": 29089,
+      "US500": -802
+     }
+    },
+    "2026": {
+     "ops": 177,
+     "R": 175.9,
+     "pips": {
+      "NAS100": 14428,
+      "US500": 4203
+     }
+    }
+   },
+   "pagos_por_anio": {
+    "2018": 1500,
+    "2022": 2580,
+    "2023": 8313,
+    "2024": 9852,
+    "2025": 12552,
+    "2026": 25620
+   }
+  },
+  "Sin setup B en Nasdaq desde nov 2022": {
+   "operaciones": {
+    "n": 783,
+    "desde": "2022-11-02",
+    "por_anio": 191.7,
+    "R": 0.464,
+    "t": 4.02,
+    "antes_2025_08_19": 0.277,
+    "despues": 0.848,
+    "mitad1": 0.2,
+    "mitad2": 0.72,
+    "aciertos_pct": 34,
+    "stop_pips": 66,
+    "pips_por_op": 74
+   },
+   "controles": {
+    "R_mayor_046": true,
+    "mitades_regla": true,
+    "mitades_serie": true,
+    "t_2": true,
+    "caida_5": true
+   },
+   "pasa_los_4": true,
+   "gft": {
+    "desde": "2022-11-02",
+    "total_pagado": 57076,
+    "por_mes": 1163,
+    "pagos": 21,
+    "quemada": null,
+    "mediana_12m": 13170,
+    "peor_12m": 2473,
+    "quemadas_12m": "0 de 37",
+    "peor_caida_pct": 4.03
+   },
+   "por_anio": {
+    "2022": {
+     "ops": 33,
+     "R": -4.6,
+     "pips": {
+      "NAS100": -231,
+      "US500": 245
+     }
+    },
+    "2023": {
+     "ops": 181,
+     "R": 55.6,
+     "pips": {
+      "NAS100": 4239,
+      "US500": 982
+     }
+    },
+    "2024": {
+     "ops": 191,
+     "R": 37.0,
+     "pips": {
+      "NAS100": 5406,
+      "US500": 442
+     }
+    },
+    "2025": {
+     "ops": 201,
+     "R": 99.7,
+     "pips": {
+      "NAS100": 29089,
+      "US500": -802
+     }
+    },
+    "2026": {
+     "ops": 177,
+     "R": 175.9,
+     "pips": {
+      "NAS100": 14428,
+      "US500": 4203
+     }
+    }
+   },
+   "pagos_por_anio": {
+    "2023": 9291,
+    "2024": 9614,
+    "2025": 12552,
+    "2026": 25620
+   }
+  }
+ }
+}

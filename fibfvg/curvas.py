@@ -1,7 +1,8 @@
 """Curvas para la página del proyecto (16 dic 2026). Hipotético: backtest, no resultados en vivo.
 
 Toma los presets ganadores y guarda las series en results/curvas.json para fibfvg/pdf_web.py:
-  - Cuenta GFT $100K, preset P2 (Prop24 S&P + Nasdaq 0.75 % + FVG a FVG 0.2 %, tope compartido del 1 %), nov 2022 - dic 2026:
+  - Cuenta GFT $100K, preset P6 (Prop24 S&P + Nasdaq 0.75 % sin setup B en Nasdaq + FVG a FVG 0.2 %, tope compartido del 1 %),
+    desde 2017 (Nasdaq H1 de MT5; S&P y FVG a FVG desde sep 2022):
     saldo diario si nunca se retirara, pagos acumulados (80 %, cada 14 días), pips por mercado.
   - Cuenta real desde $2,500, nov 2022 - dic 2026: perfil Ultimate sin BTC en el Bot 24 h + FVG a FVG 1 % y perfil prudente
     (1 % + 1.5 % + FVG a FVG 0.5 %). Saldo al cierre de cada mes.
@@ -17,6 +18,7 @@ import pandas as pd
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INI_GFT = pd.Timestamp("2022-11-01", tz="UTC")
+INI_LARGO = pd.Timestamp("2017-01-01", tz="UTC")
 FIN = pd.Timestamp("2026-12-05", tz="UTC")
 
 
@@ -29,7 +31,7 @@ def mensual(mes, ini, fin, start):
 def main(carpeta):
     os.chdir(carpeta)
     from .largo import ampliar
-    ampliar("2018-01-01", str(FIN.date()))
+    ampliar(str(INI_LARGO.date()), str(FIN.date()))
     from . import completo, completo_real, gft
     from . import ultimate_real as U
     from .config import SYMBOLS
@@ -39,10 +41,12 @@ def main(carpeta):
 
     # 1) cuenta GFT, preset P2
     df = completo.construir()
-    h = df[(df.sym != "BTCUSD") & (df.t_in >= INI_GFT)]
+    h = df[(df.sym != "BTCUSD") & ~((df.setup == "B") & (df.sym == "NAS100")) & (df.t_in >= INI_LARGO)]
+    ini = h.t_in.min().floor("D")
     d, tom, salt = dias([dict(r) for _, r in h.iterrows()], {"P24": 0.0075, "F2F": 0.002}, cap=0.01)
     T = pd.DataFrame(tom)
-    acc = gft.account(d, 0.8, 5, None, 0.06, True, start=INI_GFT, end=FIN)
+    acc = gft.account(d, 0.8, 5, None, 0.06, True, start=ini, end=FIN)
+    acc22 = gft.account(d, 0.8, 5, None, 0.06, True, start=INI_GFT, end=FIN)
     dd_ = d.copy(); dd_.index = dd_.index.tz_localize(None)
     dd_ = dd_.groupby(dd_.index.normalize()).sum()
     eq = 100_000 + dd_.cumsum()
@@ -52,6 +56,8 @@ def main(carpeta):
     out["gft"] = dict(
         saldo={str(k.date()): round(float(v)) for k, v in eq.items()},
         pagos_acumulados={str(k.date()): int(v) for k, v in pagos.cumsum().items()},
+        desde=str(ini.date()), pagado_desde_nov_2022=acc22["paid"], pagos_desde_nov_2022=acc22["payouts"],
+        R_por_op_desde_nov_2022=round(float(T[T.t_in >= INI_GFT].R.mean()), 3), ops_desde_nov_2022=int((T.t_in >= INI_GFT).sum()),
         total_pagado=acc["paid"], pagos=acc["payouts"], quemada=acc["breach"], saltadas_por_tope=salt,
         peor_caida_pct=round(caida, 2), operaciones=len(T), R_por_op=round(float(T.R.mean()), 3),
         aciertos_pct=round(float((T.R > 0).mean() * 100)),

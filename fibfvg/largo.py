@@ -5,6 +5,7 @@ armar(carpeta): crea <carpeta>/data con la misma estructura que data/ (enlaces),
     data/binance/BTCUSDT_M15.csv, data/BTCUSD_H1.csv y data/BTCUSD_D1.csv (UTC).
   * S&P 500 y Nasdaq 100: velas de 15 min del broker IC desde sep 2022 -> H1 y diarias (día de 17:00 a 17:00 NY);
     antes de sep 2022 las diarias se completan con Yahoo (^GSPC, ^NDX desde 2005) solo para calentar sesgos y medias.
+  * Nasdaq (16 dic 2026): si existe data/mt5/USTEC_H1.csv.gz (export MT5 de IC), H1 desde 2016 y diarias desde 2012.
 ampliar(inicio): mueve las fechas de inicio fijas de los motores (levels, intraday24, gft, mezcla2500, ultimate_real).
 """
 import os
@@ -30,6 +31,17 @@ def _diario_largo(sym_long, m15):
     return pd.concat([y[["Open", "High", "Low", "Close"]], d])
 
 
+def mt5_h1(nombre):
+    """Export de MT5 (hora del servidor IC = NY + 7 h) -> velas en UTC. Antes de 2016 el export trae solo barras diarias."""
+    f = os.path.join(REPO, "data/mt5", nombre)
+    if not os.path.exists(f): return None
+    x = pd.read_csv(f, sep="\t")
+    x.index = pd.to_datetime(x["<DATE>"] + " " + x["<TIME>"]) - pd.Timedelta(hours=7)
+    x.index = x.index.tz_localize("America/New_York", ambiguous="NaT", nonexistent="NaT").tz_convert("UTC")
+    x = x[x.index.notna()].rename(columns=lambda c: c.strip("<>").title())[["Open", "High", "Low", "Close"]]
+    return x[~x.index.duplicated()]
+
+
 def armar(carpeta):
     dd = os.path.join(carpeta, "data")
     for sub in ("", "ic", "binance"):
@@ -49,6 +61,11 @@ def armar(carpeta):
     for sym, fut, lg in (("US500", "US500F", "US500"), ("NAS100", "NAS100F", "NAS100")):
         m = pd.read_csv(os.path.join(REPO, f"data/ic/{sym}_M15.csv"), index_col=0, parse_dates=True)[["Open", "High", "Low", "Close"]]
         h = m.resample("1h").agg(AGG).dropna(); h.index.name = "Datetime"
+        x = mt5_h1(f"{'USTEC' if sym == 'NAS100' else sym}_H1.csv.gz")
+        if x is not None:  # 16 dic 2026: H1 de MT5 desde feb 2016 (diarias desde 2012) antes de las velas de 15 min
+            xh = x[(x.index >= "2016-02-01") & (x.index < h.index[0])]
+            h = pd.concat([xh, h]); h.index.name = "Datetime"
+            m = pd.concat([x[x.index < m.index[0]], m[["Open", "High", "Low", "Close"]]])
         dl = _diario_largo(lg, m); dl.index = dl.index.strftime("%Y-%m-%d"); dl.index.name = "Date"
         for f in (f"{fut}_H1.csv", f"{fut}_D1.csv", f"{sym}_D1.csv"):
             if os.path.lexists(os.path.join(dd, f)): os.remove(os.path.join(dd, f))

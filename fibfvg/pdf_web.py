@@ -67,7 +67,7 @@ def graficos(c, p):
     for ax, (sym, nom) in zip(axs, (("NAS100", "Nasdaq 100"), ("US500", "S&P 500"))):
         v = serie(g["pips"][sym]); ax.plot(v.index, v.values, color=AZUL, lw=2)
         ax.set_title(f"{nom} (pips; 1 pip = 0.1)", fontsize=9, color=TINTA, loc="left")
-        ax.yaxis.set_major_formatter(mtick.FuncFormatter(lambda x, _: f"{x:,.0f}")); fecha_ax(ax)
+        ax.yaxis.set_major_formatter(mtick.FuncFormatter(lambda x, _: f"{x:,.0f}")); fecha_ax(ax, 3 if v.index[0].year < 2020 else 1)
         ax.axhline(0, color=GRIS, lw=0.8)
         etiqueta(ax, v.index[-1], v.values[-1], f"{v.values[-1]:+,.0f}")
     fig.tight_layout(w_pad=3)
@@ -105,7 +105,7 @@ def html(c, p, G):
     g, rl, bs = c["gft"], c["real"], c["bsl_btc"]
     U, P = rl["Ultimate sin BTC en B24 + F2F 1 %"], rl["Prudente + F2F 0.5 %"]
     filas = "".join(f"<tr><td>{y}</td><td>{v['ops']}</td><td>{v['R']:+.1f} R</td><td>{v['pips']['NAS100']:+,}</td>"
-                    f"<td>{v['pips']['US500']:+,}</td></tr>" for y, v in g["por_anio"].items())
+                    f"<td>{(format(v['pips']['US500'], '+,') if int(y) >= 2022 else '—')}</td></tr>" for y, v in g["por_anio"].items())
     pa = p["Preset anterior (sin F2F)"]; sc = p["Sin crecimiento del bot real"]
     hitos = "".join(f"<tr><td>{y}</td><td>{sc['anios'][y]['cuentas']}</td><td>${sc['anios'][y]['pagado_acumulado']:,}</td>"
                     f"<td>${sc['anios'][y]['cuenta_real']:,}</td><td>${pa['anios'][y]['cuenta_real']:,}</td></tr>"
@@ -146,9 +146,11 @@ h2, h3 {{ break-after: avoid; }}
 <div class="aviso">{aviso}</div>
 
 <h2>1. Cuenta de fondeo de $100,000</h2>
-<p>Bot Prop24 en S&amp;P 500 y Nasdaq 100 (0.75 % por operación) más el bot FVG a FVG (0.2 %), con un tope de riesgo
-compartido del 1 % y ninguna operación abierta más de 24 horas ni en fin de semana. Reglas de la firma: caída máxima de 6 %
-(trailing), pagos del 80 % cada 14 días. Periodo: noviembre de 2022 a diciembre de 2026 (velas de 15 minutos del broker).</p>
+<p>Bot Prop24 en S&amp;P 500 y Nasdaq 100 (0.75 % por operación; en el Nasdaq solo el setup diario) más el bot FVG a FVG
+(0.2 %), con un tope de riesgo compartido del 1 % y ninguna operación abierta más de 24 horas ni en fin de semana. Reglas de
+la firma: caída máxima de 6 % (trailing), pagos del 80 % cada 14 días. Periodo: marzo de 2017 a diciembre de 2026. Hasta
+agosto de 2022 solo hay velas de 1 hora del Nasdaq, así que en esos años opera solo el setup diario del Nasdaq (pocas
+operaciones); el S&amp;P 500 y el FVG a FVG entran en septiembre de 2022, cuando empiezan las velas de 15 minutos.</p>
 <div class="tiles">
 <div class="tile"><div class="v">{g['operaciones']}</div><div class="l">operaciones</div></div>
 <div class="tile"><div class="v">+{g['R_por_op'] * 100:.0f} pips</div><div class="l">promedio por operación (1R = 100 pips)</div></div>
@@ -157,24 +159,27 @@ compartido del 1 % y ninguna operación abierta más de 24 horas ni en fin de se
 </div>
 <h3>Saldo de la cuenta si nunca se retirara</h3><div class="fig">{G['gft_saldo']}</div>
 <h3>Pagos recibidos (acumulado)</h3><div class="fig">{G['gft_pagos']}</div>
-<p class="nota">Acierta el {g['aciertos_pct']} % de las operaciones: las ganadoras son mucho más grandes que las perdedoras.</p>
+<p class="nota">Acierta el {g['aciertos_pct']} % de las operaciones: las ganadoras son mucho más grandes que las perdedoras.
+Desde noviembre de 2022, con todas las piezas: {g['ops_desde_nov_2022']} operaciones, +{g['R_por_op_desde_nov_2022'] * 100:.0f} pips de 100
+por operación y ${g['pagado_desde_nov_2022']:,} en {g['pagos_desde_nov_2022']} pagos. El setup de 4 horas del Nasdaq quedó fuera:
+de 2017 a 2022 perdía y habría quemado la cuenta en julio de 2020.</p>
 
 <h3>Pips acumulados por mercado (cada mercado por separado)</h3><div class="fig">{G['gft_pips']}</div>
 <table><tr><th>Año</th><th>Operaciones</th><th>Resultado</th><th>Pips Nasdaq 100</th><th>Pips S&amp;P 500</th></tr>{filas}</table>
-<p class="nota">2022 incluye solo noviembre y diciembre. 2026 llega hasta el 5 de diciembre.</p>
+<p class="nota">2017 empieza en marzo. 2026 llega hasta el 5 de diciembre.</p>
 
-<h2>2. Cuenta real desde $2,500</h2>
+<div style="break-inside: avoid"><h2>2. Cuenta real desde $2,500</h2>
 <p>Bot de mezcla (Bot 24 h en índices, BSL en BTC, oro desde $5,000) más FVG a FVG. Dos perfiles: Ultimate (más riesgo,
 por debajo de $100,000) y prudente (el que se usa desde $100,000). Periodo: noviembre de 2022 a diciembre de 2026, lotes reales del broker.</p>
 <div class="fig">{G['real']}</div>
 <table><tr><th>Perfil</th><th>Saldo final</th><th>Al año</th><th>Peor caída</th><th>1.ª mitad al año</th><th>2.ª mitad al año</th></tr>
 <tr><td>Ultimate</td><td>${U['final']:,}</td><td>{U['anual_pct']:.0f} %</td><td>{U['caida_pct']:.1f} %</td><td>{U['mitad1_anual_pct']:.0f} %</td><td>{U['mitad2_anual_pct']:.0f} %</td></tr>
 <tr><td>Prudente</td><td>${P['final']:,}</td><td>{P['anual_pct']:.0f} %</td><td>{P['caida_pct']:.1f} %</td><td>{P['mitad1_anual_pct']:.0f} %</td><td>{P['mitad2_anual_pct']:.0f} %</td></tr></table>
-<p class="nota">Escala logarítmica. Cuatro años de mercado alcista en índices; una racha mala puede llevar la caída del perfil Ultimate más allá del 20 %.</p>
+</div><p class="nota">Escala logarítmica. Cuatro años de mercado alcista en índices; una racha mala puede llevar la caída del perfil Ultimate más allá del 20 %.</p>
 
 <div class="pag"></div>
-<h2>3. BSL en BTC desde 2018</h2>
-<p>La única pieza con ocho años de velas de 15 minutos (Binance). {bs['operaciones']} operaciones desde marzo de 2018,
+<h2>3. BSL en BTC desde 2017</h2>
+<p>La única pieza con nueve años de velas de 15 minutos (Binance). {bs['operaciones']} operaciones desde septiembre de 2017,
 +{bs['R_por_op'] * 100:.0f} pips de 100 por operación en promedio (stop típico de {bs['stop_pips_mediana']} pips de BTC;
 1 pip = $1 de precio).</p>
 <div class="fig">{G['bsl']}</div>
@@ -190,10 +195,10 @@ cuentas de fondeo hasta tener 10 y recompra las que se pierdan. 1,000 simulacion
 llega entre {pa['meta_500k']['mediana'][:7]} y {sc['meta_500k']['mediana'][:7]} según el escenario.</p>
 
 <h2>Datos y método</h2>
-<p class="nota">S&amp;P 500, Nasdaq 100 y oro: velas de 15 minutos del broker desde agosto–septiembre de 2022. BTC: velas de
-15 minutos de Binance desde agosto de 2017. Resultados después de spread y swaps. Cada regla se acepta solo si gana en las dos
-mitades de los datos, con estadístico t de 2 o más y una caída menor al 5 % en $100,000. Se ampliará a 2018 en todos los
-mercados cuando se carguen los datos más antiguos.</p>
+<p class="nota">Nasdaq 100: velas de 1 hora del broker desde febrero de 2016. S&amp;P 500, Nasdaq 100 y oro: velas de 15 minutos del
+broker desde agosto–septiembre de 2022. BTC: velas de 15 minutos de Binance desde agosto de 2017. Resultados después de spread y swaps. Cada regla se acepta solo si gana en las dos
+mitades de los datos, con estadístico t de 2 o más y una caída menor al 5 % en $100,000. Se ampliará en el S&amp;P 500, el oro
+y el FVG a FVG cuando haya velas más antiguas.</p>
 <div class="aviso" style="margin-top:5mm">{aviso}</div>
 </body></html>"""
 
