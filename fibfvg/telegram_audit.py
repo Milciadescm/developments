@@ -21,6 +21,7 @@ import lzma
 import os
 import struct
 import time
+import urllib.error
 import urllib.request
 from datetime import timedelta
 
@@ -105,11 +106,16 @@ def duka_dia(sym, dia):
     f = f"{CACHE}/{sym}_{dia:%Y%m%d}.bi5"
     if not os.path.exists(f):
         url = f"https://datafeed.dukascopy.com/datafeed/{sym}/{dia.year}/{dia.month - 1:02d}/{dia.day:02d}/BID_candles_min_1.bi5"
-        for k in range(8):
+        if dia.date() >= pd.Timestamp.now(tz="UTC").date():      # día futuro o en curso: no hay archivo
+            return None
+        for k in range(4):
             try:
                 r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30)
                 data = r.read()
                 open(f, "wb").write(data); break
+            except urllib.error.HTTPError as ex:
+                if ex.code == 404: open(f, "wb").write(b""); break        # fin de semana / sin datos
+                time.sleep(2 + 3 * k)
             except Exception:
                 time.sleep(2 + 3 * k)
         else:
