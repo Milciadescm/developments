@@ -72,3 +72,9 @@ volvió a la entrada en ese tiempo, la operación se pierde. Al repetir la prueb
 - Sin el 5 % de las mejores operaciones, el resultado sale negativo. Todo el beneficio depende de pocas operaciones grandes.
 - Por eso el riesgo es de 0.1 %. No se sube hasta que la demo confirme al menos 3 meses.
 - Lote = riesgo en $ / (stop en pips × valor del pip), redondeado hacia abajo. Si sale menos de 0.01, no opera y lo anota en el log.
+
+## Presets nuevos (16 dic 2026, prueba con toda la historia sep 2022 - dic 2026; hipotético)
+- `GFT_100K_NAS100.set` / `GFT_100K_US500.set`: 0.2 % por operación, junto a Prop24 V2.02 al 0.75 % (sin BTC). Pasa los 4 controles.
+- `Real_menos_100K_*.set`: 1 % (cuenta real por debajo de $100K, junto a CC_Mezcla Ultimate sin BTC en el Bot 24 h).
+- `Real_desde_100K_*.set`: 0.5 % (cuenta real desde $100K, junto al perfil prudente 1 % + 1.5 %).
+- El oro (`Demo_XAUUSD.set`) se queda solo en demo.

@@ -35,3 +35,4 @@ EntryFromHourNY=8
 EntryToHourNY=18
 MaxOpenTrades=0
 DayCandleFilter=false
+TradeBTC=false

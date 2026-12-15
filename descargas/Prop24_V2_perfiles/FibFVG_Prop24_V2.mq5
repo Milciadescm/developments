@@ -25,7 +25,8 @@
 //|     juntas: 2 x 0.75 % rompería el 1 % flotante de GFT).         |
 //|  V2.02 (15 dic 2026): filtro de confluencia "vela de ayer" (solo|
 //|     setup B): la orden B solo puede estar viva si la vela diaria |
-//|     anterior cerró en su dirección; si no, se estaciona.         |
+//|     anterior cerró en su dirección; si no, se estaciona. Opcional.|
+//|     BTC fuera por defecto (TradeBTC=false): falló 2018-2026.     |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
 #property version   "2.02"
@@ -62,6 +63,7 @@ input int    BrakeAfterLosses  = 0;          // cuenta real: tras esta cantidad 
 input double BrakeFactor       = 0.5;        // ...multiplicador del riesgo durante el freno
 input double DDBrakePct        = 0;          // cuenta real: si el saldo cae este % desde su máximo, riesgo = DDBrakeRiskPct (0 = apagado)
 input double DDBrakeRiskPct    = 1;          // ...riesgo % durante esa caída
+input bool   TradeBTC          = false;      // v2.02: BTC fuera por defecto (2018-2026: -0.16R, pierde en las dos mitades)
 input bool   DayCandleFilter   = false;      // v2.02 OPCIONAL (falló en BTC 2018-2024), setup B: solo entra si la vela diaria de ayer cerró a favor (venta: roja; compra: verde)
 
 #define MAXS 6
@@ -201,7 +203,8 @@ int FamilyOf(string n)
 }
 void AddSym(string n)
 {
-   int f = FamilyOf(n); if(f < 0 || NS >= MAXS) { if(SymbolsToTrade != "AUTO") Print("Prop24 V2: ", n, " no es BTC, S&P 500 ni Nasdaq 100 (nombre no reconocido)"); return; }
+   int f = FamilyOf(n); if(f == 2 && !TradeBTC) return;                   // v2.02: BTC solo si TradeBTC
+   if(f < 0 || NS >= MAXS) { if(SymbolsToTrade != "AUTO") Print("Prop24 V2: ", n, " no es BTC, S&P 500 ni Nasdaq 100 (nombre no reconocido)"); return; }
    for(int i = 0; i < NS; i++) if(Fam[i] == f) return;                  // one symbol per market
    if(!SymbolSelect(n, true)) { if(SymbolsToTrade != "AUTO") Print("Prop24 V2: el simbolo ", n, " no existe en este broker"); return; }
    if(SymbolInfoInteger(n, SYMBOL_TRADE_MODE) == SYMBOL_TRADE_MODE_DISABLED) { Print("Prop24 V2: ", n, " existe pero el broker NO permite operarlo (Trade: Disabled)"); return; }
@@ -217,8 +220,8 @@ void ResolveSymbols()
       return;
    }
    AddSym(_Symbol);
-   for(int i = 0; i < SymbolsTotal(true) && NS < 3; i++) AddSym(SymbolName(i, true));     // Market Watch first
-   for(int i = 0; i < SymbolsTotal(false) && NS < 3; i++) AddSym(SymbolName(i, false));
+   for(int i = 0; i < SymbolsTotal(true) && NS < (TradeBTC ? 3 : 2); i++) AddSym(SymbolName(i, true));     // Market Watch first
+   for(int i = 0; i < SymbolsTotal(false) && NS < (TradeBTC ? 3 : 2); i++) AddSym(SymbolName(i, false));
 }
 
 //=============================================================== the bot's own (virtual) account

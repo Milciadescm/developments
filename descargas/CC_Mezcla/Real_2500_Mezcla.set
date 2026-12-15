@@ -35,3 +35,4 @@ UseBSL=true
 BSLRiskPct=1.5
 BSLTargetR=2.0
 BSLNoWeekend=false
+B24OnBTC=false

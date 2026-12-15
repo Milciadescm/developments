@@ -32,7 +32,7 @@
 //|     seguidas y riesgo mínimo si el saldo cae X % desde su máximo. |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "3.10"
+#property version   "3.11"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -66,6 +66,7 @@ input int    BrakeAfterLosses  = 0;          // cuenta real: tras esta cantidad 
 input double BrakeFactor       = 0.5;        // ...multiplicador del riesgo durante el freno
 input double DDBrakePct        = 0;          // cuenta real: si el saldo cae este % desde su máximo, riesgo = DDBrakeRiskPct (0 = apagado)
 input double DDBrakeRiskPct    = 1;          // ...riesgo % durante esa caída
+input bool   B24OnBTC          = false;      // v3.11 (16 dic 2026): el Bot 24 h NO opera BTC (2018-2026: -0.16R); BTC queda solo para el BSL
 input bool   UseBSL            = true;       // MEZCLA: activar BSL BTC (barrido del alto H4 en premium + MSS M15)
 input double BSLRiskPct        = 0.3;        // MEZCLA: % de riesgo por venta BSL (GFT 0.3; Real $2,500: 1.5)
 input double BSLTargetR        = 2.0;        // MEZCLA: objetivo BSL en R (probado 2R)
@@ -442,6 +443,7 @@ void ReleaseParked(string s)
 void NewBar(int k, ENUM_TIMEFRAMES tf, long mg)
 {
    string s = Sym[k];
+   if(Fam[k] == 2 && !B24OnBTC) return;                                    // v3.11: sin Bot 24 h en BTC
    if(PosCount(s, mg) > 0) return;                                         // one trade per setup and market
    int dir = Bias(s, PERIOD_W1, 4); if(dir == 0 || dir != Bias(s, PERIOD_MN1, 6)) return;
    double N = ATRw(s, tf, 20, 2); if(N <= 0) return;

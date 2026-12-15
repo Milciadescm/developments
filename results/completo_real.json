@@ -1,0 +1,750 @@
+{
+ "nota": "hipotético; ver encabezado",
+ "estrategias": {
+  "AMDnas": {
+   "n": 224,
+   "desde": "2022-09-29",
+   "R": 0.131,
+   "t": 1.53,
+   "antes_2025_08_19": 0.174,
+   "despues": 0.034,
+   "mitad1": 0.127,
+   "mitad2": 0.136,
+   "pasa": false
+  },
+  "AMDoro": {
+   "n": 197,
+   "desde": "2022-10-19",
+   "R": 0.142,
+   "t": 2.14,
+   "antes_2025_08_19": 0.156,
+   "despues": 0.117,
+   "mitad1": 0.151,
+   "mitad2": 0.133,
+   "pasa": true
+  },
+  "B24 BTCUSD": {
+   "n": 85,
+   "desde": "2018-09-19",
+   "R": -0.164,
+   "t": -1.58,
+   "antes_2025_08_19": -0.281,
+   "despues": 0.427,
+   "mitad1": -0.286,
+   "mitad2": -0.074,
+   "pasa": false
+  },
+  "B24 NAS100": {
+   "n": 48,
+   "desde": "2022-09-07",
+   "R": 0.302,
+   "t": 1.19,
+   "antes_2025_08_19": 0.105,
+   "despues": 0.964,
+   "mitad1": 0.116,
+   "mitad2": 0.46,
+   "pasa": false
+  },
+  "B24 US500": {
+   "n": 49,
+   "desde": "2022-09-28",
+   "R": 0.093,
+   "t": 0.44,
+   "antes_2025_08_19": 0.147,
+   "despues": -0.041,
+   "mitad1": 0.127,
+   "mitad2": 0.061,
+   "pasa": false
+  },
+  "BSLbtc": {
+   "n": 164,
+   "desde": "2018-03-21",
+   "R": 0.264,
+   "t": 3.1,
+   "antes_2025_08_19": 0.249,
+   "despues": 0.417,
+   "mitad1": 0.169,
+   "mitad2": 0.367,
+   "pasa": true
+  },
+  "ORIoro": {
+   "n": 342,
+   "desde": "2022-10-17",
+   "R": 0.203,
+   "t": 1.45,
+   "antes_2025_08_19": 0.212,
+   "despues": 0.185,
+   "mitad1": 0.172,
+   "mitad2": 0.24,
+   "pasa": false
+  }
+ },
+ "cuenta": {
+  "Ultimate tal cual | 2018-2026": {
+   "riesgos": {
+    "B24": 4,
+    "BSLbtc": 4.5,
+    "ORIoro": 1.0,
+    "AMDoro": 0.5
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 4409,
+   "operaciones": 358,
+   "anual_pct": 6.6,
+   "caida_pct": 28.5,
+   "mitad1_anual_pct": 7.6,
+   "mitad2_anual_pct": 69.7,
+   "t_meses": 1.2,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2057,
+      "mediana": 2834,
+      "mejor_10": 4249,
+      "pierde_pct": 32.9
+     },
+     "mes 24": {
+      "peor_10": 2052,
+      "mediana": 3136,
+      "mejor_10": 5642,
+      "pierde_pct": 29.5
+     },
+     "mes 36": {
+      "peor_10": 2079,
+      "mediana": 3451,
+      "mejor_10": 7427,
+      "pierde_pct": 25.5
+     }
+    },
+    "caida_95_pct": 28.7,
+    "caida_mediana_pct": 23.9,
+    "toca_stop10_pct": 100.0
+   }
+  },
+  "Ultimate sin BTC en el Bot 24 h | 2018-2026": {
+   "riesgos": {
+    "B24": 4,
+    "BSLbtc": 4.5,
+    "ORIoro": 1.0,
+    "AMDoro": 0.5
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 28227,
+   "operaciones": 589,
+   "anual_pct": 31.2,
+   "caida_pct": 21.8,
+   "mitad1_anual_pct": 24.9,
+   "mitad2_anual_pct": 60.3,
+   "t_meses": 3.05,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2212,
+      "mediana": 3029,
+      "mejor_10": 4447,
+      "pierde_pct": 22.4
+     },
+     "mes 24": {
+      "peor_10": 2272,
+      "mediana": 3708,
+      "mejor_10": 6683,
+      "pierde_pct": 16.2
+     },
+     "mes 36": {
+      "peor_10": 2363,
+      "mediana": 4499,
+      "mejor_10": 9665,
+      "pierde_pct": 13.3
+     }
+    },
+    "caida_95_pct": 26.3,
+    "caida_mediana_pct": 21.3,
+    "toca_stop10_pct": 99.5
+   }
+  },
+  "Ultimate sin BTC en el Bot 24 h ni BSL | 2018-2026": {
+   "riesgos": {
+    "B24": 4,
+    "ORIoro": 1.0,
+    "AMDoro": 0.5
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 3422,
+   "operaciones": 97,
+   "anual_pct": 3.6,
+   "caida_pct": 23.6,
+   "mitad1_anual_pct": 0.4,
+   "mitad2_anual_pct": 30.8,
+   "t_meses": 0.8,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2164,
+      "mediana": 2556,
+      "mejor_10": 3418,
+      "pierde_pct": 44.5
+     },
+     "mes 24": {
+      "peor_10": 2067,
+      "mediana": 2686,
+      "mejor_10": 4040,
+      "pierde_pct": 38.4
+     },
+     "mes 36": {
+      "peor_10": 2013,
+      "mediana": 2847,
+      "mejor_10": 4574,
+      "pierde_pct": 34.5
+     }
+    },
+    "caida_95_pct": 24.3,
+    "caida_mediana_pct": 17.0,
+    "toca_stop10_pct": 91.5
+   }
+  },
+  "Prudente 1 % + 1.5 % (desde $100K) | 2018-2026": {
+   "riesgos": {
+    "B24": 1,
+    "BSLbtc": 1.5
+   },
+   "freno": false,
+   "tamano_por_contexto": false,
+   "final": 4665,
+   "operaciones": 346,
+   "anual_pct": 7.2,
+   "caida_pct": 10.9,
+   "mitad1_anual_pct": 5.3,
+   "mitad2_anual_pct": 17.5,
+   "t_meses": 2.29,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2389,
+      "mediana": 2649,
+      "mejor_10": 2995,
+      "pierde_pct": 24.6
+     },
+     "mes 24": {
+      "peor_10": 2434,
+      "mediana": 2847,
+      "mejor_10": 3354,
+      "pierde_pct": 15.8
+     },
+     "mes 36": {
+      "peor_10": 2511,
+      "mediana": 3045,
+      "mejor_10": 3763,
+      "pierde_pct": 9.4
+     }
+    },
+    "caida_95_pct": 16.4,
+    "caida_mediana_pct": 8.9,
+    "toca_stop10_pct": 37.7
+   }
+  },
+  "Ultimate sin BTC en B24 ni ORI oro | 2018-2026": {
+   "riesgos": {
+    "B24": 4,
+    "BSLbtc": 4.5,
+    "AMDoro": 0.5
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 17090,
+   "operaciones": 431,
+   "anual_pct": 24.0,
+   "caida_pct": 21.8,
+   "mitad1_anual_pct": 20.9,
+   "mitad2_anual_pct": 60.3,
+   "t_meses": 2.6,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2212,
+      "mediana": 3085,
+      "mejor_10": 4497,
+      "pierde_pct": 21.0
+     },
+     "mes 24": {
+      "peor_10": 2303,
+      "mediana": 3810,
+      "mejor_10": 6574,
+      "pierde_pct": 14.9
+     },
+     "mes 36": {
+      "peor_10": 2436,
+      "mediana": 4609,
+      "mejor_10": 9111,
+      "pierde_pct": 11.1
+     }
+    },
+    "caida_95_pct": 25.9,
+    "caida_mediana_pct": 20.9,
+    "toca_stop10_pct": 99.3
+   }
+  },
+  "Ultimate sin BTC en B24 + F2F 1 % | 2018-2026": {
+   "riesgos": {
+    "B24": 4,
+    "BSLbtc": 4.5,
+    "ORIoro": 1.0,
+    "AMDoro": 0.5,
+    "F2F": 1.0
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 149125,
+   "operaciones": 1306,
+   "anual_pct": 58.1,
+   "caida_pct": 24.8,
+   "mitad1_anual_pct": 22.9,
+   "mitad2_anual_pct": 497.4,
+   "t_meses": 3.5,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2555,
+      "mediana": 4010,
+      "mejor_10": 6662,
+      "pierde_pct": 8.8
+     },
+     "mes 24": {
+      "peor_10": 3241,
+      "mediana": 6399,
+      "mejor_10": 13901,
+      "pierde_pct": 3.7
+     },
+     "mes 36": {
+      "peor_10": 4183,
+      "mediana": 10683,
+      "mejor_10": 28080,
+      "pierde_pct": 1.6
+     }
+    },
+    "caida_95_pct": 26.4,
+    "caida_mediana_pct": 22.0,
+    "toca_stop10_pct": 100.0
+   }
+  },
+  "Ultimate sin BTC en B24 + F2F 2 % | 2018-2026": {
+   "riesgos": {
+    "B24": 4,
+    "BSLbtc": 4.5,
+    "ORIoro": 1.0,
+    "AMDoro": 0.5,
+    "F2F": 2.0
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 392751,
+   "operaciones": 1485,
+   "anual_pct": 76.2,
+   "caida_pct": 26.7,
+   "mitad1_anual_pct": 33.0,
+   "mitad2_anual_pct": 707.2,
+   "t_meses": 3.43,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2361,
+      "mediana": 4569,
+      "mejor_10": 10559,
+      "pierde_pct": 12.5
+     },
+     "mes 24": {
+      "peor_10": 3125,
+      "mediana": 8133,
+      "mejor_10": 26868,
+      "pierde_pct": 5.0
+     },
+     "mes 36": {
+      "peor_10": 4332,
+      "mediana": 15145,
+      "mejor_10": 65790,
+      "pierde_pct": 2.0
+     }
+    },
+    "caida_95_pct": 30.6,
+    "caida_mediana_pct": 25.5,
+    "toca_stop10_pct": 100.0
+   }
+  },
+  "Prudente sin BTC en B24 + F2F 0.5 % | 2018-2026": {
+   "riesgos": {
+    "B24": 1,
+    "BSLbtc": 1.5,
+    "F2F": 0.5
+   },
+   "freno": false,
+   "tamano_por_contexto": false,
+   "final": 29879,
+   "operaciones": 1029,
+   "anual_pct": 32.0,
+   "caida_pct": 10.1,
+   "mitad1_anual_pct": 18.0,
+   "mitad2_anual_pct": 153.7,
+   "t_meses": 4.67,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2647,
+      "mediana": 3263,
+      "mejor_10": 4103,
+      "pierde_pct": 5.2
+     },
+     "mes 24": {
+      "peor_10": 3176,
+      "mediana": 4273,
+      "mejor_10": 6012,
+      "pierde_pct": 0.7
+     },
+     "mes 36": {
+      "peor_10": 3884,
+      "mediana": 5657,
+      "mejor_10": 8499,
+      "pierde_pct": 0.2
+     }
+    },
+    "caida_95_pct": 19.0,
+    "caida_mediana_pct": 11.4,
+    "toca_stop10_pct": 66.9
+   }
+  },
+  "Ultimate tal cual | nov 2022-2026 (todas las piezas)": {
+   "riesgos": {
+    "B24": 4,
+    "BSLbtc": 4.5,
+    "ORIoro": 1.0,
+    "AMDoro": 0.5
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 15135,
+   "operaciones": 444,
+   "anual_pct": 55.3,
+   "caida_pct": 22.8,
+   "mitad1_anual_pct": 42.1,
+   "mitad2_anual_pct": 69.7,
+   "t_meses": 2.75,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2186,
+      "mediana": 3430,
+      "mejor_10": 5858,
+      "pierde_pct": 19.9
+     },
+     "mes 24": {
+      "peor_10": 2393,
+      "mediana": 4566,
+      "mejor_10": 11215,
+      "pierde_pct": 12.6
+     },
+     "mes 36": {
+      "peor_10": 2582,
+      "mediana": 6294,
+      "mejor_10": 20690,
+      "pierde_pct": 8.8
+     }
+    },
+    "caida_95_pct": 28.2,
+    "caida_mediana_pct": 23.9,
+    "toca_stop10_pct": 100.0
+   }
+  },
+  "Ultimate sin BTC en el Bot 24 h | nov 2022-2026 (todas las piezas)": {
+   "riesgos": {
+    "B24": 4,
+    "BSLbtc": 4.5,
+    "ORIoro": 1.0,
+    "AMDoro": 0.5
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 17078,
+   "operaciones": 438,
+   "anual_pct": 59.9,
+   "caida_pct": 21.6,
+   "mitad1_anual_pct": 52.8,
+   "mitad2_anual_pct": 60.3,
+   "t_meses": 2.88,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2363,
+      "mediana": 3573,
+      "mejor_10": 5960,
+      "pierde_pct": 13.8
+     },
+     "mes 24": {
+      "peor_10": 2741,
+      "mediana": 5122,
+      "mejor_10": 11942,
+      "pierde_pct": 7.1
+     },
+     "mes 36": {
+      "peor_10": 3147,
+      "mediana": 8071,
+      "mejor_10": 21596,
+      "pierde_pct": 4.2
+     }
+    },
+    "caida_95_pct": 26.3,
+    "caida_mediana_pct": 21.9,
+    "toca_stop10_pct": 100.0
+   }
+  },
+  "Ultimate sin BTC en el Bot 24 h ni BSL | nov 2022-2026 (todas las piezas)": {
+   "riesgos": {
+    "B24": 4,
+    "ORIoro": 1.0,
+    "AMDoro": 0.5
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 3865,
+   "operaciones": 88,
+   "anual_pct": 11.2,
+   "caida_pct": 23.6,
+   "mitad1_anual_pct": 5.6,
+   "mitad2_anual_pct": 30.8,
+   "t_meses": 1.03,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2113,
+      "mediana": 2800,
+      "mejor_10": 4073,
+      "pierde_pct": 31.3
+     },
+     "mes 24": {
+      "peor_10": 2068,
+      "mediana": 3162,
+      "mejor_10": 5615,
+      "pierde_pct": 25.8
+     },
+     "mes 36": {
+      "peor_10": 2087,
+      "mediana": 3542,
+      "mejor_10": 7968,
+      "pierde_pct": 22.9
+     }
+    },
+    "caida_95_pct": 26.6,
+    "caida_mediana_pct": 21.7,
+    "toca_stop10_pct": 99.5
+   }
+  },
+  "Prudente 1 % + 1.5 % (desde $100K) | nov 2022-2026 (todas las piezas)": {
+   "riesgos": {
+    "B24": 1,
+    "BSLbtc": 1.5
+   },
+   "freno": false,
+   "tamano_por_contexto": false,
+   "final": 4235,
+   "operaciones": 210,
+   "anual_pct": 13.7,
+   "caida_pct": 7.7,
+   "mitad1_anual_pct": 11.2,
+   "mitad2_anual_pct": 17.5,
+   "t_meses": 2.37,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2492,
+      "mediana": 2831,
+      "mejor_10": 3295,
+      "pierde_pct": 10.6
+     },
+     "mes 24": {
+      "peor_10": 2673,
+      "mediana": 3231,
+      "mejor_10": 3976,
+      "pierde_pct": 3.9
+     },
+     "mes 36": {
+      "peor_10": 2922,
+      "mediana": 3677,
+      "mejor_10": 4752,
+      "pierde_pct": 1.6
+     }
+    },
+    "caida_95_pct": 14.7,
+    "caida_mediana_pct": 8.1,
+    "toca_stop10_pct": 27.5
+   }
+  },
+  "Ultimate sin BTC en B24 ni ORI oro | nov 2022-2026 (todas las piezas)": {
+   "riesgos": {
+    "B24": 4,
+    "BSLbtc": 4.5,
+    "AMDoro": 0.5
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 10471,
+   "operaciones": 273,
+   "anual_pct": 41.9,
+   "caida_pct": 20.9,
+   "mitad1_anual_pct": 41.4,
+   "mitad2_anual_pct": 60.3,
+   "t_meses": 2.31,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2365,
+      "mediana": 3627,
+      "mejor_10": 5861,
+      "pierde_pct": 13.3
+     },
+     "mes 24": {
+      "peor_10": 2665,
+      "mediana": 5238,
+      "mejor_10": 10691,
+      "pierde_pct": 8.1
+     },
+     "mes 36": {
+      "peor_10": 3158,
+      "mediana": 7589,
+      "mejor_10": 17830,
+      "pierde_pct": 4.5
+     }
+    },
+    "caida_95_pct": 26.1,
+    "caida_mediana_pct": 21.3,
+    "toca_stop10_pct": 99.7
+   }
+  },
+  "Ultimate sin BTC en B24 + F2F 1 % | nov 2022-2026 (todas las piezas)": {
+   "riesgos": {
+    "B24": 4,
+    "BSLbtc": 4.5,
+    "ORIoro": 1.0,
+    "AMDoro": 0.5,
+    "F2F": 1.0
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 262575,
+   "operaciones": 1199,
+   "anual_pct": 211.8,
+   "caida_pct": 20.8,
+   "mitad1_anual_pct": 114.6,
+   "mitad2_anual_pct": 497.4,
+   "t_meses": 4.18,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 3354,
+      "mediana": 6432,
+      "mejor_10": 13932,
+      "pierde_pct": 2.6
+     },
+     "mes 24": {
+      "peor_10": 6134,
+      "mediana": 18832,
+      "mejor_10": 56632,
+      "pierde_pct": 0.4
+     },
+     "mes 36": {
+      "peor_10": 13367,
+      "mediana": 53173,
+      "mejor_10": 203975,
+      "pierde_pct": 0.0
+     }
+    },
+    "caida_95_pct": 26.7,
+    "caida_mediana_pct": 23.0,
+    "toca_stop10_pct": 100.0
+   }
+  },
+  "Ultimate sin BTC en B24 + F2F 2 % | nov 2022-2026 (todas las piezas)": {
+   "riesgos": {
+    "B24": 4,
+    "BSLbtc": 4.5,
+    "ORIoro": 1.0,
+    "AMDoro": 0.5,
+    "F2F": 2.0
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 297800,
+   "operaciones": 1182,
+   "anual_pct": 221.5,
+   "caida_pct": 26.5,
+   "mitad1_anual_pct": 96.9,
+   "mitad2_anual_pct": 707.2,
+   "t_meses": 3.44,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 3030,
+      "mediana": 8390,
+      "mejor_10": 29009,
+      "pierde_pct": 4.9
+     },
+     "mes 24": {
+      "peor_10": 6249,
+      "mediana": 29887,
+      "mejor_10": 171051,
+      "pierde_pct": 0.9
+     },
+     "mes 36": {
+      "peor_10": 15345,
+      "mediana": 110594,
+      "mejor_10": 905897,
+      "pierde_pct": 0.0
+     }
+    },
+    "caida_95_pct": 31.7,
+    "caida_mediana_pct": 26.8,
+    "toca_stop10_pct": 100.0
+   }
+  },
+  "Prudente sin BTC en B24 + F2F 0.5 % | nov 2022-2026 (todas las piezas)": {
+   "riesgos": {
+    "B24": 1,
+    "BSLbtc": 1.5,
+    "F2F": 0.5
+   },
+   "freno": false,
+   "tamano_por_contexto": false,
+   "final": 23922,
+   "operaciones": 899,
+   "anual_pct": 73.6,
+   "caida_pct": 9.9,
+   "mitad1_anual_pct": 45.2,
+   "mitad2_anual_pct": 153.7,
+   "t_meses": 4.75,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 3213,
+      "mediana": 4309,
+      "mejor_10": 5944,
+      "pierde_pct": 0.8
+     },
+     "mes 24": {
+      "peor_10": 4937,
+      "mediana": 7598,
+      "mejor_10": 11820,
+      "pierde_pct": 0.1
+     },
+     "mes 36": {
+      "peor_10": 7810,
+      "mediana": 13150,
+      "mejor_10": 23139,
+      "pierde_pct": 0.0
+     }
+    },
+    "caida_95_pct": 20.1,
+    "caida_mediana_pct": 12.8,
+    "toca_stop10_pct": 85.4
+   }
+  }
+ }
+}
