@@ -20,9 +20,12 @@
 //|     (fuera de horario la orden se estaciona); freno opcional     |
 //|     para cuentas reales: riesgo a la mitad tras N pérdidas       |
 //|     seguidas y riesgo mínimo si el saldo cae X % desde su máximo. |
+//|  V2.01 (15 dic 2026): el límite flotante y el margen cuentan     |
+//|     también las órdenes pendientes del bot (pueden llenarse      |
+//|     juntas: 2 x 0.75 % rompería el 1 % flotante de GFT).         |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "2.00"
+#property version   "2.01"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -257,6 +260,25 @@ double OpenRisk()
    }
    return tot;
 }
+// v2.01 (15 dic 2026): riesgo de las órdenes pendientes del bot (entrada a stop x volumen). Se suma al riesgo abierto en el
+// límite flotante (GFT 1 %) y en el margen hasta la línea, porque todas las pendientes pueden llenarse a la vez.
+// skipS/skipMg: la orden de ese mercado y setup que se va a reemplazar no cuenta.
+double PendingRisk(string skipS = "", long skipMg = -1)
+{
+   double tot = 0;
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      ulong tk = OrderGetTicket(i); if(!OrderSelect(tk)) continue;
+      long mg = OrderGetInteger(ORDER_MAGIC); if(!Ours(mg)) continue;
+      string s = OrderGetString(ORDER_SYMBOL);
+      if(s == skipS && mg == skipMg) continue;
+      double sl = OrderGetDouble(ORDER_SL), op = OrderGetDouble(ORDER_PRICE_OPEN);
+      if(sl <= 0) continue;
+      tot += MathAbs(op - sl) * MoneyPerPrice(s) * OrderGetDouble(ORDER_VOLUME_CURRENT);
+   }
+   return tot;
+}
+double RiskAll(string skipS = "", long skipMg = -1) { return OpenRisk() + PendingRisk(skipS, skipMg); }
 // base del riesgo: saldo actual si es compuesto, si no el saldo inicial
 double RiskBase() { return CompoundOnBalance ? AccountInfoDouble(ACCOUNT_BALANCE) : startBal; }
 // operaciones abiertas del bot en todos los mercados (sin la de keep-alive)
@@ -283,8 +305,8 @@ double Floor() { double f = startBal - MaxLossPct / 100.0 * startBal; if(Trailin
 double DayStart() { return GlobalVariableCheck(GV("day")) ? GlobalVariableGet(GV("day")) : VBal(); }
 double Room()
 {
-   double room = VEq() - Floor() - GuardBufferPct / 100.0 * startBal - OpenRisk();
-   if(DailyLossPct > 0) room = MathMin(room, (DailyLossPct - 0.5) / 100.0 * startBal - (DayStart() - VEq()) - OpenRisk());
+   double room = VEq() - Floor() - GuardBufferPct / 100.0 * startBal - RiskAll();
+   if(DailyLossPct > 0) room = MathMin(room, (DailyLossPct - 0.5) / 100.0 * startBal - (DayStart() - VEq()) - RiskAll());
    return room;
 }
 
@@ -404,7 +426,7 @@ void ReleaseParked(string s)
       if(pExp[i] > 0 && TimeTradeServer() >= pExp[i]) why = "expired";
       else if((px - pSl[i]) * pDir[i] <= 0) why = "price went through the stop";
       else if(PosCount(s, pMg[i]) > 0) why = "a trade of this setup is already open";
-      else if(MaxOpenRiskPct > 0 && pLots[i] * MathAbs(pEntry[i] - pSl[i]) * MoneyPerPrice(s) > (MaxOpenRiskPct - 0.1) / 100.0 * RiskBase() - OpenRisk()) why = "floating-loss limit";
+      else if(MaxOpenRiskPct > 0 && pLots[i] * MathAbs(pEntry[i] - pSl[i]) * MoneyPerPrice(s) > (MaxOpenRiskPct - 0.1) / 100.0 * RiskBase() - RiskAll(s, pMg[i])) why = "floating-loss limit (open + pending)";
       else if(MaxOpenTrades > 0 && OpenTrades() >= MaxOpenTrades) why = "another trade is already open (MaxOpenTrades)";
       if(why != "") { Log("CANCEL", s, StringFormat("setup=%s; parked order; reason=%s", tag, why)); Unpark(i); continue; }
       trade.SetExpertMagicNumber(pMg[i]); trade.SetTypeFillingBySymbol(s);
@@ -452,8 +474,8 @@ void NewBar(int k, ENUM_TIMEFRAMES tf, long mg)
    if(riskPct < RiskPct) Log("BRAKE", s, StringFormat("setup=%s; risk %.2f%% instead of %.2f%% (losses in a row %.0f)", SetupName(mg), riskPct, RiskPct, GlobalVariableGet(GV("streak"))));
    if(MaxOpenRiskPct > 0)                                                  // floating-loss limit: all open stops together
    {
-      double left = (MaxOpenRiskPct - 0.1) / 100.0 * RiskBase() - OpenRisk();
-      if(riskMoney > left) { Log("SKIP", s, StringFormat("setup=%s; reason=floating-loss limit (open risk %.2f)", SetupName(mg), OpenRisk())); return; }
+      double left = (MaxOpenRiskPct - 0.1) / 100.0 * RiskBase() - RiskAll(s, mg);
+      if(riskMoney > left) { Log("SKIP", s, StringFormat("setup=%s; reason=floating-loss limit (open risk %.2f + pending %.2f)", SetupName(mg), OpenRisk(), PendingRisk(s, mg))); return; }
    }
    if(riskMoney > 0.5 * room) riskMoney = MathMax(0, 0.5 * room);         // shrink near the line
    double lots = LotsFor(s, riskMoney, dist);
@@ -632,7 +654,7 @@ void Panel()
 {
    string t = StringFormat("FibFVG Prop24 V2 | %s | risk %.2f%% (now %.2f%%) | entries %02d-%02d NY%s\n", RiskProfile, RiskPct, EffRiskPct(), EntryFromHourNY, EntryToHourNY, halted ? " | HALTED" : "");
    t += StringFormat("virtual balance %.2f  equity %.2f  peak %.2f  drawdown %.2f%% (bot line %.1f%%)\n", VBal(), VEq(), Peak(), DDpct(), MaxLossPct - GuardBufferPct);
-   t += StringFormat("open stop-risk %.2f  room %.2f\n%s\n", OpenRisk(), Room(), Stats());
+   t += StringFormat("open stop-risk %.2f + pending %.2f  room %.2f\n%s\n", OpenRisk(), PendingRisk(), Room(), Stats());
    for(int k = 0; k < NS; k++)
    {
       string s = Sym[k]; int a = PosCount(s, Magic), b = PosCount(s, Magic + 1);
