@@ -38,10 +38,8 @@ def stats(g):
                 stop_pips=round(float(g.stop_pips.median())), pips_por_op=round(float(g.pips.mean())))
 
 
-def main(carpeta):
-    os.chdir(carpeta)
-    from .largo import ampliar
-    ampliar("2018-01-01", str(FIN.date()))
+def construir():
+    """Operaciones de todas las piezas (llamar después de largo.ampliar)."""
     from . import fractal24, gft
     from .ciclo import operaciones as f2f
     from .confluencias import preparar, puntos
@@ -69,6 +67,16 @@ def main(carpeta):
                                   R=o["R"], pips=o["pips"], stop_pips=o["stop_pips"], c3=True))
     df = pd.DataFrame(filas).sort_values("t_in").reset_index(drop=True)
     df = df[df.t_in < FIN]
+    return df
+
+
+def main(carpeta):
+    os.chdir(carpeta)
+    from .largo import ampliar
+    ampliar("2018-01-01", str(FIN.date()))
+    df = construir()
+    from . import gft
+    from .gft_combo import dias
     out = dict(nota="hipotético; ver encabezado", piezas={})
     for (est, setup, sym), g in df.groupby(["est", "setup", "sym"]):
         out["piezas"][f"{est} {setup} {sym}"] = stats(g)

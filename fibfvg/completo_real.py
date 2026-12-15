@@ -18,10 +18,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGLA = pd.Timestamp("2025-08-19", tz="UTC")
 
 
-def main(carpeta):
-    os.chdir(carpeta)
-    from .largo import ampliar
-    ampliar("2018-01-01", "2026-12-05")
+def construir():
+    """(ops2, base, sin_btc, con_f2f) de la cuenta real (llamar después de largo.ampliar)."""
     from . import ultimate_real as U
     from .engines import net_r
     from .v2_eval import trades
@@ -35,17 +33,6 @@ def main(carpeta):
         k = o[1]
         if k == "B24": k = "B24 " + sym_b24.get((o[0], round(o[2], 6)), "?")
         ops2.append((o[0], k, o[2], o[3], o[4]))
-    out = dict(nota="hipotético; ver encabezado", estrategias={})
-    for k in sorted({o[1] for o in ops2}):
-        g = [o for o in ops2 if o[1] == k]; r = np.array([o[2] for o in g]); t0 = pd.DatetimeIndex([o[0] for o in g])
-        mid = t0.min() + (t0.max() - t0.min()) / 2
-        m = lambda x: round(float(x.mean()), 3) if len(x) else None
-        e = dict(n=len(r), desde=str(t0.min().date()), R=round(float(r.mean()), 3),
-                 t=round(float(r.mean() / r.std(ddof=1) * np.sqrt(len(r))), 2) if len(r) > 2 else None,
-                 antes_2025_08_19=m(r[t0 < REGLA]), despues=m(r[t0 >= REGLA]), mitad1=m(r[t0 < mid]), mitad2=m(r[t0 >= mid]))
-        e["pasa"] = bool(e["R"] > 0 and e["t"] and e["t"] >= 2 and (e["antes_2025_08_19"] or 0) > 0 and (e["despues"] or 0) > 0
-                         and (e["mitad1"] or 0) > 0 and (e["mitad2"] or 0) > 0)
-        out["estrategias"][k] = e; print(k, e)
     base = [(o[0], "B24" if o[1].startswith("B24") else o[1], o[2], o[3], o[4]) for o in ops2]
     sin_btc = [(o[0], "B24" if o[1].startswith("B24") else o[1], o[2], o[3], o[4]) for o in ops2 if o[1] != "B24 BTCUSD"]
     # FVG a FVG (pasa los controles en el fondeo) como pieza opcional de la cuenta real
@@ -59,6 +46,26 @@ def main(carpeta):
                 if o["en"] != "FVG-B" or o["obj"] != "LIQ" or o["tarde"]: continue
                 f2.append((U.ts(o["t"]), "F2F", o["R"], o["stop_pips"] * PIP[sym] * SYMBOLS[sym].contract * 0.01, 1))
     con_f2f = sorted(sin_btc + f2, key=lambda o: o[0])
+    return ops2, base, sin_btc, con_f2f
+
+
+def main(carpeta):
+    os.chdir(carpeta)
+    from .largo import ampliar
+    ampliar("2018-01-01", "2026-12-05")
+    from . import ultimate_real as U
+    ops2, base, sin_btc, con_f2f = construir()
+    out = dict(nota="hipotético; ver encabezado", estrategias={})
+    for k in sorted({o[1] for o in ops2}):
+        g = [o for o in ops2 if o[1] == k]; r = np.array([o[2] for o in g]); t0 = pd.DatetimeIndex([o[0] for o in g])
+        mid = t0.min() + (t0.max() - t0.min()) / 2
+        m = lambda x: round(float(x.mean()), 3) if len(x) else None
+        e = dict(n=len(r), desde=str(t0.min().date()), R=round(float(r.mean()), 3),
+                 t=round(float(r.mean() / r.std(ddof=1) * np.sqrt(len(r))), 2) if len(r) > 2 else None,
+                 antes_2025_08_19=m(r[t0 < REGLA]), despues=m(r[t0 >= REGLA]), mitad1=m(r[t0 < mid]), mitad2=m(r[t0 >= mid]))
+        e["pasa"] = bool(e["R"] > 0 and e["t"] and e["t"] >= 2 and (e["antes_2025_08_19"] or 0) > 0 and (e["despues"] or 0) > 0
+                         and (e["mitad1"] or 0) > 0 and (e["mitad2"] or 0) > 0)
+        out["estrategias"][k] = e; print(k, e)
     ult = (dict(B24=4, BSLbtc=4.5, ORIoro=1.0, AMDoro=0.5), True, False)
     variantes = {
         "Ultimate tal cual": (base, ult),
