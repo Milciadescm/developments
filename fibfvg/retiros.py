@@ -156,6 +156,11 @@ def main(carpeta):
         out["bola"][f"colchon1000 80/20 | {nom}"] = r = bola(serie, ops, "colchon1000", cu, cp, 0.20)
         print("\nBOLA 80/20", nom, r["real_final"], r["pagado_total"])
         for y, a in r["anual"].items(): print("  ", y, a)
+    s22 = serie[serie.index >= INI_GFT.tz_convert(None)]; o22 = [o for o in ops if o[0] >= INI_GFT]
+    for nom, cu, cp in (("con el bot real", cfg_u, cfg_p), ("solo depósitos", sin, sin)):     # todas las piezas desde nov 2022
+        out["bola"][f"colchon1000 80/20 desde nov 2022 | {nom}"] = r = bola(s22, o22, "colchon1000", cu, cp, 0.20)
+        print("\nBOLA 80/20 nov 2022", nom, r["real_final"], r["pagado_total"])
+        for y, a in r["anual"].items(): print("  ", y, a)
     # la cuenta real sola desde $2,500 (sin depósitos), para comparar
     vacia = pd.Series(0.0, index=serie.index)
     r = bola(vacia, ops, "todo", cfg_u, cfg_p)

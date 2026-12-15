@@ -292,7 +292,9 @@
     {
      "fecha": "2017-09-21",
      "que": "depósito en la cuenta real",
+     "pago": 1398,
      "monto": 1398,
+     "gastos_vida": 0,
      "real": 3188,
      "cuentas_compradas": 2
     },
@@ -324,7 +326,9 @@
     {
      "fecha": "2023-06-08",
      "que": "depósito en la cuenta real",
+     "pago": 3718,
      "monto": 3718,
+     "gastos_vida": 0,
      "real": 4105,
      "cuentas_compradas": 5
     },
@@ -376,7 +380,9 @@
     {
      "fecha": "2023-09-06",
      "que": "depósito en la cuenta real",
+     "pago": 7818,
      "monto": 7818,
+     "gastos_vida": 0,
      "real": 7417,
      "cuentas_compradas": 10
     },
@@ -458,7 +464,9 @@
     {
      "fecha": "2023-12-19",
      "que": "depósito en la cuenta real",
+     "pago": 342,
      "monto": 342,
+     "gastos_vida": 0,
      "real": 7832,
      "cuentas_compradas": 10
     },
@@ -515,7 +523,9 @@
     {
      "fecha": "2024-03-06",
      "que": "depósito en la cuenta real",
+     "pago": 13985,
      "monto": 13985,
+     "gastos_vida": 0,
      "real": 22390,
      "cuentas_compradas": 10
     },
@@ -572,7 +582,9 @@
     {
      "fecha": "2024-06-13",
      "que": "depósito en la cuenta real",
+     "pago": 3679,
      "monto": 3679,
+     "gastos_vida": 0,
      "real": 31082,
      "cuentas_compradas": 10
     },
@@ -629,7 +641,9 @@
     {
      "fecha": "2024-07-31",
      "que": "depósito en la cuenta real",
+     "pago": 25736,
      "monto": 25736,
+     "gastos_vida": 0,
      "real": 66006,
      "cuentas_compradas": 10
     },
@@ -686,7 +700,9 @@
     {
      "fecha": "2024-10-01",
      "que": "depósito en la cuenta real",
+     "pago": 36406,
      "monto": 36406,
+     "gastos_vida": 0,
      "real": 146720,
      "cuentas_compradas": 10
     },
@@ -743,7 +759,9 @@
     {
      "fecha": "2024-12-20",
      "que": "depósito en la cuenta real",
+     "pago": 13825,
      "monto": 13825,
+     "gastos_vida": 0,
      "real": 168695,
      "cuentas_compradas": 10
     },
@@ -800,7 +818,9 @@
     {
      "fecha": "2025-02-26",
      "que": "depósito en la cuenta real",
+     "pago": 22238,
      "monto": 22238,
+     "gastos_vida": 0,
      "real": 204470,
      "cuentas_compradas": 10
     },
@@ -857,7 +877,9 @@
     {
      "fecha": "2025-03-26",
      "que": "depósito en la cuenta real",
+     "pago": 50352,
      "monto": 50352,
+     "gastos_vida": 0,
      "real": 288670,
      "cuentas_compradas": 10
     },
@@ -914,7 +936,9 @@
     {
      "fecha": "2025-06-06",
      "que": "depósito en la cuenta real",
+     "pago": 8852,
      "monto": 8852,
+     "gastos_vida": 0,
      "real": 315097,
      "cuentas_compradas": 10
     },
@@ -971,7 +995,9 @@
     {
      "fecha": "2025-08-19",
      "que": "depósito en la cuenta real",
+     "pago": 4314,
      "monto": 4314,
+     "gastos_vida": 0,
      "real": 326710,
      "cuentas_compradas": 10
     },
@@ -1028,7 +1054,9 @@
     {
      "fecha": "2025-10-23",
      "que": "depósito en la cuenta real",
+     "pago": 42824,
      "monto": 42824,
+     "gastos_vida": 0,
      "real": 438233,
      "cuentas_compradas": 10
     },
@@ -1085,7 +1113,9 @@
     {
      "fecha": "2026-01-30",
      "que": "depósito en la cuenta real",
+     "pago": 15458,
      "monto": 15458,
+     "gastos_vida": 0,
      "real": 471648,
      "cuentas_compradas": 10
     },
@@ -1142,7 +1172,9 @@
     {
      "fecha": "2026-02-18",
      "que": "depósito en la cuenta real",
+     "pago": 97471,
      "monto": 97471,
+     "gastos_vida": 0,
      "real": 728237,
      "cuentas_compradas": 10
     },
@@ -1199,7 +1231,9 @@
     {
      "fecha": "2026-05-12",
      "que": "depósito en la cuenta real",
+     "pago": 25328,
      "monto": 25328,
+     "gastos_vida": 0,
      "real": 912263,
      "cuentas_compradas": 10
     },
@@ -1256,7 +1290,9 @@
     {
      "fecha": "2026-06-11",
      "que": "depósito en la cuenta real",
+     "pago": 90808,
      "monto": 90808,
+     "gastos_vida": 0,
      "real": 1184170,
      "cuentas_compradas": 10
     },
@@ -1313,7 +1349,9 @@
     {
      "fecha": "2026-07-30",
      "que": "depósito en la cuenta real",
+     "pago": 16964,
      "monto": 16964,
+     "gastos_vida": 0,
      "real": 1271255,
      "cuentas_compradas": 10
     },
@@ -1370,7 +1408,9 @@
     {
      "fecha": "2026-10-27",
      "que": "depósito en la cuenta real",
+     "pago": 12082,
      "monto": 12082,
+     "gastos_vida": 0,
      "real": 1395918,
      "cuentas_compradas": 10
     }
@@ -1381,6 +1421,7 @@
      "compras": 1,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2952,
      "vivas": 2,
      "colchon_en_cuentas": -433
@@ -1390,6 +1431,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 3063,
      "vivas": 2,
      "colchon_en_cuentas": -5063
@@ -1399,6 +1441,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 2,
+     "gastos_vida": 0,
      "real": 3151,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -1408,6 +1451,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 3047,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -1417,6 +1461,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2982,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -1426,6 +1471,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2971,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -1435,6 +1481,7 @@
      "compras": 8,
      "recompras": 2,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 7686,
      "vivas": 10,
      "colchon_en_cuentas": -14540
@@ -1444,6 +1491,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 167633,
      "vivas": 10,
      "colchon_en_cuentas": -2015
@@ -1453,6 +1501,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 461115,
      "vivas": 10,
      "colchon_en_cuentas": 17192
@@ -1462,6 +1511,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 1636488,
      "vivas": 10,
      "colchon_en_cuentas": 41003
@@ -1480,7 +1530,9 @@
     {
      "fecha": "2017-09-21",
      "que": "depósito en la cuenta real",
+     "pago": 1398,
      "monto": 1398,
+     "gastos_vida": 0,
      "real": 3138,
      "cuentas_compradas": 2
     },
@@ -1506,6 +1558,7 @@
      "compras": 1,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 3138,
      "vivas": 2,
      "colchon_en_cuentas": -433
@@ -1515,6 +1568,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 3138,
      "vivas": 2,
      "colchon_en_cuentas": -5063
@@ -1524,6 +1578,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 2,
+     "gastos_vida": 0,
      "real": 3138,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -1533,6 +1588,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 3138,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -1542,6 +1598,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 3138,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -1551,6 +1608,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 3138,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -1560,6 +1618,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 3138,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -1569,6 +1628,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 3138,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -1578,6 +1638,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 3138,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -1587,6 +1648,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 3138,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -1615,7 +1677,9 @@
     {
      "fecha": "2024-09-19",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 4419,
      "cuentas_compradas": 2
     },
@@ -1632,7 +1696,9 @@
     {
      "fecha": "2024-11-27",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 5422,
      "cuentas_compradas": 3
     },
@@ -1649,7 +1715,9 @@
     {
      "fecha": "2025-01-30",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 8262,
      "cuentas_compradas": 4
     },
@@ -1666,7 +1734,9 @@
     {
      "fecha": "2025-02-13",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 9805,
      "cuentas_compradas": 5
     },
@@ -1683,7 +1753,9 @@
     {
      "fecha": "2025-03-10",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 13053,
      "cuentas_compradas": 6
     },
@@ -1705,7 +1777,9 @@
     {
      "fecha": "2025-03-12",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 17036,
      "cuentas_compradas": 9
     },
@@ -1737,7 +1811,9 @@
     {
      "fecha": "2025-03-21",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 20587,
      "cuentas_compradas": 10
     },
@@ -1759,7 +1835,9 @@
     {
      "fecha": "2025-04-16",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 25161,
      "cuentas_compradas": 10
     },
@@ -1771,7 +1849,9 @@
     {
      "fecha": "2025-05-19",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 26119,
      "cuentas_compradas": 10
     },
@@ -1783,7 +1863,9 @@
     {
      "fecha": "2025-05-27",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 30756,
      "cuentas_compradas": 10
     },
@@ -1800,7 +1882,9 @@
     {
      "fecha": "2025-06-06",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 38319,
      "cuentas_compradas": 10
     },
@@ -1812,7 +1896,9 @@
     {
      "fecha": "2025-06-30",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 38847,
      "cuentas_compradas": 10
     },
@@ -1844,7 +1930,9 @@
     {
      "fecha": "2025-07-07",
      "que": "depósito en la cuenta real",
+     "pago": 10000,
      "monto": 10000,
+     "gastos_vida": 0,
      "real": 51171,
      "cuentas_compradas": 10
     },
@@ -1856,7 +1944,9 @@
     {
      "fecha": "2025-07-30",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 56289,
      "cuentas_compradas": 10
     },
@@ -1873,7 +1963,9 @@
     {
      "fecha": "2025-08-20",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 56277,
      "cuentas_compradas": 10
     },
@@ -1885,7 +1977,9 @@
     {
      "fecha": "2025-09-18",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 69385,
      "cuentas_compradas": 10
     },
@@ -1897,7 +1991,9 @@
     {
      "fecha": "2025-09-19",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 72057,
      "cuentas_compradas": 10
     },
@@ -1909,7 +2005,9 @@
     {
      "fecha": "2025-10-06",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 71759,
      "cuentas_compradas": 10
     },
@@ -1926,7 +2024,9 @@
     {
      "fecha": "2025-10-08",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 86063,
      "cuentas_compradas": 10
     },
@@ -1948,7 +2048,9 @@
     {
      "fecha": "2025-10-23",
      "que": "depósito en la cuenta real",
+     "pago": 6000,
      "monto": 6000,
+     "gastos_vida": 0,
      "real": 102511,
      "cuentas_compradas": 10
     },
@@ -1965,7 +2067,9 @@
     {
      "fecha": "2025-11-03",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 111403,
      "cuentas_compradas": 10
     },
@@ -1982,7 +2086,9 @@
     {
      "fecha": "2025-11-26",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 116564,
      "cuentas_compradas": 10
     },
@@ -1994,7 +2100,9 @@
     {
      "fecha": "2025-12-16",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 121339,
      "cuentas_compradas": 10
     },
@@ -2011,7 +2119,9 @@
     {
      "fecha": "2026-01-21",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 122140,
      "cuentas_compradas": 10
     },
@@ -2033,7 +2143,9 @@
     {
      "fecha": "2026-01-30",
      "que": "depósito en la cuenta real",
+     "pago": 6000,
      "monto": 6000,
+     "gastos_vida": 0,
      "real": 126483,
      "cuentas_compradas": 10
     },
@@ -2050,7 +2162,9 @@
     {
      "fecha": "2026-02-02",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 143242,
      "cuentas_compradas": 10
     },
@@ -2067,7 +2181,9 @@
     {
      "fecha": "2026-02-03",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 159448,
      "cuentas_compradas": 10
     },
@@ -2079,7 +2195,9 @@
     {
      "fecha": "2026-02-11",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 168327,
      "cuentas_compradas": 10
     },
@@ -2096,7 +2214,9 @@
     {
      "fecha": "2026-02-16",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 177565,
      "cuentas_compradas": 10
     },
@@ -2118,7 +2238,9 @@
     {
      "fecha": "2026-02-18",
      "que": "depósito en la cuenta real",
+     "pago": 6000,
      "monto": 6000,
+     "gastos_vida": 0,
      "real": 190798,
      "cuentas_compradas": 10
     },
@@ -2135,7 +2257,9 @@
     {
      "fecha": "2026-02-24",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 197468,
      "cuentas_compradas": 10
     },
@@ -2152,7 +2276,9 @@
     {
      "fecha": "2026-03-12",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 203904,
      "cuentas_compradas": 10
     },
@@ -2164,7 +2290,9 @@
     {
      "fecha": "2026-03-16",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 208994,
      "cuentas_compradas": 10
     },
@@ -2181,7 +2309,9 @@
     {
      "fecha": "2026-04-24",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 218724,
      "cuentas_compradas": 10
     },
@@ -2203,7 +2333,9 @@
     {
      "fecha": "2026-05-12",
      "que": "depósito en la cuenta real",
+     "pago": 6000,
      "monto": 6000,
+     "gastos_vida": 0,
      "real": 254804,
      "cuentas_compradas": 10
     },
@@ -2220,7 +2352,9 @@
     {
      "fecha": "2026-05-13",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 258804,
      "cuentas_compradas": 10
     },
@@ -2237,7 +2371,9 @@
     {
      "fecha": "2026-05-14",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 267980,
      "cuentas_compradas": 10
     },
@@ -2249,7 +2385,9 @@
     {
      "fecha": "2026-05-15",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 287155,
      "cuentas_compradas": 10
     },
@@ -2266,7 +2404,9 @@
     {
      "fecha": "2026-06-10",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 306967,
      "cuentas_compradas": 10
     },
@@ -2288,7 +2428,9 @@
     {
      "fecha": "2026-06-11",
      "que": "depósito en la cuenta real",
+     "pago": 6000,
      "monto": 6000,
+     "gastos_vida": 0,
      "real": 327269,
      "cuentas_compradas": 10
     },
@@ -2305,7 +2447,9 @@
     {
      "fecha": "2026-07-08",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 327249,
      "cuentas_compradas": 10
     },
@@ -2322,7 +2466,9 @@
     {
      "fecha": "2026-07-24",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 323564,
      "cuentas_compradas": 10
     },
@@ -2334,7 +2480,9 @@
     {
      "fecha": "2026-07-27",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 333219,
      "cuentas_compradas": 10
     },
@@ -2351,7 +2499,9 @@
     {
      "fecha": "2026-07-28",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 342852,
      "cuentas_compradas": 10
     },
@@ -2373,7 +2523,9 @@
     {
      "fecha": "2026-07-30",
      "que": "depósito en la cuenta real",
+     "pago": 6000,
      "monto": 6000,
+     "gastos_vida": 0,
      "real": 367691,
      "cuentas_compradas": 10
     },
@@ -2390,7 +2542,9 @@
     {
      "fecha": "2026-08-10",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 394048,
      "cuentas_compradas": 10
     },
@@ -2407,7 +2561,9 @@
     {
      "fecha": "2026-08-19",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 394519,
      "cuentas_compradas": 10
     },
@@ -2419,7 +2575,9 @@
     {
      "fecha": "2026-08-25",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 406024,
      "cuentas_compradas": 10
     },
@@ -2436,7 +2594,9 @@
     {
      "fecha": "2026-10-22",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 412425,
      "cuentas_compradas": 10
     },
@@ -2458,7 +2618,9 @@
     {
      "fecha": "2026-10-27",
      "que": "depósito en la cuenta real",
+     "pago": 6000,
      "monto": 6000,
+     "gastos_vida": 0,
      "real": 420524,
      "cuentas_compradas": 10
     },
@@ -2475,7 +2637,9 @@
     {
      "fecha": "2026-11-02",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 451130,
      "cuentas_compradas": 10
     },
@@ -2492,7 +2656,9 @@
     {
      "fecha": "2026-11-03",
      "que": "depósito en la cuenta real",
+     "pago": 4000,
      "monto": 4000,
+     "gastos_vida": 0,
      "real": 497386,
      "cuentas_compradas": 10
     },
@@ -2504,7 +2670,9 @@
     {
      "fecha": "2026-11-26",
      "que": "depósito en la cuenta real",
+     "pago": 2000,
      "monto": 2000,
+     "gastos_vida": 0,
      "real": 509866,
      "cuentas_compradas": 10
     }
@@ -2515,6 +2683,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2185,
      "vivas": 1,
      "colchon_en_cuentas": 1181
@@ -2524,6 +2693,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2266,
      "vivas": 1,
      "colchon_en_cuentas": -1134
@@ -2533,6 +2703,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 1,
+     "gastos_vida": 0,
      "real": 2444,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -2542,6 +2713,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2217,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -2551,6 +2723,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2143,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -2560,6 +2733,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2135,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -2569,6 +2743,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2414,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -2578,6 +2753,7 @@
      "compras": 2,
      "recompras": 1,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 5663,
      "vivas": 3,
      "colchon_en_cuentas": 3491
@@ -2587,6 +2763,7 @@
      "compras": 7,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 117796,
      "vivas": 10,
      "colchon_en_cuentas": 46726
@@ -2596,6 +2773,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 503413,
      "vivas": 10,
      "colchon_en_cuentas": 208648
@@ -2618,6 +2796,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 1,
      "colchon_en_cuentas": 1181
@@ -2627,6 +2806,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 1,
      "colchon_en_cuentas": -1134
@@ -2636,6 +2816,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 1,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -2645,6 +2826,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -2654,6 +2836,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -2663,6 +2846,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -2672,6 +2856,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -2681,6 +2866,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -2690,6 +2876,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -2699,6 +2886,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -2727,7 +2915,9 @@
     {
      "fecha": "2024-09-19",
      "que": "depósito en la cuenta real",
+     "pago": 4495,
      "monto": 4495,
+     "gastos_vida": 0,
      "real": 5394,
      "cuentas_compradas": 4
     },
@@ -2754,7 +2944,9 @@
     {
      "fecha": "2024-11-27",
      "que": "depósito en la cuenta real",
+     "pago": 2009,
      "monto": 2009,
+     "gastos_vida": 0,
      "real": 6650,
      "cuentas_compradas": 5
     },
@@ -2781,7 +2973,9 @@
     {
      "fecha": "2025-01-30",
      "que": "depósito en la cuenta real",
+     "pago": 6578,
      "monto": 6578,
+     "gastos_vida": 0,
      "real": 11433,
      "cuentas_compradas": 10
     },
@@ -2823,7 +3017,9 @@
     {
      "fecha": "2025-03-10",
      "que": "depósito en la cuenta real",
+     "pago": 5056,
      "monto": 5056,
+     "gastos_vida": 0,
      "real": 17123,
      "cuentas_compradas": 10
     },
@@ -2870,7 +3066,9 @@
     {
      "fecha": "2025-03-12",
      "que": "depósito en la cuenta real",
+     "pago": 31407,
      "monto": 31407,
+     "gastos_vida": 0,
      "real": 51499,
      "cuentas_compradas": 10
     },
@@ -2887,7 +3085,9 @@
     {
      "fecha": "2025-04-16",
      "que": "depósito en la cuenta real",
+     "pago": 8550,
      "monto": 8550,
+     "gastos_vida": 0,
      "real": 62512,
      "cuentas_compradas": 10
     },
@@ -2934,7 +3134,9 @@
     {
      "fecha": "2025-07-07",
      "que": "depósito en la cuenta real",
+     "pago": 24260,
      "monto": 24260,
+     "gastos_vida": 0,
      "real": 99327,
      "cuentas_compradas": 10
     },
@@ -2951,7 +3153,9 @@
     {
      "fecha": "2025-07-30",
      "que": "depósito en la cuenta real",
+     "pago": 4181,
      "monto": 4181,
+     "gastos_vida": 0,
      "real": 110322,
      "cuentas_compradas": 10
     },
@@ -3008,7 +3212,9 @@
     {
      "fecha": "2025-10-23",
      "que": "depósito en la cuenta real",
+     "pago": 34928,
      "monto": 34928,
+     "gastos_vida": 0,
      "real": 162903,
      "cuentas_compradas": 10
     },
@@ -3065,7 +3271,9 @@
     {
      "fecha": "2026-02-02",
      "que": "depósito en la cuenta real",
+     "pago": 47743,
      "monto": 47743,
+     "gastos_vida": 0,
      "real": 234431,
      "cuentas_compradas": 10
     },
@@ -3122,7 +3330,9 @@
     {
      "fecha": "2026-02-24",
      "que": "depósito en la cuenta real",
+     "pago": 66749,
      "monto": 66749,
+     "gastos_vida": 0,
      "real": 355523,
      "cuentas_compradas": 10
     },
@@ -3179,7 +3389,9 @@
     {
      "fecha": "2026-05-13",
      "que": "depósito en la cuenta real",
+     "pago": 55142,
      "monto": 55142,
+     "gastos_vida": 0,
      "real": 482165,
      "cuentas_compradas": 10
     },
@@ -3236,7 +3448,9 @@
     {
      "fecha": "2026-07-08",
      "que": "depósito en la cuenta real",
+     "pago": 59080,
      "monto": 59080,
+     "gastos_vida": 0,
      "real": 629867,
      "cuentas_compradas": 10
     },
@@ -3293,7 +3507,9 @@
     {
      "fecha": "2026-08-25",
      "que": "depósito en la cuenta real",
+     "pago": 24327,
      "monto": 24327,
+     "gastos_vida": 0,
      "real": 751551,
      "cuentas_compradas": 10
     },
@@ -3350,7 +3566,9 @@
     {
      "fecha": "2026-11-26",
      "que": "depósito en la cuenta real",
+     "pago": 50135,
      "monto": 50135,
+     "gastos_vida": 0,
      "real": 952369,
      "cuentas_compradas": 10
     }
@@ -3361,6 +3579,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2185,
      "vivas": 1,
      "colchon_en_cuentas": 1181
@@ -3370,6 +3589,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2266,
      "vivas": 1,
      "colchon_en_cuentas": -1134
@@ -3379,6 +3599,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 1,
+     "gastos_vida": 0,
      "real": 2444,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -3388,6 +3609,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2217,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -3397,6 +3619,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2143,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -3406,6 +3629,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2135,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -3415,6 +3639,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2414,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -3424,6 +3649,7 @@
      "compras": 4,
      "recompras": 1,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 6985,
      "vivas": 5,
      "colchon_en_cuentas": 3657
@@ -3433,6 +3659,7 @@
      "compras": 5,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 171412,
      "vivas": 10,
      "colchon_en_cuentas": 27192
@@ -3442,6 +3669,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 940315,
      "vivas": 10,
      "colchon_en_cuentas": 5937
@@ -3464,6 +3692,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 1,
      "colchon_en_cuentas": 1181
@@ -3473,6 +3702,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 1,
      "colchon_en_cuentas": -1134
@@ -3482,6 +3712,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 1,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -3491,6 +3722,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -3500,6 +3732,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -3509,6 +3742,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -3518,6 +3752,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -3527,6 +3762,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -3536,6 +3772,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -3545,6 +3782,7 @@
      "compras": 0,
      "recompras": 0,
      "quemadas": 0,
+     "gastos_vida": 0,
      "real": 2500,
      "vivas": 0,
      "colchon_en_cuentas": 0
@@ -3552,6 +3790,2872 @@
    },
    "real_final": 2500,
    "pagado_total": 0
+  },
+  "colchon1000 80/20 | con el bot real": {
+   "eventos": [
+    {
+     "fecha": "2019-04-17",
+     "que": "cuenta 1 quemada",
+     "real": 2110
+    },
+    {
+     "fecha": "2024-06-17",
+     "que": "cuenta 2 recompra ($760)",
+     "real": 2533
+    },
+    {
+     "fecha": "2024-09-19",
+     "que": "pago cuenta 2",
+     "monto": 4495
+    },
+    {
+     "fecha": "2024-09-19",
+     "que": "depósito en la cuenta real",
+     "pago": 4495,
+     "monto": 3596,
+     "gastos_vida": 899,
+     "real": 4495,
+     "cuentas_compradas": 4
+    },
+    {
+     "fecha": "2024-09-20",
+     "que": "cuenta 3 nueva ($760)",
+     "real": 4495
+    },
+    {
+     "fecha": "2024-09-20",
+     "que": "cuenta 4 nueva ($760)",
+     "real": 4495
+    },
+    {
+     "fecha": "2024-09-20",
+     "que": "cuenta 5 nueva ($760)",
+     "real": 4495
+    },
+    {
+     "fecha": "2024-11-27",
+     "que": "pago cuenta 2",
+     "monto": 2009
+    },
+    {
+     "fecha": "2024-11-27",
+     "que": "depósito en la cuenta real",
+     "pago": 2009,
+     "monto": 1607,
+     "gastos_vida": 402,
+     "real": 5375,
+     "cuentas_compradas": 5
+    },
+    {
+     "fecha": "2024-11-28",
+     "que": "cuenta 6 nueva ($760)",
+     "real": 5375
+    },
+    {
+     "fecha": "2025-01-30",
+     "que": "pago cuenta 3",
+     "monto": 2193
+    },
+    {
+     "fecha": "2025-01-30",
+     "que": "pago cuenta 4",
+     "monto": 2193
+    },
+    {
+     "fecha": "2025-01-30",
+     "que": "pago cuenta 5",
+     "monto": 2193
+    },
+    {
+     "fecha": "2025-01-30",
+     "que": "depósito en la cuenta real",
+     "pago": 6578,
+     "monto": 5263,
+     "gastos_vida": 1316,
+     "real": 7983,
+     "cuentas_compradas": 9
+    },
+    {
+     "fecha": "2025-01-31",
+     "que": "cuenta 7 nueva ($760)",
+     "real": 7983
+    },
+    {
+     "fecha": "2025-01-31",
+     "que": "cuenta 8 nueva ($760)",
+     "real": 7983
+    },
+    {
+     "fecha": "2025-01-31",
+     "que": "cuenta 9 nueva ($760)",
+     "real": 7983
+    },
+    {
+     "fecha": "2025-01-31",
+     "que": "cuenta 10 nueva ($760)",
+     "real": 7983
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 2",
+     "monto": 3028
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 6",
+     "monto": 2028
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "depósito en la cuenta real",
+     "pago": 5056,
+     "monto": 4045,
+     "gastos_vida": 1011,
+     "real": 11667,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-03-11",
+     "que": "cuenta 11 nueva ($760)",
+     "real": 11667
+    },
+    {
+     "fecha": "2025-03-12",
+     "que": "pago cuenta 3",
+     "monto": 4551
+    },
+    {
+     "fecha": "2025-03-12",
+     "que": "pago cuenta 4",
+     "monto": 4551
+    },
+    {
+     "fecha": "2025-03-12",
+     "que": "pago cuenta 5",
+     "monto": 4551
+    },
+    {
+     "fecha": "2025-03-12",
+     "que": "pago cuenta 7",
+     "monto": 3551
+    },
+    {
+     "fecha": "2025-03-12",
+     "que": "pago cuenta 8",
+     "monto": 3551
+    },
+    {
+     "fecha": "2025-03-12",
+     "que": "pago cuenta 9",
+     "monto": 3551
+    },
+    {
+     "fecha": "2025-03-12",
+     "que": "pago cuenta 10",
+     "monto": 3551
+    },
+    {
+     "fecha": "2025-03-12",
+     "que": "depósito en la cuenta real",
+     "pago": 27856,
+     "monto": 22285,
+     "gastos_vida": 5571,
+     "real": 35974,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 2",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 6",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 11",
+     "monto": 3275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "depósito en la cuenta real",
+     "pago": 11826,
+     "monto": 9461,
+     "gastos_vida": 2365,
+     "real": 47152,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-07-07",
+     "que": "pago cuenta 3",
+     "monto": 3033
+    },
+    {
+     "fecha": "2025-07-07",
+     "que": "pago cuenta 4",
+     "monto": 3033
+    },
+    {
+     "fecha": "2025-07-07",
+     "que": "pago cuenta 5",
+     "monto": 3033
+    },
+    {
+     "fecha": "2025-07-07",
+     "que": "pago cuenta 7",
+     "monto": 3033
+    },
+    {
+     "fecha": "2025-07-07",
+     "que": "pago cuenta 8",
+     "monto": 3033
+    },
+    {
+     "fecha": "2025-07-07",
+     "que": "pago cuenta 9",
+     "monto": 3033
+    },
+    {
+     "fecha": "2025-07-07",
+     "que": "pago cuenta 10",
+     "monto": 3033
+    },
+    {
+     "fecha": "2025-07-07",
+     "que": "depósito en la cuenta real",
+     "pago": 21228,
+     "monto": 16982,
+     "gastos_vida": 4246,
+     "real": 73576,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 2",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 6",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 11",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "depósito en la cuenta real",
+     "pago": 6272,
+     "monto": 5018,
+     "gastos_vida": 1254,
+     "real": 83064,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 2",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 3",
+     "monto": 3618
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 4",
+     "monto": 3618
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 5",
+     "monto": 3618
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 6",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 7",
+     "monto": 3618
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 8",
+     "monto": 3618
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 9",
+     "monto": 3618
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 10",
+     "monto": 3618
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 11",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "depósito en la cuenta real",
+     "pago": 34302,
+     "monto": 27441,
+     "gastos_vida": 6860,
+     "real": 138366,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 2",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 3",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 4",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 5",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 6",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 7",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 8",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 9",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 10",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 11",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "depósito en la cuenta real",
+     "pago": 47743,
+     "monto": 38194,
+     "gastos_vida": 9549,
+     "real": 196761,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 2",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 3",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 4",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 5",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 6",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 7",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 8",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 9",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 10",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 11",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "depósito en la cuenta real",
+     "pago": 66749,
+     "monto": 53399,
+     "gastos_vida": 13350,
+     "real": 295772,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 2",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 3",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 4",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 5",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 6",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 7",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 8",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 9",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 10",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 11",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "depósito en la cuenta real",
+     "pago": 55142,
+     "monto": 44114,
+     "gastos_vida": 11028,
+     "real": 399360,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 2",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 3",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 4",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 5",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 6",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 7",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 8",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 9",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 10",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 11",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "depósito en la cuenta real",
+     "pago": 59080,
+     "monto": 47264,
+     "gastos_vida": 11816,
+     "real": 520023,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 2",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 3",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 4",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 5",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 6",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 7",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 8",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 9",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 10",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 11",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "depósito en la cuenta real",
+     "pago": 24327,
+     "monto": 19462,
+     "gastos_vida": 4865,
+     "real": 619863,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 2",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 3",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 4",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 5",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 6",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 7",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 8",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 9",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 10",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 11",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "depósito en la cuenta real",
+     "pago": 50135,
+     "monto": 40108,
+     "gastos_vida": 10027,
+     "real": 784241,
+     "cuentas_compradas": 10
+    }
+   ],
+   "anual": {
+    "2017": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2185,
+     "vivas": 1,
+     "colchon_en_cuentas": 1181
+    },
+    "2018": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2266,
+     "vivas": 1,
+     "colchon_en_cuentas": -1134
+    },
+    "2019": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 1,
+     "gastos_vida": 0,
+     "real": 2444,
+     "vivas": 0,
+     "colchon_en_cuentas": 0
+    },
+    "2020": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2217,
+     "vivas": 0,
+     "colchon_en_cuentas": 0
+    },
+    "2021": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2143,
+     "vivas": 0,
+     "colchon_en_cuentas": 0
+    },
+    "2022": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2135,
+     "vivas": 0,
+     "colchon_en_cuentas": 0
+    },
+    "2023": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2414,
+     "vivas": 0,
+     "colchon_en_cuentas": 0
+    },
+    "2024": {
+     "pagado": 6504,
+     "compras": 4,
+     "recompras": 1,
+     "quemadas": 0,
+     "gastos_vida": 1301,
+     "real": 5269,
+     "vivas": 5,
+     "colchon_en_cuentas": 3657
+    },
+    "2025": {
+     "pagado": 113117,
+     "compras": 5,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 22623,
+     "real": 145592,
+     "vivas": 10,
+     "colchon_en_cuentas": 27192
+    },
+    "2026": {
+     "pagado": 303176,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 60635,
+     "real": 774316,
+     "vivas": 10,
+     "colchon_en_cuentas": 5937
+    }
+   },
+   "real_final": 774316,
+   "pagado_total": 422797
+  },
+  "colchon1000 80/20 | solo depósitos": {
+   "eventos": [
+    {
+     "fecha": "2019-04-17",
+     "que": "cuenta 1 quemada",
+     "real": 2500
+    }
+   ],
+   "anual": {
+    "2017": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2500,
+     "vivas": 1,
+     "colchon_en_cuentas": 1181
+    },
+    "2018": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2500,
+     "vivas": 1,
+     "colchon_en_cuentas": -1134
+    },
+    "2019": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 1,
+     "gastos_vida": 0,
+     "real": 2500,
+     "vivas": 0,
+     "colchon_en_cuentas": 0
+    },
+    "2020": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2500,
+     "vivas": 0,
+     "colchon_en_cuentas": 0
+    },
+    "2021": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2500,
+     "vivas": 0,
+     "colchon_en_cuentas": 0
+    },
+    "2022": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2500,
+     "vivas": 0,
+     "colchon_en_cuentas": 0
+    },
+    "2023": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2500,
+     "vivas": 0,
+     "colchon_en_cuentas": 0
+    },
+    "2024": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2500,
+     "vivas": 0,
+     "colchon_en_cuentas": 0
+    },
+    "2025": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2500,
+     "vivas": 0,
+     "colchon_en_cuentas": 0
+    },
+    "2026": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2500,
+     "vivas": 0,
+     "colchon_en_cuentas": 0
+    }
+   },
+   "real_final": 2500,
+   "pagado_total": 0
+  },
+  "colchon1000 80/20 desde nov 2022 | con el bot real": {
+   "eventos": [
+    {
+     "fecha": "2023-04-28",
+     "que": "pago cuenta 1",
+     "monto": 2670
+    },
+    {
+     "fecha": "2023-04-28",
+     "que": "depósito en la cuenta real",
+     "pago": 2670,
+     "monto": 2136,
+     "gastos_vida": 534,
+     "real": 3995,
+     "cuentas_compradas": 3
+    },
+    {
+     "fecha": "2023-05-01",
+     "que": "cuenta 2 nueva ($760)",
+     "real": 3995
+    },
+    {
+     "fecha": "2023-05-01",
+     "que": "cuenta 3 nueva ($760)",
+     "real": 3995
+    },
+    {
+     "fecha": "2023-05-31",
+     "que": "pago cuenta 1",
+     "monto": 3197
+    },
+    {
+     "fecha": "2023-05-31",
+     "que": "pago cuenta 2",
+     "monto": 2197
+    },
+    {
+     "fecha": "2023-05-31",
+     "que": "pago cuenta 3",
+     "monto": 2197
+    },
+    {
+     "fecha": "2023-05-31",
+     "que": "depósito en la cuenta real",
+     "pago": 7591,
+     "monto": 6072,
+     "gastos_vida": 1518,
+     "real": 7189,
+     "cuentas_compradas": 7
+    },
+    {
+     "fecha": "2023-06-01",
+     "que": "cuenta 4 nueva ($760)",
+     "real": 7189
+    },
+    {
+     "fecha": "2023-06-01",
+     "que": "cuenta 5 nueva ($760)",
+     "real": 7189
+    },
+    {
+     "fecha": "2023-06-01",
+     "que": "cuenta 6 nueva ($760)",
+     "real": 7189
+    },
+    {
+     "fecha": "2023-06-01",
+     "que": "cuenta 7 nueva ($760)",
+     "real": 7189
+    },
+    {
+     "fecha": "2023-09-06",
+     "que": "pago cuenta 1",
+     "monto": 2167
+    },
+    {
+     "fecha": "2023-09-06",
+     "que": "pago cuenta 2",
+     "monto": 2167
+    },
+    {
+     "fecha": "2023-09-06",
+     "que": "pago cuenta 3",
+     "monto": 2167
+    },
+    {
+     "fecha": "2023-09-06",
+     "que": "depósito en la cuenta real",
+     "pago": 6502,
+     "monto": 5202,
+     "gastos_vida": 1300,
+     "real": 10040,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2023-09-07",
+     "que": "cuenta 8 nueva ($760)",
+     "real": 10040
+    },
+    {
+     "fecha": "2023-09-07",
+     "que": "cuenta 9 nueva ($760)",
+     "real": 10040
+    },
+    {
+     "fecha": "2023-09-07",
+     "que": "cuenta 10 nueva ($760)",
+     "real": 10040
+    },
+    {
+     "fecha": "2024-03-06",
+     "que": "pago cuenta 4",
+     "monto": 2600
+    },
+    {
+     "fecha": "2024-03-06",
+     "que": "pago cuenta 5",
+     "monto": 2600
+    },
+    {
+     "fecha": "2024-03-06",
+     "que": "pago cuenta 6",
+     "monto": 2600
+    },
+    {
+     "fecha": "2024-03-06",
+     "que": "pago cuenta 7",
+     "monto": 2600
+    },
+    {
+     "fecha": "2024-03-06",
+     "que": "depósito en la cuenta real",
+     "pago": 10400,
+     "monto": 8320,
+     "gastos_vida": 2080,
+     "real": 19694,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2024-04-01",
+     "que": "pago cuenta 1",
+     "monto": 2044
+    },
+    {
+     "fecha": "2024-04-01",
+     "que": "pago cuenta 2",
+     "monto": 2044
+    },
+    {
+     "fecha": "2024-04-01",
+     "que": "pago cuenta 3",
+     "monto": 2044
+    },
+    {
+     "fecha": "2024-04-01",
+     "que": "depósito en la cuenta real",
+     "pago": 6132,
+     "monto": 4906,
+     "gastos_vida": 1226,
+     "real": 25277,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 1",
+     "monto": 2330
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 2",
+     "monto": 2330
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 3",
+     "monto": 2330
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 4",
+     "monto": 2942
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 5",
+     "monto": 2942
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 6",
+     "monto": 2942
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 7",
+     "monto": 2942
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 8",
+     "monto": 3374
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 9",
+     "monto": 3374
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 10",
+     "monto": 3374
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "depósito en la cuenta real",
+     "pago": 28879,
+     "monto": 23103,
+     "gastos_vida": 5776,
+     "real": 61731,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 1",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 2",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 3",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 4",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 5",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 6",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 7",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 8",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 9",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 10",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "depósito en la cuenta real",
+     "pago": 36406,
+     "monto": 29125,
+     "gastos_vida": 7281,
+     "real": 132295,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 1",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 2",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 3",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 4",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 5",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 6",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 7",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 8",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 9",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 10",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "depósito en la cuenta real",
+     "pago": 21195,
+     "monto": 16956,
+     "gastos_vida": 4239,
+     "real": 164835,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 1",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 2",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 3",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 4",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 5",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 6",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 7",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 8",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 9",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 10",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "depósito en la cuenta real",
+     "pago": 27635,
+     "monto": 22108,
+     "gastos_vida": 5527,
+     "real": 196948,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 1",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 2",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 3",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 4",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 5",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 6",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 7",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 8",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 9",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 10",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "depósito en la cuenta real",
+     "pago": 42752,
+     "monto": 34202,
+     "gastos_vida": 8550,
+     "real": 257778,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 1",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 2",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 3",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 4",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 5",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 6",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 7",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 8",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 9",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 10",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "depósito en la cuenta real",
+     "pago": 20907,
+     "monto": 16726,
+     "gastos_vida": 4181,
+     "real": 305017,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 1",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 2",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 3",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 4",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 5",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 6",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 7",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 8",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 9",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 10",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "depósito en la cuenta real",
+     "pago": 29915,
+     "monto": 23932,
+     "gastos_vida": 5983,
+     "real": 377766,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 1",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 2",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 3",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 4",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 5",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 6",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 7",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 8",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 9",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 10",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "depósito en la cuenta real",
+     "pago": 47743,
+     "monto": 38194,
+     "gastos_vida": 9549,
+     "real": 471109,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 1",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 2",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 3",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 4",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 5",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 6",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 7",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 8",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 9",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 10",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "depósito en la cuenta real",
+     "pago": 66749,
+     "monto": 53399,
+     "gastos_vida": 13350,
+     "real": 633719,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 1",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 2",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 3",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 4",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 5",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 6",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 7",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 8",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 9",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 10",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "depósito en la cuenta real",
+     "pago": 55142,
+     "monto": 44114,
+     "gastos_vida": 11028,
+     "real": 805284,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 1",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 2",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 3",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 4",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 5",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 6",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 7",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 8",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 9",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 10",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "depósito en la cuenta real",
+     "pago": 59080,
+     "monto": 47264,
+     "gastos_vida": 11816,
+     "real": 1000556,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 1",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 2",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 3",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 4",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 5",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 6",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 7",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 8",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 9",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 10",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "depósito en la cuenta real",
+     "pago": 24327,
+     "monto": 19462,
+     "gastos_vida": 4865,
+     "real": 1174677,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 1",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 2",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 3",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 4",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 5",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 6",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 7",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 8",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 9",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 10",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "depósito en la cuenta real",
+     "pago": 50135,
+     "monto": 40108,
+     "gastos_vida": 10027,
+     "real": 1450301,
+     "cuentas_compradas": 10
+    }
+   ],
+   "anual": {
+    "2022": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2610,
+     "vivas": 1,
+     "colchon_en_cuentas": -718
+    },
+    "2023": {
+     "pagado": 16762,
+     "compras": 9,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 3352,
+     "real": 9362,
+     "vivas": 10,
+     "colchon_en_cuentas": -2529
+    },
+    "2024": {
+     "pagado": 81816,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 16363,
+     "real": 138771,
+     "vivas": 10,
+     "colchon_en_cuentas": 21811
+    },
+    "2025": {
+     "pagado": 142405,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 28481,
+     "real": 397489,
+     "vivas": 10,
+     "colchon_en_cuentas": 27192
+    },
+    "2026": {
+     "pagado": 303176,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 60635,
+     "real": 1431947,
+     "vivas": 10,
+     "colchon_en_cuentas": 5937
+    }
+   },
+   "real_final": 1431947,
+   "pagado_total": 544159
+  },
+  "colchon1000 80/20 desde nov 2022 | solo depósitos": {
+   "eventos": [
+    {
+     "fecha": "2023-04-28",
+     "que": "pago cuenta 1",
+     "monto": 2670
+    },
+    {
+     "fecha": "2023-04-28",
+     "que": "depósito en la cuenta real",
+     "pago": 2670,
+     "monto": 2136,
+     "gastos_vida": 534,
+     "real": 3116,
+     "cuentas_compradas": 3
+    },
+    {
+     "fecha": "2023-05-01",
+     "que": "cuenta 2 nueva ($760)",
+     "real": 3116
+    },
+    {
+     "fecha": "2023-05-01",
+     "que": "cuenta 3 nueva ($760)",
+     "real": 3116
+    },
+    {
+     "fecha": "2023-05-31",
+     "que": "pago cuenta 1",
+     "monto": 3197
+    },
+    {
+     "fecha": "2023-05-31",
+     "que": "pago cuenta 2",
+     "monto": 2197
+    },
+    {
+     "fecha": "2023-05-31",
+     "que": "pago cuenta 3",
+     "monto": 2197
+    },
+    {
+     "fecha": "2023-05-31",
+     "que": "depósito en la cuenta real",
+     "pago": 7591,
+     "monto": 6072,
+     "gastos_vida": 1518,
+     "real": 6148,
+     "cuentas_compradas": 7
+    },
+    {
+     "fecha": "2023-06-01",
+     "que": "cuenta 4 nueva ($760)",
+     "real": 6148
+    },
+    {
+     "fecha": "2023-06-01",
+     "que": "cuenta 5 nueva ($760)",
+     "real": 6148
+    },
+    {
+     "fecha": "2023-06-01",
+     "que": "cuenta 6 nueva ($760)",
+     "real": 6148
+    },
+    {
+     "fecha": "2023-06-01",
+     "que": "cuenta 7 nueva ($760)",
+     "real": 6148
+    },
+    {
+     "fecha": "2023-09-06",
+     "que": "pago cuenta 1",
+     "monto": 2167
+    },
+    {
+     "fecha": "2023-09-06",
+     "que": "pago cuenta 2",
+     "monto": 2167
+    },
+    {
+     "fecha": "2023-09-06",
+     "que": "pago cuenta 3",
+     "monto": 2167
+    },
+    {
+     "fecha": "2023-09-06",
+     "que": "depósito en la cuenta real",
+     "pago": 6502,
+     "monto": 5202,
+     "gastos_vida": 1300,
+     "real": 9070,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2023-09-07",
+     "que": "cuenta 8 nueva ($760)",
+     "real": 9070
+    },
+    {
+     "fecha": "2023-09-07",
+     "que": "cuenta 9 nueva ($760)",
+     "real": 9070
+    },
+    {
+     "fecha": "2023-09-07",
+     "que": "cuenta 10 nueva ($760)",
+     "real": 9070
+    },
+    {
+     "fecha": "2024-03-06",
+     "que": "pago cuenta 4",
+     "monto": 2600
+    },
+    {
+     "fecha": "2024-03-06",
+     "que": "pago cuenta 5",
+     "monto": 2600
+    },
+    {
+     "fecha": "2024-03-06",
+     "que": "pago cuenta 6",
+     "monto": 2600
+    },
+    {
+     "fecha": "2024-03-06",
+     "que": "pago cuenta 7",
+     "monto": 2600
+    },
+    {
+     "fecha": "2024-03-06",
+     "que": "depósito en la cuenta real",
+     "pago": 10400,
+     "monto": 8320,
+     "gastos_vida": 2080,
+     "real": 17390,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2024-04-01",
+     "que": "pago cuenta 1",
+     "monto": 2044
+    },
+    {
+     "fecha": "2024-04-01",
+     "que": "pago cuenta 2",
+     "monto": 2044
+    },
+    {
+     "fecha": "2024-04-01",
+     "que": "pago cuenta 3",
+     "monto": 2044
+    },
+    {
+     "fecha": "2024-04-01",
+     "que": "depósito en la cuenta real",
+     "pago": 6132,
+     "monto": 4906,
+     "gastos_vida": 1226,
+     "real": 22295,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 1",
+     "monto": 2330
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 2",
+     "monto": 2330
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 3",
+     "monto": 2330
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 4",
+     "monto": 2942
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 5",
+     "monto": 2942
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 6",
+     "monto": 2942
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 7",
+     "monto": 2942
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 8",
+     "monto": 3374
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 9",
+     "monto": 3374
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "pago cuenta 10",
+     "monto": 3374
+    },
+    {
+     "fecha": "2024-07-31",
+     "que": "depósito en la cuenta real",
+     "pago": 28879,
+     "monto": 23103,
+     "gastos_vida": 5776,
+     "real": 45398,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 1",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 2",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 3",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 4",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 5",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 6",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 7",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 8",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 9",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "pago cuenta 10",
+     "monto": 3641
+    },
+    {
+     "fecha": "2024-10-01",
+     "que": "depósito en la cuenta real",
+     "pago": 36406,
+     "monto": 29125,
+     "gastos_vida": 7281,
+     "real": 74523,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 1",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 2",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 3",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 4",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 5",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 6",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 7",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 8",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 9",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "pago cuenta 10",
+     "monto": 2120
+    },
+    {
+     "fecha": "2025-01-28",
+     "que": "depósito en la cuenta real",
+     "pago": 21195,
+     "monto": 16956,
+     "gastos_vida": 4239,
+     "real": 91479,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 1",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 2",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 3",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 4",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 5",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 6",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 7",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 8",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 9",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "pago cuenta 10",
+     "monto": 2763
+    },
+    {
+     "fecha": "2025-03-10",
+     "que": "depósito en la cuenta real",
+     "pago": 27635,
+     "monto": 22108,
+     "gastos_vida": 5527,
+     "real": 113587,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 1",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 2",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 3",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 4",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 5",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 6",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 7",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 8",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 9",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "pago cuenta 10",
+     "monto": 4275
+    },
+    {
+     "fecha": "2025-04-16",
+     "que": "depósito en la cuenta real",
+     "pago": 42752,
+     "monto": 34202,
+     "gastos_vida": 8550,
+     "real": 147789,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 1",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 2",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 3",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 4",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 5",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 6",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 7",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 8",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 9",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "pago cuenta 10",
+     "monto": 2091
+    },
+    {
+     "fecha": "2025-07-30",
+     "que": "depósito en la cuenta real",
+     "pago": 20907,
+     "monto": 16726,
+     "gastos_vida": 4181,
+     "real": 164514,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 1",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 2",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 3",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 4",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 5",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 6",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 7",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 8",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 9",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "pago cuenta 10",
+     "monto": 2992
+    },
+    {
+     "fecha": "2025-10-23",
+     "que": "depósito en la cuenta real",
+     "pago": 29915,
+     "monto": 23932,
+     "gastos_vida": 5983,
+     "real": 188447,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 1",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 2",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 3",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 4",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 5",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 6",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 7",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 8",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 9",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "pago cuenta 10",
+     "monto": 4774
+    },
+    {
+     "fecha": "2026-02-02",
+     "que": "depósito en la cuenta real",
+     "pago": 47743,
+     "monto": 38194,
+     "gastos_vida": 9549,
+     "real": 226641,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 1",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 2",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 3",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 4",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 5",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 6",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 7",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 8",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 9",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "pago cuenta 10",
+     "monto": 6675
+    },
+    {
+     "fecha": "2026-02-24",
+     "que": "depósito en la cuenta real",
+     "pago": 66749,
+     "monto": 53399,
+     "gastos_vida": 13350,
+     "real": 280040,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 1",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 2",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 3",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 4",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 5",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 6",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 7",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 8",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 9",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "pago cuenta 10",
+     "monto": 5514
+    },
+    {
+     "fecha": "2026-05-13",
+     "que": "depósito en la cuenta real",
+     "pago": 55142,
+     "monto": 44114,
+     "gastos_vida": 11028,
+     "real": 324154,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 1",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 2",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 3",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 4",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 5",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 6",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 7",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 8",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 9",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "pago cuenta 10",
+     "monto": 5908
+    },
+    {
+     "fecha": "2026-07-08",
+     "que": "depósito en la cuenta real",
+     "pago": 59080,
+     "monto": 47264,
+     "gastos_vida": 11816,
+     "real": 371418,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 1",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 2",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 3",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 4",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 5",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 6",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 7",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 8",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 9",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "pago cuenta 10",
+     "monto": 2433
+    },
+    {
+     "fecha": "2026-08-25",
+     "que": "depósito en la cuenta real",
+     "pago": 24327,
+     "monto": 19462,
+     "gastos_vida": 4865,
+     "real": 390880,
+     "cuentas_compradas": 10
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 1",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 2",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 3",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 4",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 5",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 6",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 7",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 8",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 9",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "pago cuenta 10",
+     "monto": 5014
+    },
+    {
+     "fecha": "2026-11-26",
+     "que": "depósito en la cuenta real",
+     "pago": 50135,
+     "monto": 40108,
+     "gastos_vida": 10027,
+     "real": 430988,
+     "cuentas_compradas": 10
+    }
+   ],
+   "anual": {
+    "2022": {
+     "pagado": 0,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 0,
+     "real": 2500,
+     "vivas": 1,
+     "colchon_en_cuentas": -718
+    },
+    "2023": {
+     "pagado": 16762,
+     "compras": 9,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 3352,
+     "real": 9070,
+     "vivas": 10,
+     "colchon_en_cuentas": -2529
+    },
+    "2024": {
+     "pagado": 81816,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 16363,
+     "real": 74523,
+     "vivas": 10,
+     "colchon_en_cuentas": 21811
+    },
+    "2025": {
+     "pagado": 142405,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 28481,
+     "real": 188447,
+     "vivas": 10,
+     "colchon_en_cuentas": 27192
+    },
+    "2026": {
+     "pagado": 303176,
+     "compras": 0,
+     "recompras": 0,
+     "quemadas": 0,
+     "gastos_vida": 60635,
+     "real": 430988,
+     "vivas": 10,
+     "colchon_en_cuentas": 5937
+    }
+   },
+   "real_final": 430988,
+   "pagado_total": 544159
   }
  },
  "real_sola": {

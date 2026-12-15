@@ -65,6 +65,13 @@ def main():
                                  gastos_vida_acumulado=round(P([a.get("gastos", np.nan) for a in A], 50)),
                                  gastos_vida_anio=round(P([a.get("gastos", 0) - (x["anual"].get(y - 1, {}).get("gastos", 0) if y > 2027 else 0)
                                                            for a, x in zip(A, R)], 50)))
+        # mes a mes 2027-2028: probabilidad de recibir al menos un pago, depósito y saldo de la cuenta real (medianas)
+        e["meses"] = {}
+        for m in pd.period_range("2027-01", "2028-12", freq="M").astype(str):
+            M = [x["mensual"].get(m, [0.0, np.nan, 0]) for x in R]
+            dep = [v[0] for v in M if v[2] > 0]
+            e["meses"][m] = dict(prob_pago_pct=round(100 * len(dep) / CAMINOS), deposito_mediano=round(P(dep, 50)) if dep else 0,
+                                 deposito_promedio=round(sum(dep) / CAMINOS), cuenta_real=round(P([v[1] for v in M], 50)))
         out[nom] = e
         print("\n==", nom, e["primer_pago"], e["diez_cuentas"], e["meta_500k"])
         for y, v in e["anios"].items(): print("  ", y, v)

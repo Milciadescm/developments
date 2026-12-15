@@ -43,7 +43,7 @@ def camino(meses, rng, gu, gp, fechas, nieve=True, modo="todo", gasto_vida=0.0):
     ev, ingreso_mes, mes_actual, acum = [], {}, None, 0.0
     ceros, pausa_hasta, recompras_usd, pend = [], None, 0.0, 0
     primer, diez, meta = None, None, None
-    anual = {}
+    anual, mensual = {}, {}        # mensual: mes -> [depósito a la cuenta real, saldo real al cierre, pagos]
     for i, f in enumerate(fechas):
         g = real * (du if real < 100_000 else dp); real += g
         ingreso_mes[f.strftime("%Y-%m")] = ingreso_mes.get(f.strftime("%Y-%m"), 0.0) + g
@@ -67,6 +67,7 @@ def camino(meses, rng, gu, gp, fechas, nieve=True, modo="todo", gasto_vida=0.0):
             if nieve:
                 dep = (1 - gasto_vida) * pago; gastos += gasto_vida * pago     # 16 dic 2026: 80 % a la cuenta real, 20 % gastos de vida
                 real += dep
+                mens = mensual.setdefault(f.strftime("%Y-%m"), [0.0, 0.0, 0]); mens[0] += dep; mens[2] += 1
                 if objetivo < MAXC:
                     gasto = 0.5 * dep
                     n = int(gasto // COSTO)
@@ -99,6 +100,7 @@ def camino(meses, rng, gu, gp, fechas, nieve=True, modo="todo", gasto_vida=0.0):
                 nueva(i + 1); a["recompras"] += 1; recompras_usd += COSTO
         if diez is None and sum(c["viva"] for c in cuentas) >= MAXC: diez = f
         mes = f.strftime("%Y-%m")
+        mensual.setdefault(mes, [0.0, 0.0, 0])[1] = real
         if meta is None and (real >= META):
             meta = (f, "cuenta real $500K")
         if meta is None and mes != mes_actual and mes_actual is not None:
@@ -107,7 +109,7 @@ def camino(meses, rng, gu, gp, fechas, nieve=True, modo="todo", gasto_vida=0.0):
         mes_actual = mes
         if i + 1 == len(fechas) or fechas[i + 1].year != y:
             a.update(real=real, vivas=sum(c["viva"] for c in cuentas), banco=banco, gastos=gastos)
-    return dict(primer=primer, diez=diez, meta=meta, anual=anual, recompras_usd=recompras_usd, real=real)
+    return dict(primer=primer, diez=diez, meta=meta, anual=anual, recompras_usd=recompras_usd, real=real, mensual=mensual)
 
 
 def main():

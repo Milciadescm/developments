@@ -41,14 +41,19 @@ def main(carpeta):
 
     # 1) cuenta GFT, preset P2
     df = completo.construir()
-    h = df[(df.sym != "BTCUSD") & ~((df.setup == "B") & (df.sym == "NAS100")) & (df.t_in >= INI_LARGO)]
+    h = df[(df.sym != "BTCUSD") & ~((df.setup == "B") & (df.sym == "NAS100")) & (df.t_in >= INI_GFT)]   # todas las piezas
     ini = h.t_in.min().floor("D")
     d, tom, salt = dias([dict(r) for _, r in h.iterrows()], {"P24": 0.0075, "F2F": 0.002}, cap=0.01)
     T = pd.DataFrame(tom)
-    acc = gft.account(d, 0.8, 5, None, 0.06, True, start=ini, end=FIN)
-    acc22 = gft.account(d, 0.8, 5, None, 0.06, True, start=INI_GFT, end=FIN)
     dd_ = d.copy(); dd_.index = dd_.index.tz_localize(None)
     dd_ = dd_.groupby(dd_.index.normalize()).sum()
+    # 16 dic 2026: pagos con la regla del colchón de $1,000 (fibfvg/retiros.py), sobre días hábiles
+    from .retiros import una_cuenta
+    cal = pd.bdate_range(ini.tz_convert(None).normalize(), FIN.tz_convert(None) - pd.Timedelta(days=1))
+    sr = dd_.reindex(cal, fill_value=0.0)
+    u = una_cuenta(sr, "colchon1000", cal[0]); u22 = una_cuenta(sr, "colchon1000", INI_GFT.tz_convert(None))
+    acc = dict(list=u["pagos"], paid=u["total"], payouts=u["n"], breach=u["quemada"])
+    acc22 = dict(paid=u22["total"], payouts=u22["n"])
     eq = 100_000 + dd_.cumsum()
     pagos = pd.Series({pd.Timestamp(f): m for f, m in acc["list"]}).sort_index()
     caida = float(((eq.cummax() - eq) / 100_000).max() * 100)
@@ -56,6 +61,7 @@ def main(carpeta):
     out["gft"] = dict(
         saldo={str(k.date()): round(float(v)) for k, v in eq.items()},
         pagos_acumulados={str(k.date()): int(v) for k, v in pagos.cumsum().items()},
+        pagos_lista=[(f, int(m)) for f, m in acc["list"]],
         desde=str(ini.date()), pagado_desde_nov_2022=acc22["paid"], pagos_desde_nov_2022=acc22["payouts"],
         R_por_op_desde_nov_2022=round(float(T[T.t_in >= INI_GFT].R.mean()), 3), ops_desde_nov_2022=int((T.t_in >= INI_GFT).sum()),
         total_pagado=acc["paid"], pagos=acc["payouts"], quemada=acc["breach"], saltadas_por_tope=salt,
