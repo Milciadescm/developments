@@ -30,7 +30,8 @@ from .proyeccion15_ultimate import ESC
 ANIOS, CAMINOS, BASE_REAL, META, META_MES = 10, 2000, 2_500.0, 500_000.0, 10_000.0
 
 
-def camino(meses, rng, gu, gp, fechas, nieve=True):
+def camino(meses, rng, gu, gp, fechas, nieve=True, modo="todo"):
+    from .retiros import dia, pagar
     r = np.concatenate([meses[i] for i in rng.integers(0, len(meses), ANIOS * 12 + 4)])
     while len(r) < len(fechas): r = np.concatenate([r, meses[rng.integers(0, len(meses))]])
     r = r[:len(fechas)]
@@ -50,12 +51,9 @@ def camino(meses, rng, gu, gp, fechas, nieve=True):
         quemadas_hoy = 0
         for c in cuentas:
             if not c["viva"] or i < c["ini"]: continue
-            p = r[i] * SIZE
-            c["bal"] += p; c["pdias"] += p >= 0.005 * SIZE; c["peak"] = max(c["peak"], c["bal"])
-            if c["bal"] <= min(c["peak"] - 0.06 * SIZE, 0.0):
+            if not dia(c, r[i] * SIZE):
                 c["viva"] = False; quemadas_hoy += 1; continue
-            if (f - c["last"]).days >= 14 and c["pdias"] >= 5 and c["bal"] > 0:
-                pago += SPLIT * c["bal"]; c.update(bal=0.0, peak=0.0, pdias=0, last=f)
+            pago += pagar(c, f, modo)                       # fibfvg/retiros.py: "todo", "fijo2000" o "colchon1000"
         vivas = sum(c["viva"] for c in cuentas)
         y = f.year
         a = anual.setdefault(y, dict(pagado=0.0, compras=0, recompras=0, quemadas=0))

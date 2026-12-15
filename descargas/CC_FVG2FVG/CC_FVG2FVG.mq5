@@ -19,12 +19,15 @@
 //|   8. Una operación a la vez por mercado y dirección.              |
 //|  Riesgo por defecto 0.1 % (prueba de 3 meses en la demo de IC).   |
 //|  Log : MQL5\Files\CC_FVG2FVG_<cuenta>.csv                         |
+//|  v1.21 (16 dic 2026): en el Probador de Estrategias, con          |
+//|     ServerGMTOffset=99, la hora del servidor se toma como NY + 7 h |
+//|     (IC, Vantage, GFT). Antes el probador daba GMT = servidor.    |
 //|  v1.20 (16 dic 2026, PRUEBA): SharedRiskCapPct = tope de pérdida |
 //|     flotante de TODA la cuenta (todos los EAs y manuales, abiertas|
 //|     + pendientes). GFT: 1. Sin stop = riesgo infinito.           |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.20"
+#property version   "1.21"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -46,7 +49,7 @@ input int    MSSBars         = 16;      // MSS: velas para el cierre de ruptura 
 input int    RefBars         = 8;       // MSS: velas antes del barrido que marcan el nivel
 input int    WaitBars        = 32;      // vida de la orden límite (8 h)
 input int    MemoryBars      = 480;     // FVG objetivo: velas hacia atrás (5 días)
-input int    ServerGMTOffset = 99;      // horas del servidor sobre GMT (99 = automático; Probador: 2 para IC)
+input int    ServerGMTOffset = 99;      // horas del servidor sobre GMT (99 = automático; en el Probador: NY + 7 h)
 input bool   WriteLog        = true;
 input bool   ShowPanel       = true;
 input long   Magic           = 7714700;
@@ -84,6 +87,7 @@ long SrvOffset()
 }
 datetime ServerToNY(datetime srv)
 {
+   if(ServerGMTOffset == 99 && MQLInfoInteger(MQL_TESTER)) return (datetime)(srv - 7 * 3600);   // v1.21: probador, servidor = NY + 7 h
    datetime gmt = (datetime)(srv - SrvOffset());
    datetime ny = gmt - 5 * 3600;
    return gmt - NYOffsetForLocal(ny) * 3600;

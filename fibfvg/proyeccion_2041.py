@@ -1,5 +1,9 @@
 """Proyección 2027-2041 con los presets ganadores de la prueba con toda la historia (16 dic 2026). Hipotético.
 
+ACTUALIZACIÓN 16 dic 2026 (tarde): preset P6 (sin setup B en Nasdaq, data/largo/meses_P6.pkl de fibfvg/retiros.py) y regla de
+retiro "colchon1000": cuando nuestro 80 % llega a $3,000 se retira todo menos $1,000 que se queda de colchón
+(fibfvg/retiros.pagar). Se compara con "todo" (la regla anterior). Lo de abajo describe la versión anterior (P2).
+
 Fondeo (GFT): preset P2 = Prop24 V2.02 en S&P y Nasdaq (sin BTC, sin filtro) 0.75 % + FVG a FVG 0.2 %; meses reales nov 2022 -
 dic 2026 (fibfvg/completo.py -> data/largo/meses_P2.pkl), re-muestreados por meses completos.
 Reglas de dinero: bola de nieve con recompra (fibfvg/bola_nieve.camino): todo pago a la cuenta real, 50-75 % compra cuentas
@@ -29,20 +33,20 @@ CAMINOS = 1000
 
 def main():
     B.ANIOS = 15
-    meses = pickle.load(open("data/largo/meses_P2.pkl", "rb"))
+    meses = pickle.load(open("data/largo/meses_P6.pkl", "rb"))
     fechas = pd.bdate_range(INICIO, "2042-01-05")
     out = dict(nota="hipotético; ver encabezado de fibfvg/proyeccion_2041.py",
                gft_historia=dict(meses=len(meses), media_mes_pct=round(float(np.mean([m.sum() for m in meses])) * 100, 2),
                                  meses_negativos=int(sum(m.sum() < 0 for m in meses))))
     P = lambda x, q: float(np.nanpercentile(x, q)) if len(x) else float("nan")
-    for nom, (gu, gp) in ESC.items():
+    for nom, (gu, gp), modo in [(k, v, "colchon1000") for k, v in ESC.items()] + [("Sin crecimiento, retirando todo", (0.0, 0.0), "todo")]:
         rng = np.random.default_rng(16122026)
-        R = [B.camino(meses, rng, gu, gp, fechas, True) for _ in range(CAMINOS)]
+        R = [B.camino(meses, rng, gu, gp, fechas, True, modo) for _ in range(CAMINOS)]
         prim = [((x["primer"][0] - INICIO).days, x["primer"][1]) for x in R if x["primer"]]
         dm = [(x["meta"][0] - INICIO).days if x["meta"] else np.nan for x in R]
         d10 = [(x["diez"] - INICIO).days if x["diez"] else np.nan for x in R]
         f = lambda d: str((INICIO + pd.Timedelta(days=d)).date()) if d == d else "nunca"
-        e = dict(primer_pago=dict(fecha=f(P([p[0] for p in prim], 50)), monto=round(P([p[1] for p in prim], 50))),
+        e = dict(regla_retiro=modo, primer_pago=dict(fecha=f(P([p[0] for p in prim], 50)), monto=round(P([p[1] for p in prim], 50))),
                  diez_cuentas=f(P(d10, 50)), meta_500k=dict(mediana=f(P(dm, 50)), rapida_p10=f(P(dm, 10)), lenta_p90=f(P(dm, 90))),
                  anios={})
         acum = np.zeros(CAMINOS)

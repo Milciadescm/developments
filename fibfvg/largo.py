@@ -61,7 +61,9 @@ def armar(carpeta):
     for sym, fut, lg in (("US500", "US500F", "US500"), ("NAS100", "NAS100F", "NAS100")):
         m = pd.read_csv(os.path.join(REPO, f"data/ic/{sym}_M15.csv"), index_col=0, parse_dates=True)[["Open", "High", "Low", "Close"]]
         h = m.resample("1h").agg(AGG).dropna(); h.index.name = "Datetime"
-        x = mt5_h1(f"{'USTEC' if sym == 'NAS100' else sym}_H1.csv.gz")
+        mt = 'USTEC' if sym == 'NAS100' else sym
+        x = mt5_h1(f"{mt}_H1.csv.gz")
+        if x is None: x = mt5_h1(f"{mt}_H4.csv.gz")    # sin H1: velas de 4 horas (aproximación; S&P 500, 16 dic 2026)
         if x is not None:  # 16 dic 2026: H1 de MT5 desde feb 2016 (diarias desde 2012) antes de las velas de 15 min
             xh = x[(x.index >= "2016-02-01") & (x.index < h.index[0])]
             h = pd.concat([xh, h]); h.index.name = "Datetime"
