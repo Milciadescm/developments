@@ -23,9 +23,12 @@
 //|  V2.01 (15 dic 2026): el límite flotante y el margen cuentan     |
 //|     también las órdenes pendientes del bot (pueden llenarse      |
 //|     juntas: 2 x 0.75 % rompería el 1 % flotante de GFT).         |
+//|  V2.02 (15 dic 2026): filtro de confluencia "vela de ayer": la  |
+//|     orden solo puede estar viva si la vela diaria anterior cerró |
+//|     en su dirección; si no, se estaciona (fibfvg/confluencias.py)|
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "2.01"
+#property version   "2.02"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -59,6 +62,7 @@ input int    BrakeAfterLosses  = 0;          // cuenta real: tras esta cantidad 
 input double BrakeFactor       = 0.5;        // ...multiplicador del riesgo durante el freno
 input double DDBrakePct        = 0;          // cuenta real: si el saldo cae este % desde su máximo, riesgo = DDBrakeRiskPct (0 = apagado)
 input double DDBrakeRiskPct    = 1;          // ...riesgo % durante esa caída
+input bool   DayCandleFilter   = true;       // v2.02: solo entra si la vela diaria de ayer cerró a favor (venta: roja; compra: verde)
 
 #define MAXS 6
 const string BOT = "Prop24V2";
@@ -391,12 +395,22 @@ bool Guard()
 //=============================================================== horario de entrada (órdenes estacionadas)
 void Unpark(int i) { for(int j = i; j < NP - 1; j++) { pSym[j] = pSym[j + 1]; pMg[j] = pMg[j + 1]; pDir[j] = pDir[j + 1]; pEntry[j] = pEntry[j + 1]; pSl[j] = pSl[j + 1]; pTp[j] = pTp[j + 1]; pLots[j] = pLots[j + 1]; pExp[j] = pExp[j + 1]; pCm[j] = pCm[j + 1]; } NP--; }
 void DropParked(string s, long mg) { for(int i = NP - 1; i >= 0; i--) if(pSym[i] == s && pMg[i] == mg) Unpark(i); }
+// v2.02: confluencia "vela de ayer" (15 dic 2026: +0.46R -> +0.71R por operación, t 2.26, ambas mitades; hipotético)
+bool DayOK(string s, int dir)
+{
+   if(!DayCandleFilter) return true;
+   double o = iOpen(s, PERIOD_D1, 1), c = iClose(s, PERIOD_D1, 1);
+   if(o <= 0 || c <= 0) return false;
+   return (c - o) * dir > 0;
+}
+bool CanEnter(string s, int dir) { return InEntryWindow() && DayOK(s, dir); }
+string ParkWhy(string s, int dir) { return !InEntryWindow() ? StringFormat("outside entry hours %d-%d NY", EntryFromHourNY, EntryToHourNY) : !DayOK(s, dir) ? "yesterday's daily candle against the trade" : "parked"; }
 void Park(string s, long mg, int dir, double entry, double sl, double tp, double lots, datetime exp, string cm)
 {
    DropParked(s, mg);
    if(NP >= MAXP) return;
    pSym[NP] = s; pMg[NP] = mg; pDir[NP] = dir; pEntry[NP] = entry; pSl[NP] = sl; pTp[NP] = tp; pLots[NP] = lots; pExp[NP] = exp; pCm[NP] = cm; NP++;
-   Log("PARK", s, StringFormat("setup=%s; reason=outside entry hours %d-%d NY; entry=%s; sl=%s", SetupName(mg), EntryFromHourNY, EntryToHourNY,
+   Log("PARK", s, StringFormat("setup=%s; reason=%s; entry=%s; sl=%s", SetupName(mg), ParkWhy(s, dir),
                                DoubleToString(entry, (int)SymbolInfoInteger(s, SYMBOL_DIGITS)), DoubleToString(sl, (int)SymbolInfoInteger(s, SYMBOL_DIGITS))));
 }
 // fuera del horario: las órdenes límite pendientes se quitan y se guardan
@@ -408,6 +422,7 @@ void ParkPending(string s)
       long mg = OrderGetInteger(ORDER_MAGIC);
       if(OrderGetString(ORDER_SYMBOL) != s || !Ours(mg)) continue;
       int dir = OrderGetInteger(ORDER_TYPE) == ORDER_TYPE_BUY_LIMIT ? 1 : -1;
+      if(CanEnter(s, dir)) continue;                                      // v2.02: solo se estaciona lo que no puede entrar ahora
       double e = OrderGetDouble(ORDER_PRICE_OPEN), sl = OrderGetDouble(ORDER_SL), tp = OrderGetDouble(ORDER_TP), lots = OrderGetDouble(ORDER_VOLUME_CURRENT);
       string cm = OrderGetString(ORDER_COMMENT);
       datetime exp = (datetime)GlobalVariableGet(GV("exp_" + s + "_" + IntegerToString(mg)));
@@ -429,6 +444,7 @@ void ReleaseParked(string s)
       else if(MaxOpenRiskPct > 0 && pLots[i] * MathAbs(pEntry[i] - pSl[i]) * MoneyPerPrice(s) > (MaxOpenRiskPct - 0.1) / 100.0 * RiskBase() - RiskAll(s, pMg[i])) why = "floating-loss limit (open + pending)";
       else if(MaxOpenTrades > 0 && OpenTrades() >= MaxOpenTrades) why = "another trade is already open (MaxOpenTrades)";
       if(why != "") { Log("CANCEL", s, StringFormat("setup=%s; parked order; reason=%s", tag, why)); Unpark(i); continue; }
+      if(!DayOK(s, pDir[i])) continue;                                     // v2.02: sigue estacionada hasta que la vela de ayer esté a favor
       trade.SetExpertMagicNumber(pMg[i]); trade.SetTypeFillingBySymbol(s);
       bool ok; string how;
       if((px - pEntry[i]) * pDir[i] <= 0)
@@ -484,7 +500,7 @@ void NewBar(int k, ENUM_TIMEFRAMES tf, long mg)
    double tp = (tf == PERIOD_D1) ? entry + dir * dist : 0;
    DeleteOrders(s, mg, "replaced by a newer setup");
    DropParked(s, mg);
-   if(!InEntryWindow())
+   if(!CanEnter(s, dir))
    {
       Park(s, mg, dir, entry, sl, tp, lots, TimeTradeServer() + (tf == PERIOD_D1 ? 15 * 86400 : 24 * 3600),
            StringFormat("P24%s r=%.0f", mg == Magic ? "A" : "B", lots * dist * MoneyPerPrice(s)));
@@ -519,7 +535,7 @@ void NewBar(int k, ENUM_TIMEFRAMES tf, long mg)
 void Manage(int k)
 {
    string s = Sym[k];
-   if(!InEntryWindow()) ParkPending(s); else if(guardOk && !halted) ReleaseParked(s);
+   ParkPending(s); if(InEntryWindow() && guardOk && !halted) ReleaseParked(s);
    // pending orders: expiry and price through the stop
    for(int i = OrdersTotal() - 1; i >= 0; i--)
    {
