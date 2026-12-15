@@ -19,9 +19,12 @@
 //|   8. Una operación a la vez por mercado y dirección.              |
 //|  Riesgo por defecto 0.1 % (prueba de 3 meses en la demo de IC).   |
 //|  Log : MQL5\Files\CC_FVG2FVG_<cuenta>.csv                         |
+//|  v1.20 (16 dic 2026, PRUEBA): SharedRiskCapPct = tope de pérdida |
+//|     flotante de TODA la cuenta (todos los EAs y manuales, abiertas|
+//|     + pendientes). GFT: 1. Sin stop = riesgo infinito.           |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.10"
+#property version   "1.20"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -47,6 +50,8 @@ input int    ServerGMTOffset = 99;      // horas del servidor sobre GMT (99 = au
 input bool   WriteLog        = true;
 input bool   ShowPanel       = true;
 input long   Magic           = 7714700;
+input double SharedRiskCapPct = 0;      // v1.20 PRUEBA: tope de riesgo de TODA la cuenta en % (0 = apagado; GFT: 1, junto a Prop24)
+input double SharedCapBase   = 0;       // base del tope en $ (0 = saldo actual; GFT $100K: 100000)
 
 string   S;
 double   PIPSZ = 0.1;
@@ -106,6 +111,27 @@ double LotsFor(string s, double riskMoney, double dist)
    double lots = MathFloor(riskMoney / (dist * mpp) / step) * step;
    if(lots < vmin) return 0;
    return NormalizeDouble(MathMin(lots, vmax), 2);
+}
+// v1.20: riesgo hasta el stop de todas las posiciones y órdenes pendientes de la cuenta (cualquier EA o manual)
+double RiesgoCuenta()
+{
+   double r = 0;
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong tk = PositionGetTicket(i); if(!PositionSelectByTicket(tk)) continue;
+      string s = PositionGetString(POSITION_SYMBOL); double sl = PositionGetDouble(POSITION_SL), op = PositionGetDouble(POSITION_PRICE_OPEN);
+      if(sl <= 0) return 1e12;                                              // sin stop: riesgo ilimitado
+      double loss = (PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY ? op - sl : sl - op);
+      if(loss > 0) r += loss * MoneyPerPrice(s) * PositionGetDouble(POSITION_VOLUME);
+   }
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      ulong tk = OrderGetTicket(i); if(!OrderSelect(tk)) continue;
+      string s = OrderGetString(ORDER_SYMBOL); double sl = OrderGetDouble(ORDER_SL), op = OrderGetDouble(ORDER_PRICE_OPEN);
+      if(sl <= 0) continue;
+      r += MathAbs(op - sl) * MoneyPerPrice(s) * OrderGetDouble(ORDER_VOLUME_CURRENT);
+   }
+   return r;
 }
 double PipSize(string s)                 // fibfvg/pips.py: oro 0.10, plata 0.01, BTC 1.0, índices 0.1
 {
@@ -371,6 +397,12 @@ void Evaluar()
       double dist = MathAbs(px - sl);
       double lots = LotsFor(S, AccountInfoDouble(ACCOUNT_BALANCE) * RiskPct / 100.0, dist);
       if(lots <= 0) { Say("SALTADA", StringFormat("%s: lote menor que el mínimo (stop %.0f pips)", nom, Pips(dist))); continue; }
+      if(SharedRiskCapPct > 0)
+      {
+         double base = SharedCapBase > 0 ? SharedCapBase : AccountInfoDouble(ACCOUNT_BALANCE);
+         double ya = RiesgoCuenta(), nuevo = lots * dist * MoneyPerPrice(S), tope = (SharedRiskCapPct - 0.1) / 100.0 * base;
+         if(ya + nuevo > tope) { Say("SALTADA", StringFormat("%s: tope compartido %.2f %% (cuenta %.2f + esta %.2f > %.2f)", nom, SharedRiskCapPct, ya, nuevo, tope)); continue; }
+      }
       datetime exp = TimeTradeServer() + (WaitBars - 2) * 15 * 60;
       trade.SetExpertMagicNumber(Magic);
       string cm = StringFormat("F2F %s %I64d", dr == 1 ? "B" : "S", (long)tM);

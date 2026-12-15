@@ -78,3 +78,8 @@ volvió a la entrada en ese tiempo, la operación se pierde. Al repetir la prueb
 - `Real_menos_100K_*.set`: 1 % (cuenta real por debajo de $100K, junto a CC_Mezcla Ultimate sin BTC en el Bot 24 h).
 - `Real_desde_100K_*.set`: 0.5 % (cuenta real desde $100K, junto al perfil prudente 1 % + 1.5 %).
 - El oro (`Demo_XAUUSD.set`) se queda solo en demo.
+
+## v1.20 (16 dic 2026) — tope compartido del 1 % (PRUEBA)
+`SharedRiskCapPct` suma el riesgo hasta el stop de TODAS las posiciones y órdenes de la cuenta (Prop24, este EA y manuales). Si la
+nueva orden haría pasar el tope (menos 0.1 % de margen), no se envía y el Diario dice "tope compartido". Una posición sin stop
+cuenta como riesgo ilimitado (bloquea). Los presets `GFT_100K_*` lo traen en 1 % sobre $100,000. Solo para probar en demo.

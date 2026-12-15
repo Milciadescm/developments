@@ -17,3 +17,5 @@ ServerGMTOffset=99
 WriteLog=true
 ShowPanel=true
 Magic=7714701
+SharedRiskCapPct=1
+SharedCapBase=100000
