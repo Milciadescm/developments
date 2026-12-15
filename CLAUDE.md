@@ -47,7 +47,9 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   con menos de 10 cuentas: 50 % compra cuentas, 25 % broker de la cuenta real (Billetera 2), 25 % banco; con 10: 70 % broker, 25 % banco,
   5 % reserva para cuentas quemadas. El broker guarda como máximo la mitad del patrimonio (o $100K); el exceso pasa al banco y no vuelve.
 - Ruta de retención de capital (decisión del 14 dic 2026, Escalonado C, `fibfvg/reparto.py`): cada pago de GFT se reparte en
-  inversión (cuentas hasta 10, luego broker) / ahorro (banco) / gastos: 80/15/5 hasta tener 10 cuentas; 60/20/20 hasta $250K de
+  inversión (cuentas hasta 10, luego broker) / ahorro (banco) / gastos. Hasta tener 10 cuentas (decisión del 15 dic 2026,
+  `fibfvg/plan_cuentas.py`): 50 % o más de cada pago compra cuentas ($760; hasta 75 % si alcanza para una más) y el resto va a la
+  cuenta real; con 10 cuentas: 60/20/20 hasta $250K de
   patrimonio; 40/30/30 desde $250K; desde $500K además se gasta el 4 % del banco al año. Con 10 cuentas, 5 % de la inversión va a
   la reserva de cuentas quemadas.
 - Cuenta real (13 dic 2026): perfil Ultimate de CC_Mezcla (Bot 24 h 4 % + BSL BTC 4.5 % con freno, oro desde $5K) por debajo de $100K;

@@ -1,0 +1,273 @@
+{
+ "nota": "hipotético; ver supuestos en el encabezado de fibfvg/plan_cuentas.py",
+ "historia": {
+  "meses": 35,
+  "ganancia_media_mes_pct": 2.09,
+  "meses_negativos": 9
+ },
+ "Ultimate conservador +37 %/año": {
+  "primer_pago": {
+   "sin_pago_en_3_anios_pct": 1.7,
+   "dias_mediana": 59,
+   "fecha_mediana": "2027-03-04",
+   "fecha_rapida_p10": "2027-02-03",
+   "fecha_lenta_p90": "2027-04-14",
+   "monto_mediana": 3455,
+   "monto_p10": 799,
+   "monto_p90": 7564
+  },
+  "pagos_en_2027_mediana": 5,
+  "meses_hasta_10_cuentas": {
+   "mediana": 7.0,
+   "p10": 4.7,
+   "p90": 11.1,
+   "nunca_en_3_anios_pct": 5.7
+  },
+  "alguna_quemada_en_2027_pct": 7.8,
+  "cortes": {
+   "2027-06-30": {
+    "pagado_total_mediana": 20827,
+    "pagado_p10": 2465,
+    "pagado_p90": 89698,
+    "cuentas_vivas_mediana": 10,
+    "cuentas_p10": 3,
+    "cuentas_p90": 10,
+    "cuenta_real_mediana": 12873,
+    "cuenta_real_p10": 3929,
+    "cuenta_real_p90": 63272,
+    "bolsa_cuentas_mediana": 0,
+    "todas_quemadas_pct": 2.7,
+    "quemadas_media": 0.1
+   },
+   "2027-12-31": {
+    "pagado_total_mediana": 117194,
+    "pagado_p10": 26166,
+    "pagado_p90": 229683,
+    "cuentas_vivas_mediana": 10,
+    "cuentas_p10": 10,
+    "cuentas_p90": 10,
+    "cuenta_real_mediana": 84115,
+    "cuenta_real_p10": 18214,
+    "cuenta_real_p90": 161609,
+    "bolsa_cuentas_mediana": 0,
+    "todas_quemadas_pct": 7.8,
+    "quemadas_media": 0.5
+   },
+   "2028-12-31": {
+    "pagado_total_mediana": 316221,
+    "pagado_p10": 112074,
+    "pagado_p90": 473427,
+    "cuentas_vivas_mediana": 10,
+    "cuentas_p10": 0,
+    "cuentas_p90": 10,
+    "cuenta_real_mediana": 242576,
+    "cuenta_real_p10": 102736,
+    "cuenta_real_p90": 340883,
+    "bolsa_cuentas_mediana": 0,
+    "todas_quemadas_pct": 16.2,
+    "quemadas_media": 1.3
+   },
+   "2029-12-31": {
+    "pagado_total_mediana": 504136,
+    "pagado_p10": 124845,
+    "pagado_p90": 714863,
+    "cuentas_vivas_mediana": 10,
+    "cuentas_p10": 0,
+    "cuentas_p90": 10,
+    "cuenta_real_mediana": 422389,
+    "cuenta_real_p10": 171046,
+    "cuenta_real_p90": 574531,
+    "bolsa_cuentas_mediana": 0,
+    "todas_quemadas_pct": 23.9,
+    "quemadas_media": 2.1
+   }
+  },
+  "fin_2029": {
+   "cuenta_real_mediana": 425796,
+   "cuenta_real_p10": 171903,
+   "banco_mediana": 117308,
+   "gastos_mediana": 117308
+  }
+ },
+ "sin crecimiento en la cuenta real": {
+  "primer_pago": {
+   "sin_pago_en_3_anios_pct": 1.7,
+   "dias_mediana": 59,
+   "fecha_mediana": "2027-03-04",
+   "fecha_rapida_p10": "2027-02-03",
+   "fecha_lenta_p90": "2027-04-14",
+   "monto_mediana": 3455,
+   "monto_p10": 799,
+   "monto_p90": 7564
+  },
+  "pagos_en_2027_mediana": 5,
+  "meses_hasta_10_cuentas": {
+   "mediana": 7.0,
+   "p10": 4.7,
+   "p90": 11.1,
+   "nunca_en_3_anios_pct": 5.7
+  },
+  "alguna_quemada_en_2027_pct": 7.8,
+  "cortes": {
+   "2027-06-30": {
+    "pagado_total_mediana": 20827,
+    "pagado_p10": 2465,
+    "pagado_p90": 89698,
+    "cuentas_vivas_mediana": 10,
+    "cuentas_p10": 3,
+    "cuentas_p90": 10,
+    "cuenta_real_mediana": 12023,
+    "cuenta_real_p10": 3430,
+    "cuenta_real_p90": 60695,
+    "bolsa_cuentas_mediana": 0,
+    "todas_quemadas_pct": 2.7,
+    "quemadas_media": 0.1
+   },
+   "2027-12-31": {
+    "pagado_total_mediana": 117194,
+    "pagado_p10": 26166,
+    "pagado_p90": 229683,
+    "cuentas_vivas_mediana": 10,
+    "cuentas_p10": 10,
+    "cuentas_p90": 10,
+    "cuenta_real_mediana": 74749,
+    "cuenta_real_p10": 15470,
+    "cuenta_real_p90": 141461,
+    "bolsa_cuentas_mediana": 0,
+    "todas_quemadas_pct": 7.8,
+    "quemadas_media": 0.5
+   },
+   "2028-12-31": {
+    "pagado_total_mediana": 316221,
+    "pagado_p10": 112074,
+    "pagado_p90": 473427,
+    "cuentas_vivas_mediana": 10,
+    "cuentas_p10": 0,
+    "cuentas_p90": 10,
+    "cuenta_real_mediana": 187827,
+    "cuenta_real_p10": 72068,
+    "cuenta_real_p90": 254625,
+    "bolsa_cuentas_mediana": 0,
+    "todas_quemadas_pct": 16.2,
+    "quemadas_media": 1.3
+   },
+   "2029-12-31": {
+    "pagado_total_mediana": 504136,
+    "pagado_p10": 124845,
+    "pagado_p90": 714863,
+    "cuentas_vivas_mediana": 10,
+    "cuentas_p10": 0,
+    "cuentas_p90": 10,
+    "cuenta_real_mediana": 263855,
+    "cuenta_real_p10": 81566,
+    "cuenta_real_p90": 343589,
+    "bolsa_cuentas_mediana": 0,
+    "todas_quemadas_pct": 23.9,
+    "quemadas_media": 2.1
+   }
+  },
+  "fin_2029": {
+   "cuenta_real_mediana": 265035,
+   "cuenta_real_p10": 81566,
+   "banco_mediana": 112198,
+   "gastos_mediana": 112198
+  }
+ },
+ "historia_en_orden": {
+  "nota": "la historia real ene 2024 - nov 2026 repetida en orden, empezando el 4 ene 2027",
+  "pagos": [
+   {
+    "fecha": "2027-04-05",
+    "pago": 3510,
+    "cuentas_vivas": 1
+   },
+   {
+    "fecha": "2027-08-04",
+    "pago": 3987,
+    "cuentas_vivas": 4
+   },
+   {
+    "fecha": "2027-10-18",
+    "pago": 23382,
+    "cuentas_vivas": 7
+   },
+   {
+    "fecha": "2028-01-06",
+    "pago": 15657,
+    "cuentas_vivas": 10
+   },
+   {
+    "fecha": "2028-03-01",
+    "pago": 23623,
+    "cuentas_vivas": 10
+   },
+   {
+    "fecha": "2028-03-29",
+    "pago": 50352,
+    "cuentas_vivas": 10
+   },
+   {
+    "fecha": "2028-06-21",
+    "pago": 4516,
+    "cuentas_vivas": 10
+   },
+   {
+    "fecha": "2028-08-22",
+    "pago": 16980,
+    "cuentas_vivas": 10
+   },
+   {
+    "fecha": "2028-10-26",
+    "pago": 73722,
+    "cuentas_vivas": 10
+   },
+   {
+    "fecha": "2029-01-03",
+    "pago": 43633,
+    "cuentas_vivas": 10
+   },
+   {
+    "fecha": "2029-02-19",
+    "pago": 76730,
+    "cuentas_vivas": 10
+   },
+   {
+    "fecha": "2029-04-03",
+    "pago": 40151,
+    "cuentas_vivas": 10
+   },
+   {
+    "fecha": "2029-05-18",
+    "pago": 69781,
+    "cuentas_vivas": 10
+   },
+   {
+    "fecha": "2029-07-30",
+    "pago": 21935,
+    "cuentas_vivas": 10
+   },
+   {
+    "fecha": "2029-08-28",
+    "pago": 29966,
+    "cuentas_vivas": 10
+   },
+   {
+    "fecha": "2029-12-10",
+    "pago": 44308,
+    "cuentas_vivas": 10
+   }
+  ],
+  "compras": [
+   "2027-04-05",
+   "2027-04-05",
+   "2027-04-05",
+   "2027-08-04",
+   "2027-08-04",
+   "2027-08-04",
+   "2027-10-18",
+   "2027-10-18",
+   "2027-10-18"
+  ],
+  "quemadas": []
+ }
+}
