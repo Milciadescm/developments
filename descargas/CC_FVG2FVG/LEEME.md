@@ -1,3 +1,38 @@
+# CC_FVG2FVG v1.10: barrido de niveles KZP y objetivo en la liquidez (prueba en la demo de IC, 15 dic 2026)
+
+**Hipotético.** Las reglas nuevas salen de `fibfvg/ciclo.py`. Es una prueba en la demo de IC al 0.1 %, fuera del preset por defecto.
+
+## Qué cambia respecto a la v1.00 (`SweepMode=1`)
+1. **Barrido:** el precio barre el alto o el bajo de la última ASIA (20–24 NY), LNDN (02–05), NYAM (09:30–11), NYPM (13:30–16)
+   o del día anterior. Solo cuenta un nivel que nadie haya tocado desde que se formó.
+2. **MSS:** se mide con pivotes 5/1, como la estructura del ICT Concepts (versión nuestra, no el código de LuxAlgo).
+3. **Entrada y stop:** el borde cercano del último FVG del desplazamiento, con el stop en el borde lejano menos el spread.
+4. **Objetivo:** el nivel KZP contrario más cercano que aún no se ha tocado, de al menos 1R.
+5. **Salida:** igual que antes: 24 horas o el viernes a las 16:00 NY.
+6. **`FVGDelay`:** 0 = el EA pone la orden al cierre de la vela del MSS; 2 = espera 2 velas por si se forma un FVG nuevo.
+   El mejor ajuste sale distinto por mercado.
+
+## Instalación (tres gráficos M15)
+| Gráfico | Preset | FVGDelay | Magic |
+|---|---|---|---|
+| NAS100 | `Demo_NAS100.set` | 2 | 7714701 |
+| US500 | `Demo_US500.set` | 0 | 7714702 |
+| XAUUSD | `Demo_XAUUSD.set` | 0 | 7714703 |
+
+Compila con F7. Si los presets de la v1.00 ya están cargados, vuelve a cargarlos.
+
+## Resultado hipotético, solo con las operaciones que el EA puede tomar (2022 a 2026, 1R de 100 pips = regla del 15 dic)
+| Mercado | Operaciones al año | Stop | Objetivo | Por operación | R real | t | Mitad 1 / Mitad 2 |
+|---|---|---|---|---|---|---|---|
+| NAS100 (retraso 2) | ~76 | ~147 pips | ~712 pips | **+78 pips (+0.78R)** | +0.50 | 2.53 | +0.31 / +0.90 |
+| US500 (retraso 0) | ~106 | 32 pips | 147 pips | **+14 pips (+0.14R)** | +0.45 | 3.08 | +0.27 / +0.87 |
+| Oro (retraso 0) | ~105 | 20 pips | 94 pips | **+15 pips (+0.15R)** | +0.62 | 3.31 | +0.17 / +1.43 |
+
+- Gana alrededor del 30 % de las operaciones. Sin el 5 % de las mejores, el resultado es negativo.
+- En el oro, el stop es tan corto (20 pips) que el spread pesa mucho. Si el spread de la demo pasa de 0.35, el resultado baja.
+
+---
+
 # CC_FVG2FVG v1.00: de FVG a FVG (prueba en la demo de IC, 15 dic 2026)
 
 **Hipotético.** Las reglas salen de `fibfvg/fvg2fvg.py` (stop B, salida a las 24 h). Es una prueba de 3 meses en la demo de IC.

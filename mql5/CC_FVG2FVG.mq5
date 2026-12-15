@@ -21,7 +21,7 @@
 //|  Log : MQL5\Files\CC_FVG2FVG_<cuenta>.csv                         |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.00"
+#property version   "1.10"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -33,6 +33,11 @@ input int    MaxHoldHours    = 24;      // cierre por tiempo (probado 24 h)
 input int    FridayCloseNY   = 16;      // hora NY del viernes para cerrar todo y borrar órdenes
 input bool   AllowBuys       = true;
 input bool   AllowSells      = true;
+enum ENUM_SWEEP { SWEEP_32 = 0,      // v1.00: barrido del bajo/alto de 32 velas, MSS simple, objetivo FVG
+                  SWEEP_KZP = 1 };   // v1.10: barrido de niveles KZP, MSS por pivotes 5/1, objetivo liquidez KZP (fibfvg/ciclo.py)
+input ENUM_SWEEP SweepMode    = SWEEP_KZP;
+input int    FVGDelay        = 0;       // KZP: 0 = evalúa al cierre del MSS (oro, US500); 2 = espera 2 velas por el FVG (NAS100)
+input bool   TargetLiquidity = true;    // KZP: objetivo = nivel KZP contrario sin tocar (true) o FVG contrario (false)
 input int    SweepBars       = 32;      // barrido: velas M15 hacia atrás (8 h)
 input int    MSSBars         = 16;      // MSS: velas para el cierre de ruptura (4 h)
 input int    RefBars         = 8;       // MSS: velas antes del barrido que marcan el nivel
@@ -215,6 +220,128 @@ bool Buscar(int dr, MqlRates &r[], int n, double sp, double &e, double &stop, do
    return true;
 }
 
+
+//=============================================================== KZP: niveles de sesión (fibfvg/ciclo.py, reimplementado)
+// Sesiones NY: ASIA 20:00-24:00, LNDN 02:00-05:00, NYAM 09:30-11:00, NYPM 13:30-16:00 y el día (17:00 a 17:00 NY).
+// Para cada vela k: lvl = bajo de la última sesión terminada; vivo = nadie lo ha tocado desde que terminó (hasta k-1).
+int SesId(datetime ny, int s)            // -1 fuera de la sesión; si no, un id por fecha
+{
+   MqlDateTime t; TimeToStruct(ny, t);
+   int mm = t.hour * 60 + t.min;
+   int a[4] = {1200, 120, 570, 810}, b[4] = {1440, 300, 660, 960};
+   if(s == 4) return (int)((ny + 7 * 3600) / 86400);
+   if(mm >= a[s] && mm < b[s]) return (int)(ny / 86400);
+   return -1;
+}
+void Niveles(double &X[], int n, datetime &ny[], double &lvl[], bool &vivo[], int s)
+{
+   ArrayResize(lvl, n); ArrayResize(vivo, n);
+   int cur = -2; bool en = false; double curLo = DBL_MAX, lastLo = EMPTY_VALUE, minS = DBL_MAX;
+   for(int k = 0; k < n; k++)
+   {
+      int id = SesId(ny[k], s);
+      if(s == 4)
+      {
+         if(cur != -2 && id != cur) { lastLo = curLo; minS = DBL_MAX; curLo = DBL_MAX; }
+         cur = id;
+      }
+      else if(id != -1)
+      {
+         if(!en || id != cur) { cur = id; curLo = DBL_MAX; }
+         en = true;
+      }
+      else if(en) { lastLo = curLo; minS = DBL_MAX; en = false; }
+      lvl[k] = lastLo; vivo[k] = lastLo != EMPTY_VALUE && minS >= lastLo;
+      if(s == 4 || id != -1) curLo = MathMin(curLo, X[k]);
+      minS = MathMin(minS, X[k]);
+   }
+}
+// Estructura con pivotes 5/1 (confirmado en i); MSS alcista = primer cierre sobre el último pivote alto cuando la dirección no era alcista.
+void Estructura(double &H[], double &L[], double &C[], int n, bool &mss[], int &js[])
+{
+   ArrayResize(mss, n); ArrayResize(js, n); ArrayInitialize(mss, false); ArrayInitialize(js, -1);
+   int d = 0, shI = -1, slI = -1; double shV = 0, slV = 0;
+   for(int i = 6; i < n; i++)
+   {
+      int j = i - 1;
+      bool ph = H[j] > H[i]; for(int q = j - 5; q < j && ph; q++) if(H[q] >= H[j]) ph = false;
+      bool pl = L[j] < L[i]; for(int q = j - 5; q < j && pl; q++) if(L[q] <= L[j]) pl = false;
+      if(ph) { shI = j; shV = H[j]; }
+      if(pl) { slI = j; slV = L[j]; }
+      if(shI >= 0 && C[i] > shV && C[i - 1] <= shV) { if(d < 1) { mss[i] = true; js[i] = shI; } d = 1; shI = -1; }
+      else if(slI >= 0 && C[i] < slV && C[i - 1] >= slV) { d = -1; slI = -1; }
+   }
+}
+bool BuscarKZP(int dr, MqlRates &r[], int n, double sp, double &e, double &stop, double &tp, datetime &tMSS, string &info)
+{
+   double O[], H[], L[], C[], nH[]; datetime ny[];
+   ArrayResize(O, n); ArrayResize(H, n); ArrayResize(L, n); ArrayResize(C, n); ArrayResize(nH, n); ArrayResize(ny, n);
+   for(int q = 0; q < n; q++)
+   {
+      if(dr == 1) { O[q] = r[q].open; H[q] = r[q].high; L[q] = r[q].low; C[q] = r[q].close; }
+      else        { O[q] = -r[q].open; H[q] = -r[q].low; L[q] = -r[q].high; C[q] = -r[q].close; }
+      nH[q] = -H[q]; ny[q] = ServerToNY(r[q].time);
+   }
+   int m = n - 1 - FVGDelay;
+   bool mss[]; int js[];
+   Estructura(H, L, C, n, mss, js);
+   if(!mss[m]) return false;
+   tMSS = r[m].time;
+   int k = -1;
+   for(int kk = MathMax(1, m - MSSBars); kk < m; kk++)
+   {
+      bool otro = false; for(int q = kk + 1; q < m; q++) if(mss[q]) { otro = true; break; }
+      if(otro) continue;
+      bool barre = false;
+      for(int s = 0; s < 5 && !barre; s++)
+      {
+         double lv[]; bool vv[]; Niveles(L, n, ny, lv, vv, s);
+         if(vv[kk] && lv[kk] != EMPTY_VALUE && L[kk] < lv[kk]) barre = true;
+      }
+      if(barre) { k = kk; break; }
+   }
+   if(k < 0) { info = "MSS sin barrido de nivel KZP"; return false; }
+   double sLow = L[k]; for(int q = k; q <= m; q++) sLow = MathMin(sLow, L[q]);
+   int fi = -1;
+   for(int i = MathMax(2, k); i <= m + FVGDelay && i < n; i++) if(L[i] > H[i - 2] && H[i - 2] > sLow) fi = i;
+   if(fi < 0) { info = "MSS sin FVG"; return false; }
+   double eM = L[fi], stopM = H[fi - 2] - sp, rr = eM - stopM;
+   int j0 = MathMax(m, fi) + 1;
+   if(rr <= 2 * sp) { info = "FVG demasiado pequeño"; return false; }
+   if(eM >= C[j0 - 1]) { info = "el precio ya está bajo la entrada"; return false; }
+   for(int q = j0; q < n; q++) if(L[q] <= eM) { info = "la entrada ya se tocó antes de poner la orden (se pierde)"; return false; }
+   double tpM = 0; bool hay = false;
+   if(TargetLiquidity)
+   {
+      for(int s = 0; s < 5; s++)
+      {
+         double lv[]; bool vv[]; Niveles(nH, n, ny, lv, vv, s);
+         if(!vv[m] || lv[m] == EMPTY_VALUE) continue;
+         double lvl = -lv[m];
+         if(lvl > eM && (!hay || lvl < tpM)) { tpM = lvl; hay = true; }
+      }
+   }
+   else
+   {
+      for(int c = MathMax(2, m - MemoryBars); c <= m; c++)
+      {
+         if(!(H[c] < L[c - 2])) continue;
+         double lo = H[c]; if(lo <= eM) continue;
+         double mx = -DBL_MAX; for(int q = c + 1; q < n; q++) mx = MathMax(mx, H[q]);
+         if(mx >= lo) continue;
+         if(!hay || lo < tpM) { tpM = lo; hay = true; }
+      }
+   }
+   if(!hay) { info = TargetLiquidity ? "sin nivel KZP contrario libre" : "sin FVG objetivo"; return false; }
+   if(tpM - eM < MinRR * rr) { info = StringFormat("objetivo %.1fR < %.1fR", (tpM - eM) / rr, MinRR); return false; }
+   if(TargetCapR > 0) tpM = MathMin(tpM, eM + TargetCapR * rr);
+   e = dr == 1 ? eM : -eM; stop = dr == 1 ? stopM : -stopM; tp = dr == 1 ? tpM : -tpM;
+   info = StringFormat("KZP: barrido %s, MSS %s, FVG %s-%s, objetivo %s", TimeToString(r[k].time, TIME_DATE | TIME_MINUTES),
+                       TimeToString(r[m].time, TIME_DATE | TIME_MINUTES), DoubleToString(dr == 1 ? H[fi - 2] : -L[fi], _Digits),
+                       DoubleToString(dr == 1 ? L[fi] : -H[fi - 2], _Digits), TargetLiquidity ? "liquidez KZP" : "FVG");
+   return true;
+}
+
 void Evaluar()
 {
    int need = MemoryBars + SweepBars + RefBars + MSSBars + 10;
@@ -228,7 +355,7 @@ void Evaluar()
       if(dr == 1 && !AllowBuys) continue;
       if(dr == -1 && !AllowSells) continue;
       double e, stop, tp; datetime tM = 0; string info = "";
-      bool ok = Buscar(dr, r, n, sp, e, stop, tp, tM, info);
+      bool ok = SweepMode == SWEEP_KZP ? BuscarKZP(dr, r, n, sp, e, stop, tp, tM, info) : Buscar(dr, r, n, sp, e, stop, tp, tM, info);
       string nom = dr == 1 ? "compra" : "venta";
       if(!ok) { if(tM > 0) Say("SIN ORDEN", nom + ": " + info); continue; }
       string key = dr == 1 ? "mB" : "mS";
@@ -305,7 +432,7 @@ void Gestionar()
 void Panel()
 {
    if(!ShowPanel) return;
-   Comment(StringFormat("Cueto & Co. FVG a FVG v1.00 (demo) | %s | riesgo %.2f %% | tope %s | cierre %d h y viernes %d:00 NY\n%s",
+   Comment(StringFormat("Cueto & Co. FVG a FVG v1.10 (demo) | %s | riesgo %.2f %% | tope %s | cierre %d h y viernes %d:00 NY\n%s",
                         S, RiskPct, TargetCapR > 0 ? DoubleToString(TargetCapR, 1) + "R" : "no", MaxHoldHours, FridayCloseNY, estado));
 }
 
@@ -317,7 +444,7 @@ int OnInit()
    if(RiskPct <= 0 || RiskPct > 1) { Alert("CC_FVG2FVG: RiskPct entre 0 y 1 (prueba: 0.1)"); return INIT_PARAMETERS_INCORRECT; }
    trade.SetExpertMagicNumber(Magic);
    trade.SetTypeFillingBySymbol(S);
-   Say("START", StringFormat("version=1.00-fvg2fvg riesgo=%.2f tope=%.1f horas=%d magic=%I64d pip=%s", RiskPct, TargetCapR, MaxHoldHours, Magic, DoubleToString(PIPSZ, 4)));
+   Say("START", StringFormat("version=1.10-fvg2fvg modo=%s retraso=%d objetivo=%s riesgo=%.2f tope=%.1f horas=%d magic=%I64d pip=%s", SweepMode == SWEEP_KZP ? "KZP" : "32", FVGDelay, TargetLiquidity ? "liquidez" : "FVG", RiskPct, TargetCapR, MaxHoldHours, Magic, DoubleToString(PIPSZ, 4)));
    EventSetTimer(5);
    return INIT_SUCCEEDED;
 }
