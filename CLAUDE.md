@@ -36,6 +36,8 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
 - Cada resultado se presenta separado para las dos carteras.
 
 ## Dos tipos de dinero
+- Principio de riesgo (decisión del 16 dic 2026): el riesgo mayor lo lleva la cuenta real; las cuentas de fondeo mantienen
+  sus controles (los 4 controles, caída < 5 % en $100K, tope de 1 % abierto) y no suben su riesgo.
 - Regla de mercados: un mercado se queda en una billetera solo si es rentable en ambas mitades de los datos.
 - Cuentas de fondeo (Billetera 1): ninguna operación más de 24 horas ni durante el fin de semana. Mercados US500 y NAS100 al 0.75 % + FVG a FVG (CC_FVG2FVG) al 0.2 %; sin setup B (4 horas) en NAS100 desde el 16 dic 2026 (Prop24 v2.03, `fibfvg/nas_largo.py`: Nasdaq H1 2017-2026, el B pierde antes de 2022 y quemaba la cuenta en jul 2020; sin él +0.464R, t 4.0, caída 4.0 %); BTC fuera desde el 16 dic 2026
   (2018-2026: -0.16R, pierde en las dos mitades; `fibfvg/completo.py`: sin BTC pasa los 4 controles, con BTC no). Señales: `fibfvg/prop24.py`
