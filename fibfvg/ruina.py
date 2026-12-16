@@ -21,6 +21,10 @@ INI = pd.Timestamp("2022-11-01", tz="UTC"); FIN = pd.Timestamp("2026-12-05", tz=
 START, MESES, N = 2_500, 36, 1000
 ULT = (dict(B24=4, BSLbtc=4.5, ORIoro=1.0, AMDoro=0.5, F2F=1.0), True, False)
 PRU = (dict(B24=1, BSLbtc=1.5, F2F=0.5), False, False)
+PRU_F = (dict(B24=1, BSLbtc=1.5, F2F=0.5), True, False)                                       # prudente con freno (16 dic)
+ULT15 = (dict(B24=6, BSLbtc=6.75, ORIoro=1.5, AMDoro=0.75, F2F=1.5), True, False)             # Ultimate x1.5
+ULT2 = (dict(B24=8, BSLbtc=9, ORIoro=2.0, AMDoro=1.0, F2F=2.0), True, False)                  # Ultimate x2
+PERFILES = {"Ultimate": ULT, "Prudente": PRU, "Prudente con freno": PRU_F, "Ultimate x1.5": ULT15, "Ultimate x2": ULT2}
 
 
 def simular(U, ops, cfg, resta, seed=11):
@@ -65,12 +69,22 @@ def main(carpeta):
     from . import ultimate_real as U
     _, _, _, con_f2f = completo_real.construir()
     oo = [o for o in con_f2f if INI <= o[0] < FIN]
-    out = dict(nota="hipotético; ver encabezado de fibfvg/ruina.py", inicio=START, meses=MESES, caminos=N, res={})
-    for nom, cfg in (("Ultimate", ULT), ("Prudente", PRU)):
+    ruta = os.path.join(REPO, "results/ruina.json")
+    out = json.load(open(ruta)) if os.path.exists(ruta) else dict(nota="hipotético; ver encabezado de fibfvg/ruina.py", inicio=START, meses=MESES, caminos=N, res={})
+    out.setdefault("historia", {})
+    elegir = os.environ.get("PERFILES", ",".join(PERFILES)).split(",")
+    for nom in elegir:
+        cfg = PERFILES[nom]
+        b, dd, mes, n = U.jugar(oo, cfg, start=100_000)
+        anios = (FIN - INI).days / 365.25
+        out["historia"][nom] = dict(anual_pct=round(100 * ((b / 100_000) ** (1 / anios) - 1), 1), caida_pct=round(100 * dd, 1), operaciones=n)
+        print(nom, "historia desde $100K:", out["historia"][nom], flush=True)
+        b, dd, mes, n = U.jugar(oo, cfg, start=START)
+        out["historia"][nom].update(desde_2500_final=round(b), desde_2500_caida_pct=round(100 * dd, 1))
         for caso, resta in (("backtest", 0.0), ("mitad", 0.5), ("cero", 1.0), ("negativa", 1.5)):
             r = simular(U, oo, cfg, resta); out["res"][f"{nom} | {caso}"] = r
             print(nom, caso, r, flush=True)
-    json.dump(out, open(os.path.join(REPO, "results/ruina.json"), "w"), indent=1, ensure_ascii=False)
+    json.dump(out, open(ruta, "w"), indent=1, ensure_ascii=False)
 
 
 if __name__ == "__main__":

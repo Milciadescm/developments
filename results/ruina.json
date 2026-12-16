@@ -171,6 +171,299 @@
     "BSLbtc": 0.377,
     "B24": 0.251
    }
+  },
+  "Prudente con freno | backtest": {
+   "final_peor": 3407,
+   "final_5": 5484,
+   "final_mediana": 9532,
+   "final_95": 18204,
+   "bajo_1250_pct": 0.0,
+   "bajo_250_pct": 0.0,
+   "cero_pct": 0.0,
+   "ya_no_opera_pct": 0.0,
+   "caida_mediana": 10.2,
+   "caida_95": 16.2,
+   "caida_peor": 21.4,
+   "caida_50_o_mas_pct": 0.0,
+   "caida_30_o_mas_pct": 0.0,
+   "r_medio_por_op": {
+    "F2F": 0.482,
+    "BSLbtc": 0.377,
+    "B24": 0.251
+   }
+  },
+  "Prudente con freno | mitad": {
+   "final_peor": 1916,
+   "final_5": 2493,
+   "final_mediana": 4596,
+   "final_95": 8693,
+   "bajo_1250_pct": 0.0,
+   "bajo_250_pct": 0.0,
+   "cero_pct": 0.0,
+   "ya_no_opera_pct": 0.0,
+   "caida_mediana": 17.3,
+   "caida_95": 23.7,
+   "caida_peor": 28.1,
+   "caida_50_o_mas_pct": 0.0,
+   "caida_30_o_mas_pct": 0.0,
+   "r_medio_por_op": {
+    "F2F": 0.482,
+    "BSLbtc": 0.377,
+    "B24": 0.251
+   }
+  },
+  "Prudente con freno | cero": {
+   "final_peor": 1586,
+   "final_5": 1846,
+   "final_mediana": 2294,
+   "final_95": 4108,
+   "bajo_1250_pct": 0.0,
+   "bajo_250_pct": 0.0,
+   "cero_pct": 0.0,
+   "ya_no_opera_pct": 0.0,
+   "caida_mediana": 24.8,
+   "caida_95": 31.1,
+   "caida_peor": 37.2,
+   "caida_50_o_mas_pct": 0.0,
+   "caida_30_o_mas_pct": 8.5,
+   "r_medio_por_op": {
+    "F2F": 0.482,
+    "BSLbtc": 0.377,
+    "B24": 0.251
+   }
+  },
+  "Prudente con freno | negativa": {
+   "final_peor": 1257,
+   "final_5": 1500,
+   "final_mediana": 1781,
+   "final_95": 2280,
+   "bajo_1250_pct": 0.0,
+   "bajo_250_pct": 0.0,
+   "cero_pct": 0.0,
+   "ya_no_opera_pct": 0.0,
+   "caida_mediana": 33.6,
+   "caida_95": 42.6,
+   "caida_peor": 49.8,
+   "caida_50_o_mas_pct": 0.0,
+   "caida_30_o_mas_pct": 74.1,
+   "r_medio_por_op": {
+    "F2F": 0.482,
+    "BSLbtc": 0.377,
+    "B24": 0.251
+   }
+  },
+  "Ultimate x1.5 | backtest": {
+   "final_peor": 2043,
+   "final_5": 8078,
+   "final_mediana": 102182,
+   "final_95": 1328293,
+   "bajo_1250_pct": 0.0,
+   "bajo_250_pct": 0.0,
+   "cero_pct": 0.0,
+   "ya_no_opera_pct": 0.0,
+   "caida_mediana": 26.7,
+   "caida_95": 31.8,
+   "caida_peor": 37.6,
+   "caida_50_o_mas_pct": 0.0,
+   "caida_30_o_mas_pct": 11.1,
+   "r_medio_por_op": {
+    "ORIoro": 0.226,
+    "F2F": 0.482,
+    "BSLbtc": 0.377,
+    "AMDoro": 0.146,
+    "B24": 0.251
+   }
+  },
+  "Ultimate x1.5 | mitad": {
+   "final_peor": 1490,
+   "final_5": 1963,
+   "final_mediana": 5637,
+   "final_95": 40961,
+   "bajo_1250_pct": 0.0,
+   "bajo_250_pct": 0.0,
+   "cero_pct": 0.0,
+   "ya_no_opera_pct": 0.0,
+   "caida_mediana": 32.2,
+   "caida_95": 40.9,
+   "caida_peor": 52.9,
+   "caida_50_o_mas_pct": 0.2,
+   "caida_30_o_mas_pct": 74.9,
+   "r_medio_por_op": {
+    "ORIoro": 0.226,
+    "F2F": 0.482,
+    "BSLbtc": 0.377,
+    "AMDoro": 0.146,
+    "B24": 0.251
+   }
+  },
+  "Ultimate x1.5 | cero": {
+   "final_peor": 855,
+   "final_5": 1216,
+   "final_mediana": 1952,
+   "final_95": 5136,
+   "bajo_1250_pct": 5.7,
+   "bajo_250_pct": 0.0,
+   "cero_pct": 0.0,
+   "ya_no_opera_pct": 0.0,
+   "caida_mediana": 42.9,
+   "caida_95": 58.0,
+   "caida_peor": 67.6,
+   "caida_50_o_mas_pct": 21.1,
+   "caida_30_o_mas_pct": 99.5,
+   "r_medio_por_op": {
+    "ORIoro": 0.226,
+    "F2F": 0.482,
+    "BSLbtc": 0.377,
+    "AMDoro": 0.146,
+    "B24": 0.251
+   }
+  },
+  "Ultimate x1.5 | negativa": {
+   "final_peor": 465,
+   "final_5": 679,
+   "final_mediana": 1109,
+   "final_95": 2030,
+   "bajo_1250_pct": 64.7,
+   "bajo_250_pct": 0.0,
+   "cero_pct": 0.0,
+   "ya_no_opera_pct": 0.0,
+   "caida_mediana": 62.2,
+   "caida_95": 75.2,
+   "caida_peor": 82.8,
+   "caida_50_o_mas_pct": 87.5,
+   "caida_30_o_mas_pct": 100.0,
+   "r_medio_por_op": {
+    "ORIoro": 0.226,
+    "F2F": 0.482,
+    "BSLbtc": 0.377,
+    "AMDoro": 0.146,
+    "B24": 0.251
+   }
+  },
+  "Ultimate x2 | backtest": {
+   "final_peor": 2029,
+   "final_5": 9321,
+   "final_mediana": 161848,
+   "final_95": 4316954,
+   "bajo_1250_pct": 0.0,
+   "bajo_250_pct": 0.0,
+   "cero_pct": 0.0,
+   "ya_no_opera_pct": 0.0,
+   "caida_mediana": 29.8,
+   "caida_95": 36.0,
+   "caida_peor": 43.7,
+   "caida_50_o_mas_pct": 0.0,
+   "caida_30_o_mas_pct": 46.3,
+   "r_medio_por_op": {
+    "ORIoro": 0.226,
+    "F2F": 0.482,
+    "BSLbtc": 0.377,
+    "AMDoro": 0.146,
+    "B24": 0.251
+   }
+  },
+  "Ultimate x2 | mitad": {
+   "final_peor": 1346,
+   "final_5": 1954,
+   "final_mediana": 6205,
+   "final_95": 62563,
+   "bajo_1250_pct": 0.0,
+   "bajo_250_pct": 0.0,
+   "cero_pct": 0.0,
+   "ya_no_opera_pct": 0.0,
+   "caida_mediana": 36.5,
+   "caida_95": 47.6,
+   "caida_peor": 61.5,
+   "caida_50_o_mas_pct": 2.2,
+   "caida_30_o_mas_pct": 98.1,
+   "r_medio_por_op": {
+    "ORIoro": 0.226,
+    "F2F": 0.482,
+    "BSLbtc": 0.377,
+    "AMDoro": 0.146,
+    "B24": 0.251
+   }
+  },
+  "Ultimate x2 | cero": {
+   "final_peor": 641,
+   "final_5": 1013,
+   "final_mediana": 1872,
+   "final_95": 5656,
+   "bajo_1250_pct": 14.0,
+   "bajo_250_pct": 0.0,
+   "cero_pct": 0.0,
+   "ya_no_opera_pct": 0.0,
+   "caida_mediana": 49.9,
+   "caida_95": 67.5,
+   "caida_peor": 77.2,
+   "caida_50_o_mas_pct": 49.7,
+   "caida_30_o_mas_pct": 100.0,
+   "r_medio_por_op": {
+    "ORIoro": 0.226,
+    "F2F": 0.482,
+    "BSLbtc": 0.377,
+    "AMDoro": 0.146,
+    "B24": 0.251
+   }
+  },
+  "Ultimate x2 | negativa": {
+   "final_peor": 313,
+   "final_5": 462,
+   "final_mediana": 875,
+   "final_95": 1862,
+   "bajo_1250_pct": 79.5,
+   "bajo_250_pct": 0.0,
+   "cero_pct": 0.0,
+   "ya_no_opera_pct": 0.0,
+   "caida_mediana": 71.2,
+   "caida_95": 83.7,
+   "caida_peor": 89.1,
+   "caida_50_o_mas_pct": 97.6,
+   "caida_30_o_mas_pct": 100.0,
+   "r_medio_por_op": {
+    "ORIoro": 0.226,
+    "F2F": 0.482,
+    "BSLbtc": 0.377,
+    "AMDoro": 0.146,
+    "B24": 0.251
+   }
+  }
+ },
+ "historia": {
+  "Ultimate": {
+   "anual_pct": 277.6,
+   "caida_pct": 20.8,
+   "operaciones": 1428,
+   "desde_2500_final": 262575,
+   "desde_2500_caida_pct": 20.8
+  },
+  "Prudente": {
+   "anual_pct": 75.0,
+   "caida_pct": 10.3,
+   "operaciones": 899,
+   "desde_2500_final": 23922,
+   "desde_2500_caida_pct": 9.9
+  },
+  "Prudente con freno": {
+   "anual_pct": 56.1,
+   "caida_pct": 7.7,
+   "operaciones": 899,
+   "desde_2500_final": 15085,
+   "desde_2500_caida_pct": 7.5
+  },
+  "Ultimate x1.5": {
+   "anual_pct": 295.9,
+   "caida_pct": 30.2,
+   "operaciones": 1428,
+   "desde_2500_final": 187135,
+   "desde_2500_caida_pct": 26.4
+  },
+  "Ultimate x2": {
+   "anual_pct": 433.3,
+   "caida_pct": 34.6,
+   "operaciones": 1428,
+   "desde_2500_final": 1344579,
+   "desde_2500_caida_pct": 28.3
   }
  }
 }
