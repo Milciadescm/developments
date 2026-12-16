@@ -88,60 +88,41 @@ def graficos(c, p):
     ax.yaxis.set_major_formatter(mtick.FuncFormatter(lambda x, _: f"{x:,.0f}")); fecha_ax(ax)
     etiqueta(ax, b.index[-1], b.values[-1], f"{b.values[-1]:+,.0f} pips")
     out["bsl"] = svg(fig)
-    # 6) historia nov 2022 - dic 2026: cuenta real con las inyecciones de GFT (80 %)
+    # 6) historia nov 2022 - dic 2026: cuenta real con las inyecciones de GFT (80 %), Ultimate siempre
     hb = json.load(open(os.path.join(REPO, "results/retiros_P6.json")))["bola"]
-    fig, ax = plt.subplots(figsize=(7.2, 2.3))
-    for k, col, lab in (("colchon1000 80/20 desde nov 2022 | con el bot real", AZUL, "Con el bot operando"),
-                        ("colchon1000 80/20 desde nov 2022 | solo depósitos", NARANJA, "Solo depósitos")):
-        ev = [e for e in hb[k]["eventos"] if "real" in e and e["que"].startswith("depósito")]
-        x = [pd.Timestamp("2022-11-02")] + [pd.Timestamp(e["fecha"]) for e in ev]; y = [2500] + [e["real"] for e in ev]
-        ax.step(x, y, where="post", color=col, lw=2, label=lab)
-        ax.plot(x[1:], y[1:], "o", color=col, ms=4, mec="white", mew=1)
-        etiqueta(ax, x[-1], y[-1], f"${y[-1]:,.0f}")
-    ax.set_yscale("log"); ax.yaxis.set_major_formatter(USD); ax.yaxis.set_minor_formatter(mtick.NullFormatter())
+    HU = json.load(open(os.path.join(REPO, "results/inyecciones.json")))["historia"]["Ultimate siempre"]
+    MDA = lambda v, _: f"${v / 1e6:,.1f} M" if v >= 1e6 else f"${v / 1e3:,.0f} K"
+    fig, ax = plt.subplots(figsize=(7.2, 2.4))
+    ev = [e for e in hb["colchon1000 80/20 desde nov 2022 | solo depósitos"]["eventos"] if "real" in e and e["que"].startswith("depósito")]
+    x = [pd.Timestamp("2022-11-02")] + [pd.Timestamp(e["fecha"]) for e in ev]; y = [2500] + [e["real"] for e in ev]
+    ax.step(x, y, where="post", color=NARANJA, lw=2, label="Solo depósitos (sin bot)")
+    etiqueta(ax, x[-1], y[-1], f"${y[-1]:,.0f}")
+    xu = [pd.Timestamp("2022-11-02")] + [pd.Timestamp(f"{yy}-12-31") for yy in HU]; yu = [2500] + [v["saldo_fin"] for v in HU.values()]
+    ax.plot(xu, yu, color=AZUL, lw=2, marker="o", ms=4, mec="white", mew=1, label="Con el bot Ultimate (fin de cada año)")
+    etiqueta(ax, xu[-1], yu[-1], MDA(yu[-1], 0))
+    ax.set_yscale("log"); ax.yaxis.set_major_formatter(mtick.FuncFormatter(MDA)); ax.yaxis.set_minor_formatter(mtick.NullFormatter())
     fecha_ax(ax); ax.legend(loc="upper left", fontsize=8)
     out["hist_iny"] = svg(fig)
-    # 7) proyección: inyecciones a la cuenta real por año (80 % de los pagos)
-    sc = p["Sin crecimiento del bot real"]["anios"]
+    # 7) plan 2027-2031 (fibfvg/proyeccion_2031.py): retiros GFT por año, mediana con el rango del 5 % al 95 %
+    Q = json.load(open(os.path.join(REPO, "results/proyeccion_2031.json")))["percentiles"]
+    yrs = [int(y) for y in Q]
     fig, ax = plt.subplots(figsize=(7.2, 2.2))
-    x = [int(y) for y in sc]; y = [0.8 * sc[i]["pagado_gft"] for i in sc]
-    ax.bar(x, y, width=0.7, color=AZUL, edgecolor="white", linewidth=1)
-    ax.yaxis.set_major_formatter(USD); ax.set_xticks(x[::2])
-    for xi, yi in list(zip(x, y))[:2]: ax.annotate(f"${yi:,.0f}", (xi, yi), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.5)
-    out["proy_iny"] = svg(fig)
-    # 8) proyección 2027-2041: cuenta real (dos escenarios) con el hito 2033
-    fig, ax = plt.subplots(figsize=(7.2, 2.9))
-    for k, col, lab in (("Preset anterior (sin F2F)", AZUL, "Cuenta real, bot con crecimiento moderado"),
-                        ("Sin crecimiento del bot real", NARANJA, "Cuenta real, solo depósitos (80 % de los pagos)")):
-        a = p[k]["anios"]; x = [int(y) for y in a]; y = [a[i]["cuenta_real"] for i in a]
-        ax.plot(x, y, color=col, lw=2, marker="o", ms=4, mec="white", mew=1, label=lab)
-        etiqueta(ax, x[-1], y[-1], f"${y[-1] / 1e6:,.1f} M")
-    ax.set_yscale("log"); ax.yaxis.set_major_formatter(USD); ax.yaxis.set_minor_formatter(mtick.NullFormatter())
-    ax.axvline(2033, color=GRIS, lw=1, ls=(0, (4, 3)))
-    ax.text(2033.15, ax.get_ylim()[0] * 1.3, "2033: lanzamiento del fondo", fontsize=8, color=GRIS)
-    ax.set_xlim(2026.5, 2043.2); ax.legend(loc="upper left", fontsize=8)
-    out["proy"] = svg(fig)
-    # 9) inyecciones año por año (fibfvg/inyecciones.py): saldo a fin de año por escenario, regla actual
-    I = json.load(open(os.path.join(REPO, "results/inyecciones.json")))["escenarios"]["regla"]
-    MDA = lambda v, _: f"${v / 1e6:,.0f} M" if v >= 1e6 else f"${v / 1e3:,.0f} K"
-    fig, ax = plt.subplots(figsize=(7.2, 2.9))
-    for k, col, lw, ls in (("mejor 5 %", AZUL, 1.6, (0, (4, 2))), ("mediana", AZUL, 2.4, "-"), ("peor 5 %", NARANJA, 1.8, "-"),
-                           ("peor de todos", GRIS, 1.2, (0, (2, 2)))):
-        a = I[k]["anios"]; x = [int(y) for y in a]; y = [max(a[i]["saldo_fin"], 1) for i in a]
-        ax.plot(x, y, color=col, lw=lw, ls=ls, marker="o", ms=3.5, mec="white", mew=0.8, label=k)
-        etiqueta(ax, x[-1], y[-1], f"{k}: {MDA(y[-1], 0)}")
+    med = [Q[str(y)]["retiros_gft"]["50"] for y in yrs]
+    lo = [m - Q[str(y)]["retiros_gft"]["5"] for y, m in zip(yrs, med)]; hi = [Q[str(y)]["retiros_gft"]["95"] - m for y, m in zip(yrs, med)]
+    ax.bar(yrs, med, width=0.6, color=AZUL, edgecolor="white", label="Mediana")
+    ax.errorbar(yrs, med, yerr=[lo, hi], fmt="none", ecolor=GRIS, elinewidth=1, capsize=4, label="Del peor 5 % al mejor 5 %")
+    for xi, yi in zip(yrs, med): ax.annotate(f"${yi:,.0f}", (xi, yi), xytext=(14, 3), textcoords="offset points", ha="left", fontsize=7.5)
+    ax.yaxis.set_major_formatter(USD); ax.set_xticks(yrs); ax.legend(loc="upper left", fontsize=8)
+    out["p31_gft"] = svg(fig)
+    # 8) plan 2027-2031: cuenta real Ultimate siempre (percentiles por año)
+    fig, ax = plt.subplots(figsize=(7.2, 2.8))
+    for q, col, lw, ls, lab in (("95", AZUL, 1.4, (0, (4, 2)), "mejor 5 %"), ("50", AZUL, 2.4, "-", "mediana"), ("5", NARANJA, 1.8, "-", "peor 5 %")):
+        xx = [2026] + yrs; yy = [2500] + [Q[str(y)]["saldo_fin"][q] for y in yrs]
+        ax.plot(xx, yy, color=col, lw=lw, ls=ls, marker="o", ms=4, mec="white", mew=0.8, label=lab)
+        etiqueta(ax, xx[-1], yy[-1], f"{lab}: {MDA(yy[-1], 0)}")
     ax.set_yscale("log"); ax.yaxis.set_major_formatter(mtick.FuncFormatter(MDA)); ax.yaxis.set_minor_formatter(mtick.NullFormatter())
-    ax.axvline(2033, color=GRIS, lw=1, ls=(0, (4, 3)))
-    ax.set_xlim(2026.5, 2045.5); ax.legend(loc="upper left", fontsize=8)
-    out["iny_saldo"] = svg(fig)
-    # 10) mediana: inyección del año vs ganancia del bot del año (dónde el bot pasa a pesar más)
-    a = I["mediana"]["anios"]; x = [int(y) for y in a]
-    fig, ax = plt.subplots(figsize=(7.2, 2.4))
-    ax.bar([i - 0.19 for i in x], [max(a[str(i)]["inyeccion_neta"], 1) for i in x], width=0.36, color=NARANJA, edgecolor="white", label="Inyección neta de GFT")
-    ax.bar([i + 0.19 for i in x], [max(a[str(i)]["ganancia_bot"], 1) for i in x], width=0.36, color=AZUL, edgecolor="white", label="Ganancia del bot")
-    ax.set_yscale("log"); ax.yaxis.set_major_formatter(mtick.FuncFormatter(MDA)); ax.yaxis.set_minor_formatter(mtick.NullFormatter())
-    ax.set_ylim(1e3, None); ax.set_xticks(x[::2]); ax.legend(loc="upper left", fontsize=8)
-    out["iny_vs_bot"] = svg(fig)
+    ax.set_xlim(2025.7, 2033.3); ax.set_xticks([2026] + yrs); ax.legend(loc="upper left", fontsize=8)
+    out["p31_real"] = svg(fig)
     return out
 
 
@@ -150,42 +131,31 @@ def html(c, p, G):
     U, P = rl["Ultimate sin BTC en B24 + F2F 1 %"], rl["Prudente + F2F 0.5 %"]
     filas = "".join(f"<tr><td>{y}</td><td>{v['ops']}</td><td>{v['R']:+.1f} R</td><td>{v['pips']['NAS100']:+,}</td>"
                     f"<td>{v['pips']['US500']:+,}</td></tr>" for y, v in g["por_anio"].items())
-    pa = p["Preset anterior (sin F2F)"]; sc = p["Sin crecimiento del bot real"]
-    hitos = "".join(f"<tr{' class=\"hito\"' if y == '2033' else ''}><td>{y}</td><td>{sc['anios'][y]['cuentas']}</td><td>${sc['anios'][y]['pagado_gft']:,}</td>"
-                    f"<td>${sc['anios'][y]['gastos_vida_anio']:,}</td><td>${round(0.8 * sc['anios'][y]['pagado_gft']):,}</td>"
-                    f"<td>${sc['anios'][y]['cuenta_real']:,}</td><td>${pa['anios'][y]['cuenta_real']:,}</td></tr>"
-                    for y in ("2027", "2028", "2029", "2030", "2031", "2032", "2033", "2036", "2041"))
-    meses = "".join(f"<tr><td>{m}</td><td>{v['prob_pago_pct']} %</td><td>${v['deposito_mediano']:,}</td><td>${v['cuenta_real']:,}</td>"
-                    f"<td>${pa['meses'][m]['cuenta_real']:,}</td></tr>" for m, v in sc["meses"].items() if m < "2028-01")
     pg = g["pagos_lista"]; acum = 0; lp = []
     for f, m in pg: acum += m; lp.append((f, m, acum))
     mitad = (len(lp) + 1) // 2
     pagos_tab = "".join(f"<tr><td>{a[0]}</td><td>${a[1]:,}</td><td>${a[2]:,}</td><td>{b[0] if b else ''}</td><td>{f'${b[1]:,}' if b else ''}</td><td>{f'${b[2]:,}' if b else ''}</td></tr>"
                         for a, b in zip(lp[:mitad], lp[mitad:] + [None]))
-    H = {k.split(" | ")[1]: v for k, v in json.load(open(os.path.join(REPO, "results/retiros_P6.json")))["bola"].items() if "desde nov 2022" in k}
-    hist = "".join(f"<tr><td>{y}</td><td>{a['vivas']}</td><td>${a['pagado']:,}</td><td>${a['gastos_vida']:,}</td><td>${round(a['pagado'] - a['gastos_vida']):,}</td>"
-                   f"<td>${H['solo depósitos']['anual'][y]['real']:,}</td><td>${a['real']:,}</td></tr>" for y, a in H["con el bot real"]["anual"].items())
+    HU = json.load(open(os.path.join(REPO, "results/inyecciones.json")))["historia"]["Ultimate siempre"]
+    H0 = {k.split(" | ")[1]: v for k, v in json.load(open(os.path.join(REPO, "results/retiros_P6.json")))["bola"].items() if "desde nov 2022" in k}["solo depósitos"]["anual"]
+    M = lambda v: f"${v / 1e6:,.2f} M" if abs(v) >= 1e6 else f"${v:,.0f}"
+    hist = "".join(f"<tr><td>{y}</td><td>{a['cuentas']}</td><td>${a['retiros_gft']:,}</td><td>${a['gastos_vida']:,}</td><td>${a['inyeccion_neta']:,}</td>"
+                   f"<td>{M(a['saldo_inicio'])}</td><td>{M(a['ganancia_bot'])}</td><td>{M(a['saldo_fin'])}</td><td>${H0[y]['real']:,}</td></tr>"
+                   for y, a in HU.items())
     nl = json.load(open(os.path.join(REPO, "results/nas_largo.json")))["presets"]
     p6l, p7l = nl["Sin setup B en Nasdaq desde 2017"], nl["Sin setup B desde 2017"]
-    INY = json.load(open(os.path.join(REPO, "results/inyecciones.json")))
-    E = INY["escenarios"]; R = E["regla"]; RM = INY["rend_mensual_hist"]
-    M = lambda v: f"${v / 1e6:,.2f} M" if abs(v) >= 1e6 else f"${v:,.0f}"
-    iny = ""
-    for y in ("2027", "2028", "2029", "2030", "2031", "2032", "2033", "2036", "2041"):
-        c5, md, b5 = (R[k]["anios"][y] for k in ("peor 5 %", "mediana", "mejor 5 %"))
-        iny += (f"<tr{' class=\"hito\"' if y == '2033' else ''}><td>{y}</td><td>{M(md['saldo_inicio'])}</td><td>{M(md['inyeccion_neta'])}</td>"
-                f"<td>{M(md['ganancia_bot'])}</td><td>{md['crecimiento_total_pct']:+.0f} %</td><td>{md['peor_caida_pct']:.0f} %</td>"
-                f"<td>{M(md['saldo_fin'])}</td><td>{M(c5['saldo_fin'])}</td><td>{M(b5['saldo_fin'])}</td></tr>")
-    pc = lambda k, y: E[k][f"percentiles_{y}"]
-    extremos = "".join(f"<tr><td>{n}</td><td>{M(pc(k, 2033)['0'])}</td><td>{M(pc(k, 2033)['5'])}</td><td>{M(pc(k, 2033)['50'])}</td>"
-                       f"<td>{M(pc(k, 2033)['95'])}</td><td>{M(pc(k, 2033)['100'])}</td>"
-                       f"<td>{E[k]['caida_bot_2027_2033']['50']:.0f} % / {E[k]['caida_bot_2027_2033']['95']:.0f} % / {E[k]['caida_bot_2027_2033']['100']:.0f} %</td></tr>"
-                       for k, n in (("regla", "Regla actual (Ultimate hasta $100K, prudente después)"),
-                                    ("media", "Mitad del Ultimate hasta $100K, prudente después"),
-                                    ("prudente", "Prudente siempre"),
-                                    ("estres_0", "Estrés: el bot de la cuenta real no gana nada"),
-                                    ("estres_20", "Estrés: el bot pierde 20 % cada año"),
-                                    ("ultimate", "Ultimate siempre (no realista sobre unos $5–10 M)")))
+    PR = json.load(open(os.path.join(REPO, "results/proyeccion_2031.json"))); Q, RS = PR["percentiles"], PR["resumen"]
+    q3 = lambda y, c: (Q[y][c]["5"], Q[y][c]["50"], Q[y][c]["95"])
+    gft31 = "".join(f"<tr><td>{y}</td><td>{M(q3(y, 'retiros_gft')[0])}</td><td><b>{M(q3(y, 'retiros_gft')[1])}</b></td><td>{M(q3(y, 'retiros_gft')[2])}</td>"
+                    f"<td>{M(Q[y]['gastos_vida']['50'])}</td><td>{M(Q[y]['inyeccion_neta']['50'])}</td><td>{Q[y]['cuentas_fin']['50']:.0f}</td></tr>" for y in Q)
+    real31 = "".join(f"<tr><td>{y}</td><td>{M(q3(y, 'saldo_fin')[0])}</td><td><b>{M(q3(y, 'saldo_fin')[1])}</b></td><td>{M(q3(y, 'saldo_fin')[2])}</td>"
+                     f"<td>{M(Q[y]['inyeccion_neta']['50'])}</td><td>{M(Q[y]['ganancia_bot']['50'])}</td>"
+                     f"<td>{Q[y]['peor_caida_pct']['50']:.0f} % / {Q[y]['peor_caida_pct']['95']:.0f} %</td></tr>" for y in Q)
+    RU = json.load(open(os.path.join(REPO, "results/ruina.json")))
+    ruina = "".join(f"<tr><td>{n}</td><td>{RU['historia'][k]['anual_pct']:+.0f} %</td><td>{RU['historia'][k]['caida_pct']:.1f} %</td>"
+                    f"<td>{RU['res'][k + ' | backtest']['caida_mediana']:.0f} %</td><td>{RU['res'][k + ' | cero']['caida_50_o_mas_pct']:.1f} %</td>"
+                    f"<td>{RU['res'][k + ' | cero']['cero_pct']:.0f} %</td></tr>"
+                    for k, n in (("Ultimate", "Ultimate (el que se usa)"), ("Ultimate x2", "Ultimate x2 (opcional)"), ("Prudente", "Prudente (referencia)")))
     aviso = ("<b>Rendimiento hipotético.</b> Todo lo que aparece aquí sale de un backtest: el bot aplicado a precios históricos, "
              "no operaciones reales. Los resultados hipotéticos tienen límites: se calculan después de conocer el pasado, no "
              "incluyen todo el deslizamiento ni las fallas de ejecución, y ningún resultado pasado garantiza resultados futuros. "
@@ -219,7 +189,7 @@ tr.hito td {{ font-weight: bold; background: #f3f7fd; }}
 .dos {{ display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }}
 </style></head><body>
 <h1>Cueto &amp; Co. — FibFVG Pro</h1>
-<p class="sub">Resultados del backtest de los bots, de lo más antiguo a lo más reciente · actualizado el 16 de diciembre de 2026</p>
+<p class="sub">Resultados del backtest de los bots, de lo más antiguo a lo más reciente, y plan 2027–2031 · actualizado el 16 de diciembre de 2026</p>
 <div class="aviso">{aviso}</div>
 
 <h2>1. Cuenta de fondeo de $100,000</h2>
@@ -249,8 +219,9 @@ nueve años (caída máxima {p7l['gft']['peor_caida_pct']:.1f} %). Se está conf
 <p class="nota">2022 incluye solo noviembre y diciembre. 2026 llega hasta el 5 de diciembre.</p>
 
 <div style="break-inside: avoid"><h2>2. Cuenta real desde $2,500</h2>
-<p>Bot de mezcla (Bot 24 h en índices, BSL en BTC, oro desde $5,000) más FVG a FVG. Dos perfiles: Ultimate (más riesgo,
-por debajo de $100,000) y prudente (el que se usa desde $100,000). Periodo: noviembre de 2022 a diciembre de 2026, lotes reales del broker.</p>
+<p>Bot de mezcla (Bot 24 h en índices, BSL en BTC, oro desde $5,000) más FVG a FVG. Se usa siempre el perfil Ultimate (Bot 24 h
+4 %, BSL en BTC 4.5 %, FVG a FVG 1 %, con freno: tras 2 pérdidas seguidas arriesga la mitad y bajo el 80 % del máximo una quinta
+parte). El perfil prudente se muestra solo como referencia. La cuenta real lleva el riesgo mayor; la cuenta de fondeo mantiene sus controles. Periodo: noviembre de 2022 a diciembre de 2026, lotes reales del broker.</p>
 <div class="fig">{G['real']}</div>
 <table><tr><th>Perfil</th><th>Saldo final</th><th>Al año</th><th>Peor caída</th><th>1.ª mitad al año</th><th>2.ª mitad al año</th></tr>
 <tr><td>Ultimate</td><td>${U['final']:,}</td><td>{U['anual_pct']:.0f} %</td><td>{U['caida_pct']:.1f} %</td><td>{U['mitad1_anual_pct']:.0f} %</td><td>{U['mitad2_anual_pct']:.0f} %</td></tr>
@@ -266,56 +237,44 @@ por debajo de $100,000) y prudente (el que se usa desde $100,000). Periodo: novi
 <table><tr><th>Año</th>{"".join(f"<th>{y}</th>" for y in bs["por_anio"])}</tr>
 <tr><td>Pips BTC</td>{"".join(f"<td>{v:+,}</td>" for v in bs["por_anio"].values())}</tr></table>
 
-<h2>4. Historia: la cuenta real con lo que paga la cuenta de fondeo (nov 2022 – dic 2026)</h2>
+<h2>4. Historia: la cuenta real con lo que pagan las cuentas de fondeo (nov 2022 – dic 2026)</h2>
 <p>Una cuenta de fondeo y $2,500 en la cuenta real desde noviembre de 2022. Cada retiro se reparte: <b>20 % para gastos de vida
 y 80 % se inyecta en la cuenta real</b>. Mientras haya menos de 10 cuentas de fondeo, la cuenta real compra cuentas nuevas ($760)
-con el 50–75 % de cada inyección. Cada punto del gráfico es una inyección.</p>
+con el 50–75 % de cada inyección. Cada fila es un año por separado, no un acumulado.</p>
 <div class="fig">{G['hist_iny']}</div>
-<div style="break-inside: avoid"><table><tr><th>Año</th><th>Cuentas de fondeo</th><th>Retiros</th><th>Gastos de vida (20 %)</th><th>Inyectado (80 %)</th><th>Cuenta real, solo depósitos</th><th>Cuenta real con el bot</th></tr>{hist}</table>
-<p class="nota">2022: solo noviembre y diciembre. La curva con el bot sale de un periodo muy alcista (2025–2026); no se espera que se repita igual.</p></div>
+<div style="break-inside: avoid"><table><tr><th>Año</th><th>Cuentas</th><th>Retiros</th><th>Gastos de vida</th><th>Inyección neta</th><th>Saldo inicio</th><th>Ganancia del bot</th><th>Saldo fin (Ultimate)</th><th>Saldo fin (sin bot)</th></tr>{hist}</table>
+<p class="nota">2022: solo noviembre y diciembre. Inyección neta = 80 % de los retiros menos las cuentas compradas. 2026 fue un año muy
+alcista para el bot (+624 %); no se espera que se repita.</p></div>
 
-<h2>5. Plan 2027–2041 (proyección, no resultado)</h2>
-<p>Empieza en enero de 2027 con una cuenta de fondeo y $2,500 en la cuenta real, con las mismas reglas: retiro con colchón de
-$1,000, 20 % para gastos de vida, 80 % inyectado en la cuenta real, compra de cuentas hasta 10 y recompra de las que se pierdan.
-1,000 simulaciones con meses del backtest tomados al azar; se muestran las medianas. <b>2033: lanzamiento del fondo de inversión
-con IA</b>, con seis años de resultados en vivo verificados.</p>
-<h3>Primer año, mes a mes: cuándo se esperan los retiros</h3>
-<table><tr><th>Mes</th><th>Probabilidad de retiro</th><th>Inyección típica</th><th>Cuenta real (solo depósitos)</th><th>Cuenta real (bot moderado)</th></tr>{meses}</table>
-<h3>Inyecciones a la cuenta real por año (80 % de los retiros)</h3><div class="fig">{G['proy_iny']}</div>
-<h3>Cuenta real año tras año</h3><div class="fig">{G['proy']}</div>
-<table><tr><th>Fin de año</th><th>Cuentas</th><th>Retiros del año</th><th>Gastos de vida</th><th>Inyectado</th><th>Cuenta real (solo depósitos)</th><th>Cuenta real (bot moderado)</th></tr>{hitos}</table>
-<p class="nota">Primer retiro estimado: {sc['primer_pago']['fecha']} (unos ${sc['primer_pago']['monto']:,}). La cuenta real llega a $500,000 entre
-{pa['meta_500k']['mediana'][:7]} y {sc['meta_500k']['mediana'][:7]} según el escenario. Los gastos de vida se quedan cerca de
-$2,400 al mes porque las cuentas de fondeo tienen un tope de 10. Bot moderado: la cuenta real crece 48 % al año por debajo de
-$100,000 y 14 % por encima, muy por debajo del backtest de la sección 2.</p>
+<h2>5. Plan 2027–2031 (proyección, no resultado)</h2>
+<p>Empieza el 4 de enero de 2027 con una cuenta de fondeo y $2,500 en la cuenta real. Reglas: retiro con colchón de $1,000, 20 % para
+gastos de vida, 80 % inyectado en la cuenta real, compra de cuentas hasta 10 y recompra de las que se pierdan; la cuenta real usa
+siempre el perfil Ultimate. 1,000 simulaciones con meses del backtest tomados al azar; en cada columna, el peor 5 %, la mediana y el
+mejor 5 %.</p>
+<h3>Primero: las cuentas de fondeo</h3>
+<p>Primer retiro: mediana el <b>{RS['primer_retiro']['50']}</b> (unos ${RS['primer_retiro_monto_mediano']:,}); en el 90 % de los casos entre
+el {RS['primer_retiro']['5']} y el {RS['primer_retiro']['95']}. Diez cuentas: mediana el <b>{RS['diez_cuentas']['50']}</b>
+({RS['llegan_a_10_pct']:.0f} % de las simulaciones llega a 10). Retiros totales 2027–2031: {M(RS['retiros_gft_2027_2031']['5'])} (peor 5 %),
+<b>{M(RS['retiros_gft_2027_2031']['50'])}</b> (mediana), {M(RS['retiros_gft_2027_2031']['95'])} (mejor 5 %); en el
+{RS['sin_ningun_retiro_pct']:.1f} % de las simulaciones no hay ningún retiro.</p>
+<div class="fig">{G['p31_gft']}</div>
+<table><tr><th>Año</th><th>Retiros (peor 5 %)</th><th>Retiros (mediana)</th><th>Retiros (mejor 5 %)</th><th>Gastos de vida (mediana)</th><th>Inyección neta (mediana)</th><th>Cuentas al cierre</th></tr>{gft31}</table>
+<p class="nota">Las 10 cuentas operan la misma estrategia: en 1 de cada 20 años se pueden quemar todas a la vez; se recompran desde la
+cuenta real.</p>
+<h3>Después: la cuenta real (Ultimate siempre)</h3>
+<div class="fig">{G['p31_real']}</div>
+<table><tr><th>Año</th><th>Saldo fin (peor 5 %)</th><th>Saldo fin (mediana)</th><th>Saldo fin (mejor 5 %)</th><th>Inyección neta (mediana)</th><th>Ganancia del bot (mediana)</th><th>Peor caída del año (mediana / 1 de cada 20)</th></tr>{real31}</table>
+<p class="nota">En 2027 pesa más lo que entra de las cuentas de fondeo; desde 2028 el bot gana más que lo que entra. El peor caso de
+todos (las cuentas de fondeo nunca pagan) termina 2031 con {M(RS['saldo_real_2031']['0'])}. <b>Límite real:</b> por encima de unos
+$5–10 millones el broker, el lote máximo y la liquidez no dejan repetir estos rendimientos; las cifras de decenas de millones no son
+alcanzables tal cual y la estrategia se revisará al llegar a esa escala.</p>
+<h3>¿Puede la cuenta real llegar a cero?</h3>
+<table><tr><th>Perfil</th><th>Al año (backtest)</th><th>Peor caída (backtest)</th><th>Caída típica (36 meses simulados)</th><th>Si el bot no tiene ventaja: caída de 50 % o más</th><th>Llega a $0</th></tr>{ruina}</table>
+<p class="nota">1,000 simulaciones operación por operación desde $2,500, sin inyecciones, con lotes reales de 0.01. Ninguna llega a cero
+gracias al freno y al lote mínimo (el bot deja de operar antes que forzar una operación). El riesgo real de quedar en cero es
+operativo: operar sin stop, un hueco de precio, un error del broker o del bot.</p>
 
-<div class="pag"></div>
-<h2>6. Cuenta real año por año: inyecciones, ganancia del bot y escenarios (proyección)</h2>
-<p>Cada fila es un año por separado, no un acumulado: con cuánto empieza la cuenta real, cuánto entra de las cuentas de fondeo
-(80 % de los retiros menos lo que se gasta en comprar o recomprar cuentas de $760), cuánto gana o pierde el bot ese año y con
-cuánto cierra. Regla actual: perfil Ultimate por debajo de $100,000 y prudente desde $100,000. Rendimientos mensuales del backtest
-(nov 2022 – nov 2026): Ultimate {RM['ultimate']['media_pct']:+.1f} % al mes en promedio (peor mes {RM['ultimate']['peor_mes_pct']:.1f} %,
-{RM['ultimate']['meses_negativos']} de {RM['ultimate']['meses']} meses negativos); prudente {RM['prudente']['media_pct']:+.1f} %
-(peor mes {RM['prudente']['peor_mes_pct']:.1f} %). 1,000 simulaciones; cada escenario es un camino completo elegido por su saldo en 2041.</p>
-<h3>Saldo de la cuenta real a fin de cada año, por escenario</h3><div class="fig">{G['iny_saldo']}</div>
-<h3>Mediana: lo que entra de GFT contra lo que gana el bot, cada año</h3><div class="fig">{G['iny_vs_bot']}</div>
-<p class="nota">Hasta 2028 pesa más la inyección; desde 2029 el bot gana más de lo que entra de GFT. La inyección queda entre
-$20,000 y $180,000 al año porque el tope es de 10 cuentas; la ganancia del bot crece con el saldo. Las inyecciones sirven para
-arrancar y para sostener la cuenta en los años malos.</p>
-<table><tr><th>Año</th><th>Saldo inicio</th><th>Inyección neta</th><th>Ganancia del bot</th><th>Crecimiento del año</th><th>Peor caída en el año</th><th>Saldo fin (mediana)</th><th>Saldo fin (peor 5 %)</th><th>Saldo fin (mejor 5 %)</th></tr>{iny}</table>
-<p class="nota">Las cinco primeras columnas son de la mediana. Como los escenarios se eligen por el saldo de 2041, hasta 2031 el
-camino "mejor 5 %" va por debajo de la mediana.</p>
-<h3>Del peor al mejor caso: saldo de la cuenta real a fin de 2033</h3>
-<table><tr><th>Escenario</th><th>Peor de todos</th><th>Peor 5 %</th><th>Mediana</th><th>Mejor 5 %</th><th>Mejor de todos</th><th>Peor caída del bot 2027–2033 (típica / 1 de cada 20 / la peor)</th></tr>{extremos}</table>
-<p class="nota">La peor caída se mide con saldos de fin de mes y sin contar las inyecciones. En el backtest diario, la peor caída fue
-{RM['ultimate']['caida_backtest_pct']:.0f} % con Ultimate, {RM['media']['caida_backtest_pct']:.0f} % con la mitad del Ultimate y
-{RM['prudente']['caida_backtest_pct']:.0f} % con el perfil prudente. Bajar el riesgo cuesta poco: casi todo el crecimiento de los
-primeros años viene de las inyecciones, no del bot.</p>
-<p class="nota"><b>El peor caso de todo:</b> la primera cuenta de fondeo se quema antes del primer retiro y no hay con qué
-recomprarla; no hay inyecciones y la cuenta real depende solo de sus $2,500 iniciales. Aun si el bot de la cuenta real pierde 20 %
-cada año, las inyecciones de GFT la mantienen por encima de $250,000 en 2033 en el 95 % de las simulaciones.</p>
-
-<h2>7. Fondo de inversión con IA (plan 2033; no es una oferta)</h2>
+<h2>6. Fondo de inversión con IA (plan 2033; no es una oferta)</h2>
 <p><b>El fondo no existe todavía y no se aceptan inversiones.</b> Se lanzará en 2033 solo después de obtener asesoría legal en
 Panamá y las licencias de la Superintendencia del Mercado de Valores (SMV), y se presentará con resultados en vivo verificados
 desde 2027, nunca con backtests. Estructura prevista: fondo privado (Acuerdo 5-2004 de la SMV) solo para inversionistas
