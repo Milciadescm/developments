@@ -71,6 +71,11 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   + CC_FVG2FVG 1 %, con freno (tras 2 pérdidas seguidas la mitad; bajo el 80 % del máximo, una quinta parte). Backtest
   nov 2022 - dic 2026: +278 %/año, peor caída 20.8 % (`fibfvg/ruina.py`). Ultimate x1.5 rechazado; x2 opcional, no por defecto.
   Por encima de unos $5-10M el broker y la liquidez limitan el lote: revisar al llegar. En prueba de 1 año en demo antes de usarse en real.
+- Reparto a $5M (decisión del 16 dic 2026, `fibfvg/reparto_5m.py`): al llegar la cuenta real a $5M se abren 5 cuentas de $1M
+  (repartidas en al menos 2 brokers, para no depender de uno solo y dividir el lote por orden entre 5), cada una con el bot
+  Ultimate; a fin de cada mes lo que pase de $1M en cada cuenta va al banco (tope de $1M por cuenta). Backtest con saldos de
+  fin de mes: caída total 6.2 % (vs 13.5 % sin tope), unos $644K al mes de ganancia media. Si se quiere menos riesgo:
+  3 Ultimate + 2 Prudente con freno (caída 5.0 %, $466K al mes).
 
 ## Reglas aprobadas el 9 dic 2026
 - Deuda total máxima: 1/3 del patrimonio guardado en el banco (garantía; ese patrimonio nunca se invierte).

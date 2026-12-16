@@ -1,0 +1,83 @@
+{
+ "nota": "hipotético; saldos de fin de mes; ver encabezado",
+ "res": {
+  "5 Ultimate": {
+   "anual_pct": 278.5,
+   "caida_pct": 13.5,
+   "peor_mes_pct": -13.5,
+   "peor_mes_usd": -111243145,
+   "con_tope_1M": {
+    "final": 36575272,
+    "ganancia_media_mes": 644393,
+    "peor_mes_usd": -677086,
+    "caida_pct": 6.2,
+    "banco_final": 31575272
+   }
+  },
+  "4 Ultimate + 1 banco": {
+   "anual_pct": 258.5,
+   "caida_pct": 13.5,
+   "peor_mes_pct": -13.5,
+   "peor_mes_usd": -88994516,
+   "con_tope_1M": {
+    "final": 30260218,
+    "ganancia_media_mes": 515515,
+    "peor_mes_usd": -541669,
+    "caida_pct": 5.6,
+    "banco_final": 26260218
+   }
+  },
+  "3 Ultimate + 2 Prudente con freno": {
+   "anual_pct": 235.5,
+   "caida_pct": 13.3,
+   "peor_mes_pct": -13.3,
+   "peor_mes_usd": -67198993,
+   "con_tope_1M": {
+    "final": 27814398,
+    "ganancia_media_mes": 465600,
+    "peor_mes_usd": -488559,
+    "caida_pct": 5.0,
+    "banco_final": 22814398
+   }
+  },
+  "3 Ultimate + 1 Prudente con freno + 1 banco": {
+   "anual_pct": 234.9,
+   "caida_pct": 13.4,
+   "peor_mes_pct": -13.4,
+   "peor_mes_usd": -66972440,
+   "con_tope_1M": {
+    "final": 25879781,
+    "ganancia_media_mes": 426118,
+    "peor_mes_usd": -447406,
+    "caida_pct": 4.7,
+    "banco_final": 21879781
+   }
+  },
+  "2 Ultimate + 2 Prudente con freno + 1 banco": {
+   "anual_pct": 204.6,
+   "caida_pct": 13.2,
+   "peor_mes_pct": -13.2,
+   "peor_mes_usd": -44950363,
+   "con_tope_1M": {
+    "final": 21499343,
+    "ganancia_media_mes": 336721,
+    "peor_mes_usd": -353142,
+    "caida_pct": 4.2,
+    "banco_final": 17499343
+   }
+  },
+  "5 Prudente con freno": {
+   "anual_pct": 56.6,
+   "caida_pct": 5.4,
+   "peor_mes_pct": -5.1,
+   "peor_mes_usd": -1132763,
+   "con_tope_1M": {
+    "final": 14673086,
+    "ganancia_media_mes": 197410,
+    "peor_mes_usd": -255188,
+    "caida_pct": 4.3,
+    "banco_final": 9673086
+   }
+  }
+ }
+}
