@@ -66,9 +66,11 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   Recompra: una cuenta quemada se recompra desde la cuenta real (dejando al menos $2,500); si se queman todas dos veces en
   6 meses, 3 meses sin recomprar. Sigue así hasta que la cuenta real llegue a $500K o gane más de $10K al mes por sí sola;
   entonces se decide la estrategia siguiente (goteo, activos duros, distribuir el bot con nuestros resultados).
-- Cuenta real (13 dic 2026; ajuste del 16 dic, `fibfvg/completo_real.py`): perfil Ultimate de CC_Mezcla 3.11 (Bot 24 h 4 % sin BTC +
-  BSL BTC 4.5 % con freno, oro desde $5K) + CC_FVG2FVG 1 % por debajo de $100K; desde $100K perfil prudente (1 % + 1.5 %, stop 10 %)
-  + CC_FVG2FVG 0.5 %. En prueba de 1 año en demo antes de usarse en real.
+- Cuenta real (13 dic 2026; ajuste del 16 dic, `fibfvg/completo_real.py`): perfil Ultimate SIEMPRE (decisión del 16 dic 2026,
+  sin bajar a prudente desde $100K) de CC_Mezcla 3.11: Bot 24 h 4 % sin BTC + BSL BTC 4.5 % + oro desde $5K (1 % + 0.5 %)
+  + CC_FVG2FVG 1 %, con freno (tras 2 pérdidas seguidas la mitad; bajo el 80 % del máximo, una quinta parte). Backtest
+  nov 2022 - dic 2026: +278 %/año, peor caída 20.8 % (`fibfvg/ruina.py`). Ultimate x1.5 rechazado; x2 opcional, no por defecto.
+  Por encima de unos $5-10M el broker y la liquidez limitan el lote: revisar al llegar. En prueba de 1 año en demo antes de usarse en real.
 
 ## Reglas aprobadas el 9 dic 2026
 - Deuda total máxima: 1/3 del patrimonio guardado en el banco (garantía; ese patrimonio nunca se invierte).
