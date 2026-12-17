@@ -1,0 +1,1132 @@
+{
+ "10a | diario | E1 al cierre del MSS | 0.25 % (≈100 pips oro)": {
+  "n": 194,
+  "R": -0.081,
+  "t": -3.06,
+  "aciertos": 81,
+  "m1": -0.07,
+  "m2": -0.092,
+  "caida_pct_075": 12.7,
+  "por_mes": 1.6
+ },
+ "10a | diario | E1 al cierre del MSS | 0.5 % (≈200 pips oro)": {
+  "n": 194,
+  "R": -0.07,
+  "t": -2.16,
+  "aciertos": 80,
+  "m1": -0.067,
+  "m2": -0.074,
+  "caida_pct_075": 12.8,
+  "por_mes": 1.6
+ },
+ "10a | diario | E1 al cierre del MSS | 1R": {
+  "n": 194,
+  "R": -0.034,
+  "t": -0.51,
+  "aciertos": 49,
+  "m1": -0.116,
+  "m2": 0.048,
+  "caida_pct_075": 9.3,
+  "por_mes": 1.6
+ },
+ "10a | diario | E1 al cierre del MSS | 2R": {
+  "n": 194,
+  "R": 0.113,
+  "t": 1.27,
+  "aciertos": 45,
+  "m1": 0.092,
+  "m2": 0.134,
+  "caida_pct_075": 8.2,
+  "por_mes": 1.6
+ },
+ "10a | diario | E1 al cierre del MSS | DOL": {
+  "n": 143,
+  "R": 0.056,
+  "t": 0.57,
+  "aciertos": 51,
+  "m1": -0.049,
+  "m2": 0.156,
+  "caida_pct_075": 7.5,
+  "por_mes": 1.3
+ },
+ "10a | diario | E2 límite en el FVG | 0.25 % (≈100 pips oro)": {
+  "n": 70,
+  "R": -0.219,
+  "t": -3.6,
+  "aciertos": 73,
+  "m1": -0.111,
+  "m2": -0.348,
+  "caida_pct_075": 12.7,
+  "por_mes": 0.6
+ },
+ "10a | diario | E2 límite en el FVG | 0.5 % (≈200 pips oro)": {
+  "n": 70,
+  "R": -0.159,
+  "t": -2.3,
+  "aciertos": 71,
+  "m1": -0.039,
+  "m2": -0.301,
+  "caida_pct_075": 10.9,
+  "por_mes": 0.6
+ },
+ "10a | diario | E2 límite en el FVG | 1R": {
+  "n": 70,
+  "R": -0.243,
+  "t": -2.2,
+  "aciertos": 40,
+  "m1": -0.184,
+  "m2": -0.312,
+  "caida_pct_075": 14.6,
+  "por_mes": 0.6
+ },
+ "10a | diario | E2 límite en el FVG | 2R": {
+  "n": 70,
+  "R": -0.109,
+  "t": -0.75,
+  "aciertos": 37,
+  "m1": -0.079,
+  "m2": -0.145,
+  "caida_pct_075": 12.0,
+  "por_mes": 0.6
+ },
+ "10a | diario | E2 límite en el FVG | DOL": {
+  "n": 66,
+  "R": -0.207,
+  "t": -1.36,
+  "aciertos": 44,
+  "m1": -0.17,
+  "m2": -0.249,
+  "caida_pct_075": 14.6,
+  "por_mes": 0.6
+ },
+ "10a | diario | E3 límite en el OB | 0.25 % (≈100 pips oro)": {
+  "n": 59,
+  "R": -0.293,
+  "t": -3.87,
+  "aciertos": 64,
+  "m1": -0.272,
+  "m2": -0.314,
+  "caida_pct_075": 13.5,
+  "por_mes": 0.5
+ },
+ "10a | diario | E3 límite en el OB | 0.5 % (≈200 pips oro)": {
+  "n": 59,
+  "R": -0.245,
+  "t": -2.71,
+  "aciertos": 59,
+  "m1": -0.23,
+  "m2": -0.261,
+  "caida_pct_075": 12.2,
+  "por_mes": 0.5
+ },
+ "10a | diario | E3 límite en el OB | 1R": {
+  "n": 59,
+  "R": -0.3,
+  "t": -2.34,
+  "aciertos": 37,
+  "m1": -0.263,
+  "m2": -0.338,
+  "caida_pct_075": 14.7,
+  "por_mes": 0.5
+ },
+ "10a | diario | E3 límite en el OB | 2R": {
+  "n": 59,
+  "R": -0.17,
+  "t": -0.96,
+  "aciertos": 31,
+  "m1": -0.084,
+  "m2": -0.259,
+  "caida_pct_075": 13.5,
+  "por_mes": 0.5
+ },
+ "10a | diario | E3 límite en el OB | DOL": {
+  "n": 56,
+  "R": -0.027,
+  "t": -0.1,
+  "aciertos": 27,
+  "m1": 0.138,
+  "m2": -0.204,
+  "caida_pct_075": 14.5,
+  "por_mes": 0.5
+ },
+ "10a | intradia | E1 al cierre del MSS | 0.25 % (≈100 pips oro)": {
+  "n": 569,
+  "R": -0.061,
+  "t": -2.09,
+  "aciertos": 71,
+  "m1": -0.045,
+  "m2": -0.075,
+  "caida_pct_075": 28.6,
+  "por_mes": 16.6
+ },
+ "10a | intradia | E1 al cierre del MSS | 0.5 % (≈200 pips oro)": {
+  "n": 569,
+  "R": -0.048,
+  "t": -1.21,
+  "aciertos": 58,
+  "m1": 0.002,
+  "m2": -0.091,
+  "caida_pct_075": 28.3,
+  "por_mes": 16.6
+ },
+ "10a | intradia | E1 al cierre del MSS | 1R": {
+  "n": 569,
+  "R": -0.035,
+  "t": -0.86,
+  "aciertos": 52,
+  "m1": 0.0,
+  "m2": -0.065,
+  "caida_pct_075": 23.8,
+  "por_mes": 16.6
+ },
+ "10a | intradia | E1 al cierre del MSS | 2R": {
+  "n": 569,
+  "R": 0.042,
+  "t": 0.77,
+  "aciertos": 42,
+  "m1": 0.078,
+  "m2": 0.011,
+  "caida_pct_075": 22.3,
+  "por_mes": 16.6
+ },
+ "10a | intradia | E1 al cierre del MSS | DOL": {
+  "n": 430,
+  "R": -0.059,
+  "t": -0.84,
+  "aciertos": 45,
+  "m1": -0.0,
+  "m2": -0.113,
+  "caida_pct_075": 41.5,
+  "por_mes": 12.5
+ },
+ "10a | intradia | E2 límite en el FVG | 0.25 % (≈100 pips oro)": {
+  "n": 163,
+  "R": -0.279,
+  "t": -4.53,
+  "aciertos": 55,
+  "m1": -0.287,
+  "m2": -0.274,
+  "caida_pct_075": 34.1,
+  "por_mes": 4.9
+ },
+ "10a | intradia | E2 límite en el FVG | 0.5 % (≈200 pips oro)": {
+  "n": 163,
+  "R": -0.159,
+  "t": -1.89,
+  "aciertos": 46,
+  "m1": -0.112,
+  "m2": -0.191,
+  "caida_pct_075": 19.5,
+  "por_mes": 4.9
+ },
+ "10a | intradia | E2 límite en el FVG | 1R": {
+  "n": 163,
+  "R": -0.255,
+  "t": -3.35,
+  "aciertos": 42,
+  "m1": -0.183,
+  "m2": -0.303,
+  "caida_pct_075": 31.5,
+  "por_mes": 4.9
+ },
+ "10a | intradia | E2 límite en el FVG | 2R": {
+  "n": 163,
+  "R": -0.135,
+  "t": -1.27,
+  "aciertos": 33,
+  "m1": -0.048,
+  "m2": -0.193,
+  "caida_pct_075": 18.0,
+  "por_mes": 4.9
+ },
+ "10a | intradia | E2 límite en el FVG | DOL": {
+  "n": 154,
+  "R": -0.088,
+  "t": -0.64,
+  "aciertos": 35,
+  "m1": -0.211,
+  "m2": -0.007,
+  "caida_pct_075": 13.6,
+  "por_mes": 4.6
+ },
+ "10a | intradia | E3 límite en el OB | 0.25 % (≈100 pips oro)": {
+  "n": 209,
+  "R": -0.257,
+  "t": -3.95,
+  "aciertos": 52,
+  "m1": -0.285,
+  "m2": -0.233,
+  "caida_pct_075": 40.9,
+  "por_mes": 6.1
+ },
+ "10a | intradia | E3 límite en el OB | 0.5 % (≈200 pips oro)": {
+  "n": 209,
+  "R": -0.261,
+  "t": -3.26,
+  "aciertos": 39,
+  "m1": -0.272,
+  "m2": -0.251,
+  "caida_pct_075": 41.3,
+  "por_mes": 6.1
+ },
+ "10a | intradia | E3 límite en el OB | 1R": {
+  "n": 209,
+  "R": -0.287,
+  "t": -4.18,
+  "aciertos": 42,
+  "m1": -0.365,
+  "m2": -0.22,
+  "caida_pct_075": 46.4,
+  "por_mes": 6.1
+ },
+ "10a | intradia | E3 límite en el OB | 2R": {
+  "n": 209,
+  "R": -0.156,
+  "t": -1.62,
+  "aciertos": 33,
+  "m1": -0.324,
+  "m2": -0.01,
+  "caida_pct_075": 27.3,
+  "por_mes": 6.1
+ },
+ "10a | intradia | E3 límite en el OB | DOL": {
+  "n": 190,
+  "R": -0.149,
+  "t": -0.98,
+  "aciertos": 27,
+  "m1": -0.194,
+  "m2": -0.112,
+  "caida_pct_075": 28.5,
+  "por_mes": 5.6
+ },
+ "5a | diario | E1 al cierre del MSS | 0.25 % (≈100 pips oro)": {
+  "n": 97,
+  "R": -0.092,
+  "t": -2.45,
+  "aciertos": 87,
+  "m1": -0.114,
+  "m2": -0.072,
+  "caida_pct_075": 6.8,
+  "por_mes": 1.7
+ },
+ "5a | diario | E1 al cierre del MSS | 0.5 % (≈200 pips oro)": {
+  "n": 97,
+  "R": -0.074,
+  "t": -1.7,
+  "aciertos": 84,
+  "m1": -0.084,
+  "m2": -0.064,
+  "caida_pct_075": 5.4,
+  "por_mes": 1.7
+ },
+ "5a | diario | E1 al cierre del MSS | 1R": {
+  "n": 97,
+  "R": 0.048,
+  "t": 0.52,
+  "aciertos": 53,
+  "m1": 0.097,
+  "m2": 0.004,
+  "caida_pct_075": 3.6,
+  "por_mes": 1.7
+ },
+ "5a | diario | E1 al cierre del MSS | 2R": {
+  "n": 97,
+  "R": 0.134,
+  "t": 1.06,
+  "aciertos": 45,
+  "m1": 0.363,
+  "m2": -0.072,
+  "caida_pct_075": 4.3,
+  "por_mes": 1.7
+ },
+ "5a | diario | E1 al cierre del MSS | DOL": {
+  "n": 75,
+  "R": 0.124,
+  "t": 0.94,
+  "aciertos": 52,
+  "m1": 0.211,
+  "m2": 0.025,
+  "caida_pct_075": 3.4,
+  "por_mes": 1.3
+ },
+ "5a | diario | E2 límite en el FVG | 0.25 % (≈100 pips oro)": {
+  "n": 32,
+  "R": -0.348,
+  "t": -3.64,
+  "aciertos": 62,
+  "m1": -0.266,
+  "m2": -0.404,
+  "caida_pct_075": 8.5,
+  "por_mes": 0.6
+ },
+ "5a | diario | E2 límite en el FVG | 0.5 % (≈200 pips oro)": {
+  "n": 32,
+  "R": -0.301,
+  "t": -2.93,
+  "aciertos": 62,
+  "m1": -0.201,
+  "m2": -0.37,
+  "caida_pct_075": 7.5,
+  "por_mes": 0.6
+ },
+ "5a | diario | E2 límite en el FVG | 1R": {
+  "n": 32,
+  "R": -0.312,
+  "t": -1.92,
+  "aciertos": 38,
+  "m1": -0.359,
+  "m2": -0.28,
+  "caida_pct_075": 7.5,
+  "por_mes": 0.6
+ },
+ "5a | diario | E2 límite en el FVG | 2R": {
+  "n": 32,
+  "R": -0.145,
+  "t": -0.67,
+  "aciertos": 38,
+  "m1": -0.116,
+  "m2": -0.165,
+  "caida_pct_075": 5.0,
+  "por_mes": 0.6
+ },
+ "5a | diario | E2 límite en el FVG | DOL": {
+  "n": 30,
+  "R": -0.224,
+  "t": -1.1,
+  "aciertos": 47,
+  "m1": -0.168,
+  "m2": -0.266,
+  "caida_pct_075": 6.4,
+  "por_mes": 0.5
+ },
+ "5a | diario | E3 límite en el OB | 0.25 % (≈100 pips oro)": {
+  "n": 29,
+  "R": -0.314,
+  "t": -2.94,
+  "aciertos": 62,
+  "m1": -0.19,
+  "m2": -0.447,
+  "caida_pct_075": 7.2,
+  "por_mes": 0.5
+ },
+ "5a | diario | E3 límite en el OB | 0.5 % (≈200 pips oro)": {
+  "n": 29,
+  "R": -0.261,
+  "t": -2.1,
+  "aciertos": 59,
+  "m1": -0.152,
+  "m2": -0.378,
+  "caida_pct_075": 6.5,
+  "por_mes": 0.5
+ },
+ "5a | diario | E3 límite en el OB | 1R": {
+  "n": 29,
+  "R": -0.338,
+  "t": -1.88,
+  "aciertos": 34,
+  "m1": -0.24,
+  "m2": -0.444,
+  "caida_pct_075": 7.4,
+  "por_mes": 0.5
+ },
+ "5a | diario | E3 límite en el OB | 2R": {
+  "n": 29,
+  "R": -0.259,
+  "t": -1.07,
+  "aciertos": 28,
+  "m1": -0.04,
+  "m2": -0.493,
+  "caida_pct_075": 7.9,
+  "por_mes": 0.5
+ },
+ "5a | diario | E3 límite en el OB | DOL": {
+  "n": 27,
+  "R": -0.204,
+  "t": -0.6,
+  "aciertos": 22,
+  "m1": 0.275,
+  "m2": -0.802,
+  "caida_pct_075": 8.6,
+  "por_mes": 0.5
+ },
+ "5a | intradia | E1 al cierre del MSS | 0.25 % (≈100 pips oro)": {
+  "n": 569,
+  "R": -0.061,
+  "t": -2.09,
+  "aciertos": 71,
+  "m1": -0.045,
+  "m2": -0.075,
+  "caida_pct_075": 28.6,
+  "por_mes": 16.6
+ },
+ "5a | intradia | E1 al cierre del MSS | 0.5 % (≈200 pips oro)": {
+  "n": 569,
+  "R": -0.048,
+  "t": -1.21,
+  "aciertos": 58,
+  "m1": 0.002,
+  "m2": -0.091,
+  "caida_pct_075": 28.3,
+  "por_mes": 16.6
+ },
+ "5a | intradia | E1 al cierre del MSS | 1R": {
+  "n": 569,
+  "R": -0.035,
+  "t": -0.86,
+  "aciertos": 52,
+  "m1": 0.0,
+  "m2": -0.065,
+  "caida_pct_075": 23.8,
+  "por_mes": 16.6
+ },
+ "5a | intradia | E1 al cierre del MSS | 2R": {
+  "n": 569,
+  "R": 0.042,
+  "t": 0.77,
+  "aciertos": 42,
+  "m1": 0.078,
+  "m2": 0.011,
+  "caida_pct_075": 22.3,
+  "por_mes": 16.6
+ },
+ "5a | intradia | E1 al cierre del MSS | DOL": {
+  "n": 430,
+  "R": -0.059,
+  "t": -0.84,
+  "aciertos": 45,
+  "m1": -0.0,
+  "m2": -0.113,
+  "caida_pct_075": 41.5,
+  "por_mes": 12.5
+ },
+ "5a | intradia | E2 límite en el FVG | 0.25 % (≈100 pips oro)": {
+  "n": 163,
+  "R": -0.279,
+  "t": -4.53,
+  "aciertos": 55,
+  "m1": -0.287,
+  "m2": -0.274,
+  "caida_pct_075": 34.1,
+  "por_mes": 4.9
+ },
+ "5a | intradia | E2 límite en el FVG | 0.5 % (≈200 pips oro)": {
+  "n": 163,
+  "R": -0.159,
+  "t": -1.89,
+  "aciertos": 46,
+  "m1": -0.112,
+  "m2": -0.191,
+  "caida_pct_075": 19.5,
+  "por_mes": 4.9
+ },
+ "5a | intradia | E2 límite en el FVG | 1R": {
+  "n": 163,
+  "R": -0.255,
+  "t": -3.35,
+  "aciertos": 42,
+  "m1": -0.183,
+  "m2": -0.303,
+  "caida_pct_075": 31.5,
+  "por_mes": 4.9
+ },
+ "5a | intradia | E2 límite en el FVG | 2R": {
+  "n": 163,
+  "R": -0.135,
+  "t": -1.27,
+  "aciertos": 33,
+  "m1": -0.048,
+  "m2": -0.193,
+  "caida_pct_075": 18.0,
+  "por_mes": 4.9
+ },
+ "5a | intradia | E2 límite en el FVG | DOL": {
+  "n": 154,
+  "R": -0.088,
+  "t": -0.64,
+  "aciertos": 35,
+  "m1": -0.211,
+  "m2": -0.007,
+  "caida_pct_075": 13.6,
+  "por_mes": 4.6
+ },
+ "5a | intradia | E3 límite en el OB | 0.25 % (≈100 pips oro)": {
+  "n": 209,
+  "R": -0.257,
+  "t": -3.95,
+  "aciertos": 52,
+  "m1": -0.285,
+  "m2": -0.233,
+  "caida_pct_075": 40.9,
+  "por_mes": 6.1
+ },
+ "5a | intradia | E3 límite en el OB | 0.5 % (≈200 pips oro)": {
+  "n": 209,
+  "R": -0.261,
+  "t": -3.26,
+  "aciertos": 39,
+  "m1": -0.272,
+  "m2": -0.251,
+  "caida_pct_075": 41.3,
+  "por_mes": 6.1
+ },
+ "5a | intradia | E3 límite en el OB | 1R": {
+  "n": 209,
+  "R": -0.287,
+  "t": -4.18,
+  "aciertos": 42,
+  "m1": -0.365,
+  "m2": -0.22,
+  "caida_pct_075": 46.4,
+  "por_mes": 6.1
+ },
+ "5a | intradia | E3 límite en el OB | 2R": {
+  "n": 209,
+  "R": -0.156,
+  "t": -1.62,
+  "aciertos": 33,
+  "m1": -0.324,
+  "m2": -0.01,
+  "caida_pct_075": 27.3,
+  "por_mes": 6.1
+ },
+ "5a | intradia | E3 límite en el OB | DOL": {
+  "n": 190,
+  "R": -0.149,
+  "t": -0.98,
+  "aciertos": 27,
+  "m1": -0.194,
+  "m2": -0.112,
+  "caida_pct_075": 28.5,
+  "por_mes": 5.6
+ },
+ "2a | diario | E1 al cierre del MSS | 0.25 % (≈100 pips oro)": {
+  "n": 37,
+  "R": -0.116,
+  "t": -1.76,
+  "aciertos": 84,
+  "m1": -0.109,
+  "m2": -0.124,
+  "caida_pct_075": 3.8,
+  "por_mes": 1.7
+ },
+ "2a | diario | E1 al cierre del MSS | 0.5 % (≈200 pips oro)": {
+  "n": 37,
+  "R": -0.126,
+  "t": -1.6,
+  "aciertos": 78,
+  "m1": -0.114,
+  "m2": -0.138,
+  "caida_pct_075": 4.5,
+  "por_mes": 1.7
+ },
+ "2a | diario | E1 al cierre del MSS | 1R": {
+  "n": 37,
+  "R": -0.124,
+  "t": -0.81,
+  "aciertos": 43,
+  "m1": -0.07,
+  "m2": -0.18,
+  "caida_pct_075": 6.8,
+  "por_mes": 1.7
+ },
+ "2a | diario | E1 al cierre del MSS | 2R": {
+  "n": 37,
+  "R": -0.173,
+  "t": -0.89,
+  "aciertos": 32,
+  "m1": -0.278,
+  "m2": -0.063,
+  "caida_pct_075": 8.0,
+  "por_mes": 1.7
+ },
+ "2a | diario | E1 al cierre del MSS | DOL": {
+  "n": 26,
+  "R": -0.096,
+  "t": -0.52,
+  "aciertos": 50,
+  "m1": -0.09,
+  "m2": -0.103,
+  "caida_pct_075": 3.6,
+  "por_mes": 1.2
+ },
+ "2a | diario | E2 límite en el FVG | 0.25 % (≈100 pips oro)": {
+  "n": 14,
+  "R": -0.565,
+  "t": -3.78,
+  "aciertos": 43,
+  "m1": -0.674,
+  "m2": -0.484,
+  "caida_pct_075": 5.9,
+  "por_mes": 0.6
+ },
+ "2a | diario | E2 límite en el FVG | 0.5 % (≈200 pips oro)": {
+  "n": 14,
+  "R": -0.538,
+  "t": -3.38,
+  "aciertos": 43,
+  "m1": -0.644,
+  "m2": -0.458,
+  "caida_pct_075": 5.6,
+  "por_mes": 0.6
+ },
+ "2a | diario | E2 límite en el FVG | 1R": {
+  "n": 14,
+  "R": -0.504,
+  "t": -2.15,
+  "aciertos": 29,
+  "m1": -0.829,
+  "m2": -0.261,
+  "caida_pct_075": 5.3,
+  "por_mes": 0.6
+ },
+ "2a | diario | E2 límite en el FVG | 2R": {
+  "n": 14,
+  "R": -0.424,
+  "t": -1.43,
+  "aciertos": 29,
+  "m1": -0.829,
+  "m2": -0.12,
+  "caida_pct_075": 4.5,
+  "por_mes": 0.6
+ },
+ "2a | diario | E2 límite en el FVG | DOL": {
+  "n": 12,
+  "R": -0.353,
+  "t": -1.32,
+  "aciertos": 42,
+  "m1": -0.783,
+  "m2": -0.045,
+  "caida_pct_075": 3.2,
+  "por_mes": 0.6
+ },
+ "2a | diario | E3 límite en el OB | 0.25 % (≈100 pips oro)": {
+  "n": 11,
+  "R": -0.5,
+  "t": -2.77,
+  "aciertos": 45,
+  "m1": -0.538,
+  "m2": -0.433,
+  "caida_pct_075": 4.3,
+  "por_mes": 0.6
+ },
+ "2a | diario | E3 límite en el OB | 0.5 % (≈200 pips oro)": {
+  "n": 11,
+  "R": -0.439,
+  "t": -2.17,
+  "aciertos": 45,
+  "m1": -0.49,
+  "m2": -0.35,
+  "caida_pct_075": 4.0,
+  "por_mes": 0.6
+ },
+ "2a | diario | E3 límite en el OB | 1R": {
+  "n": 11,
+  "R": -0.651,
+  "t": -2.66,
+  "aciertos": 18,
+  "m1": -0.728,
+  "m2": -0.516,
+  "caida_pct_075": 6.1,
+  "por_mes": 0.6
+ },
+ "2a | diario | E3 límite en el OB | 2R": {
+  "n": 11,
+  "R": -0.896,
+  "t": -7.45,
+  "aciertos": 9,
+  "m1": -0.827,
+  "m2": -1.016,
+  "caida_pct_075": 7.6,
+  "por_mes": 0.6
+ },
+ "2a | diario | E3 límite en el OB | DOL": {
+  "n": 10,
+  "R": -0.757,
+  "t": -2.92,
+  "aciertos": 10,
+  "m1": -0.585,
+  "m2": -1.016,
+  "caida_pct_075": 6.9,
+  "por_mes": 0.5
+ },
+ "2a | intradia | E1 al cierre del MSS | 0.25 % (≈100 pips oro)": {
+  "n": 415,
+  "R": -0.06,
+  "t": -1.7,
+  "aciertos": 70,
+  "m1": -0.033,
+  "m2": -0.087,
+  "caida_pct_075": 21.7,
+  "por_mes": 17.5
+ },
+ "2a | intradia | E1 al cierre del MSS | 0.5 % (≈200 pips oro)": {
+  "n": 415,
+  "R": -0.081,
+  "t": -1.71,
+  "aciertos": 55,
+  "m1": -0.107,
+  "m2": -0.055,
+  "caida_pct_075": 28.1,
+  "por_mes": 17.5
+ },
+ "2a | intradia | E1 al cierre del MSS | 1R": {
+  "n": 415,
+  "R": -0.041,
+  "t": -0.88,
+  "aciertos": 52,
+  "m1": -0.007,
+  "m2": -0.075,
+  "caida_pct_075": 19.9,
+  "por_mes": 17.5
+ },
+ "2a | intradia | E1 al cierre del MSS | 2R": {
+  "n": 415,
+  "R": 0.002,
+  "t": 0.03,
+  "aciertos": 41,
+  "m1": -0.011,
+  "m2": 0.015,
+  "caida_pct_075": 21.1,
+  "por_mes": 17.5
+ },
+ "2a | intradia | E1 al cierre del MSS | DOL": {
+  "n": 310,
+  "R": -0.113,
+  "t": -1.43,
+  "aciertos": 42,
+  "m1": -0.136,
+  "m2": -0.089,
+  "caida_pct_075": 28.5,
+  "por_mes": 13.1
+ },
+ "2a | intradia | E2 límite en el FVG | 0.25 % (≈100 pips oro)": {
+  "n": 123,
+  "R": -0.282,
+  "t": -3.87,
+  "aciertos": 53,
+  "m1": -0.34,
+  "m2": -0.237,
+  "caida_pct_075": 26.5,
+  "por_mes": 5.2
+ },
+ "2a | intradia | E2 límite en el FVG | 0.5 % (≈200 pips oro)": {
+  "n": 123,
+  "R": -0.168,
+  "t": -1.66,
+  "aciertos": 43,
+  "m1": -0.167,
+  "m2": -0.169,
+  "caida_pct_075": 17.6,
+  "por_mes": 5.2
+ },
+ "2a | intradia | E2 límite en el FVG | 1R": {
+  "n": 123,
+  "R": -0.284,
+  "t": -3.3,
+  "aciertos": 40,
+  "m1": -0.301,
+  "m2": -0.272,
+  "caida_pct_075": 26.9,
+  "por_mes": 5.2
+ },
+ "2a | intradia | E2 límite en el FVG | 2R": {
+  "n": 123,
+  "R": -0.131,
+  "t": -1.07,
+  "aciertos": 33,
+  "m1": -0.038,
+  "m2": -0.203,
+  "caida_pct_075": 17.2,
+  "por_mes": 5.2
+ },
+ "2a | intradia | E2 límite en el FVG | DOL": {
+  "n": 117,
+  "R": -0.044,
+  "t": -0.26,
+  "aciertos": 35,
+  "m1": -0.178,
+  "m2": 0.06,
+  "caida_pct_075": 12.0,
+  "por_mes": 4.9
+ },
+ "2a | intradia | E3 límite en el OB | 0.25 % (≈100 pips oro)": {
+  "n": 156,
+  "R": -0.169,
+  "t": -2.17,
+  "aciertos": 55,
+  "m1": -0.121,
+  "m2": -0.226,
+  "caida_pct_075": 22.5,
+  "por_mes": 6.6
+ },
+ "2a | intradia | E3 límite en el OB | 0.5 % (≈200 pips oro)": {
+  "n": 156,
+  "R": -0.195,
+  "t": -2.05,
+  "aciertos": 41,
+  "m1": -0.141,
+  "m2": -0.26,
+  "caida_pct_075": 24.8,
+  "por_mes": 6.6
+ },
+ "2a | intradia | E3 límite en el OB | 1R": {
+  "n": 156,
+  "R": -0.2,
+  "t": -2.49,
+  "aciertos": 46,
+  "m1": -0.218,
+  "m2": -0.177,
+  "caida_pct_075": 25.9,
+  "por_mes": 6.6
+ },
+ "2a | intradia | E3 límite en el OB | 2R": {
+  "n": 156,
+  "R": -0.043,
+  "t": -0.38,
+  "aciertos": 37,
+  "m1": -0.023,
+  "m2": -0.068,
+  "caida_pct_075": 12.8,
+  "por_mes": 6.6
+ },
+ "2a | intradia | E3 límite en el OB | DOL": {
+  "n": 145,
+  "R": -0.071,
+  "t": -0.4,
+  "aciertos": 30,
+  "m1": -0.059,
+  "m2": -0.085,
+  "caida_pct_075": 19.1,
+  "por_mes": 6.1
+ },
+ "1a | diario | E1 al cierre del MSS | 0.25 % (≈100 pips oro)": {
+  "n": 17,
+  "R": -0.132,
+  "t": -1.3,
+  "aciertos": 82,
+  "m1": -0.081,
+  "m2": -0.168,
+  "caida_pct_075": 1.9,
+  "por_mes": 1.7
+ },
+ "1a | diario | E1 al cierre del MSS | 0.5 % (≈200 pips oro)": {
+  "n": 17,
+  "R": -0.15,
+  "t": -1.23,
+  "aciertos": 76,
+  "m1": -0.014,
+  "m2": -0.245,
+  "caida_pct_075": 2.1,
+  "por_mes": 1.7
+ },
+ "1a | diario | E1 al cierre del MSS | 1R": {
+  "n": 17,
+  "R": -0.248,
+  "t": -1.15,
+  "aciertos": 35,
+  "m1": -0.434,
+  "m2": -0.118,
+  "caida_pct_075": 4.7,
+  "por_mes": 1.7
+ },
+ "1a | diario | E1 al cierre del MSS | 2R": {
+  "n": 17,
+  "R": -0.183,
+  "t": -0.71,
+  "aciertos": 35,
+  "m1": -0.387,
+  "m2": -0.041,
+  "caida_pct_075": 4.4,
+  "por_mes": 1.7
+ },
+ "1a | diario | E1 al cierre del MSS | DOL": {
+  "n": 10,
+  "R": -0.203,
+  "t": -0.81,
+  "aciertos": 40,
+  "m1": -0.277,
+  "m2": -0.092,
+  "caida_pct_075": 1.9,
+  "por_mes": 1.0
+ },
+ "1a | diario | E2 límite en el FVG | 0.25 % (≈100 pips oro)": {
+  "n": 7
+ },
+ "1a | diario | E2 límite en el FVG | 0.5 % (≈200 pips oro)": {
+  "n": 7
+ },
+ "1a | diario | E2 límite en el FVG | 1R": {
+  "n": 7
+ },
+ "1a | diario | E2 límite en el FVG | 2R": {
+  "n": 7
+ },
+ "1a | diario | E2 límite en el FVG | DOL": {
+  "n": 6
+ },
+ "1a | diario | E3 límite en el OB | 0.25 % (≈100 pips oro)": {
+  "n": 4
+ },
+ "1a | diario | E3 límite en el OB | 0.5 % (≈200 pips oro)": {
+  "n": 4
+ },
+ "1a | diario | E3 límite en el OB | 1R": {
+  "n": 4
+ },
+ "1a | diario | E3 límite en el OB | 2R": {
+  "n": 4
+ },
+ "1a | diario | E3 límite en el OB | DOL": {
+  "n": 4
+ },
+ "1a | intradia | E1 al cierre del MSS | 0.25 % (≈100 pips oro)": {
+  "n": 209,
+  "R": -0.087,
+  "t": -1.81,
+  "aciertos": 69,
+  "m1": -0.114,
+  "m2": -0.059,
+  "caida_pct_075": 16.7,
+  "por_mes": 17.8
+ },
+ "1a | intradia | E1 al cierre del MSS | 0.5 % (≈200 pips oro)": {
+  "n": 209,
+  "R": -0.055,
+  "t": -0.83,
+  "aciertos": 56,
+  "m1": -0.09,
+  "m2": -0.019,
+  "caida_pct_075": 15.1,
+  "por_mes": 17.8
+ },
+ "1a | intradia | E1 al cierre del MSS | 1R": {
+  "n": 209,
+  "R": -0.075,
+  "t": -1.13,
+  "aciertos": 50,
+  "m1": -0.09,
+  "m2": -0.059,
+  "caida_pct_075": 14.1,
+  "por_mes": 17.8
+ },
+ "1a | intradia | E1 al cierre del MSS | 2R": {
+  "n": 209,
+  "R": 0.015,
+  "t": 0.17,
+  "aciertos": 42,
+  "m1": 0.001,
+  "m2": 0.029,
+  "caida_pct_075": 13.0,
+  "por_mes": 17.8
+ },
+ "1a | intradia | E1 al cierre del MSS | DOL": {
+  "n": 156,
+  "R": -0.089,
+  "t": -0.75,
+  "aciertos": 40,
+  "m1": -0.178,
+  "m2": -0.003,
+  "caida_pct_075": 22.0,
+  "por_mes": 13.3
+ },
+ "1a | intradia | E2 límite en el FVG | 0.25 % (≈100 pips oro)": {
+  "n": 69,
+  "R": -0.237,
+  "t": -2.38,
+  "aciertos": 55,
+  "m1": -0.351,
+  "m2": -0.127,
+  "caida_pct_075": 12.3,
+  "por_mes": 5.9
+ },
+ "1a | intradia | E2 límite en el FVG | 0.5 % (≈200 pips oro)": {
+  "n": 69,
+  "R": -0.169,
+  "t": -1.2,
+  "aciertos": 41,
+  "m1": -0.343,
+  "m2": -0.001,
+  "caida_pct_075": 8.8,
+  "por_mes": 5.9
+ },
+ "1a | intradia | E2 límite en el FVG | 1R": {
+  "n": 69,
+  "R": -0.272,
+  "t": -2.38,
+  "aciertos": 39,
+  "m1": -0.459,
+  "m2": -0.09,
+  "caida_pct_075": 14.5,
+  "por_mes": 5.9
+ },
+ "1a | intradia | E2 límite en el FVG | 2R": {
+  "n": 69,
+  "R": -0.203,
+  "t": -1.28,
+  "aciertos": 29,
+  "m1": -0.409,
+  "m2": -0.004,
+  "caida_pct_075": 11.1,
+  "por_mes": 5.9
+ },
+ "1a | intradia | E2 límite en el FVG | DOL": {
+  "n": 66,
+  "R": 0.06,
+  "t": 0.24,
+  "aciertos": 35,
+  "m1": -0.308,
+  "m2": 0.406,
+  "caida_pct_075": 8.9,
+  "por_mes": 5.6
+ },
+ "1a | intradia | E3 límite en el OB | 0.25 % (≈100 pips oro)": {
+  "n": 71,
+  "R": -0.226,
+  "t": -2.0,
+  "aciertos": 52,
+  "m1": -0.291,
+  "m2": -0.143,
+  "caida_pct_075": 12.5,
+  "por_mes": 6.1
+ },
+ "1a | intradia | E3 límite en el OB | 0.5 % (≈200 pips oro)": {
+  "n": 71,
+  "R": -0.26,
+  "t": -1.84,
+  "aciertos": 38,
+  "m1": -0.279,
+  "m2": -0.236,
+  "caida_pct_075": 14.1,
+  "por_mes": 6.1
+ },
+ "1a | intradia | E3 límite en el OB | 1R": {
+  "n": 71,
+  "R": -0.177,
+  "t": -1.49,
+  "aciertos": 46,
+  "m1": -0.192,
+  "m2": -0.158,
+  "caida_pct_075": 10.2,
+  "por_mes": 6.1
+ },
+ "1a | intradia | E3 límite en el OB | 2R": {
+  "n": 71,
+  "R": -0.068,
+  "t": -0.4,
+  "aciertos": 35,
+  "m1": -0.223,
+  "m2": 0.132,
+  "caida_pct_075": 7.2,
+  "por_mes": 6.1
+ },
+ "1a | intradia | E3 límite en el OB | DOL": {
+  "n": 67,
+  "R": -0.085,
+  "t": -0.28,
+  "aciertos": 24,
+  "m1": 0.257,
+  "m2": -0.507,
+  "caida_pct_075": 15.7,
+  "por_mes": 5.8
+ }
+}

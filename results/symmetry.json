@@ -1,0 +1,188 @@
+{
+ "real (V2)": {
+  "3 mercados": {
+   "n": 70,
+   "R": 0.464,
+   "t": 2.12,
+   "aciertos": 61,
+   "mitad1": 0.453,
+   "mitad2": 0.477,
+   "suma_R": 32.5
+  },
+  "5 mercados": {
+   "n": 112,
+   "R": 0.349,
+   "t": 2.38,
+   "aciertos": 63,
+   "mitad1": 0.318,
+   "mitad2": 0.384,
+   "suma_R": 39.1
+  },
+  "compras (3 mercados)": {
+   "n": 59,
+   "R": 0.471,
+   "t": 1.84,
+   "aciertos": 59,
+   "mitad1": 0.455,
+   "mitad2": 0.496,
+   "suma_R": 27.8
+  },
+  "ventas (3 mercados)": {
+   "n": 11,
+   "R": 0.426,
+   "t": 1.77,
+   "aciertos": 73,
+   "mitad1": 0.419,
+   "mitad2": 0.427,
+   "suma_R": 4.7
+  }
+ },
+ "espejo (V2 en el gráfico invertido)": {
+  "3 mercados": {
+   "n": 54,
+   "R": 0.588,
+   "t": 2.09,
+   "aciertos": 61,
+   "mitad1": 0.529,
+   "mitad2": 0.661,
+   "suma_R": 31.7
+  },
+  "5 mercados": {
+   "n": 83,
+   "R": 0.403,
+   "t": 2.07,
+   "aciertos": 59,
+   "mitad1": 0.386,
+   "mitad2": 0.422,
+   "suma_R": 33.5
+  },
+  "compras (3 mercados)": {
+   "n": 7,
+   "R": 0.429,
+   "t": 1.19,
+   "aciertos": 71,
+   "mitad1": null,
+   "mitad2": 0.429,
+   "suma_R": 3.0
+  },
+  "ventas (3 mercados)": {
+   "n": 47,
+   "R": 0.611,
+   "t": 1.91,
+   "aciertos": 60,
+   "mitad1": 0.529,
+   "mitad2": 0.757,
+   "suma_R": 28.7
+  }
+ },
+ "escala": {
+  "diario (señal A)": {
+   "3 mercados": {
+    "n": 17,
+    "R": 0.156,
+    "t": 1.09,
+    "aciertos": 59,
+    "mitad1": 0.097,
+    "mitad2": 0.241,
+    "suma_R": 2.7
+   },
+   "5 mercados": {
+    "n": 29,
+    "R": 0.187,
+    "t": 2.13,
+    "aciertos": 69,
+    "mitad1": 0.117,
+    "mitad2": 0.301,
+    "suma_R": 5.4
+   },
+   "compras (3 mercados)": {
+    "n": 13,
+    "R": 0.087,
+    "t": 0.5,
+    "aciertos": 54,
+    "mitad1": 0.017,
+    "mitad2": 0.199,
+    "suma_R": 1.1
+   },
+   "ventas (3 mercados)": {
+    "n": 4
+   }
+  },
+  "4 horas (señal B)": {
+   "3 mercados": {
+    "n": 53,
+    "R": 0.563,
+    "t": 1.97,
+    "aciertos": 62,
+    "mitad1": 0.58,
+    "mitad2": 0.543,
+    "suma_R": 29.8
+   },
+   "5 mercados": {
+    "n": 83,
+    "R": 0.405,
+    "t": 2.08,
+    "aciertos": 61,
+    "mitad1": 0.404,
+    "mitad2": 0.407,
+    "suma_R": 33.7
+   },
+   "compras (3 mercados)": {
+    "n": 46,
+    "R": 0.58,
+    "t": 1.78,
+    "aciertos": 61,
+    "mitad1": 0.58,
+    "mitad2": 0.579,
+    "suma_R": 26.7
+   },
+   "ventas (3 mercados)": {
+    "n": 7,
+    "R": 0.451,
+    "t": 1.23,
+    "aciertos": 71,
+    "mitad1": null,
+    "mitad2": 0.451,
+    "suma_R": 3.2
+   }
+  },
+  "1 hora (nueva)": {
+   "3 mercados": {
+    "n": 349,
+    "R": -0.162,
+    "t": -1.86,
+    "aciertos": 28,
+    "mitad1": -0.241,
+    "mitad2": -0.086,
+    "suma_R": -56.5
+   },
+   "5 mercados": {
+    "n": 544,
+    "R": -0.091,
+    "t": -1.24,
+    "aciertos": 31,
+    "mitad1": -0.144,
+    "mitad2": -0.04,
+    "suma_R": -49.3
+   },
+   "compras (3 mercados)": {
+    "n": 293,
+    "R": -0.094,
+    "t": -0.95,
+    "aciertos": 30,
+    "mitad1": -0.197,
+    "mitad2": 0.032,
+    "suma_R": -27.5
+   },
+   "ventas (3 mercados)": {
+    "n": 56,
+    "R": -0.518,
+    "t": -3.35,
+    "aciertos": 14,
+    "mitad1": -0.877,
+    "mitad2": -0.43,
+    "suma_R": -29.0
+   }
+  }
+ }
+}

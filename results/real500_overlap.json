@@ -1,0 +1,38 @@
+{
+ "Conservador (1 a la vez) | 5 % con freno": {
+  "saldo_5_años_mediana": 1428,
+  "peor_10pct": 603,
+  "termina_bajo_500_pct": 5.1,
+  "saldo_minimo_peor_caso": 282.97,
+  "peor_caso_instantaneo": 276.14,
+  "bot_detenido_en_250_pct": 0.0,
+  "cuenta_en_cero_pct": 0.0
+ },
+ "Conservador (1 a la vez) | 10 % con freno": {
+  "saldo_5_años_mediana": 1662,
+  "peor_10pct": 485,
+  "termina_bajo_500_pct": 10.9,
+  "saldo_minimo_peor_caso": 247.56,
+  "peor_caso_instantaneo": 245.19,
+  "bot_detenido_en_250_pct": 0.05,
+  "cuenta_en_cero_pct": 0.0
+ },
+ "Estándar (varias a la vez) | 5 % con freno": {
+  "saldo_5_años_mediana": 2437,
+  "peor_10pct": 744,
+  "termina_bajo_500_pct": 2.9,
+  "saldo_minimo_peor_caso": 268.03,
+  "peor_caso_instantaneo": 261.2,
+  "bot_detenido_en_250_pct": 0.0,
+  "cuenta_en_cero_pct": 0.0
+ },
+ "Estándar (varias a la vez) | 10 % con freno": {
+  "saldo_5_años_mediana": 3250,
+  "peor_10pct": 672,
+  "termina_bajo_500_pct": 5.0,
+  "saldo_minimo_peor_caso": 245.88,
+  "peor_caso_instantaneo": 240.45,
+  "bot_detenido_en_250_pct": 0.1,
+  "cuenta_en_cero_pct": 0.0
+ }
+}

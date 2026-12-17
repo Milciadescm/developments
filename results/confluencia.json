@@ -1,0 +1,614 @@
+{
+ "XAUUSD": {
+  "dias": 1060,
+  "solas": {
+   "asia": {
+    "dias": 476,
+    "acierto_pct": 54.6,
+    "mitades": [
+     55.8,
+     52.2
+    ]
+   },
+   "to": {
+    "dias": 1060,
+    "acierto_pct": 53.4,
+    "mitades": [
+     52.1,
+     56.2
+    ]
+   },
+   "semana": {
+    "dias": 849,
+    "acierto_pct": 50.4,
+    "mitades": [
+     50.1,
+     51.1
+    ]
+   },
+   "W": {
+    "dias": 1060,
+    "acierto_pct": 51.0,
+    "mitades": [
+     50.3,
+     52.6
+    ]
+   },
+   "D": {
+    "dias": 1060,
+    "acierto_pct": 50.0,
+    "mitades": [
+     48.7,
+     52.9
+    ]
+   }
+  },
+  "confluencia": {
+   ">= 1 de acuerdo, 0 en contra": {
+    "dias": 390,
+    "pct_de_los_dias": 36.8,
+    "acierto_pct": 55.4,
+    "mitades": [
+     52.8,
+     60.1
+    ],
+    "mov_medio_atr": 0.074,
+    "mov_medio_pips": 38.4
+   },
+   ">= 2 de acuerdo, 0 en contra": {
+    "dias": 390,
+    "pct_de_los_dias": 36.8,
+    "acierto_pct": 55.4,
+    "mitades": [
+     52.8,
+     60.1
+    ],
+    "mov_medio_atr": 0.074,
+    "mov_medio_pips": 38.4
+   },
+   ">= 3 de acuerdo, 0 en contra": {
+    "dias": 390,
+    "pct_de_los_dias": 36.8,
+    "acierto_pct": 55.4,
+    "mitades": [
+     52.8,
+     60.1
+    ],
+    "mov_medio_atr": 0.074,
+    "mov_medio_pips": 38.4
+   },
+   ">= 4 de acuerdo, 0 en contra": {
+    "dias": 330,
+    "pct_de_los_dias": 31.1,
+    "acierto_pct": 55.2,
+    "mitades": [
+     53.5,
+     58.1
+    ],
+    "mov_medio_atr": 0.085,
+    "mov_medio_pips": 37.3
+   },
+   ">= 5 de acuerdo, 0 en contra": {
+    "dias": 143,
+    "pct_de_los_dias": 13.5,
+    "acierto_pct": 55.9,
+    "mitades": [
+     58.9,
+     50.9
+    ],
+    "mov_medio_atr": 0.082,
+    "mov_medio_pips": 30.5
+   }
+  }
+ },
+ "XAGUSD": {
+  "dias": 1072,
+  "solas": {
+   "asia": {
+    "dias": 459,
+    "acierto_pct": 47.7,
+    "mitades": [
+     46.8,
+     49.4
+    ]
+   },
+   "to": {
+    "dias": 1069,
+    "acierto_pct": 49.9,
+    "mitades": [
+     49.3,
+     51.1
+    ]
+   },
+   "semana": {
+    "dias": 857,
+    "acierto_pct": 49.8,
+    "mitades": [
+     50.0,
+     49.4
+    ]
+   },
+   "W": {
+    "dias": 1072,
+    "acierto_pct": 51.3,
+    "mitades": [
+     47.6,
+     59.5
+    ]
+   },
+   "D": {
+    "dias": 1072,
+    "acierto_pct": 51.2,
+    "mitades": [
+     48.4,
+     57.4
+    ]
+   }
+  },
+  "confluencia": {
+   ">= 1 de acuerdo, 0 en contra": {
+    "dias": 377,
+    "pct_de_los_dias": 35.2,
+    "acierto_pct": 51.7,
+    "mitades": [
+     47.7,
+     58.7
+    ],
+    "mov_medio_atr": 0.021,
+    "mov_medio_pips": 6.5
+   },
+   ">= 2 de acuerdo, 0 en contra": {
+    "dias": 377,
+    "pct_de_los_dias": 35.2,
+    "acierto_pct": 51.7,
+    "mitades": [
+     47.7,
+     58.7
+    ],
+    "mov_medio_atr": 0.021,
+    "mov_medio_pips": 6.5
+   },
+   ">= 3 de acuerdo, 0 en contra": {
+    "dias": 376,
+    "pct_de_los_dias": 35.1,
+    "acierto_pct": 51.9,
+    "mitades": [
+     47.9,
+     58.7
+    ],
+    "mov_medio_atr": 0.021,
+    "mov_medio_pips": 6.5
+   },
+   ">= 4 de acuerdo, 0 en contra": {
+    "dias": 314,
+    "pct_de_los_dias": 29.3,
+    "acierto_pct": 52.5,
+    "mitades": [
+     47.4,
+     61.0
+    ],
+    "mov_medio_atr": 0.021,
+    "mov_medio_pips": 8.1
+   },
+   ">= 5 de acuerdo, 0 en contra": {
+    "dias": 130,
+    "pct_de_los_dias": 12.1,
+    "acierto_pct": 49.2,
+    "mitades": [
+     43.1,
+     56.9
+    ],
+    "mov_medio_atr": -0.01,
+    "mov_medio_pips": 1.3
+   }
+  }
+ },
+ "NAS100": {
+  "dias": 1035,
+  "solas": {
+   "asia": {
+    "dias": 437,
+    "acierto_pct": 52.9,
+    "mitades": [
+     56.0,
+     46.6
+    ]
+   },
+   "to": {
+    "dias": 1035,
+    "acierto_pct": 51.0,
+    "mitades": [
+     51.8,
+     49.4
+    ]
+   },
+   "semana": {
+    "dias": 838,
+    "acierto_pct": 50.8,
+    "mitades": [
+     50.6,
+     51.3
+    ]
+   },
+   "W": {
+    "dias": 1035,
+    "acierto_pct": 51.0,
+    "mitades": [
+     51.6,
+     49.7
+    ]
+   },
+   "D": {
+    "dias": 1035,
+    "acierto_pct": 51.9,
+    "mitades": [
+     54.6,
+     46.0
+    ]
+   }
+  },
+  "confluencia": {
+   ">= 1 de acuerdo, 0 en contra": {
+    "dias": 361,
+    "pct_de_los_dias": 34.9,
+    "acierto_pct": 54.8,
+    "mitades": [
+     56.0,
+     52.0
+    ],
+    "mov_medio_atr": 0.049,
+    "mov_medio_pips": 180.9
+   },
+   ">= 2 de acuerdo, 0 en contra": {
+    "dias": 361,
+    "pct_de_los_dias": 34.9,
+    "acierto_pct": 54.8,
+    "mitades": [
+     56.0,
+     52.0
+    ],
+    "mov_medio_atr": 0.049,
+    "mov_medio_pips": 180.9
+   },
+   ">= 3 de acuerdo, 0 en contra": {
+    "dias": 361,
+    "pct_de_los_dias": 34.9,
+    "acierto_pct": 54.8,
+    "mitades": [
+     56.0,
+     52.0
+    ],
+    "mov_medio_atr": 0.049,
+    "mov_medio_pips": 180.9
+   },
+   ">= 4 de acuerdo, 0 en contra": {
+    "dias": 318,
+    "pct_de_los_dias": 30.7,
+    "acierto_pct": 55.0,
+    "mitades": [
+     56.6,
+     51.1
+    ],
+    "mov_medio_atr": 0.039,
+    "mov_medio_pips": 150.3
+   },
+   ">= 5 de acuerdo, 0 en contra": {
+    "dias": 126,
+    "pct_de_los_dias": 12.2,
+    "acierto_pct": 58.7,
+    "mitades": [
+     60.5,
+     55.0
+    ],
+    "mov_medio_atr": 0.078,
+    "mov_medio_pips": 302.0
+   }
+  }
+ },
+ "US500": {
+  "dias": 1029,
+  "solas": {
+   "asia": {
+    "dias": 403,
+    "acierto_pct": 49.9,
+    "mitades": [
+     49.1,
+     51.6
+    ]
+   },
+   "to": {
+    "dias": 1023,
+    "acierto_pct": 51.2,
+    "mitades": [
+     51.4,
+     50.8
+    ]
+   },
+   "semana": {
+    "dias": 835,
+    "acierto_pct": 49.7,
+    "mitades": [
+     49.2,
+     50.8
+    ]
+   },
+   "W": {
+    "dias": 1029,
+    "acierto_pct": 51.9,
+    "mitades": [
+     53.8,
+     47.8
+    ]
+   },
+   "D": {
+    "dias": 1029,
+    "acierto_pct": 51.6,
+    "mitades": [
+     53.3,
+     47.8
+    ]
+   }
+  },
+  "confluencia": {
+   ">= 1 de acuerdo, 0 en contra": {
+    "dias": 374,
+    "pct_de_los_dias": 36.3,
+    "acierto_pct": 52.4,
+    "mitades": [
+     52.9,
+     51.0
+    ],
+    "mov_medio_atr": 0.009,
+    "mov_medio_pips": 13.0
+   },
+   ">= 2 de acuerdo, 0 en contra": {
+    "dias": 374,
+    "pct_de_los_dias": 36.3,
+    "acierto_pct": 52.4,
+    "mitades": [
+     52.9,
+     51.0
+    ],
+    "mov_medio_atr": 0.009,
+    "mov_medio_pips": 13.0
+   },
+   ">= 3 de acuerdo, 0 en contra": {
+    "dias": 372,
+    "pct_de_los_dias": 36.2,
+    "acierto_pct": 52.4,
+    "mitades": [
+     53.1,
+     50.5
+    ],
+    "mov_medio_atr": 0.009,
+    "mov_medio_pips": 13.0
+   },
+   ">= 4 de acuerdo, 0 en contra": {
+    "dias": 315,
+    "pct_de_los_dias": 30.6,
+    "acierto_pct": 51.7,
+    "mitades": [
+     52.4,
+     50.0
+    ],
+    "mov_medio_atr": -0.007,
+    "mov_medio_pips": 1.5
+   },
+   ">= 5 de acuerdo, 0 en contra": {
+    "dias": 119,
+    "pct_de_los_dias": 11.6,
+    "acierto_pct": 49.6,
+    "mitades": [
+     49.4,
+     50.0
+    ],
+    "mov_medio_atr": -0.022,
+    "mov_medio_pips": -13.7
+   }
+  }
+ },
+ "BTCUSDT": {
+  "dias": 744,
+  "solas": {
+   "asia": {
+    "dias": 329,
+    "acierto_pct": 54.1,
+    "mitades": [
+     56.9,
+     51.0
+    ]
+   },
+   "to": {
+    "dias": 744,
+    "acierto_pct": 51.9,
+    "mitades": [
+     54.6,
+     48.7
+    ]
+   },
+   "semana": {
+    "dias": 595,
+    "acierto_pct": 53.3,
+    "mitades": [
+     54.4,
+     52.0
+    ]
+   },
+   "W": {
+    "dias": 744,
+    "acierto_pct": 48.7,
+    "mitades": [
+     47.6,
+     49.9
+    ]
+   },
+   "D": {
+    "dias": 744,
+    "acierto_pct": 50.8,
+    "mitades": [
+     48.9,
+     53.1
+    ]
+   }
+  },
+  "confluencia": {
+   ">= 1 de acuerdo, 0 en contra": {
+    "dias": 251,
+    "pct_de_los_dias": 33.7,
+    "acierto_pct": 52.2,
+    "mitades": [
+     54.8,
+     49.6
+    ],
+    "mov_medio_atr": 0.022,
+    "mov_medio_pips": 55.6
+   },
+   ">= 2 de acuerdo, 0 en contra": {
+    "dias": 251,
+    "pct_de_los_dias": 33.7,
+    "acierto_pct": 52.2,
+    "mitades": [
+     54.8,
+     49.6
+    ],
+    "mov_medio_atr": 0.022,
+    "mov_medio_pips": 55.6
+   },
+   ">= 3 de acuerdo, 0 en contra": {
+    "dias": 251,
+    "pct_de_los_dias": 33.7,
+    "acierto_pct": 52.2,
+    "mitades": [
+     54.8,
+     49.6
+    ],
+    "mov_medio_atr": 0.022,
+    "mov_medio_pips": 55.6
+   },
+   ">= 4 de acuerdo, 0 en contra": {
+    "dias": 214,
+    "pct_de_los_dias": 28.8,
+    "acierto_pct": 52.3,
+    "mitades": [
+     55.6,
+     49.1
+    ],
+    "mov_medio_atr": 0.011,
+    "mov_medio_pips": 27.6
+   },
+   ">= 5 de acuerdo, 0 en contra": {
+    "dias": 86,
+    "pct_de_los_dias": 11.6,
+    "acierto_pct": 60.5,
+    "mitades": [
+     64.6,
+     55.3
+    ],
+    "mov_medio_atr": 0.077,
+    "mov_medio_pips": 264.5
+   }
+  }
+ },
+ "ETHUSDT": {
+  "dias": 744,
+  "solas": {
+   "asia": {
+    "dias": 343,
+    "acierto_pct": 48.7,
+    "mitades": [
+     50.8,
+     46.0
+    ]
+   },
+   "to": {
+    "dias": 744,
+    "acierto_pct": 48.3,
+    "mitades": [
+     50.1,
+     46.1
+    ]
+   },
+   "semana": {
+    "dias": 595,
+    "acierto_pct": 48.9,
+    "mitades": [
+     47.5,
+     50.5
+    ]
+   },
+   "W": {
+    "dias": 744,
+    "acierto_pct": 47.6,
+    "mitades": [
+     46.1,
+     49.3
+    ]
+   },
+   "D": {
+    "dias": 744,
+    "acierto_pct": 48.3,
+    "mitades": [
+     46.4,
+     50.4
+    ]
+   }
+  },
+  "confluencia": {
+   ">= 1 de acuerdo, 0 en contra": {
+    "dias": 272,
+    "pct_de_los_dias": 36.6,
+    "acierto_pct": 44.9,
+    "mitades": [
+     43.9,
+     45.9
+    ],
+    "mov_medio_atr": 0.005,
+    "mov_medio_pips": -19.1
+   },
+   ">= 2 de acuerdo, 0 en contra": {
+    "dias": 272,
+    "pct_de_los_dias": 36.6,
+    "acierto_pct": 44.9,
+    "mitades": [
+     43.9,
+     45.9
+    ],
+    "mov_medio_atr": 0.005,
+    "mov_medio_pips": -19.1
+   },
+   ">= 3 de acuerdo, 0 en contra": {
+    "dias": 272,
+    "pct_de_los_dias": 36.6,
+    "acierto_pct": 44.9,
+    "mitades": [
+     43.9,
+     45.9
+    ],
+    "mov_medio_atr": 0.005,
+    "mov_medio_pips": -19.1
+   },
+   ">= 4 de acuerdo, 0 en contra": {
+    "dias": 227,
+    "pct_de_los_dias": 30.5,
+    "acierto_pct": 43.2,
+    "mitades": [
+     41.0,
+     45.5
+    ],
+    "mov_medio_atr": 0.003,
+    "mov_medio_pips": -17.7
+   },
+   ">= 5 de acuerdo, 0 en contra": {
+    "dias": 96,
+    "pct_de_los_dias": 12.9,
+    "acierto_pct": 45.8,
+    "mitades": [
+     49.1,
+     41.9
+    ],
+    "mov_medio_atr": 0.026,
+    "mov_medio_pips": 32.7
+   }
+  }
+ }
+}

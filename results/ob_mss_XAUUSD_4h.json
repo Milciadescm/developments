@@ -1,0 +1,306 @@
+{
+ "simbolo": "XAUUSD",
+ "marco": "4h",
+ "datos": "2022-09-13 a 2026-12-04",
+ "senales": 176,
+ "mss_2R": {
+  "todas": {
+   "n": 175,
+   "R": 0.078,
+   "t": 1.39,
+   "gana": 0.49,
+   "mitad1": 0.01,
+   "mitad2": 0.24,
+   "caida_pct": 6.3,
+   "pips_media": 61.2,
+   "stop_pips_mediana": 617
+  },
+  "MSS": {
+   "n": 85,
+   "R": -0.025,
+   "t": -0.34,
+   "gana": 0.45,
+   "mitad1": -0.078,
+   "mitad2": 0.118,
+   "caida_pct": 4.2,
+   "pips_media": -23.3,
+   "stop_pips_mediana": 711
+  },
+  "MSS+barrido": {
+   "n": 24,
+   "R": -0.012,
+   "t": -0.08,
+   "gana": 0.38,
+   "mitad1": -0.08,
+   "mitad2": 0.191,
+   "caida_pct": 2.6,
+   "pips_media": 60.9,
+   "stop_pips_mediana": 612
+  },
+  "MSS+barrido+killzone": {
+   "n": 3
+  },
+  "MSS+barrido+zona": {
+   "n": 0
+  },
+  "MSS+barrido+killzone+zona": {
+   "n": 0
+  },
+  "MSS+sesgo diario": {
+   "n": 42,
+   "R": 0.029,
+   "t": 0.26,
+   "gana": 0.48,
+   "mitad1": 0.027,
+   "mitad2": 0.034,
+   "caida_pct": 2.9,
+   "pips_media": -49.6,
+   "stop_pips_mediana": 715
+  },
+  "MSS+barrido+sesgo": {
+   "n": 8,
+   "R": -0.037,
+   "t": -0.11,
+   "gana": 0.25,
+   "mitad1": -0.211,
+   "mitad2": 0.486,
+   "caida_pct": 1.7,
+   "pips_media": -20.4,
+   "stop_pips_mediana": 664
+  },
+  "MSS+barrido+sesgo+zona": {
+   "n": 0
+  },
+  "FOMC48h+MSS": {
+   "n": 7,
+   "R": -0.338,
+   "t": -1.62,
+   "gana": 0.14,
+   "mitad1": -0.338,
+   "mitad2": NaN,
+   "caida_pct": 2.2,
+   "pips_media": -171.2,
+   "stop_pips_mediana": 572
+  },
+  "FOMC48h+MSS+barrido": {
+   "n": 5,
+   "R": -0.185,
+   "t": -0.71,
+   "gana": 0.2,
+   "mitad1": -0.185,
+   "mitad2": NaN,
+   "caida_pct": 1.2,
+   "pips_media": -89.6,
+   "stop_pips_mediana": 572
+  }
+ },
+ "mss_3R": {
+  "todas": {
+   "n": 175,
+   "R": 0.085,
+   "t": 1.38,
+   "gana": 0.49,
+   "mitad1": 0.007,
+   "mitad2": 0.27,
+   "caida_pct": 6.3,
+   "pips_media": 70.3,
+   "stop_pips_mediana": 617
+  },
+  "MSS": {
+   "n": 85,
+   "R": -0.016,
+   "t": -0.21,
+   "gana": 0.45,
+   "mitad1": -0.062,
+   "mitad2": 0.107,
+   "caida_pct": 4.2,
+   "pips_media": -24.6,
+   "stop_pips_mediana": 711
+  },
+  "MSS+barrido": {
+   "n": 24,
+   "R": -0.023,
+   "t": -0.15,
+   "gana": 0.38,
+   "mitad1": -0.08,
+   "mitad2": 0.149,
+   "caida_pct": 2.6,
+   "pips_media": 49.0,
+   "stop_pips_mediana": 612
+  },
+  "MSS+barrido+killzone": {
+   "n": 3
+  },
+  "MSS+barrido+zona": {
+   "n": 0
+  },
+  "MSS+barrido+killzone+zona": {
+   "n": 0
+  },
+  "MSS+sesgo diario": {
+   "n": 42,
+   "R": 0.046,
+   "t": 0.39,
+   "gana": 0.48,
+   "mitad1": 0.059,
+   "mitad2": 0.011,
+   "caida_pct": 2.9,
+   "pips_media": -52.3,
+   "stop_pips_mediana": 715
+  },
+  "MSS+barrido+sesgo": {
+   "n": 8,
+   "R": -0.069,
+   "t": -0.22,
+   "gana": 0.25,
+   "mitad1": -0.211,
+   "mitad2": 0.359,
+   "caida_pct": 1.7,
+   "pips_media": -56.1,
+   "stop_pips_mediana": 664
+  },
+  "MSS+barrido+sesgo+zona": {
+   "n": 0
+  },
+  "FOMC48h+MSS": {
+   "n": 7,
+   "R": -0.338,
+   "t": -1.62,
+   "gana": 0.14,
+   "mitad1": -0.338,
+   "mitad2": NaN,
+   "caida_pct": 2.2,
+   "pips_media": -171.2,
+   "stop_pips_mediana": 572
+  },
+  "FOMC48h+MSS+barrido": {
+   "n": 5,
+   "R": -0.185,
+   "t": -0.71,
+   "gana": 0.2,
+   "mitad1": -0.185,
+   "mitad2": NaN,
+   "caida_pct": 1.2,
+   "pips_media": -89.6,
+   "stop_pips_mediana": 572
+  }
+ },
+ "retest_2R": {
+  "todas": {
+   "n": 22,
+   "R": -0.041,
+   "t": -0.17,
+   "gana": 0.41,
+   "mitad1": -0.22,
+   "mitad2": 0.438,
+   "caida_pct": 5.5,
+   "pips_media": -30.8,
+   "stop_pips_mediana": 253
+  },
+  "MSS": {
+   "n": 10,
+   "R": 0.005,
+   "t": 0.01,
+   "gana": 0.5,
+   "mitad1": -0.112,
+   "mitad2": 0.472,
+   "caida_pct": 2.9,
+   "pips_media": -75.2,
+   "stop_pips_mediana": 213
+  },
+  "MSS+barrido": {
+   "n": 1
+  },
+  "MSS+barrido+killzone": {
+   "n": 0
+  },
+  "MSS+barrido+zona": {
+   "n": 1
+  },
+  "MSS+barrido+killzone+zona": {
+   "n": 0
+  },
+  "MSS+sesgo diario": {
+   "n": 6,
+   "R": 0.288,
+   "t": 0.47,
+   "gana": 0.5,
+   "mitad1": 0.196,
+   "mitad2": 0.472,
+   "caida_pct": 1.6,
+   "pips_media": -107.6,
+   "stop_pips_mediana": 243
+  },
+  "MSS+barrido+sesgo": {
+   "n": 0
+  },
+  "MSS+barrido+sesgo+zona": {
+   "n": 0
+  },
+  "FOMC48h+MSS": {
+   "n": 1
+  },
+  "FOMC48h+MSS+barrido": {
+   "n": 0
+  }
+ },
+ "retest_3R": {
+  "todas": {
+   "n": 35,
+   "R": -0.2,
+   "t": -1.07,
+   "gana": 0.37,
+   "mitad1": -0.333,
+   "mitad2": 0.132,
+   "caida_pct": 8.7,
+   "pips_media": -45.0,
+   "stop_pips_mediana": 229
+  },
+  "MSS": {
+   "n": 16,
+   "R": -0.237,
+   "t": -0.94,
+   "gana": 0.44,
+   "mitad1": -0.371,
+   "mitad2": 0.166,
+   "caida_pct": 5.6,
+   "pips_media": -71.2,
+   "stop_pips_mediana": 205
+  },
+  "MSS+barrido": {
+   "n": 4
+  },
+  "MSS+barrido+killzone": {
+   "n": 1
+  },
+  "MSS+barrido+zona": {
+   "n": 4
+  },
+  "MSS+barrido+killzone+zona": {
+   "n": 1
+  },
+  "MSS+sesgo diario": {
+   "n": 8,
+   "R": -0.008,
+   "t": -0.02,
+   "gana": 0.5,
+   "mitad1": -0.105,
+   "mitad2": 0.284,
+   "caida_pct": 2.1,
+   "pips_media": -125.1,
+   "stop_pips_mediana": 205
+  },
+  "MSS+barrido+sesgo": {
+   "n": 1
+  },
+  "MSS+barrido+sesgo+zona": {
+   "n": 1
+  },
+  "FOMC48h+MSS": {
+   "n": 2
+  },
+  "FOMC48h+MSS+barrido": {
+   "n": 1
+  }
+ }
+}

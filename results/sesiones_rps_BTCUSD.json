@@ -1,0 +1,170 @@
+{
+ "simbolo": "BTCUSD",
+ "dias": 1028,
+ "frecuencia_londres": {
+  "arriba": 0.374,
+  "abajo": 0.337,
+  "dentro": 0.264,
+  "ambos": 0.026
+ },
+ "matriz_londres_vs_nyam": {
+  "abajo": {
+   "abajo": 0.425,
+   "ambos": 0.014,
+   "arriba": 0.185,
+   "dentro": 0.376
+  },
+  "ambos": {
+   "abajo": 0.185,
+   "ambos": 0.037,
+   "arriba": 0.296,
+   "dentro": 0.481
+  },
+  "arriba": {
+   "abajo": 0.185,
+   "ambos": 0.005,
+   "arriba": 0.359,
+   "dentro": 0.451
+  },
+  "dentro": {
+   "abajo": 0.306,
+   "ambos": 0.026,
+   "arriba": 0.292,
+   "dentro": 0.376
+  }
+ },
+ "ny_segun_londres": {
+  "abajo": {
+   "n": 346,
+   "media_atr": -0.025,
+   "t": -0.9,
+   "sube_pct": 50.6,
+   "mitad1": -0.029,
+   "mitad2": -0.021
+  },
+  "ambos": {
+   "n": 27,
+   "media_atr": 0.021,
+   "t": 0.31,
+   "sube_pct": 55.6,
+   "mitad1": -0.079,
+   "mitad2": 0.101
+  },
+  "arriba": {
+   "n": 384,
+   "media_atr": -0.005,
+   "t": -0.2,
+   "sube_pct": 52.6,
+   "mitad1": 0.001,
+   "mitad2": -0.012
+  },
+  "dentro": {
+   "n": 271,
+   "media_atr": 0.001,
+   "t": 0.04,
+   "sube_pct": 53.1,
+   "mitad1": 0.021,
+   "mitad2": -0.024
+  }
+ },
+ "resto_de_ny_segun_londres_y_nyam": {
+  "abajo|abajo": {
+   "n": 147,
+   "media_atr": -0.041,
+   "t": -1.35,
+   "sube_pct": 49.0,
+   "mitad1": -0.013,
+   "mitad2": -0.067
+  },
+  "abajo|ambos": {
+   "n": 5
+  },
+  "abajo|arriba": {
+   "n": 64,
+   "media_atr": 0.028,
+   "t": 0.43,
+   "sube_pct": 51.6,
+   "mitad1": -0.052,
+   "mitad2": 0.138
+  },
+  "abajo|dentro": {
+   "n": 130,
+   "media_atr": -0.016,
+   "t": -0.62,
+   "sube_pct": 49.2,
+   "mitad1": -0.035,
+   "mitad2": 0.005
+  },
+  "ambos|abajo": {
+   "n": 5
+  },
+  "ambos|ambos": {
+   "n": 1
+  },
+  "ambos|arriba": {
+   "n": 8
+  },
+  "ambos|dentro": {
+   "n": 13,
+   "media_atr": -0.009,
+   "t": -0.16,
+   "sube_pct": 46.2,
+   "mitad1": 0.073,
+   "mitad2": -0.105
+  },
+  "arriba|abajo": {
+   "n": 71,
+   "media_atr": -0.072,
+   "t": -1.88,
+   "sube_pct": 45.1,
+   "mitad1": -0.175,
+   "mitad2": 0.046
+  },
+  "arriba|ambos": {
+   "n": 2
+  },
+  "arriba|arriba": {
+   "n": 138,
+   "media_atr": 0.031,
+   "t": 1.1,
+   "sube_pct": 54.3,
+   "mitad1": 0.062,
+   "mitad2": -0.015
+  },
+  "arriba|dentro": {
+   "n": 173,
+   "media_atr": -0.018,
+   "t": -0.71,
+   "sube_pct": 50.3,
+   "mitad1": 0.042,
+   "mitad2": -0.087
+  },
+  "dentro|abajo": {
+   "n": 83,
+   "media_atr": 0.028,
+   "t": 0.85,
+   "sube_pct": 54.2,
+   "mitad1": 0.029,
+   "mitad2": 0.027
+  },
+  "dentro|ambos": {
+   "n": 7
+  },
+  "dentro|arriba": {
+   "n": 79,
+   "media_atr": -0.004,
+   "t": -0.11,
+   "sube_pct": 51.9,
+   "mitad1": 0.002,
+   "mitad2": -0.014
+  },
+  "dentro|dentro": {
+   "n": 102,
+   "media_atr": 0.001,
+   "t": 0.04,
+   "sube_pct": 53.9,
+   "mitad1": -0.005,
+   "mitad2": 0.009
+  }
+ }
+}

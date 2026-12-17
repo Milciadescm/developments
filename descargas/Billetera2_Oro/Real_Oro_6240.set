@@ -1,0 +1,26 @@
+; FibFVG Hold - ORO en la CUENTA REAL (Cueto & Co. Real - Live funds). Aprobado el 9 dic 2026 (plan enero 2027, opcion C).
+; Corre en la MISMA cuenta real que el Bot 24 h (Real_V2_Estandar_5pct.set, magic 7712400); este usa magic 7712500.
+; Cuenta virtual propia del bot de oro: empieza en $6,240 y crece con sus propias ganancias (interes compuesto).
+; Riesgo 2 % por unidad (0.01 lote de oro con stop ~1,000 pips arriesga ~$100 = 1.6 %); si 0.01 lote arriesga mas de 2 %, la operacion se salta.
+; Maximo 2 unidades (riesgo maximo en oro 4 %). Salida CHANDELIER (bot v3: breakeven en +1R, trail 3N, fuera a los 10 dias si nunca llego a +0.5R).
+; Solo oro: la plata con 0.01 lote arriesga ~$170 (2.7 %), demasiado para esta cuenta.
+; Freno duro: si la cuenta virtual del oro cae 25 % desde su maximo, cierra todo y se detiene (ResetHalt=true despues de revisar).
+; Broker: IC = XAUUSD; Exness = XAUUSDm. Cambiar SymbolsToTrade si hace falta.
+RiskProfile=Real-Oro-6240
+RiskPctPerUnit=2.0
+StartBalance=6240
+ExitMode=1
+MaxUnits=2
+HardStopPct=25
+MaxLossPct=0
+TrailingMaxLoss=false
+DailyLossPct=0
+GuardBufferPct=1
+SizeOnStartBalance=false
+KeepAliveDays=0
+AllFiveMarkets=false
+SymbolsToTrade=XAUUSD
+WriteLog=true
+ShowPanel=true
+ResetHalt=false
+Magic=7712500

@@ -1,0 +1,87 @@
+# Cueto & Co. / FibFVG Pro — reglas de trabajo
+
+## Idioma
+Todo se escribe en **español**: el Documento Maestro, los documentos del repositorio y las respuestas al usuario.
+Los nombres de archivos, código, parámetros de los EAs y símbolos del broker se quedan como están.
+
+## Orden cronológico (regla del 9 dic 2026)
+Toda proyección, plan o resultado se presenta en orden cronológico: qué pasa primero, qué sale de dónde y a dónde va,
+con los saldos de cada paso (cuenta real, cuentas de fondeo, préstamos, efectivo) y la suma total en cada hito.
+
+## Un documento maestro
+Todo (pruebas, resultados, planes, cambios del bot, operaciones en vivo, pagos, cuentas, pasos de la empresa) se registra en el
+**Cueto & Co. — Documento Maestro**: https://claude.ai/artifact/6ugpp8DiUYF5Np6ESd1KeL
+- Agrega cada nuevo elemento como una fila arriba en la tabla de Entradas de la pestaña **Registro (gana el mejor resultado)** (fecha, tipo, qué, resultado, decisión).
+- Actualiza las demás pestañas (Estrategia, Pruebas, Planes, Instalación, Empresa, Riesgos) cuando cambie su contenido.
+- No crees nuevos artifacts para resultados; los artifacts anteriores y el white paper son solo archivo.
+
+## Gana el mejor resultado
+El bot cambia solo si una regla nueva supera a la mejor actual en los cuatro controles:
+1. Más R por operación después de spread y swaps.
+2. Rentable en ambas mitades de los datos (división 2025-08-19).
+3. Estadístico t >= 2.
+4. Peor caída en una cuenta de $100K < 5 % (línea de la firma 6 %).
+Todo lo que falle se registra como rechazado u opcional y queda fuera del preset por defecto.
+
+## Pips en todo (regla del 9 dic 2026)
+Toda prueba, ejemplo y operación se reporta también en pips, por mercado: stop, objetivo y resultado (`fibfvg/pips.py`).
+Oro 1 pip = 0.10 ($10 por lote), plata 0.01 ($50 por lote), BTC 1.0 ($1), US500 y NAS100 0.1 ($0.10). Nunca se suman pips de
+mercados distintos. Unidad de reporte (regla del 15 dic 2026): 1R = 100 pips en todos los mercados, sin importar el apalancamiento; los resultados se dan en pips y en R de 100 pips (el lote se sigue calculando con el stop real). Lotaje (`fibfvg/lotaje.py`, también en el Diario de la plataforma): lote = riesgo en $ / (stop en pips x valor del pip), redondeado
+hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2 empieza con $500 (ejemplos $1,000 / $1,500 / $2,000) al 0.5 %.
+
+## Dos carteras (decisión del 26 nov 2026)
+- **Cueto & Co. Prop**: SIEMPRE Goat Funded Trader (GFT), única firma de fondeo. Cuenta Instant Premium $100K a $760 (precio
+  confirmado), pagos cada 14 días (comprobado). Reglas: 6 % trailing, 3 % diario, 1 % flotante, sin VPS/VPN, sin HFT.
+- **Cueto & Co. Real – Live funds**: siempre inversión personal. Saldos a comparar: $100, $200, $500 y $1,000 (vs los $760 de GFT).
+- Cada resultado se presenta separado para las dos carteras.
+
+## Dos tipos de dinero
+- Principio de riesgo (decisión del 16 dic 2026): el riesgo mayor lo lleva la cuenta real; las cuentas de fondeo mantienen
+  sus controles (los 4 controles, caída < 5 % en $100K, tope de 1 % abierto) y no suben su riesgo.
+- Regla de mercados: un mercado se queda en una billetera solo si es rentable en ambas mitades de los datos.
+- Cuentas de fondeo (Billetera 1): ninguna operación más de 24 horas ni durante el fin de semana. Mercados US500 y NAS100 al 0.75 % + FVG a FVG (CC_FVG2FVG) al 0.2 %; sin setup B (4 horas) en NAS100 desde el 16 dic 2026 (Prop24 v2.03, `fibfvg/nas_largo.py`: Nasdaq H1 2017-2026, el B pierde antes de 2022 y quemaba la cuenta en jul 2020; sin él +0.464R, t 4.0, caída 4.0 %); BTC fuera desde el 16 dic 2026
+  (2018-2026: -0.16R, pierde en las dos mitades; `fibfvg/completo.py`: sin BTC pasa los 4 controles, con BTC no). Señales: `fibfvg/prop24.py`
+  (señales diarias + 4 horas en 0.705, stop en el origen del impulso, cerrado en 24 h): 3 mercados +0.35R, t = 1.8, RR 1.42.
+- Calendario (fechas, hitos, puntos de revisión): `fibfvg/calendar3y.py`; prueba del 6 % al mes: `fibfvg/walletbook.py`.
+- Dinero real de Cueto & Co. (Billetera 2): se permite mantener posiciones. Solo oro y plata (+2.15R, t 6.4). Plan de posiciones del bot v3, 0.5 % por unidad, salida chandelier
+  (+0.71R después de swaps, t = 4.0). Empieza cuando la Billetera 2 >= $100K, la mitad en el bot, stop duro del 10 % (`fibfvg/livefund.py`).
+- Cuentas pequeñas (pruebas del 23 nov, `fibfvg/onemarket.py`): por debajo de $5K solo BTC, S&P y Nasdaq; nada de oro ni plata (0.01 lote arriesga demasiado).
+- Billeteras (decisión del 14 dic 2026, `fibfvg/ecosistema.py`): sin billetera cripto. Máximo 10 cuentas GFT propias. Los pagos llegan al banco local;
+  con menos de 10 cuentas: 50 % compra cuentas, 25 % broker de la cuenta real (Billetera 2), 25 % banco; con 10: 70 % broker, 25 % banco,
+  5 % reserva para cuentas quemadas. El broker guarda como máximo la mitad del patrimonio (o $100K); el exceso pasa al banco y no vuelve.
+- Ruta de retención de capital (decisión del 14 dic 2026, Escalonado C, `fibfvg/reparto.py`): cada pago de GFT se reparte en
+  inversión (cuentas hasta 10, luego broker) / ahorro (banco) / gastos. Hasta tener 10 cuentas (decisión del 15 dic 2026,
+  `fibfvg/plan_cuentas.py`): 50 % o más de cada pago compra cuentas ($760; hasta 75 % si alcanza para una más) y el resto va a la
+  cuenta real; con 10 cuentas: 60/20/20 hasta $250K de
+  patrimonio; 40/30/30 desde $250K; desde $500K además se gasta el 4 % del banco al año. Con 10 cuentas, 5 % de la inversión va a
+  la reserva de cuentas quemadas.
+- Regla de retiro GFT (decisión del 16 dic 2026, `fibfvg/retiros.py`, modo `colchon1000`): cuando nuestro 80 % de la ganancia
+  llega a $3,000 (y pasaron 14 días con 5 días rentables), se retira todo menos $1,000 de nuestro 80 %, que se queda de colchón.
+- Reparto de cada pago (decisión del 16 dic 2026): 80 % a la cuenta real (bola de nieve) y 20 % a gastos de vida.
+- Fondo de inversión con IA (plan del 16 dic 2026): lanzamiento en 2033 con nuestros resultados verificados (Myfxbook/FX Blue
+  desde 2027). Tickets mínimo/máximo se definen después. Antes de recibir dinero de terceros: asesoría legal y licencia del
+  regulador que corresponda; los backtests nunca se usan como resultados en el material de venta.
+- Bola de nieve (decisión del 15 dic 2026, `fibfvg/bola_nieve.py`; manda sobre el Escalonado C y la regla de billeteras): TODO
+  pago de GFT se deposita en la cuenta real (desde el 16 dic 2026: el 80 %; el 20 % es gasto de vida). Hasta 10 cuentas, la cuenta real compra cuentas con el 50-75 % de cada pago.
+  Recompra: una cuenta quemada se recompra desde la cuenta real (dejando al menos $2,500); si se queman todas dos veces en
+  6 meses, 3 meses sin recomprar. Sigue así hasta que la cuenta real llegue a $500K o gane más de $10K al mes por sí sola;
+  entonces se decide la estrategia siguiente (goteo, activos duros, distribuir el bot con nuestros resultados).
+- Cuenta real (13 dic 2026; ajuste del 16 dic, `fibfvg/completo_real.py`): perfil Ultimate SIEMPRE (decisión del 16 dic 2026,
+  sin bajar a prudente desde $100K) de CC_Mezcla 3.11: Bot 24 h 4 % sin BTC + BSL BTC 4.5 % + oro desde $5K (1 % + 0.5 %)
+  + CC_FVG2FVG 1 %, con freno (tras 2 pérdidas seguidas la mitad; bajo el 80 % del máximo, una quinta parte). Backtest
+  nov 2022 - dic 2026: +278 %/año, peor caída 20.8 % (`fibfvg/ruina.py`). Ultimate x1.5 rechazado; x2 opcional, no por defecto.
+  Por encima de unos $5-10M el broker y la liquidez limitan el lote: revisar al llegar. En prueba de 1 año en demo antes de usarse en real.
+- Reparto a $5M (decisión del 16 dic 2026, `fibfvg/reparto_5m.py`): al llegar la cuenta real a $5M se abren 5 cuentas de $1M
+  (repartidas en al menos 2 brokers, para no depender de uno solo y dividir el lote por orden entre 5), cada una con el bot
+  Ultimate; a fin de cada mes lo que pase de $1M en cada cuenta va al banco (tope de $1M por cuenta). Backtest con saldos de
+  fin de mes: caída total 6.2 % (vs 13.5 % sin tope), unos $644K al mes de ganancia media. Si se quiere menos riesgo:
+  3 Ultimate + 2 Prudente con freno (caída 5.0 %, $466K al mes).
+
+## Reglas aprobadas el 9 dic 2026
+- Deuda total máxima: 1/3 del patrimonio guardado en el banco (garantía; ese patrimonio nunca se invierte).
+- Empresa: se empieza con el modelo A (licencia de software de precio fijo; el cliente conecta su propia cuenta). El reparto de beneficio
+  solo después de asesoría legal.
+- La cuenta real se verifica con un servicio independiente (Myfxbook o FX Blue) desde el primer día; los backtests se
+  presentan siempre como hipotéticos.
+
+Primera cuenta de $100K en vivo: 1 de diciembre de 2026. Todos los números antes de esa fecha son backtests.

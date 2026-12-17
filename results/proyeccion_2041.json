@@ -1,0 +1,632 @@
+{
+ "nota": "hipotético; ver encabezado de fibfvg/proyeccion_2041.py",
+ "gft_historia": {
+  "meses": 50,
+  "media_mes_pct": 1.53,
+  "meses_negativos": 17
+ },
+ "Preset anterior (sin F2F)": {
+  "regla_retiro": "colchon1000",
+  "gasto_vida": 0.2,
+  "primer_pago": {
+   "fecha": "2027-03-19",
+   "monto": 3031
+  },
+  "diez_cuentas": "2027-08-20",
+  "meta_500k": {
+   "mediana": "2030-11-23",
+   "rapida_p10": "2029-12-26",
+   "lenta_p90": "2031-11-12"
+  },
+  "anios": {
+   "2027": {
+    "cuentas": 10,
+    "pagado_gft": 56588,
+    "pagado_acumulado": 56588,
+    "cuenta_real": 46921,
+    "cuenta_real_p10": 6235,
+    "recompras": 0.2,
+    "gastos_vida_acumulado": 11318,
+    "gastos_vida_anio": 11318
+   },
+   "2028": {
+    "cuentas": 10,
+    "pagado_gft": 136686,
+    "pagado_acumulado": 205815,
+    "cuenta_real": 185747,
+    "cuenta_real_p10": 94667,
+    "recompras": 0.8,
+    "gastos_vida_acumulado": 41163,
+    "gastos_vida_anio": 27337
+   },
+   "2029": {
+    "cuentas": 10,
+    "pagado_gft": 145403,
+    "pagado_acumulado": 356127,
+    "cuenta_real": 341133,
+    "cuenta_real_p10": 211855,
+    "recompras": 0.9,
+    "gastos_vida_acumulado": 71225,
+    "gastos_vida_anio": 29081
+   },
+   "2030": {
+    "cuentas": 10,
+    "pagado_gft": 144656,
+    "pagado_acumulado": 504837,
+    "cuenta_real": 519283,
+    "cuenta_real_p10": 358124,
+    "recompras": 0.8,
+    "gastos_vida_acumulado": 100967,
+    "gastos_vida_anio": 28931
+   },
+   "2031": {
+    "cuentas": 10,
+    "pagado_gft": 145691,
+    "pagado_acumulado": 666680,
+    "cuenta_real": 724412,
+    "cuenta_real_p10": 523197,
+    "recompras": 0.8,
+    "gastos_vida_acumulado": 133336,
+    "gastos_vida_anio": 29138
+   },
+   "2032": {
+    "cuentas": 10,
+    "pagado_gft": 143126,
+    "pagado_acumulado": 815115,
+    "cuenta_real": 959392,
+    "cuenta_real_p10": 701935,
+    "recompras": 0.7,
+    "gastos_vida_acumulado": 163023,
+    "gastos_vida_anio": 28625
+   },
+   "2033": {
+    "cuentas": 10,
+    "pagado_gft": 148634,
+    "pagado_acumulado": 963717,
+    "cuenta_real": 1230551,
+    "cuenta_real_p10": 933278,
+    "recompras": 0.7,
+    "gastos_vida_acumulado": 192743,
+    "gastos_vida_anio": 29727
+   },
+   "2034": {
+    "cuentas": 10,
+    "pagado_gft": 142107,
+    "pagado_acumulado": 1121389,
+    "cuenta_real": 1540763,
+    "cuenta_real_p10": 1176737,
+    "recompras": 0.9,
+    "gastos_vida_acumulado": 224278,
+    "gastos_vida_anio": 28421
+   },
+   "2035": {
+    "cuentas": 10,
+    "pagado_gft": 148850,
+    "pagado_acumulado": 1286622,
+    "cuenta_real": 1887472,
+    "cuenta_real_p10": 1454638,
+    "recompras": 0.9,
+    "gastos_vida_acumulado": 257324,
+    "gastos_vida_anio": 29770
+   },
+   "2036": {
+    "cuentas": 10,
+    "pagado_gft": 142325,
+    "pagado_acumulado": 1440205,
+    "cuenta_real": 2286309,
+    "cuenta_real_p10": 1799164,
+    "recompras": 0.9,
+    "gastos_vida_acumulado": 288041,
+    "gastos_vida_anio": 28465
+   },
+   "2037": {
+    "cuentas": 10,
+    "pagado_gft": 143151,
+    "pagado_acumulado": 1580820,
+    "cuenta_real": 2729625,
+    "cuenta_real_p10": 2163317,
+    "recompras": 1.0,
+    "gastos_vida_acumulado": 316164,
+    "gastos_vida_anio": 28630
+   },
+   "2038": {
+    "cuentas": 10,
+    "pagado_gft": 142050,
+    "pagado_acumulado": 1726719,
+    "cuenta_real": 3245336,
+    "cuenta_real_p10": 2593740,
+    "recompras": 0.8,
+    "gastos_vida_acumulado": 345344,
+    "gastos_vida_anio": 28410
+   },
+   "2039": {
+    "cuentas": 10,
+    "pagado_gft": 142584,
+    "pagado_acumulado": 1884372,
+    "cuenta_real": 3841597,
+    "cuenta_real_p10": 3075215,
+    "recompras": 0.8,
+    "gastos_vida_acumulado": 376874,
+    "gastos_vida_anio": 28517
+   },
+   "2040": {
+    "cuentas": 10,
+    "pagado_gft": 145581,
+    "pagado_acumulado": 2031657,
+    "cuenta_real": 4500363,
+    "cuenta_real_p10": 3646581,
+    "recompras": 0.8,
+    "gastos_vida_acumulado": 406331,
+    "gastos_vida_anio": 29116
+   },
+   "2041": {
+    "cuentas": 10,
+    "pagado_gft": 143695,
+    "pagado_acumulado": 2175410,
+    "cuenta_real": 5279048,
+    "cuenta_real_p10": 4284529,
+    "recompras": 0.8,
+    "gastos_vida_acumulado": 435082,
+    "gastos_vida_anio": 28739
+   }
+  },
+  "meses": {
+   "2027-01": {
+    "prob_pago_pct": 3,
+    "deposito_mediano": 6998,
+    "deposito_promedio": 196,
+    "cuenta_real": 2579
+   },
+   "2027-02": {
+    "prob_pago_pct": 23,
+    "deposito_mediano": 3190,
+    "deposito_promedio": 868,
+    "cuenta_real": 2660
+   },
+   "2027-03": {
+    "prob_pago_pct": 38,
+    "deposito_mediano": 2754,
+    "deposito_promedio": 1706,
+    "cuenta_real": 3646
+   },
+   "2027-04": {
+    "prob_pago_pct": 30,
+    "deposito_mediano": 3525,
+    "deposito_promedio": 2237,
+    "cuenta_real": 3925
+   },
+   "2027-05": {
+    "prob_pago_pct": 34,
+    "deposito_mediano": 6471,
+    "deposito_promedio": 3450,
+    "cuenta_real": 4455
+   },
+   "2027-06": {
+    "prob_pago_pct": 36,
+    "deposito_mediano": 6370,
+    "deposito_promedio": 4272,
+    "cuenta_real": 6119
+   },
+   "2027-07": {
+    "prob_pago_pct": 37,
+    "deposito_mediano": 8063,
+    "deposito_promedio": 5151,
+    "cuenta_real": 7343
+   },
+   "2027-08": {
+    "prob_pago_pct": 40,
+    "deposito_mediano": 10630,
+    "deposito_promedio": 6380,
+    "cuenta_real": 9720
+   },
+   "2027-09": {
+    "prob_pago_pct": 42,
+    "deposito_mediano": 12416,
+    "deposito_promedio": 6820,
+    "cuenta_real": 15298
+   },
+   "2027-10": {
+    "prob_pago_pct": 41,
+    "deposito_mediano": 13055,
+    "deposito_promedio": 7127,
+    "cuenta_real": 25129
+   },
+   "2027-11": {
+    "prob_pago_pct": 43,
+    "deposito_mediano": 15339,
+    "deposito_promedio": 8207,
+    "cuenta_real": 35245
+   },
+   "2027-12": {
+    "prob_pago_pct": 48,
+    "deposito_mediano": 17065,
+    "deposito_promedio": 9450,
+    "cuenta_real": 46921
+   },
+   "2028-01": {
+    "prob_pago_pct": 42,
+    "deposito_mediano": 16313,
+    "deposito_promedio": 8068,
+    "cuenta_real": 57355
+   },
+   "2028-02": {
+    "prob_pago_pct": 40,
+    "deposito_mediano": 17631,
+    "deposito_promedio": 7869,
+    "cuenta_real": 67147
+   },
+   "2028-03": {
+    "prob_pago_pct": 45,
+    "deposito_mediano": 18935,
+    "deposito_promedio": 9746,
+    "cuenta_real": 80649
+   },
+   "2028-04": {
+    "prob_pago_pct": 43,
+    "deposito_mediano": 19787,
+    "deposito_promedio": 9463,
+    "cuenta_real": 93630
+   },
+   "2028-05": {
+    "prob_pago_pct": 46,
+    "deposito_mediano": 19806,
+    "deposito_promedio": 11277,
+    "cuenta_real": 104922
+   },
+   "2028-06": {
+    "prob_pago_pct": 42,
+    "deposito_mediano": 19619,
+    "deposito_promedio": 9236,
+    "cuenta_real": 117054
+   },
+   "2028-07": {
+    "prob_pago_pct": 42,
+    "deposito_mediano": 20682,
+    "deposito_promedio": 9999,
+    "cuenta_real": 129100
+   },
+   "2028-08": {
+    "prob_pago_pct": 42,
+    "deposito_mediano": 20555,
+    "deposito_promedio": 9687,
+    "cuenta_real": 138237
+   },
+   "2028-09": {
+    "prob_pago_pct": 38,
+    "deposito_mediano": 21469,
+    "deposito_promedio": 9518,
+    "cuenta_real": 150946
+   },
+   "2028-10": {
+    "prob_pago_pct": 38,
+    "deposito_mediano": 21761,
+    "deposito_promedio": 9438,
+    "cuenta_real": 160596
+   },
+   "2028-11": {
+    "prob_pago_pct": 39,
+    "deposito_mediano": 22753,
+    "deposito_promedio": 9991,
+    "cuenta_real": 177051
+   },
+   "2028-12": {
+    "prob_pago_pct": 38,
+    "deposito_mediano": 21249,
+    "deposito_promedio": 9463,
+    "cuenta_real": 185747
+   }
+  }
+ },
+ "Sin crecimiento del bot real": {
+  "regla_retiro": "colchon1000",
+  "gasto_vida": 0.2,
+  "primer_pago": {
+   "fecha": "2027-03-18",
+   "monto": 3026
+  },
+  "diez_cuentas": "2027-08-17",
+  "meta_500k": {
+   "mediana": "2031-10-21",
+   "rapida_p10": "2030-08-26",
+   "lenta_p90": "2033-03-30"
+  },
+  "anios": {
+   "2027": {
+    "cuentas": 10,
+    "pagado_gft": 56557,
+    "pagado_acumulado": 56557,
+    "cuenta_real": 40905,
+    "cuenta_real_p10": 4362,
+    "recompras": 0.2,
+    "gastos_vida_acumulado": 11311,
+    "gastos_vida_anio": 11311
+   },
+   "2028": {
+    "cuentas": 10,
+    "pagado_gft": 134927,
+    "pagado_acumulado": 204864,
+    "cuenta_real": 158657,
+    "cuenta_real_p10": 68482,
+    "recompras": 0.8,
+    "gastos_vida_acumulado": 40973,
+    "gastos_vida_anio": 26985
+   },
+   "2029": {
+    "cuentas": 10,
+    "pagado_gft": 144471,
+    "pagado_acumulado": 354720,
+    "cuenta_real": 277951,
+    "cuenta_real_p10": 162970,
+    "recompras": 0.9,
+    "gastos_vida_acumulado": 70944,
+    "gastos_vida_anio": 28894
+   },
+   "2030": {
+    "cuentas": 10,
+    "pagado_gft": 142047,
+    "pagado_acumulado": 504207,
+    "cuenta_real": 396982,
+    "cuenta_real_p10": 265203,
+    "recompras": 0.8,
+    "gastos_vida_acumulado": 100841,
+    "gastos_vida_anio": 28409
+   },
+   "2031": {
+    "cuentas": 10,
+    "pagado_gft": 143182,
+    "pagado_acumulado": 665987,
+    "cuenta_real": 526745,
+    "cuenta_real_p10": 362462,
+    "recompras": 0.7,
+    "gastos_vida_acumulado": 133197,
+    "gastos_vida_anio": 28636
+   },
+   "2032": {
+    "cuentas": 10,
+    "pagado_gft": 141106,
+    "pagado_acumulado": 812909,
+    "cuenta_real": 642139,
+    "cuenta_real_p10": 464775,
+    "recompras": 0.7,
+    "gastos_vida_acumulado": 162582,
+    "gastos_vida_anio": 28221
+   },
+   "2033": {
+    "cuentas": 10,
+    "pagado_gft": 146638,
+    "pagado_acumulado": 961826,
+    "cuenta_real": 761974,
+    "cuenta_real_p10": 562957,
+    "recompras": 0.7,
+    "gastos_vida_acumulado": 192365,
+    "gastos_vida_anio": 29328
+   },
+   "2034": {
+    "cuentas": 10,
+    "pagado_gft": 140335,
+    "pagado_acumulado": 1120114,
+    "cuenta_real": 885410,
+    "cuenta_real_p10": 657100,
+    "recompras": 0.9,
+    "gastos_vida_acumulado": 224023,
+    "gastos_vida_anio": 28067
+   },
+   "2035": {
+    "cuentas": 10,
+    "pagado_gft": 147848,
+    "pagado_acumulado": 1285070,
+    "cuenta_real": 1017842,
+    "cuenta_real_p10": 764317,
+    "recompras": 0.9,
+    "gastos_vida_acumulado": 257014,
+    "gastos_vida_anio": 29570
+   },
+   "2036": {
+    "cuentas": 10,
+    "pagado_gft": 140007,
+    "pagado_acumulado": 1437383,
+    "cuenta_real": 1139779,
+    "cuenta_real_p10": 875309,
+    "recompras": 0.9,
+    "gastos_vida_acumulado": 287477,
+    "gastos_vida_anio": 28001
+   },
+   "2037": {
+    "cuentas": 10,
+    "pagado_gft": 142069,
+    "pagado_acumulado": 1578846,
+    "cuenta_real": 1250221,
+    "cuenta_real_p10": 981428,
+    "recompras": 1.0,
+    "gastos_vida_acumulado": 315769,
+    "gastos_vida_anio": 28414
+   },
+   "2038": {
+    "cuentas": 10,
+    "pagado_gft": 140029,
+    "pagado_acumulado": 1717919,
+    "cuenta_real": 1362748,
+    "cuenta_real_p10": 1086549,
+    "recompras": 0.8,
+    "gastos_vida_acumulado": 343584,
+    "gastos_vida_anio": 28006
+   },
+   "2039": {
+    "cuentas": 10,
+    "pagado_gft": 141021,
+    "pagado_acumulado": 1881777,
+    "cuenta_real": 1490742,
+    "cuenta_real_p10": 1190155,
+    "recompras": 0.8,
+    "gastos_vida_acumulado": 376355,
+    "gastos_vida_anio": 28204
+   },
+   "2040": {
+    "cuentas": 10,
+    "pagado_gft": 144185,
+    "pagado_acumulado": 2028101,
+    "cuenta_real": 1605633,
+    "cuenta_real_p10": 1305798,
+    "recompras": 0.8,
+    "gastos_vida_acumulado": 405620,
+    "gastos_vida_anio": 28837
+   },
+   "2041": {
+    "cuentas": 10,
+    "pagado_gft": 142605,
+    "pagado_acumulado": 2171503,
+    "cuenta_real": 1722940,
+    "cuenta_real_p10": 1415987,
+    "recompras": 0.7,
+    "gastos_vida_acumulado": 434301,
+    "gastos_vida_anio": 28521
+   }
+  },
+  "meses": {
+   "2027-01": {
+    "prob_pago_pct": 3,
+    "deposito_mediano": 6998,
+    "deposito_promedio": 196,
+    "cuenta_real": 2500
+   },
+   "2027-02": {
+    "prob_pago_pct": 23,
+    "deposito_mediano": 3190,
+    "deposito_promedio": 868,
+    "cuenta_real": 2500
+   },
+   "2027-03": {
+    "prob_pago_pct": 38,
+    "deposito_mediano": 2754,
+    "deposito_promedio": 1706,
+    "cuenta_real": 3365
+   },
+   "2027-04": {
+    "prob_pago_pct": 30,
+    "deposito_mediano": 3525,
+    "deposito_promedio": 2237,
+    "cuenta_real": 3518
+   },
+   "2027-05": {
+    "prob_pago_pct": 34,
+    "deposito_mediano": 6471,
+    "deposito_promedio": 3450,
+    "cuenta_real": 3914
+   },
+   "2027-06": {
+    "prob_pago_pct": 36,
+    "deposito_mediano": 6370,
+    "deposito_promedio": 4268,
+    "cuenta_real": 5342
+   },
+   "2027-07": {
+    "prob_pago_pct": 37,
+    "deposito_mediano": 8063,
+    "deposito_promedio": 5150,
+    "cuenta_real": 6426
+   },
+   "2027-08": {
+    "prob_pago_pct": 40,
+    "deposito_mediano": 10630,
+    "deposito_promedio": 6373,
+    "cuenta_real": 8290
+   },
+   "2027-09": {
+    "prob_pago_pct": 41,
+    "deposito_mediano": 12416,
+    "deposito_promedio": 6792,
+    "cuenta_real": 13080
+   },
+   "2027-10": {
+    "prob_pago_pct": 41,
+    "deposito_mediano": 13156,
+    "deposito_promedio": 7062,
+    "cuenta_real": 21872
+   },
+   "2027-11": {
+    "prob_pago_pct": 42,
+    "deposito_mediano": 15468,
+    "deposito_promedio": 8175,
+    "cuenta_real": 31154
+   },
+   "2027-12": {
+    "prob_pago_pct": 47,
+    "deposito_mediano": 17387,
+    "deposito_promedio": 9339,
+    "cuenta_real": 40905
+   },
+   "2028-01": {
+    "prob_pago_pct": 42,
+    "deposito_mediano": 16160,
+    "deposito_promedio": 8005,
+    "cuenta_real": 50043
+   },
+   "2028-02": {
+    "prob_pago_pct": 40,
+    "deposito_mediano": 17629,
+    "deposito_promedio": 7755,
+    "cuenta_real": 57095
+   },
+   "2028-03": {
+    "prob_pago_pct": 44,
+    "deposito_mediano": 18935,
+    "deposito_promedio": 9545,
+    "cuenta_real": 67109
+   },
+   "2028-04": {
+    "prob_pago_pct": 42,
+    "deposito_mediano": 19765,
+    "deposito_promedio": 9353,
+    "cuenta_real": 78399
+   },
+   "2028-05": {
+    "prob_pago_pct": 45,
+    "deposito_mediano": 19919,
+    "deposito_promedio": 11071,
+    "cuenta_real": 89196
+   },
+   "2028-06": {
+    "prob_pago_pct": 40,
+    "deposito_mediano": 19704,
+    "deposito_promedio": 9064,
+    "cuenta_real": 99261
+   },
+   "2028-07": {
+    "prob_pago_pct": 41,
+    "deposito_mediano": 20746,
+    "deposito_promedio": 9905,
+    "cuenta_real": 110333
+   },
+   "2028-08": {
+    "prob_pago_pct": 41,
+    "deposito_mediano": 20768,
+    "deposito_promedio": 9557,
+    "cuenta_real": 117678
+   },
+   "2028-09": {
+    "prob_pago_pct": 38,
+    "deposito_mediano": 21469,
+    "deposito_promedio": 9382,
+    "cuenta_real": 128601
+   },
+   "2028-10": {
+    "prob_pago_pct": 37,
+    "deposito_mediano": 22079,
+    "deposito_promedio": 9254,
+    "cuenta_real": 137343
+   },
+   "2028-11": {
+    "prob_pago_pct": 39,
+    "deposito_mediano": 22504,
+    "deposito_promedio": 9853,
+    "cuenta_real": 150373
+   },
+   "2028-12": {
+    "prob_pago_pct": 37,
+    "deposito_mediano": 21426,
+    "deposito_promedio": 9287,
+    "cuenta_real": 158657
+   }
+  }
+ }
+}

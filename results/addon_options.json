@@ -1,0 +1,178 @@
+{
+ "TODOS | 0  sin segunda entrada": {
+  "n": 922,
+  "media_pct": -0.006,
+  "t": -0.21,
+  "gana": 48,
+  "m1": 0.002,
+  "m2": -0.021,
+  "peor_semana": -2.44,
+  "mejor_semana": 1.96,
+  "caida_max": 46.14
+ },
+ "TODOS | A  pos.1 igual + 0.27 %": {
+  "n": 922,
+  "media_pct": -0.007,
+  "t": -0.17,
+  "gana": 46,
+  "m1": 0.01,
+  "m2": -0.038,
+  "peor_semana": -2.71,
+  "mejor_semana": 3.93,
+  "caida_max": 59.26
+ },
+ "TODOS | B  stop pos.1 al de la 2ª + resto": {
+  "n": 922,
+  "media_pct": 0.0,
+  "t": 0.0,
+  "gana": 41,
+  "m1": 0.037,
+  "m2": -0.071,
+  "peor_semana": -2.71,
+  "mejor_semana": 7.62,
+  "caida_max": 68.24
+ },
+ "TODOS | C  pos.1 a BE + 0.75 %": {
+  "n": 922,
+  "media_pct": -0.023,
+  "t": -0.47,
+  "gana": 36,
+  "m1": 0.013,
+  "m2": -0.092,
+  "peor_semana": -2.47,
+  "mejor_semana": 7.62,
+  "caida_max": 77.62
+ },
+ "XAUUSD | 0  sin segunda entrada": {
+  "n": 191,
+  "media_pct": 0.126,
+  "t": 1.98,
+  "gana": 52,
+  "m1": 0.119,
+  "m2": 0.143,
+  "peor_semana": -1.64,
+  "mejor_semana": 1.96,
+  "caida_max": 6.4
+ },
+ "XAUUSD | A  pos.1 igual + 0.27 %": {
+  "n": 191,
+  "media_pct": 0.175,
+  "t": 1.99,
+  "gana": 51,
+  "m1": 0.171,
+  "m2": 0.182,
+  "peor_semana": -1.91,
+  "mejor_semana": 3.82,
+  "caida_max": 8.54
+ },
+ "XAUUSD | B  stop pos.1 al de la 2ª + resto": {
+  "n": 191,
+  "media_pct": 0.239,
+  "t": 1.94,
+  "gana": 47,
+  "m1": 0.247,
+  "m2": 0.22,
+  "peor_semana": -2.05,
+  "mejor_semana": 7.27,
+  "caida_max": 11.41
+ },
+ "XAUUSD | C  pos.1 a BE + 0.75 %": {
+  "n": 191,
+  "media_pct": 0.211,
+  "t": 1.83,
+  "gana": 43,
+  "m1": 0.206,
+  "m2": 0.222,
+  "peor_semana": -1.82,
+  "mejor_semana": 6.43,
+  "caida_max": 9.47
+ },
+ "XAUUSD solo ventas | 0  sin segunda entrada": {
+  "n": 85,
+  "media_pct": -0.088,
+  "t": -1.02,
+  "gana": 44,
+  "m1": -0.16,
+  "m2": 0.067,
+  "peor_semana": -1.58,
+  "mejor_semana": 1.88,
+  "caida_max": 14.08
+ },
+ "XAUUSD solo ventas | A  pos.1 igual + 0.27 %": {
+  "n": 85,
+  "media_pct": -0.113,
+  "t": -0.95,
+  "gana": 41,
+  "m1": -0.204,
+  "m2": 0.082,
+  "peor_semana": -1.85,
+  "mejor_semana": 3.82,
+  "caida_max": 19.72
+ },
+ "XAUUSD solo ventas | B  stop pos.1 al de la 2ª + resto": {
+  "n": 85,
+  "media_pct": -0.101,
+  "t": -0.61,
+  "gana": 39,
+  "m1": -0.173,
+  "m2": 0.055,
+  "peor_semana": -1.85,
+  "mejor_semana": 7.27,
+  "caida_max": 25.17
+ },
+ "XAUUSD solo ventas | C  pos.1 a BE + 0.75 %": {
+  "n": 85,
+  "media_pct": -0.11,
+  "t": -0.75,
+  "gana": 35,
+  "m1": -0.158,
+  "m2": -0.008,
+  "peor_semana": -1.62,
+  "mejor_semana": 5.27,
+  "caida_max": 20.95
+ },
+ "TODOS solo ventas | 0  sin segunda entrada": {
+  "n": 419,
+  "media_pct": -0.111,
+  "t": -2.61,
+  "gana": 42,
+  "m1": -0.163,
+  "m2": -0.016,
+  "peor_semana": -2.07,
+  "mejor_semana": 1.94,
+  "caida_max": 56.75
+ },
+ "TODOS solo ventas | A  pos.1 igual + 0.27 %": {
+  "n": 419,
+  "media_pct": -0.149,
+  "t": -2.62,
+  "gana": 40,
+  "m1": -0.203,
+  "m2": -0.048,
+  "peor_semana": -2.34,
+  "mejor_semana": 3.82,
+  "caida_max": 73.18
+ },
+ "TODOS solo ventas | B  stop pos.1 al de la 2ª + resto": {
+  "n": 419,
+  "media_pct": -0.17,
+  "t": -2.23,
+  "gana": 35,
+  "m1": -0.189,
+  "m2": -0.135,
+  "peor_semana": -2.34,
+  "mejor_semana": 7.27,
+  "caida_max": 76.48
+ },
+ "TODOS solo ventas | C  pos.1 a BE + 0.75 %": {
+  "n": 419,
+  "media_pct": -0.181,
+  "t": -2.68,
+  "gana": 30,
+  "m1": -0.185,
+  "m2": -0.173,
+  "peor_semana": -2.15,
+  "mejor_semana": 7.0,
+  "caida_max": 76.43
+ }
+}

@@ -1,0 +1,2246 @@
+{
+ "NAS100": {
+  "extremos": {
+   "miercoles": {
+    "semanas": 214,
+    "pasa_extremo_a_favor_pct": 65.9,
+    "pasa_extremo_contrario_pct": 23.4
+   },
+   "jueves": {
+    "semanas": 214,
+    "pasa_extremo_a_favor_pct": 57.9,
+    "pasa_extremo_contrario_pct": 18.7
+   },
+   "viernes": {
+    "semanas": 211,
+    "pasa_extremo_a_favor_pct": 56.4,
+    "pasa_extremo_contrario_pct": 7.1
+   }
+  },
+  "operaciones": {
+   "miercoles | 2R | todas": {
+    "n": 212,
+    "R": -0.053,
+    "t": -0.88,
+    "gana": 0.44,
+    "mitad1": -0.027,
+    "mitad2": -0.11,
+    "caida_pct": 11.9
+   },
+   "miercoles | 2R | +sesgo semana anterior": {
+    "n": 107,
+    "R": -0.156,
+    "t": -1.9,
+    "gana": 0.38,
+    "mitad1": -0.139,
+    "mitad2": -0.198,
+    "caida_pct": 12.2
+   },
+   "miercoles | 2R | +W": {
+    "n": 109,
+    "R": -0.093,
+    "t": -1.19,
+    "gana": 0.43,
+    "mitad1": -0.071,
+    "mitad2": -0.149,
+    "caida_pct": 10.0
+   },
+   "miercoles | 2R | +D": {
+    "n": 135,
+    "R": -0.091,
+    "t": -1.32,
+    "gana": 0.43,
+    "mitad1": -0.055,
+    "mitad2": -0.184,
+    "caida_pct": 10.5
+   },
+   "miercoles | 2R | +W+D": {
+    "n": 106,
+    "R": -0.087,
+    "t": -1.09,
+    "gana": 0.43,
+    "mitad1": -0.071,
+    "mitad2": -0.131,
+    "caida_pct": 9.3
+   },
+   "miercoles | 2R | contra W y D": {
+    "n": 74,
+    "R": 0.027,
+    "t": 0.23,
+    "gana": 0.46,
+    "mitad1": 0.031,
+    "mitad2": 0.02,
+    "caida_pct": 3.5
+   },
+   "miercoles | 2R | compra": {
+    "n": 117,
+    "R": -0.052,
+    "t": -0.73,
+    "gana": 0.47,
+    "mitad1": -0.037,
+    "mitad2": -0.089,
+    "caida_pct": 6.5
+   },
+   "miercoles | 2R | venta": {
+    "n": 95,
+    "R": -0.054,
+    "t": -0.53,
+    "gana": 0.4,
+    "mitad1": -0.012,
+    "mitad2": -0.131,
+    "caida_pct": 9.6
+   },
+   "miercoles | 2R | compra +W+D": {
+    "n": 73,
+    "R": -0.064,
+    "t": -0.7,
+    "gana": 0.47,
+    "mitad1": -0.054,
+    "mitad2": -0.1,
+    "caida_pct": 5.9
+   },
+   "miercoles | 2R | venta +W+D": {
+    "n": 33,
+    "R": -0.137,
+    "t": -0.85,
+    "gana": 0.36,
+    "mitad1": -0.118,
+    "mitad2": -0.171,
+    "caida_pct": 6.5
+   },
+   "miercoles | extremo semana | todas": {
+    "n": 202,
+    "R": -0.053,
+    "t": -1.05,
+    "gana": 0.65,
+    "mitad1": -0.054,
+    "mitad2": -0.05,
+    "caida_pct": 9.1
+   },
+   "miercoles | extremo semana | +sesgo semana anterior": {
+    "n": 103,
+    "R": -0.152,
+    "t": -2.33,
+    "gana": 0.58,
+    "mitad1": -0.122,
+    "mitad2": -0.233,
+    "caida_pct": 12.3
+   },
+   "miercoles | extremo semana | +W": {
+    "n": 103,
+    "R": -0.102,
+    "t": -1.62,
+    "gana": 0.65,
+    "mitad1": -0.095,
+    "mitad2": -0.12,
+    "caida_pct": 9.7
+   },
+   "miercoles | extremo semana | +D": {
+    "n": 129,
+    "R": -0.099,
+    "t": -1.88,
+    "gana": 0.67,
+    "mitad1": -0.078,
+    "mitad2": -0.158,
+    "caida_pct": 10.5
+   },
+   "miercoles | extremo semana | +W+D": {
+    "n": 100,
+    "R": -0.102,
+    "t": -1.6,
+    "gana": 0.65,
+    "mitad1": -0.095,
+    "mitad2": -0.124,
+    "caida_pct": 9.0
+   },
+   "miercoles | extremo semana | contra W y D": {
+    "n": 70,
+    "R": 0.034,
+    "t": 0.32,
+    "gana": 0.61,
+    "mitad1": -0.002,
+    "mitad2": 0.095,
+    "caida_pct": 3.5
+   },
+   "miercoles | extremo semana | compra": {
+    "n": 111,
+    "R": -0.099,
+    "t": -1.95,
+    "gana": 0.7,
+    "mitad1": -0.099,
+    "mitad2": -0.099,
+    "caida_pct": 8.0
+   },
+   "miercoles | extremo semana | venta": {
+    "n": 91,
+    "R": 0.004,
+    "t": 0.05,
+    "gana": 0.58,
+    "mitad1": 0.009,
+    "mitad2": -0.005,
+    "caida_pct": 6.1
+   },
+   "miercoles | extremo semana | compra +W+D": {
+    "n": 69,
+    "R": -0.101,
+    "t": -1.47,
+    "gana": 0.71,
+    "mitad1": -0.082,
+    "mitad2": -0.183,
+    "caida_pct": 5.1
+   },
+   "miercoles | extremo semana | venta +W+D": {
+    "n": 31,
+    "R": -0.106,
+    "t": -0.75,
+    "gana": 0.52,
+    "mitad1": -0.134,
+    "mitad2": -0.06,
+    "caida_pct": 6.2
+   },
+   "jueves | 2R | todas": {
+    "n": 210,
+    "R": -0.11,
+    "t": -1.71,
+    "gana": 0.41,
+    "mitad1": -0.074,
+    "mitad2": -0.188,
+    "caida_pct": 17.8
+   },
+   "jueves | 2R | +sesgo semana anterior": {
+    "n": 97,
+    "R": -0.057,
+    "t": -0.57,
+    "gana": 0.42,
+    "mitad1": -0.018,
+    "mitad2": -0.142,
+    "caida_pct": 7.5
+   },
+   "jueves | 2R | +W": {
+    "n": 109,
+    "R": -0.013,
+    "t": -0.14,
+    "gana": 0.43,
+    "mitad1": -0.019,
+    "mitad2": -0.0,
+    "caida_pct": 5.7
+   },
+   "jueves | 2R | +D": {
+    "n": 143,
+    "R": -0.059,
+    "t": -0.76,
+    "gana": 0.45,
+    "mitad1": 0.012,
+    "mitad2": -0.214,
+    "caida_pct": 10.2
+   },
+   "jueves | 2R | +W+D": {
+    "n": 106,
+    "R": -0.034,
+    "t": -0.37,
+    "gana": 0.42,
+    "mitad1": -0.019,
+    "mitad2": -0.067,
+    "caida_pct": 6.4
+   },
+   "jueves | 2R | contra W y D": {
+    "n": 64,
+    "R": -0.263,
+    "t": -2.37,
+    "gana": 0.33,
+    "mitad1": -0.258,
+    "mitad2": -0.275,
+    "caida_pct": 12.3
+   },
+   "jueves | 2R | compra": {
+    "n": 112,
+    "R": -0.176,
+    "t": -2.17,
+    "gana": 0.38,
+    "mitad1": -0.082,
+    "mitad2": -0.36,
+    "caida_pct": 15.7
+   },
+   "jueves | 2R | venta": {
+    "n": 98,
+    "R": -0.034,
+    "t": -0.34,
+    "gana": 0.45,
+    "mitad1": -0.066,
+    "mitad2": 0.046,
+    "caida_pct": 11.0
+   },
+   "jueves | 2R | compra +W+D": {
+    "n": 71,
+    "R": -0.109,
+    "t": -1.02,
+    "gana": 0.38,
+    "mitad1": -0.105,
+    "mitad2": -0.119,
+    "caida_pct": 9.2
+   },
+   "jueves | 2R | venta +W+D": {
+    "n": 35,
+    "R": 0.119,
+    "t": 0.67,
+    "gana": 0.51,
+    "mitad1": 0.169,
+    "mitad2": 0.023,
+    "caida_pct": 3.0
+   },
+   "jueves | extremo semana | todas": {
+    "n": 201,
+    "R": -0.121,
+    "t": -2.2,
+    "gana": 0.59,
+    "mitad1": -0.103,
+    "mitad2": -0.157,
+    "caida_pct": 17.5
+   },
+   "jueves | extremo semana | +sesgo semana anterior": {
+    "n": 93,
+    "R": -0.06,
+    "t": -0.69,
+    "gana": 0.63,
+    "mitad1": -0.065,
+    "mitad2": -0.049,
+    "caida_pct": 6.7
+   },
+   "jueves | extremo semana | +W": {
+    "n": 104,
+    "R": -0.006,
+    "t": -0.07,
+    "gana": 0.66,
+    "mitad1": -0.016,
+    "mitad2": 0.014,
+    "caida_pct": 6.2
+   },
+   "jueves | extremo semana | +D": {
+    "n": 137,
+    "R": -0.091,
+    "t": -1.44,
+    "gana": 0.64,
+    "mitad1": -0.053,
+    "mitad2": -0.17,
+    "caida_pct": 9.8
+   },
+   "jueves | extremo semana | +W+D": {
+    "n": 101,
+    "R": -0.023,
+    "t": -0.29,
+    "gana": 0.66,
+    "mitad1": -0.016,
+    "mitad2": -0.037,
+    "caida_pct": 5.5
+   },
+   "jueves | extremo semana | contra W y D": {
+    "n": 61,
+    "R": -0.221,
+    "t": -2.11,
+    "gana": 0.48,
+    "mitad1": -0.21,
+    "mitad2": -0.25,
+    "caida_pct": 10.2
+   },
+   "jueves | extremo semana | compra": {
+    "n": 107,
+    "R": -0.12,
+    "t": -1.73,
+    "gana": 0.63,
+    "mitad1": -0.039,
+    "mitad2": -0.275,
+    "caida_pct": 10.2
+   },
+   "jueves | extremo semana | venta": {
+    "n": 94,
+    "R": -0.121,
+    "t": -1.4,
+    "gana": 0.54,
+    "mitad1": -0.172,
+    "mitad2": -0.001,
+    "caida_pct": 11.2
+   },
+   "jueves | extremo semana | compra +W+D": {
+    "n": 68,
+    "R": 0.0,
+    "t": 0.0,
+    "gana": 0.69,
+    "mitad1": -0.004,
+    "mitad2": 0.009,
+    "caida_pct": 3.2
+   },
+   "jueves | extremo semana | venta +W+D": {
+    "n": 33,
+    "R": -0.07,
+    "t": -0.48,
+    "gana": 0.61,
+    "mitad1": -0.043,
+    "mitad2": -0.116,
+    "caida_pct": 3.7
+   },
+   "viernes | 2R | todas": {
+    "n": 209,
+    "R": 0.082,
+    "t": 1.25,
+    "gana": 0.49,
+    "mitad1": 0.087,
+    "mitad2": 0.072,
+    "caida_pct": 8.8
+   },
+   "viernes | 2R | +sesgo semana anterior": {
+    "n": 104,
+    "R": 0.081,
+    "t": 0.95,
+    "gana": 0.49,
+    "mitad1": 0.072,
+    "mitad2": 0.1,
+    "caida_pct": 6.1
+   },
+   "viernes | 2R | +W": {
+    "n": 117,
+    "R": 0.026,
+    "t": 0.3,
+    "gana": 0.46,
+    "mitad1": 0.029,
+    "mitad2": 0.02,
+    "caida_pct": 7.6
+   },
+   "viernes | 2R | +D": {
+    "n": 159,
+    "R": 0.057,
+    "t": 0.78,
+    "gana": 0.48,
+    "mitad1": 0.029,
+    "mitad2": 0.119,
+    "caida_pct": 6.8
+   },
+   "viernes | 2R | +W+D": {
+    "n": 116,
+    "R": 0.024,
+    "t": 0.28,
+    "gana": 0.46,
+    "mitad1": 0.029,
+    "mitad2": 0.014,
+    "caida_pct": 7.6
+   },
+   "viernes | 2R | contra W y D": {
+    "n": 49,
+    "R": 0.16,
+    "t": 1.08,
+    "gana": 0.49,
+    "mitad1": 0.272,
+    "mitad2": -0.094,
+    "caida_pct": 2.9
+   },
+   "viernes | 2R | compra": {
+    "n": 112,
+    "R": 0.064,
+    "t": 0.75,
+    "gana": 0.51,
+    "mitad1": 0.074,
+    "mitad2": 0.043,
+    "caida_pct": 4.6
+   },
+   "viernes | 2R | venta": {
+    "n": 97,
+    "R": 0.103,
+    "t": 1.01,
+    "gana": 0.46,
+    "mitad1": 0.102,
+    "mitad2": 0.105,
+    "caida_pct": 4.5
+   },
+   "viernes | 2R | compra +W+D": {
+    "n": 75,
+    "R": -0.006,
+    "t": -0.05,
+    "gana": 0.45,
+    "mitad1": -0.007,
+    "mitad2": -0.005,
+    "caida_pct": 7.1
+   },
+   "viernes | 2R | venta +W+D": {
+    "n": 41,
+    "R": 0.08,
+    "t": 0.57,
+    "gana": 0.46,
+    "mitad1": 0.109,
+    "mitad2": 0.038,
+    "caida_pct": 2.7
+   },
+   "viernes | extremo semana | todas": {
+    "n": 207,
+    "R": 0.083,
+    "t": 1.16,
+    "gana": 0.63,
+    "mitad1": 0.052,
+    "mitad2": 0.149,
+    "caida_pct": 7.8
+   },
+   "viernes | extremo semana | +sesgo semana anterior": {
+    "n": 103,
+    "R": 0.074,
+    "t": 0.8,
+    "gana": 0.65,
+    "mitad1": 0.015,
+    "mitad2": 0.199,
+    "caida_pct": 4.1
+   },
+   "viernes | extremo semana | +W": {
+    "n": 116,
+    "R": 0.082,
+    "t": 0.89,
+    "gana": 0.66,
+    "mitad1": 0.035,
+    "mitad2": 0.174,
+    "caida_pct": 5.9
+   },
+   "viernes | extremo semana | +D": {
+    "n": 157,
+    "R": 0.091,
+    "t": 1.19,
+    "gana": 0.67,
+    "mitad1": 0.016,
+    "mitad2": 0.253,
+    "caida_pct": 7.2
+   },
+   "viernes | extremo semana | +W+D": {
+    "n": 115,
+    "R": 0.081,
+    "t": 0.87,
+    "gana": 0.65,
+    "mitad1": 0.035,
+    "mitad2": 0.173,
+    "caida_pct": 5.9
+   },
+   "viernes | extremo semana | contra W y D": {
+    "n": 49,
+    "R": 0.054,
+    "t": 0.3,
+    "gana": 0.51,
+    "mitad1": 0.167,
+    "mitad2": -0.202,
+    "caida_pct": 4.4
+   },
+   "viernes | extremo semana | compra": {
+    "n": 110,
+    "R": 0.133,
+    "t": 1.35,
+    "gana": 0.67,
+    "mitad1": 0.134,
+    "mitad2": 0.131,
+    "caida_pct": 4.8
+   },
+   "viernes | extremo semana | venta": {
+    "n": 97,
+    "R": 0.027,
+    "t": 0.26,
+    "gana": 0.59,
+    "mitad1": -0.04,
+    "mitad2": 0.169,
+    "caida_pct": 6.0
+   },
+   "viernes | extremo semana | compra +W+D": {
+    "n": 74,
+    "R": 0.122,
+    "t": 0.93,
+    "gana": 0.64,
+    "mitad1": 0.106,
+    "mitad2": 0.162,
+    "caida_pct": 4.0
+   },
+   "viernes | extremo semana | venta +W+D": {
+    "n": 41,
+    "R": 0.007,
+    "t": 0.07,
+    "gana": 0.68,
+    "mitad1": -0.12,
+    "mitad2": 0.187,
+    "caida_pct": 3.7
+   }
+  }
+ },
+ "US500": {
+  "extremos": {
+   "miercoles": {
+    "semanas": 213,
+    "pasa_extremo_a_favor_pct": 70.0,
+    "pasa_extremo_contrario_pct": 19.7
+   },
+   "jueves": {
+    "semanas": 213,
+    "pasa_extremo_a_favor_pct": 61.5,
+    "pasa_extremo_contrario_pct": 19.7
+   },
+   "viernes": {
+    "semanas": 210,
+    "pasa_extremo_a_favor_pct": 59.5,
+    "pasa_extremo_contrario_pct": 8.6
+   }
+  },
+  "operaciones": {
+   "miercoles | 2R | todas": {
+    "n": 210,
+    "R": 0.017,
+    "t": 0.28,
+    "gana": 0.44,
+    "mitad1": 0.043,
+    "mitad2": -0.038,
+    "caida_pct": 9.0
+   },
+   "miercoles | 2R | +sesgo semana anterior": {
+    "n": 108,
+    "R": 0.012,
+    "t": 0.13,
+    "gana": 0.41,
+    "mitad1": -0.01,
+    "mitad2": 0.085,
+    "caida_pct": 6.8
+   },
+   "miercoles | 2R | +W": {
+    "n": 108,
+    "R": 0.039,
+    "t": 0.46,
+    "gana": 0.46,
+    "mitad1": 0.013,
+    "mitad2": 0.128,
+    "caida_pct": 5.6
+   },
+   "miercoles | 2R | +D": {
+    "n": 131,
+    "R": -0.008,
+    "t": -0.11,
+    "gana": 0.45,
+    "mitad1": -0.036,
+    "mitad2": 0.065,
+    "caida_pct": 8.1
+   },
+   "miercoles | 2R | +W+D": {
+    "n": 103,
+    "R": 0.01,
+    "t": 0.12,
+    "gana": 0.45,
+    "mitad1": 0.001,
+    "mitad2": 0.042,
+    "caida_pct": 6.5
+   },
+   "miercoles | 2R | contra W y D": {
+    "n": 74,
+    "R": 0.021,
+    "t": 0.18,
+    "gana": 0.41,
+    "mitad1": 0.184,
+    "mitad2": -0.263,
+    "caida_pct": 6.5
+   },
+   "miercoles | 2R | compra": {
+    "n": 110,
+    "R": -0.02,
+    "t": -0.26,
+    "gana": 0.45,
+    "mitad1": 0.02,
+    "mitad2": -0.122,
+    "caida_pct": 3.3
+   },
+   "miercoles | 2R | venta": {
+    "n": 100,
+    "R": 0.059,
+    "t": 0.58,
+    "gana": 0.43,
+    "mitad1": 0.071,
+    "mitad2": 0.036,
+    "caida_pct": 7.3
+   },
+   "miercoles | 2R | compra +W+D": {
+    "n": 71,
+    "R": 0.065,
+    "t": 0.66,
+    "gana": 0.48,
+    "mitad1": 0.091,
+    "mitad2": -0.065,
+    "caida_pct": 1.9
+   },
+   "miercoles | 2R | venta +W+D": {
+    "n": 32,
+    "R": -0.112,
+    "t": -0.66,
+    "gana": 0.38,
+    "mitad1": -0.24,
+    "mitad2": 0.171,
+    "caida_pct": 6.6
+   },
+   "miercoles | extremo semana | todas": {
+    "n": 198,
+    "R": -0.019,
+    "t": -0.38,
+    "gana": 0.67,
+    "mitad1": -0.051,
+    "mitad2": 0.047,
+    "caida_pct": 8.2
+   },
+   "miercoles | extremo semana | +sesgo semana anterior": {
+    "n": 103,
+    "R": -0.028,
+    "t": -0.41,
+    "gana": 0.67,
+    "mitad1": -0.047,
+    "mitad2": 0.037,
+    "caida_pct": 6.3
+   },
+   "miercoles | extremo semana | +W": {
+    "n": 101,
+    "R": -0.049,
+    "t": -0.73,
+    "gana": 0.68,
+    "mitad1": -0.075,
+    "mitad2": 0.036,
+    "caida_pct": 6.6
+   },
+   "miercoles | extremo semana | +D": {
+    "n": 123,
+    "R": -0.022,
+    "t": -0.37,
+    "gana": 0.72,
+    "mitad1": -0.069,
+    "mitad2": 0.094,
+    "caida_pct": 6.3
+   },
+   "miercoles | extremo semana | +W+D": {
+    "n": 96,
+    "R": -0.056,
+    "t": -0.81,
+    "gana": 0.68,
+    "mitad1": -0.069,
+    "mitad2": -0.01,
+    "caida_pct": 6.5
+   },
+   "miercoles | extremo semana | contra W y D": {
+    "n": 70,
+    "R": -0.022,
+    "t": -0.22,
+    "gana": 0.57,
+    "mitad1": -0.004,
+    "mitad2": -0.049,
+    "caida_pct": 5.3
+   },
+   "miercoles | extremo semana | compra": {
+    "n": 100,
+    "R": -0.053,
+    "t": -0.93,
+    "gana": 0.73,
+    "mitad1": -0.037,
+    "mitad2": -0.09,
+    "caida_pct": 4.9
+   },
+   "miercoles | extremo semana | venta": {
+    "n": 98,
+    "R": 0.016,
+    "t": 0.18,
+    "gana": 0.6,
+    "mitad1": -0.066,
+    "mitad2": 0.164,
+    "caida_pct": 6.6
+   },
+   "miercoles | extremo semana | compra +W+D": {
+    "n": 65,
+    "R": -0.026,
+    "t": -0.36,
+    "gana": 0.74,
+    "mitad1": -0.004,
+    "mitad2": -0.135,
+    "caida_pct": 3.6
+   },
+   "miercoles | extremo semana | venta +W+D": {
+    "n": 31,
+    "R": -0.12,
+    "t": -0.78,
+    "gana": 0.55,
+    "mitad1": -0.238,
+    "mitad2": 0.128,
+    "caida_pct": 6.4
+   },
+   "jueves | 2R | todas": {
+    "n": 211,
+    "R": -0.097,
+    "t": -1.47,
+    "gana": 0.41,
+    "mitad1": -0.067,
+    "mitad2": -0.165,
+    "caida_pct": 17.4
+   },
+   "jueves | 2R | +sesgo semana anterior": {
+    "n": 100,
+    "R": 0.003,
+    "t": 0.03,
+    "gana": 0.46,
+    "mitad1": 0.063,
+    "mitad2": -0.162,
+    "caida_pct": 7.1
+   },
+   "jueves | 2R | +W": {
+    "n": 108,
+    "R": 0.069,
+    "t": 0.75,
+    "gana": 0.51,
+    "mitad1": 0.101,
+    "mitad2": -0.009,
+    "caida_pct": 5.7
+   },
+   "jueves | 2R | +D": {
+    "n": 140,
+    "R": -0.047,
+    "t": -0.6,
+    "gana": 0.44,
+    "mitad1": 0.022,
+    "mitad2": -0.198,
+    "caida_pct": 9.4
+   },
+   "jueves | 2R | +W+D": {
+    "n": 102,
+    "R": 0.04,
+    "t": 0.42,
+    "gana": 0.49,
+    "mitad1": 0.089,
+    "mitad2": -0.091,
+    "caida_pct": 5.8
+   },
+   "jueves | 2R | contra W y D": {
+    "n": 65,
+    "R": -0.267,
+    "t": -2.23,
+    "gana": 0.31,
+    "mitad1": -0.281,
+    "mitad2": -0.233,
+    "caida_pct": 12.8
+   },
+   "jueves | 2R | compra": {
+    "n": 111,
+    "R": -0.128,
+    "t": -1.52,
+    "gana": 0.42,
+    "mitad1": 0.03,
+    "mitad2": -0.471,
+    "caida_pct": 13.8
+   },
+   "jueves | 2R | venta": {
+    "n": 100,
+    "R": -0.063,
+    "t": -0.61,
+    "gana": 0.39,
+    "mitad1": -0.173,
+    "mitad2": 0.181,
+    "caida_pct": 13.9
+   },
+   "jueves | 2R | compra +W+D": {
+    "n": 71,
+    "R": 0.019,
+    "t": 0.18,
+    "gana": 0.51,
+    "mitad1": 0.083,
+    "mitad2": -0.185,
+    "caida_pct": 4.7
+   },
+   "jueves | 2R | venta +W+D": {
+    "n": 31,
+    "R": 0.086,
+    "t": 0.46,
+    "gana": 0.45,
+    "mitad1": 0.104,
+    "mitad2": 0.054,
+    "caida_pct": 3.4
+   },
+   "jueves | extremo semana | todas": {
+    "n": 202,
+    "R": -0.047,
+    "t": -0.81,
+    "gana": 0.61,
+    "mitad1": -0.023,
+    "mitad2": -0.101,
+    "caida_pct": 11.5
+   },
+   "jueves | extremo semana | +sesgo semana anterior": {
+    "n": 97,
+    "R": 0.023,
+    "t": 0.26,
+    "gana": 0.67,
+    "mitad1": 0.028,
+    "mitad2": 0.009,
+    "caida_pct": 7.2
+   },
+   "jueves | extremo semana | +W": {
+    "n": 103,
+    "R": 0.077,
+    "t": 1.0,
+    "gana": 0.71,
+    "mitad1": 0.086,
+    "mitad2": 0.057,
+    "caida_pct": 4.9
+   },
+   "jueves | extremo semana | +D": {
+    "n": 133,
+    "R": 0.003,
+    "t": 0.04,
+    "gana": 0.65,
+    "mitad1": 0.045,
+    "mitad2": -0.086,
+    "caida_pct": 8.7
+   },
+   "jueves | extremo semana | +W+D": {
+    "n": 97,
+    "R": 0.069,
+    "t": 0.86,
+    "gana": 0.7,
+    "mitad1": 0.097,
+    "mitad2": -0.003,
+    "caida_pct": 4.9
+   },
+   "jueves | extremo semana | contra W y D": {
+    "n": 63,
+    "R": -0.178,
+    "t": -1.57,
+    "gana": 0.49,
+    "mitad1": -0.147,
+    "mitad2": -0.255,
+    "caida_pct": 8.7
+   },
+   "jueves | extremo semana | compra": {
+    "n": 107,
+    "R": -0.073,
+    "t": -1.12,
+    "gana": 0.65,
+    "mitad1": 0.054,
+    "mitad2": -0.346,
+    "caida_pct": 10.0
+   },
+   "jueves | extremo semana | venta": {
+    "n": 95,
+    "R": -0.018,
+    "t": -0.18,
+    "gana": 0.56,
+    "mitad1": -0.109,
+    "mitad2": 0.177,
+    "caida_pct": 9.9
+   },
+   "jueves | extremo semana | compra +W+D": {
+    "n": 68,
+    "R": 0.047,
+    "t": 0.59,
+    "gana": 0.75,
+    "mitad1": 0.082,
+    "mitad2": -0.058,
+    "caida_pct": 3.0
+   },
+   "jueves | extremo semana | venta +W+D": {
+    "n": 29,
+    "R": 0.12,
+    "t": 0.62,
+    "gana": 0.59,
+    "mitad1": 0.142,
+    "mitad2": 0.083,
+    "caida_pct": 3.0
+   },
+   "viernes | 2R | todas": {
+    "n": 208,
+    "R": 0.051,
+    "t": 0.77,
+    "gana": 0.45,
+    "mitad1": 0.055,
+    "mitad2": 0.044,
+    "caida_pct": 6.2
+   },
+   "viernes | 2R | +sesgo semana anterior": {
+    "n": 114,
+    "R": 0.075,
+    "t": 0.84,
+    "gana": 0.46,
+    "mitad1": 0.09,
+    "mitad2": 0.042,
+    "caida_pct": 5.0
+   },
+   "viernes | 2R | +W": {
+    "n": 121,
+    "R": 0.08,
+    "t": 0.94,
+    "gana": 0.46,
+    "mitad1": 0.109,
+    "mitad2": 0.019,
+    "caida_pct": 5.1
+   },
+   "viernes | 2R | +D": {
+    "n": 156,
+    "R": 0.078,
+    "t": 1.02,
+    "gana": 0.47,
+    "mitad1": 0.095,
+    "mitad2": 0.039,
+    "caida_pct": 4.4
+   },
+   "viernes | 2R | +W+D": {
+    "n": 116,
+    "R": 0.082,
+    "t": 0.95,
+    "gana": 0.47,
+    "mitad1": 0.105,
+    "mitad2": 0.027,
+    "caida_pct": 4.3
+   },
+   "viernes | 2R | contra W y D": {
+    "n": 47,
+    "R": -0.035,
+    "t": -0.24,
+    "gana": 0.4,
+    "mitad1": -0.086,
+    "mitad2": 0.085,
+    "caida_pct": 7.4
+   },
+   "viernes | 2R | compra": {
+    "n": 111,
+    "R": 0.091,
+    "t": 1.07,
+    "gana": 0.47,
+    "mitad1": 0.085,
+    "mitad2": 0.105,
+    "caida_pct": 4.3
+   },
+   "viernes | 2R | venta": {
+    "n": 97,
+    "R": 0.006,
+    "t": 0.06,
+    "gana": 0.43,
+    "mitad1": 0.017,
+    "mitad2": -0.014,
+    "caida_pct": 6.0
+   },
+   "viernes | 2R | compra +W+D": {
+    "n": 77,
+    "R": 0.006,
+    "t": 0.06,
+    "gana": 0.43,
+    "mitad1": 0.012,
+    "mitad2": -0.014,
+    "caida_pct": 4.9
+   },
+   "viernes | 2R | venta +W+D": {
+    "n": 39,
+    "R": 0.232,
+    "t": 1.46,
+    "gana": 0.54,
+    "mitad1": 0.343,
+    "mitad2": 0.072,
+    "caida_pct": 1.6
+   },
+   "viernes | extremo semana | todas": {
+    "n": 204,
+    "R": 0.057,
+    "t": 0.77,
+    "gana": 0.62,
+    "mitad1": 0.026,
+    "mitad2": 0.124,
+    "caida_pct": 7.1
+   },
+   "viernes | extremo semana | +sesgo semana anterior": {
+    "n": 112,
+    "R": 0.111,
+    "t": 1.08,
+    "gana": 0.65,
+    "mitad1": 0.079,
+    "mitad2": 0.182,
+    "caida_pct": 3.1
+   },
+   "viernes | extremo semana | +W": {
+    "n": 119,
+    "R": 0.077,
+    "t": 0.83,
+    "gana": 0.67,
+    "mitad1": 0.03,
+    "mitad2": 0.18,
+    "caida_pct": 3.9
+   },
+   "viernes | extremo semana | +D": {
+    "n": 153,
+    "R": 0.092,
+    "t": 1.12,
+    "gana": 0.67,
+    "mitad1": 0.054,
+    "mitad2": 0.178,
+    "caida_pct": 4.3
+   },
+   "viernes | extremo semana | +W+D": {
+    "n": 114,
+    "R": 0.084,
+    "t": 0.89,
+    "gana": 0.68,
+    "mitad1": 0.025,
+    "mitad2": 0.227,
+    "caida_pct": 3.9
+   },
+   "viernes | extremo semana | contra W y D": {
+    "n": 46,
+    "R": -0.044,
+    "t": -0.25,
+    "gana": 0.5,
+    "mitad1": -0.08,
+    "mitad2": 0.037,
+    "caida_pct": 3.9
+   },
+   "viernes | extremo semana | compra": {
+    "n": 107,
+    "R": 0.125,
+    "t": 1.22,
+    "gana": 0.66,
+    "mitad1": 0.074,
+    "mitad2": 0.248,
+    "caida_pct": 3.9
+   },
+   "viernes | extremo semana | venta": {
+    "n": 97,
+    "R": -0.018,
+    "t": -0.16,
+    "gana": 0.58,
+    "mitad1": -0.033,
+    "mitad2": 0.011,
+    "caida_pct": 4.7
+   },
+   "viernes | extremo semana | compra +W+D": {
+    "n": 75,
+    "R": 0.075,
+    "t": 0.57,
+    "gana": 0.65,
+    "mitad1": 0.028,
+    "mitad2": 0.233,
+    "caida_pct": 3.9
+   },
+   "viernes | extremo semana | venta +W+D": {
+    "n": 39,
+    "R": 0.102,
+    "t": 0.84,
+    "gana": 0.74,
+    "mitad1": 0.019,
+    "mitad2": 0.22,
+    "caida_pct": 2.0
+   }
+  }
+ },
+ "XAUUSD": {
+  "extremos": {
+   "miercoles": {
+    "semanas": 212,
+    "pasa_extremo_a_favor_pct": 65.1,
+    "pasa_extremo_contrario_pct": 17.9
+   },
+   "jueves": {
+    "semanas": 212,
+    "pasa_extremo_a_favor_pct": 51.9,
+    "pasa_extremo_contrario_pct": 10.8
+   },
+   "viernes": {
+    "semanas": 208,
+    "pasa_extremo_a_favor_pct": 47.6,
+    "pasa_extremo_contrario_pct": 8.2
+   }
+  },
+  "operaciones": {
+   "miercoles | 2R | todas": {
+    "n": 210,
+    "R": 0.047,
+    "t": 0.83,
+    "gana": 0.5,
+    "mitad1": 0.058,
+    "mitad2": 0.022,
+    "caida_pct": 6.6
+   },
+   "miercoles | 2R | +sesgo semana anterior": {
+    "n": 115,
+    "R": 0.149,
+    "t": 1.92,
+    "gana": 0.54,
+    "mitad1": 0.173,
+    "mitad2": 0.091,
+    "caida_pct": 4.6
+   },
+   "miercoles | 2R | +W": {
+    "n": 110,
+    "R": 0.124,
+    "t": 1.54,
+    "gana": 0.5,
+    "mitad1": 0.128,
+    "mitad2": 0.115,
+    "caida_pct": 4.3
+   },
+   "miercoles | 2R | +D": {
+    "n": 134,
+    "R": 0.169,
+    "t": 2.4,
+    "gana": 0.55,
+    "mitad1": 0.165,
+    "mitad2": 0.175,
+    "caida_pct": 4.6
+   },
+   "miercoles | 2R | +W+D": {
+    "n": 100,
+    "R": 0.145,
+    "t": 1.72,
+    "gana": 0.51,
+    "mitad1": 0.162,
+    "mitad2": 0.111,
+    "caida_pct": 3.5
+   },
+   "miercoles | 2R | contra W y D": {
+    "n": 66,
+    "R": -0.18,
+    "t": -1.84,
+    "gana": 0.39,
+    "mitad1": -0.121,
+    "mitad2": -0.307,
+    "caida_pct": 8.7
+   },
+   "miercoles | 2R | compra": {
+    "n": 120,
+    "R": 0.097,
+    "t": 1.28,
+    "gana": 0.52,
+    "mitad1": 0.074,
+    "mitad2": 0.163,
+    "caida_pct": 3.8
+   },
+   "miercoles | 2R | venta": {
+    "n": 90,
+    "R": -0.02,
+    "t": -0.23,
+    "gana": 0.47,
+    "mitad1": 0.033,
+    "mitad2": -0.102,
+    "caida_pct": 5.8
+   },
+   "miercoles | 2R | compra +W+D": {
+    "n": 66,
+    "R": 0.146,
+    "t": 1.55,
+    "gana": 0.5,
+    "mitad1": 0.139,
+    "mitad2": 0.169,
+    "caida_pct": 2.6
+   },
+   "miercoles | 2R | venta +W+D": {
+    "n": 34,
+    "R": 0.141,
+    "t": 0.84,
+    "gana": 0.53,
+    "mitad1": 0.232,
+    "mitad2": 0.06,
+    "caida_pct": 2.7
+   },
+   "miercoles | extremo semana | todas": {
+    "n": 207,
+    "R": 0.056,
+    "t": 1.18,
+    "gana": 0.7,
+    "mitad1": 0.099,
+    "mitad2": -0.041,
+    "caida_pct": 5.0
+   },
+   "miercoles | extremo semana | +sesgo semana anterior": {
+    "n": 113,
+    "R": 0.064,
+    "t": 1.15,
+    "gana": 0.73,
+    "mitad1": 0.127,
+    "mitad2": -0.094,
+    "caida_pct": 4.4
+   },
+   "miercoles | extremo semana | +W": {
+    "n": 108,
+    "R": 0.081,
+    "t": 1.15,
+    "gana": 0.73,
+    "mitad1": 0.113,
+    "mitad2": 0.012,
+    "caida_pct": 2.8
+   },
+   "miercoles | extremo semana | +D": {
+    "n": 132,
+    "R": 0.084,
+    "t": 1.87,
+    "gana": 0.77,
+    "mitad1": 0.111,
+    "mitad2": 0.028,
+    "caida_pct": 2.0
+   },
+   "miercoles | extremo semana | +W+D": {
+    "n": 99,
+    "R": 0.064,
+    "t": 1.16,
+    "gana": 0.75,
+    "mitad1": 0.096,
+    "mitad2": 0.001,
+    "caida_pct": 2.2
+   },
+   "miercoles | extremo semana | contra W y D": {
+    "n": 66,
+    "R": -0.03,
+    "t": -0.36,
+    "gana": 0.58,
+    "mitad1": 0.048,
+    "mitad2": -0.198,
+    "caida_pct": 4.3
+   },
+   "miercoles | extremo semana | compra": {
+    "n": 117,
+    "R": 0.113,
+    "t": 1.61,
+    "gana": 0.73,
+    "mitad1": 0.144,
+    "mitad2": 0.017,
+    "caida_pct": 3.1
+   },
+   "miercoles | extremo semana | venta": {
+    "n": 90,
+    "R": -0.018,
+    "t": -0.31,
+    "gana": 0.67,
+    "mitad1": 0.027,
+    "mitad2": -0.089,
+    "caida_pct": 3.9
+   },
+   "miercoles | extremo semana | compra +W+D": {
+    "n": 65,
+    "R": 0.078,
+    "t": 1.09,
+    "gana": 0.71,
+    "mitad1": 0.106,
+    "mitad2": -0.016,
+    "caida_pct": 2.2
+   },
+   "miercoles | extremo semana | venta +W+D": {
+    "n": 34,
+    "R": 0.038,
+    "t": 0.45,
+    "gana": 0.82,
+    "mitad1": 0.065,
+    "mitad2": 0.014,
+    "caida_pct": 1.4
+   },
+   "jueves | 2R | todas": {
+    "n": 210,
+    "R": -0.047,
+    "t": -0.7,
+    "gana": 0.38,
+    "mitad1": -0.032,
+    "mitad2": -0.082,
+    "caida_pct": 14.4
+   },
+   "jueves | 2R | +sesgo semana anterior": {
+    "n": 118,
+    "R": 0.04,
+    "t": 0.43,
+    "gana": 0.45,
+    "mitad1": 0.083,
+    "mitad2": -0.061,
+    "caida_pct": 8.4
+   },
+   "jueves | 2R | +W": {
+    "n": 117,
+    "R": 0.019,
+    "t": 0.2,
+    "gana": 0.45,
+    "mitad1": 0.055,
+    "mitad2": -0.052,
+    "caida_pct": 7.9
+   },
+   "jueves | 2R | +D": {
+    "n": 151,
+    "R": -0.029,
+    "t": -0.35,
+    "gana": 0.4,
+    "mitad1": 0.026,
+    "mitad2": -0.145,
+    "caida_pct": 12.7
+   },
+   "jueves | 2R | +W+D": {
+    "n": 111,
+    "R": 0.017,
+    "t": 0.18,
+    "gana": 0.45,
+    "mitad1": 0.066,
+    "mitad2": -0.076,
+    "caida_pct": 7.2
+   },
+   "jueves | 2R | contra W y D": {
+    "n": 53,
+    "R": -0.113,
+    "t": -0.92,
+    "gana": 0.32,
+    "mitad1": -0.185,
+    "mitad2": 0.039,
+    "caida_pct": 6.3
+   },
+   "jueves | 2R | compra": {
+    "n": 117,
+    "R": 0.017,
+    "t": 0.18,
+    "gana": 0.42,
+    "mitad1": 0.106,
+    "mitad2": -0.199,
+    "caida_pct": 8.3
+   },
+   "jueves | 2R | venta": {
+    "n": 93,
+    "R": -0.129,
+    "t": -1.39,
+    "gana": 0.33,
+    "mitad1": -0.219,
+    "mitad2": 0.043,
+    "caida_pct": 12.9
+   },
+   "jueves | 2R | compra +W+D": {
+    "n": 72,
+    "R": 0.05,
+    "t": 0.39,
+    "gana": 0.46,
+    "mitad1": 0.122,
+    "mitad2": -0.139,
+    "caida_pct": 4.3
+   },
+   "jueves | 2R | venta +W+D": {
+    "n": 39,
+    "R": -0.043,
+    "t": -0.31,
+    "gana": 0.44,
+    "mitad1": -0.074,
+    "mitad2": -0.007,
+    "caida_pct": 5.3
+   },
+   "jueves | extremo semana | todas": {
+    "n": 205,
+    "R": -0.044,
+    "t": -0.76,
+    "gana": 0.58,
+    "mitad1": -0.032,
+    "mitad2": -0.072,
+    "caida_pct": 13.1
+   },
+   "jueves | extremo semana | +sesgo semana anterior": {
+    "n": 114,
+    "R": 0.038,
+    "t": 0.47,
+    "gana": 0.65,
+    "mitad1": 0.065,
+    "mitad2": -0.025,
+    "caida_pct": 6.5
+   },
+   "jueves | extremo semana | +W": {
+    "n": 114,
+    "R": -0.007,
+    "t": -0.09,
+    "gana": 0.63,
+    "mitad1": 0.014,
+    "mitad2": -0.049,
+    "caida_pct": 7.1
+   },
+   "jueves | extremo semana | +D": {
+    "n": 146,
+    "R": -0.026,
+    "t": -0.36,
+    "gana": 0.62,
+    "mitad1": 0.038,
+    "mitad2": -0.16,
+    "caida_pct": 10.6
+   },
+   "jueves | extremo semana | +W+D": {
+    "n": 108,
+    "R": 0.003,
+    "t": 0.03,
+    "gana": 0.64,
+    "mitad1": 0.042,
+    "mitad2": -0.074,
+    "caida_pct": 6.3
+   },
+   "jueves | extremo semana | contra W y D": {
+    "n": 53,
+    "R": -0.081,
+    "t": -0.72,
+    "gana": 0.45,
+    "mitad1": -0.174,
+    "mitad2": 0.116,
+    "caida_pct": 5.5
+   },
+   "jueves | extremo semana | compra": {
+    "n": 113,
+    "R": 0.012,
+    "t": 0.16,
+    "gana": 0.63,
+    "mitad1": 0.083,
+    "mitad2": -0.16,
+    "caida_pct": 6.7
+   },
+   "jueves | extremo semana | venta": {
+    "n": 92,
+    "R": -0.114,
+    "t": -1.29,
+    "gana": 0.51,
+    "mitad1": -0.185,
+    "mitad2": 0.019,
+    "caida_pct": 10.1
+   },
+   "jueves | extremo semana | compra +W+D": {
+    "n": 70,
+    "R": 0.018,
+    "t": 0.18,
+    "gana": 0.66,
+    "mitad1": 0.08,
+    "mitad2": -0.147,
+    "caida_pct": 4.0
+   },
+   "jueves | extremo semana | venta +W+D": {
+    "n": 38,
+    "R": -0.027,
+    "t": -0.17,
+    "gana": 0.61,
+    "mitad1": -0.053,
+    "mitad2": 0.003,
+    "caida_pct": 3.9
+   },
+   "viernes | 2R | todas": {
+    "n": 206,
+    "R": 0.012,
+    "t": 0.17,
+    "gana": 0.44,
+    "mitad1": -0.013,
+    "mitad2": 0.066,
+    "caida_pct": 11.9
+   },
+   "viernes | 2R | +sesgo semana anterior": {
+    "n": 123,
+    "R": 0.003,
+    "t": 0.03,
+    "gana": 0.43,
+    "mitad1": -0.048,
+    "mitad2": 0.131,
+    "caida_pct": 7.3
+   },
+   "viernes | 2R | +W": {
+    "n": 120,
+    "R": 0.003,
+    "t": 0.03,
+    "gana": 0.44,
+    "mitad1": -0.065,
+    "mitad2": 0.149,
+    "caida_pct": 5.1
+   },
+   "viernes | 2R | +D": {
+    "n": 153,
+    "R": -0.006,
+    "t": -0.07,
+    "gana": 0.43,
+    "mitad1": -0.061,
+    "mitad2": 0.123,
+    "caida_pct": 9.2
+   },
+   "viernes | 2R | +W+D": {
+    "n": 112,
+    "R": -0.021,
+    "t": -0.23,
+    "gana": 0.44,
+    "mitad1": -0.096,
+    "mitad2": 0.143,
+    "caida_pct": 6.4
+   },
+   "viernes | 2R | contra W y D": {
+    "n": 45,
+    "R": 0.015,
+    "t": 0.08,
+    "gana": 0.44,
+    "mitad1": 0.093,
+    "mitad2": -0.127,
+    "caida_pct": 3.8
+   },
+   "viernes | 2R | compra": {
+    "n": 113,
+    "R": 0.073,
+    "t": 0.76,
+    "gana": 0.49,
+    "mitad1": 0.068,
+    "mitad2": 0.086,
+    "caida_pct": 5.7
+   },
+   "viernes | 2R | venta": {
+    "n": 93,
+    "R": -0.062,
+    "t": -0.6,
+    "gana": 0.38,
+    "mitad1": -0.115,
+    "mitad2": 0.043,
+    "caida_pct": 11.1
+   },
+   "viernes | 2R | compra +W+D": {
+    "n": 69,
+    "R": 0.129,
+    "t": 1.09,
+    "gana": 0.52,
+    "mitad1": 0.085,
+    "mitad2": 0.262,
+    "caida_pct": 3.3
+   },
+   "viernes | 2R | venta +W+D": {
+    "n": 43,
+    "R": -0.262,
+    "t": -2.0,
+    "gana": 0.3,
+    "mitad1": -0.472,
+    "mitad2": 0.031,
+    "caida_pct": 8.8
+   },
+   "viernes | extremo semana | todas": {
+    "n": 201,
+    "R": -0.004,
+    "t": -0.06,
+    "gana": 0.56,
+    "mitad1": 0.015,
+    "mitad2": -0.048,
+    "caida_pct": 8.3
+   },
+   "viernes | extremo semana | +sesgo semana anterior": {
+    "n": 118,
+    "R": -0.083,
+    "t": -1.08,
+    "gana": 0.54,
+    "mitad1": -0.075,
+    "mitad2": -0.106,
+    "caida_pct": 8.4
+   },
+   "viernes | extremo semana | +W": {
+    "n": 115,
+    "R": -0.089,
+    "t": -1.24,
+    "gana": 0.57,
+    "mitad1": -0.064,
+    "mitad2": -0.142,
+    "caida_pct": 9.9
+   },
+   "viernes | extremo semana | +D": {
+    "n": 148,
+    "R": -0.05,
+    "t": -0.71,
+    "gana": 0.57,
+    "mitad1": -0.026,
+    "mitad2": -0.107,
+    "caida_pct": 8.3
+   },
+   "viernes | extremo semana | +W+D": {
+    "n": 107,
+    "R": -0.114,
+    "t": -1.54,
+    "gana": 0.56,
+    "mitad1": -0.1,
+    "mitad2": -0.146,
+    "caida_pct": 11.2
+   },
+   "viernes | extremo semana | contra W y D": {
+    "n": 45,
+    "R": 0.101,
+    "t": 0.4,
+    "gana": 0.51,
+    "mitad1": 0.087,
+    "mitad2": 0.126,
+    "caida_pct": 3.7
+   },
+   "viernes | extremo semana | compra": {
+    "n": 109,
+    "R": 0.131,
+    "t": 1.06,
+    "gana": 0.61,
+    "mitad1": 0.098,
+    "mitad2": 0.208,
+    "caida_pct": 3.6
+   },
+   "viernes | extremo semana | venta": {
+    "n": 92,
+    "R": -0.164,
+    "t": -1.95,
+    "gana": 0.49,
+    "mitad1": -0.089,
+    "mitad2": -0.312,
+    "caida_pct": 12.0
+   },
+   "viernes | extremo semana | compra +W+D": {
+    "n": 65,
+    "R": 0.036,
+    "t": 0.36,
+    "gana": 0.65,
+    "mitad1": 0.0,
+    "mitad2": 0.155,
+    "caida_pct": 3.7
+   },
+   "viernes | extremo semana | venta +W+D": {
+    "n": 42,
+    "R": -0.346,
+    "t": -3.39,
+    "gana": 0.43,
+    "mitad1": -0.309,
+    "mitad2": -0.396,
+    "caida_pct": 10.6
+   }
+  }
+ },
+ "BTCUSDT": {
+  "extremos": {
+   "miercoles": {
+    "semanas": 153,
+    "pasa_extremo_a_favor_pct": 54.9,
+    "pasa_extremo_contrario_pct": 16.3
+   },
+   "jueves": {
+    "semanas": 153,
+    "pasa_extremo_a_favor_pct": 42.5,
+    "pasa_extremo_contrario_pct": 10.5
+   },
+   "viernes": {
+    "semanas": 153,
+    "pasa_extremo_a_favor_pct": 50.3,
+    "pasa_extremo_contrario_pct": 5.2
+   }
+  },
+  "operaciones": {
+   "miercoles | 2R | todas": {
+    "n": 151,
+    "R": 0.001,
+    "t": 0.02,
+    "gana": 0.48,
+    "mitad1": 0.01,
+    "mitad2": -0.01,
+    "caida_pct": 8.9
+   },
+   "miercoles | 2R | +sesgo semana anterior": {
+    "n": 77,
+    "R": 0.076,
+    "t": 0.77,
+    "gana": 0.51,
+    "mitad1": 0.151,
+    "mitad2": 0.003,
+    "caida_pct": 4.0
+   },
+   "miercoles | 2R | +W": {
+    "n": 76,
+    "R": 0.098,
+    "t": 0.99,
+    "gana": 0.53,
+    "mitad1": 0.163,
+    "mitad2": 0.022,
+    "caida_pct": 4.1
+   },
+   "miercoles | 2R | +D": {
+    "n": 90,
+    "R": 0.054,
+    "t": 0.6,
+    "gana": 0.51,
+    "mitad1": 0.04,
+    "mitad2": 0.071,
+    "caida_pct": 5.1
+   },
+   "miercoles | 2R | +W+D": {
+    "n": 67,
+    "R": 0.119,
+    "t": 1.13,
+    "gana": 0.55,
+    "mitad1": 0.129,
+    "mitad2": 0.108,
+    "caida_pct": 3.9
+   },
+   "miercoles | 2R | contra W y D": {
+    "n": 52,
+    "R": -0.079,
+    "t": -0.68,
+    "gana": 0.46,
+    "mitad1": -0.119,
+    "mitad2": -0.037,
+    "caida_pct": 5.1
+   },
+   "miercoles | 2R | compra": {
+    "n": 67,
+    "R": 0.074,
+    "t": 0.73,
+    "gana": 0.51,
+    "mitad1": 0.097,
+    "mitad2": 0.039,
+    "caida_pct": 3.4
+   },
+   "miercoles | 2R | venta": {
+    "n": 84,
+    "R": -0.057,
+    "t": -0.61,
+    "gana": 0.46,
+    "mitad1": -0.072,
+    "mitad2": -0.041,
+    "caida_pct": 9.0
+   },
+   "miercoles | 2R | compra +W+D": {
+    "n": 30,
+    "R": 0.239,
+    "t": 1.51,
+    "gana": 0.6,
+    "mitad1": 0.266,
+    "mitad2": 0.176,
+    "caida_pct": 1.9
+   },
+   "miercoles | 2R | venta +W+D": {
+    "n": 37,
+    "R": 0.022,
+    "t": 0.15,
+    "gana": 0.51,
+    "mitad1": -0.064,
+    "mitad2": 0.08,
+    "caida_pct": 3.7
+   },
+   "miercoles | extremo semana | todas": {
+    "n": 151,
+    "R": -0.004,
+    "t": -0.06,
+    "gana": 0.64,
+    "mitad1": 0.017,
+    "mitad2": -0.028,
+    "caida_pct": 6.0
+   },
+   "miercoles | extremo semana | +sesgo semana anterior": {
+    "n": 77,
+    "R": 0.081,
+    "t": 1.07,
+    "gana": 0.69,
+    "mitad1": 0.123,
+    "mitad2": 0.041,
+    "caida_pct": 3.0
+   },
+   "miercoles | extremo semana | +W": {
+    "n": 76,
+    "R": 0.036,
+    "t": 0.47,
+    "gana": 0.64,
+    "mitad1": 0.025,
+    "mitad2": 0.05,
+    "caida_pct": 2.7
+   },
+   "miercoles | extremo semana | +D": {
+    "n": 90,
+    "R": 0.032,
+    "t": 0.49,
+    "gana": 0.68,
+    "mitad1": -0.001,
+    "mitad2": 0.074,
+    "caida_pct": 3.3
+   },
+   "miercoles | extremo semana | +W+D": {
+    "n": 67,
+    "R": 0.035,
+    "t": 0.44,
+    "gana": 0.66,
+    "mitad1": -0.02,
+    "mitad2": 0.098,
+    "caida_pct": 3.6
+   },
+   "miercoles | extremo semana | contra W y D": {
+    "n": 52,
+    "R": -0.074,
+    "t": -0.73,
+    "gana": 0.58,
+    "mitad1": -0.011,
+    "mitad2": -0.143,
+    "caida_pct": 4.6
+   },
+   "miercoles | extremo semana | compra": {
+    "n": 67,
+    "R": 0.036,
+    "t": 0.46,
+    "gana": 0.66,
+    "mitad1": 0.081,
+    "mitad2": -0.03,
+    "caida_pct": 1.7
+   },
+   "miercoles | extremo semana | venta": {
+    "n": 84,
+    "R": -0.035,
+    "t": -0.45,
+    "gana": 0.62,
+    "mitad1": -0.044,
+    "mitad2": -0.027,
+    "caida_pct": 5.9
+   },
+   "miercoles | extremo semana | compra +W+D": {
+    "n": 30,
+    "R": 0.108,
+    "t": 0.99,
+    "gana": 0.7,
+    "mitad1": 0.084,
+    "mitad2": 0.165,
+    "caida_pct": 1.9
+   },
+   "miercoles | extremo semana | venta +W+D": {
+    "n": 37,
+    "R": -0.025,
+    "t": -0.22,
+    "gana": 0.62,
+    "mitad1": -0.165,
+    "mitad2": 0.071,
+    "caida_pct": 3.5
+   },
+   "jueves | 2R | todas": {
+    "n": 151,
+    "R": 0.029,
+    "t": 0.37,
+    "gana": 0.44,
+    "mitad1": 0.016,
+    "mitad2": 0.043,
+    "caida_pct": 7.4
+   },
+   "jueves | 2R | +sesgo semana anterior": {
+    "n": 77,
+    "R": 0.139,
+    "t": 1.2,
+    "gana": 0.48,
+    "mitad1": 0.053,
+    "mitad2": 0.241,
+    "caida_pct": 4.3
+   },
+   "jueves | 2R | +W": {
+    "n": 78,
+    "R": 0.143,
+    "t": 1.26,
+    "gana": 0.47,
+    "mitad1": 0.066,
+    "mitad2": 0.238,
+    "caida_pct": 3.2
+   },
+   "jueves | 2R | +D": {
+    "n": 97,
+    "R": 0.05,
+    "t": 0.52,
+    "gana": 0.43,
+    "mitad1": -0.015,
+    "mitad2": 0.126,
+    "caida_pct": 4.4
+   },
+   "jueves | 2R | +W+D": {
+    "n": 71,
+    "R": 0.125,
+    "t": 1.04,
+    "gana": 0.46,
+    "mitad1": 0.075,
+    "mitad2": 0.185,
+    "caida_pct": 2.8
+   },
+   "jueves | 2R | contra W y D": {
+    "n": 47,
+    "R": -0.061,
+    "t": -0.45,
+    "gana": 0.45,
+    "mitad1": 0.084,
+    "mitad2": -0.241,
+    "caida_pct": 6.0
+   },
+   "jueves | 2R | compra": {
+    "n": 77,
+    "R": -0.071,
+    "t": -0.69,
+    "gana": 0.39,
+    "mitad1": 0.059,
+    "mitad2": -0.245,
+    "caida_pct": 8.1
+   },
+   "jueves | 2R | venta": {
+    "n": 74,
+    "R": 0.132,
+    "t": 1.15,
+    "gana": 0.5,
+    "mitad1": -0.034,
+    "mitad2": 0.307,
+    "caida_pct": 3.7
+   },
+   "jueves | 2R | compra +W+D": {
+    "n": 36,
+    "R": -0.099,
+    "t": -0.65,
+    "gana": 0.36,
+    "mitad1": 0.039,
+    "mitad2": -0.414,
+    "caida_pct": 4.6
+   },
+   "jueves | 2R | venta +W+D": {
+    "n": 35,
+    "R": 0.356,
+    "t": 1.96,
+    "gana": 0.57,
+    "mitad1": 0.141,
+    "mitad2": 0.499,
+    "caida_pct": 1.7
+   },
+   "jueves | extremo semana | todas": {
+    "n": 151,
+    "R": -0.031,
+    "t": -0.44,
+    "gana": 0.54,
+    "mitad1": 0.021,
+    "mitad2": -0.093,
+    "caida_pct": 10.7
+   },
+   "jueves | extremo semana | +sesgo semana anterior": {
+    "n": 77,
+    "R": 0.002,
+    "t": 0.02,
+    "gana": 0.57,
+    "mitad1": -0.037,
+    "mitad2": 0.048,
+    "caida_pct": 4.6
+   },
+   "jueves | extremo semana | +W": {
+    "n": 78,
+    "R": -0.016,
+    "t": -0.2,
+    "gana": 0.58,
+    "mitad1": 0.007,
+    "mitad2": -0.045,
+    "caida_pct": 4.8
+   },
+   "jueves | extremo semana | +D": {
+    "n": 97,
+    "R": -0.024,
+    "t": -0.29,
+    "gana": 0.56,
+    "mitad1": -0.046,
+    "mitad2": 0.001,
+    "caida_pct": 5.8
+   },
+   "jueves | extremo semana | +W+D": {
+    "n": 71,
+    "R": -0.008,
+    "t": -0.09,
+    "gana": 0.59,
+    "mitad1": 0.01,
+    "mitad2": -0.03,
+    "caida_pct": 4.1
+   },
+   "jueves | extremo semana | contra W y D": {
+    "n": 47,
+    "R": -0.034,
+    "t": -0.23,
+    "gana": 0.53,
+    "mitad1": 0.162,
+    "mitad2": -0.277,
+    "caida_pct": 6.3
+   },
+   "jueves | extremo semana | compra": {
+    "n": 77,
+    "R": -0.119,
+    "t": -1.3,
+    "gana": 0.49,
+    "mitad1": 0.074,
+    "mitad2": -0.378,
+    "caida_pct": 11.4
+   },
+   "jueves | extremo semana | venta": {
+    "n": 74,
+    "R": 0.061,
+    "t": 0.56,
+    "gana": 0.59,
+    "mitad1": -0.041,
+    "mitad2": 0.169,
+    "caida_pct": 3.7
+   },
+   "jueves | extremo semana | compra +W+D": {
+    "n": 36,
+    "R": -0.176,
+    "t": -1.82,
+    "gana": 0.5,
+    "mitad1": -0.071,
+    "mitad2": -0.414,
+    "caida_pct": 5.5
+   },
+   "jueves | extremo semana | venta +W+D": {
+    "n": 35,
+    "R": 0.164,
+    "t": 1.16,
+    "gana": 0.69,
+    "mitad1": 0.155,
+    "mitad2": 0.171,
+    "caida_pct": 1.0
+   },
+   "viernes | 2R | todas": {
+    "n": 152,
+    "R": 0.087,
+    "t": 1.06,
+    "gana": 0.52,
+    "mitad1": 0.179,
+    "mitad2": -0.023,
+    "caida_pct": 7.7
+   },
+   "viernes | 2R | +sesgo semana anterior": {
+    "n": 81,
+    "R": 0.106,
+    "t": 0.94,
+    "gana": 0.56,
+    "mitad1": 0.31,
+    "mitad2": -0.114,
+    "caida_pct": 7.0
+   },
+   "viernes | 2R | +W": {
+    "n": 78,
+    "R": -0.09,
+    "t": -0.86,
+    "gana": 0.49,
+    "mitad1": -0.018,
+    "mitad2": -0.17,
+    "caida_pct": 10.7
+   },
+   "viernes | 2R | +D": {
+    "n": 101,
+    "R": 0.017,
+    "t": 0.18,
+    "gana": 0.51,
+    "mitad1": 0.066,
+    "mitad2": -0.036,
+    "caida_pct": 10.4
+   },
+   "viernes | 2R | +W+D": {
+    "n": 73,
+    "R": -0.067,
+    "t": -0.64,
+    "gana": 0.51,
+    "mitad1": -0.018,
+    "mitad2": -0.121,
+    "caida_pct": 9.4
+   },
+   "viernes | 2R | contra W y D": {
+    "n": 46,
+    "R": 0.299,
+    "t": 1.81,
+    "gana": 0.57,
+    "mitad1": 0.411,
+    "mitad2": 0.124,
+    "caida_pct": 2.5
+   },
+   "viernes | 2R | compra": {
+    "n": 72,
+    "R": 0.145,
+    "t": 1.17,
+    "gana": 0.54,
+    "mitad1": 0.227,
+    "mitad2": -0.009,
+    "caida_pct": 5.9
+   },
+   "viernes | 2R | venta": {
+    "n": 80,
+    "R": 0.035,
+    "t": 0.32,
+    "gana": 0.5,
+    "mitad1": 0.116,
+    "mitad2": -0.03,
+    "caida_pct": 4.7
+   },
+   "viernes | 2R | compra +W+D": {
+    "n": 33,
+    "R": -0.06,
+    "t": -0.38,
+    "gana": 0.55,
+    "mitad1": -0.019,
+    "mitad2": -0.169,
+    "caida_pct": 4.6
+   },
+   "viernes | 2R | venta +W+D": {
+    "n": 40,
+    "R": -0.073,
+    "t": -0.51,
+    "gana": 0.47,
+    "mitad1": -0.016,
+    "mitad2": -0.104,
+    "caida_pct": 5.6
+   },
+   "viernes | extremo semana | todas": {
+    "n": 152,
+    "R": 0.07,
+    "t": 0.89,
+    "gana": 0.6,
+    "mitad1": 0.2,
+    "mitad2": -0.086,
+    "caida_pct": 9.8
+   },
+   "viernes | extremo semana | +sesgo semana anterior": {
+    "n": 81,
+    "R": 0.069,
+    "t": 0.69,
+    "gana": 0.65,
+    "mitad1": 0.263,
+    "mitad2": -0.141,
+    "caida_pct": 6.9
+   },
+   "viernes | extremo semana | +W": {
+    "n": 78,
+    "R": -0.098,
+    "t": -1.02,
+    "gana": 0.56,
+    "mitad1": 0.003,
+    "mitad2": -0.211,
+    "caida_pct": 10.0
+   },
+   "viernes | extremo semana | +D": {
+    "n": 101,
+    "R": -0.035,
+    "t": -0.46,
+    "gana": 0.59,
+    "mitad1": 0.04,
+    "mitad2": -0.115,
+    "caida_pct": 10.9
+   },
+   "viernes | extremo semana | +W+D": {
+    "n": 73,
+    "R": -0.103,
+    "t": -1.23,
+    "gana": 0.59,
+    "mitad1": -0.046,
+    "mitad2": -0.165,
+    "caida_pct": 8.7
+   },
+   "viernes | extremo semana | contra W y D": {
+    "n": 46,
+    "R": 0.313,
+    "t": 1.84,
+    "gana": 0.65,
+    "mitad1": 0.452,
+    "mitad2": 0.097,
+    "caida_pct": 2.5
+   },
+   "viernes | extremo semana | compra": {
+    "n": 72,
+    "R": 0.134,
+    "t": 1.2,
+    "gana": 0.64,
+    "mitad1": 0.238,
+    "mitad2": -0.061,
+    "caida_pct": 5.5
+   },
+   "viernes | extremo semana | venta": {
+    "n": 80,
+    "R": 0.013,
+    "t": 0.12,
+    "gana": 0.56,
+    "mitad1": 0.15,
+    "mitad2": -0.1,
+    "caida_pct": 5.7
+   },
+   "viernes | extremo semana | compra +W+D": {
+    "n": 33,
+    "R": -0.003,
+    "t": -0.02,
+    "gana": 0.64,
+    "mitad1": 0.038,
+    "mitad2": -0.11,
+    "caida_pct": 4.5
+   },
+   "viernes | extremo semana | venta +W+D": {
+    "n": 40,
+    "R": -0.186,
+    "t": -1.72,
+    "gana": 0.55,
+    "mitad1": -0.19,
+    "mitad2": -0.184,
+    "caida_pct": 6.7
+   }
+  }
+ }
+}

@@ -1,0 +1,298 @@
+{
+ "plan_de_pago_5000": {
+  "10 % anual": {
+   "cuota": 161.34,
+   "intereses_totales": 808.09,
+   "total_pagado": 5808.09,
+   "tabla": [
+    {
+     "cuota_n": 1,
+     "pago": 161.34,
+     "interes": 41.67,
+     "capital": 119.67,
+     "saldo": 4880.33
+    },
+    {
+     "cuota_n": 6,
+     "pago": 161.34,
+     "interes": 36.6,
+     "capital": 124.74,
+     "saldo": 4266.86
+    },
+    {
+     "cuota_n": 12,
+     "pago": 161.34,
+     "interes": 30.23,
+     "capital": 131.11,
+     "saldo": 3496.29
+    },
+    {
+     "cuota_n": 18,
+     "pago": 161.34,
+     "interes": 23.53,
+     "capital": 137.8,
+     "saldo": 2686.38
+    },
+    {
+     "cuota_n": 24,
+     "pago": 161.34,
+     "interes": 16.5,
+     "capital": 144.84,
+     "saldo": 1835.12
+    },
+    {
+     "cuota_n": 30,
+     "pago": 161.34,
+     "interes": 9.11,
+     "capital": 152.23,
+     "saldo": 940.4
+    },
+    {
+     "cuota_n": 36,
+     "pago": 161.34,
+     "interes": 1.33,
+     "capital": 160.0,
+     "saldo": 0
+    }
+   ]
+  },
+  "22 % anual": {
+   "cuota": 190.95,
+   "intereses_totales": 1874.28,
+   "total_pagado": 6874.28,
+   "tabla": [
+    {
+     "cuota_n": 1,
+     "pago": 190.95,
+     "interes": 91.67,
+     "capital": 99.29,
+     "saldo": 4900.71
+    },
+    {
+     "cuota_n": 6,
+     "pago": 190.95,
+     "interes": 82.23,
+     "capital": 108.73,
+     "saldo": 4376.31
+    },
+    {
+     "cuota_n": 12,
+     "pago": 190.95,
+     "interes": 69.7,
+     "capital": 121.25,
+     "saldo": 3680.78
+    },
+    {
+     "cuota_n": 18,
+     "pago": 190.95,
+     "interes": 55.74,
+     "capital": 135.21,
+     "saldo": 2905.16
+    },
+    {
+     "cuota_n": 24,
+     "pago": 190.95,
+     "interes": 40.17,
+     "capital": 150.78,
+     "saldo": 2040.21
+    },
+    {
+     "cuota_n": 30,
+     "pago": 190.95,
+     "interes": 22.8,
+     "capital": 168.15,
+     "saldo": 1075.65
+    },
+    {
+     "cuota_n": 36,
+     "pago": 190.95,
+     "interes": 3.44,
+     "capital": 187.51,
+     "saldo": 0
+    }
+   ]
+  },
+  "2 % mensual": {
+   "cuota": 196.16,
+   "intereses_totales": 2061.91,
+   "total_pagado": 7061.91,
+   "tabla": [
+    {
+     "cuota_n": 1,
+     "pago": 196.16,
+     "interes": 100.0,
+     "capital": 96.16,
+     "saldo": 4903.84
+    },
+    {
+     "cuota_n": 6,
+     "pago": 196.16,
+     "interes": 89.99,
+     "capital": 106.17,
+     "saldo": 4393.38
+    },
+    {
+     "cuota_n": 12,
+     "pago": 196.16,
+     "interes": 76.6,
+     "capital": 119.57,
+     "saldo": 3710.24
+    },
+    {
+     "cuota_n": 18,
+     "pago": 196.16,
+     "interes": 61.51,
+     "capital": 134.65,
+     "saldo": 2940.9
+    },
+    {
+     "cuota_n": 24,
+     "pago": 196.16,
+     "interes": 44.52,
+     "capital": 151.64,
+     "saldo": 2074.5
+    },
+    {
+     "cuota_n": 30,
+     "pago": 196.16,
+     "interes": 25.39,
+     "capital": 170.77,
+     "saldo": 1098.8
+    },
+    {
+     "cuota_n": 36,
+     "pago": 196.16,
+     "interes": 3.85,
+     "capital": 192.32,
+     "saldo": 0.0
+    }
+   ]
+  }
+ },
+ "escenarios": {
+  "oro como 2024-26 | préstamo fase 2 al 10 %": {
+   "califica_pct": 92.0,
+   "año3_saldo": {
+    "peor_p5": 12470,
+    "p10": 17182,
+    "mediana": 47300,
+    "p90": 140053,
+    "mejor_p95": 188394
+   },
+   "por_año_cuenta_mediana": {
+    "año 1": 11332,
+    "año 2": 23823,
+    "año 3": 47300
+   },
+   "año5_patrimonio": {
+    "peor_p5": 27313,
+    "p10": 45108,
+    "mediana": 241786,
+    "p90": 1235390,
+    "mejor_p95": 1921976
+   },
+   "año5_con_fase2": {
+    "prestamo_mediana": 150487,
+    "cuota_mediana": 4856,
+    "patrimonio_mediana": 272892,
+    "patrimonio_p10": 54712,
+    "patrimonio_p90": 1306656,
+    "reserva_agotada_pct": 100.0,
+    "patrimonio_menor_que_B3_pct": 5.1
+   }
+  },
+  "oro como 2024-26 | préstamo fase 2 al 22 %": {
+   "califica_pct": 92.0,
+   "año3_saldo": {
+    "peor_p5": 12470,
+    "p10": 17182,
+    "mediana": 47300,
+    "p90": 140053,
+    "mejor_p95": 188394
+   },
+   "por_año_cuenta_mediana": {
+    "año 1": 11332,
+    "año 2": 23823,
+    "año 3": 47300
+   },
+   "año5_patrimonio": {
+    "peor_p5": 12013,
+    "p10": 24618,
+    "mediana": 177163,
+    "p90": 1088360,
+    "mejor_p95": 1714141
+   },
+   "año5_con_fase2": {
+    "prestamo_mediana": 150487,
+    "cuota_mediana": 5747,
+    "patrimonio_mediana": 198574,
+    "patrimonio_p10": 28152,
+    "patrimonio_p90": 1153409,
+    "reserva_agotada_pct": 100.0,
+    "patrimonio_menor_que_B3_pct": 15.2
+   }
+  },
+  "oro 20 años | préstamo fase 2 al 10 %": {
+   "califica_pct": 75.0,
+   "año3_saldo": {
+    "peor_p5": 5817,
+    "p10": 7946,
+    "mediana": 23902,
+    "p90": 75068,
+    "mejor_p95": 102711
+   },
+   "por_año_cuenta_mediana": {
+    "año 1": 8466,
+    "año 2": 14429,
+    "año 3": 23902
+   },
+   "año5_patrimonio": {
+    "peor_p5": 8283,
+    "p10": 12211,
+    "mediana": 63115,
+    "p90": 405913,
+    "mejor_p95": 676666
+   },
+   "año5_con_fase2": {
+    "prestamo_mediana": 89976,
+    "cuota_mediana": 2903,
+    "patrimonio_mediana": 93474,
+    "patrimonio_p10": 18385,
+    "patrimonio_p90": 494411,
+    "reserva_agotada_pct": 100.0,
+    "patrimonio_menor_que_B3_pct": 16.4
+   }
+  },
+  "oro 20 años | préstamo fase 2 al 22 %": {
+   "califica_pct": 75.0,
+   "año3_saldo": {
+    "peor_p5": 5817,
+    "p10": 7946,
+    "mediana": 23902,
+    "p90": 75068,
+    "mejor_p95": 102711
+   },
+   "por_año_cuenta_mediana": {
+    "año 1": 8466,
+    "año 2": 14429,
+    "año 3": 23902
+   },
+   "año5_patrimonio": {
+    "peor_p5": -1233,
+    "p10": 4984,
+    "mediana": 42465,
+    "p90": 322827,
+    "mejor_p95": 577229
+   },
+   "año5_con_fase2": {
+    "prestamo_mediana": 89976,
+    "cuota_mediana": 3436,
+    "patrimonio_mediana": 59422,
+    "patrimonio_p10": 2487,
+    "patrimonio_p90": 400136,
+    "reserva_agotada_pct": 100.0,
+    "patrimonio_menor_que_B3_pct": 32.8
+   }
+  }
+ }
+}

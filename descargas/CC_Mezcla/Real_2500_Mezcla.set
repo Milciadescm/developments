@@ -1,0 +1,38 @@
+; CC MEZCLA - CUENTA REAL $2,500 (Cueto & Co. Real - Live funds, Billetera 2). Hipotetico: ~+21 % al año.
+; Bot 24 h 1 % + BSL BTC 1.5 % del saldo ACTUAL (interes compuesto). Mercados: BTC, S&P 500, Nasdaq (menos de $5K: sin oro ni plata).
+; Stop duro: el bot se detiene si la cuenta cae 10 % desde su maximo (MaxLossPct 10, trailing).
+; Lote minimo: si el % da menos de 0.01 lote, abre 0.01 solo si arriesga 3 % o menos; si no, salta.
+RiskProfile=Real-2500-Mezcla
+RiskPct=1.0
+StartBalance=0
+MaxLossPct=10
+TrailingMaxLoss=true
+TrailOnEquity=false
+GuardBufferPct=1
+DailyLossPct=0
+MaxOpenRiskPct=0
+KeepAliveDays=0
+CompoundOnBalance=true
+MinLotIfBelow=true
+MaxRiskPctAtMinLot=3
+BrakeAfterLosses=0
+BrakeFactor=0.5
+DDBrakePct=0
+DDBrakeRiskPct=1
+SymbolsToTrade=AUTO
+UseDailySetups=true
+UseH4Setups=true
+MaxHoldHours=24
+FridayCloseHourNY=16
+WriteLog=true
+ShowPanel=true
+Magic=7714500
+EntryFromHourNY=8
+EntryToHourNY=18
+MaxOpenTrades=0
+TesterServerNYplus7=true
+UseBSL=true
+BSLRiskPct=1.5
+BSLTargetR=2.0
+BSLNoWeekend=false
+B24OnBTC=false
