@@ -9,8 +9,14 @@ import re
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = os.path.join(REPO, "descargas/CUETO_BOTS")
 # nombre: EA, preset, cambios, prefijos del gráfico, riesgo máximo normal por operación (%), pip
-# USTEC y US500 (FVG a FVG) y plata salieron el 26 dic 2026: no pasan los controles (fibfvg/ciclo.py corregido)
 BOTS = {
+    "CC_USTEC": ("CC_Diario", None, dict(Magic="7714801"), "USTEC,NAS100,US100,NDX100", 3.0, 0.1),
+    "CC_US500": ("CC_Diario", None, dict(Magic="7714802"), "US500,SPX500,SP500,US.500", 3.0, 0.1),
+    "CC_PLATA": ("CC_Diario", None, dict(RetrocesoRSI="false", StopATR="2.0", RiskPct="1.0", FiltroSimbolo="XAUUSD", Magic="7714803"), "XAGUSD", 1.0, 0.01),   # experimental
+    "GFT_ORO": ("CC_M1_Asistente", "UltimateC_XAUUSD_AMD_M15", dict(Magic="7714901"), "XAUUSD,GOLD", 0.5, 0.1),
+    "GFT_BTC": ("CC_Mezcla", "BTC", dict(RiskProfile="GFT-BTC", SymbolsToTrade="CHART", UseDailySetups="false", UseH4Setups="false", Magic="7714902", RiskPct="0.45",
+                BSLRiskPct="0.45", BSLNoWeekend="true", StartBalance="100000", CompoundOnBalance="false", MinLotIfBelow="false", MaxLossPct="6", TrailOnEquity="true",
+                DailyLossPct="3", MaxOpenRiskPct="1", BrakeAfterLosses="0", DDBrakePct="0"), "BTCUSD", 0.45, 1.0),
     "CC_ORO": ("CC_M1_Asistente", "UltimateC_XAUUSD_AMD_M15", {}, "XAUUSD,GOLD", 0.5, 0.1),
     "CC_BTC": ("CC_Mezcla", "BTC", dict(RiskProfile="BTC", SymbolsToTrade="CHART", UseDailySetups="false", UseH4Setups="false", Magic="7714670"), "BTCUSD", 4.5, 1.0),
 }
@@ -69,6 +75,7 @@ double OnTester()                          // al final de la prueba: una línea 
 
 
 def preset(n):
+    if not n: return {}
     t = open(os.path.join(REPO, f"mql5/base_bots/{n}.set"), encoding="utf-8").read()
     return dict(l.split("=", 1) for l in t.splitlines() if l and not l.startswith(";"))
 

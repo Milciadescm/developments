@@ -70,12 +70,15 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   Recompra: una cuenta quemada se recompra desde la cuenta real (dejando al menos $2,500); si se queman todas dos veces en
   6 meses, 3 meses sin recomprar. Sigue así hasta que la cuenta real llegue a $500K o gane más de $10K al mes por sí sola;
   entonces se decide la estrategia siguiente (goteo, activos duros, distribuir el bot con nuestros resultados).
-- **SOLO ORO Y BTC (decisión del usuario, 26 dic 2026, manda sobre todo lo demás de este archivo)**: únicos bots `CC_ORO` (AMD) y `CC_BTC` (BSL).
-  Plata, USTEC y US500 fuera de las dos carteras, con cualquier bot (FVG a FVG, Prop24, Bot 24 h, FibFVG_Hold). No se compran ni se
-  recompran cuentas GFT hasta que oro y BTC pasen los controles con las reglas de GFT.
+- **UN BOT POR MERCADO Y POR CARTERA (decisión del usuario, 26 dic 2026, manda sobre lo anterior)**, paquete `descargas/CUETO_BOTS`:
+  - Real: `CC_USTEC` y `CC_US500` (retroceso RSI(2) < 15 sobre la media de 200, 3 %, varios días; `mql5/CC_Diario.mq5`; IC 2013-2026:
+    USTEC +0.10R t 3.0, US500 +0.07R t 2.4) + `CC_ORO` 0.5 % desde $5K + `CC_BTC` 4.5 %. Unas 96 operaciones al año con $100K.
+  - GFT: `GFT_ORO` 0.5 % + `GFT_BTC` 0.45 %, sin fin de semana: 59 al año, +0.17R, t 2.8, dos mitades positivas, caída 4.5 %: PASA.
+  - `CC_PLATA` solo para probar: no aprobada (una sola operación de +25R hace todo el resultado).
+  - Todo bot nuevo se entrega solo si sus señales coinciden una a una con la prueba (`investigacion/diario`).
 - **FVG a FVG RECHAZADO (26 dic 2026, manda sobre todo lo que lo mencione aquí)**: `fibfvg/ciclo.py` descartaba las velas que tocan entrada
   y stop a la vez (eran pérdidas). Corregido: US500 -0.12R, USTEC -0.13R, t -1.5; el Probador de MT5 del usuario también pierde.
-  Sin él, Prop24 en fondeo da +0.14R, t 0.7, 13 operaciones al año, segunda mitad negativa: **la cartera de fondeo no pasa los controles**.
+  Sin él, Prop24 en fondeo da +0.14R, t 0.7, 13 operaciones al año, segunda mitad negativa: **Prop24 no pasa los controles**.
   Quedan anulados los números anteriores que lo incluían (+0.464R del fondeo, +139 %/año, proyecciones 2027-2031 y 2041, reparto a $5M).
   Regla de motor: en toda orden límite, la vela que toca la entrada y el stop cuenta como pérdida.
 - Piezas que siguen pasando para la cuenta real (`fibfvg/oro_btc.py`): BSL BTC 4.5 % + AMD oro 0.5 % desde $5K. Nov 2022 - dic 2026
@@ -85,7 +88,7 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   Fuera: Bot 24 h y Origen oro. Freno: tras 2 pérdidas seguidas la mitad; bajo el 80 % del máximo, una quinta parte (en vivo solo
   lo tiene CC_Mezcla). Backtest nov 2022 - dic 2026 desde $2,500: +139 %/año, peor caída 16.8 % (21.5 % sin freno). La versión
   anterior (con Bot 24 h 4 % y Origen 1 %) daba +212 %/año y 20.8 %. Prueba de 1 año en demo antes de usarse en real.
-  Paquete único para probar en MT5: `descargas/CUETO_BOTS` (solo oro y BTC, se genera con `mql5/hacer_bots.py`).
+  Paquete único para probar en MT5: `descargas/CUETO_BOTS` (un bot por mercado y cartera, se genera con `mql5/hacer_bots.py`).
   Por encima de unos $5-10M el broker y la liquidez limitan el lote: revisar al llegar.
 - Reparto a $5M (cifras con la versión anterior, por recalcular; decisión del 16 dic 2026, `fibfvg/reparto_5m.py`): al llegar la cuenta real a $5M se abren 5 cuentas de $1M
   (repartidas en al menos 2 brokers, para no depender de uno solo y dividir el lote por orden entre 5), cada una con el bot

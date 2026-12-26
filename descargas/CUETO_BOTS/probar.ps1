@@ -1,8 +1,8 @@
-# Cueto & Co. - un bot por mercado: compila y corre las dos pruebas en el Probador de MT5.
+# Cueto & Co. - un bot por mercado: compila y corre las siete pruebas en el Probador de MT5.
 # No pide ni guarda contrasenas. No cierra programas: si MT5 esta abierto, espera a que lo cierres tu.
 # (texto sin acentos a proposito: Windows PowerShell 5 los muestra mal)
 param([string]$Hasta = "2026.12.04", [int]$Deposito = 100000,
-      [string]$SimboloBTC = "BTCUSD", [string]$SimboloOro = "XAUUSD", [string]$Salida = "")
+      [string]$SimboloBTC = "BTCUSD", [string]$SimboloOro = "XAUUSD", [string]$SimboloSP = "US500", [string]$SimboloNQ = "USTEC", [string]$SimboloPlata = "XAGUSD", [string]$Salida = "")
 $ErrorActionPreference = "Stop"
 $aqui = Split-Path -Parent $MyInvocation.MyCommand.Path
 $base = Join-Path $env:APPDATA "MetaQuotes"
@@ -21,7 +21,7 @@ function Buscar-MT5 {
 $script:propios = "^(FibFVG_Mezcla_|FibFVG_Hold_|CC_FVG2FVG_|CC_M1_Asistente_).*\.csv$"
 function Limpiar($m) {
   $a = Join-Path $script:sal "antes"; New-Item -ItemType Directory -Force $a | Out-Null
-  $v = @(Get-ChildItem (Join-Path $m.Datos "MQL5/Profiles/Tester") -Filter "CC_*" -File -ErrorAction SilentlyContinue)
+  $v = @(Get-ChildItem (Join-Path $m.Datos "MQL5/Profiles/Tester") -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "^(CC_|GFT_)" })
   $v += @(Get-ChildItem (Join-Path $base "Tester/$($m.Hash)") -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $script:propios })
   $i = 0; foreach ($f in $v) { $i++; Move-Item $f.FullName (Join-Path $a "$($i)_$($f.Name)") -Force }
 }
@@ -81,7 +81,8 @@ try {
   Write-Host "MT5: $($m.Inst)"
   while (@(Get-Process terminal64 -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $m.Exe }).Count -gt 0) {
     Read-Host "MT5 esta abierto. Cierralo tu (los bots de la demo se paran mientras tanto) y pulsa Enter" | Out-Null }
-  $pruebas = @(@("CC_ORO", $SimboloOro, "M15", "2022.11.01"), @("CC_BTC", $SimboloBTC, "H1", "2022.11.01"))
+  $pruebas = @(@("CC_USTEC", $SimboloNQ, "H1", "2020.01.01"), @("CC_US500", $SimboloSP, "H1", "2020.01.01"), @("CC_PLATA", $SimboloPlata, "H1", "2020.01.01"),
+    @("CC_ORO", $SimboloOro, "M15", "2022.11.01"), @("CC_BTC", $SimboloBTC, "H1", "2022.11.01"), @("GFT_ORO", $SimboloOro, "M15", "2022.11.01"), @("GFT_BTC", $SimboloBTC, "H1", "2022.11.01"))
   Limpiar $m
   foreach ($p in $pruebas) { Compilar $m $p[0] }
   $fallo = $false

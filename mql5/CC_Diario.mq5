@@ -1,0 +1,155 @@
+//+------------------------------------------------------------------+
+//|  CC_Diario.mq5 v1.00 (26 dic 2026) - Cueto & Co.                  |
+//|  Solo compras, una posicion, velas diarias CERRADAS del broker.   |
+//|  RetrocesoRSI=true  (USTEC, US500): cierre sobre la media de 200  |
+//|     dias y RSI(2) < RSIMax -> compra; sale cuando el cierre pasa  |
+//|     la media de 5 dias; stop = StopATR x ATR(20).                 |
+//|  RetrocesoRSI=false (plata): cierre sobre el alto de los ultimos  |
+//|     RoturaDias, con FiltroSimbolo sobre su media de 200 dias ->   |
+//|     compra; sale con cierre bajo el bajo de SalidaDias.           |
+//|  Decide una vez al dia, desde HoraServidor. Mantiene varios dias: |
+//|  es para la cuenta REAL, no para GFT (24 h). fibfvg/diario.py     |
+//+------------------------------------------------------------------+
+#property copyright "Cueto & Co."
+#property version   "1.00"
+#property strict
+#include <Trade/Trade.mqh>
+CTrade trade;
+
+input bool   RetrocesoRSI  = true;      // true = retroceso RSI(2); false = rotura
+input double RSIMax        = 15;        // RSI(2) por debajo de esto
+input int    RoturaDias    = 55;        // rotura: dias del alto
+input int    SalidaDias    = 20;        // rotura: dias del bajo de salida
+input double StopATR       = 3.0;       // stop en ATR diarios de 20
+input double RiskPct       = 3.0;       // % del saldo por operacion
+input string FiltroSimbolo = "";        // rotura: mercado que debe estar sobre su media de 200 ("" = el mismo)
+input int    HoraServidor  = 2;         // decide desde esta hora del servidor (evita el spread de medianoche)
+input double SpreadMaxATR  = 0.05;      // no entra con un spread mayor que esta parte del ATR
+input long   Magic         = 7714800;
+
+#define VELAS 320
+datetime hecho = 0;                     // vela diaria ya decidida
+
+double MoneyPerPrice(string s)            // $ por 1.0 de precio y lote; manda el mayor de los dos calculos (nunca un lote de mas)
+{
+   double tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE_LOSS), ts = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_SIZE);
+   if(tv <= 0) tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE);
+   double a = ts > 0 ? tv / ts : 0, px = SymbolInfoDouble(s, SYMBOL_ASK), b = 0;
+   if(px > 0 && OrderCalcProfit(ORDER_TYPE_BUY, s, 1.0, px, px * 0.99, b)) b = MathAbs(b) / (px * 0.01); else b = 0;
+   return MathMax(a, b);
+}
+double LotsFor(string s, double riskMoney, double dist)
+{
+   double mpp = MoneyPerPrice(s), step = SymbolInfoDouble(s, SYMBOL_VOLUME_STEP), vmin = SymbolInfoDouble(s, SYMBOL_VOLUME_MIN), vmax = SymbolInfoDouble(s, SYMBOL_VOLUME_MAX);
+   if(mpp <= 0 || dist <= 0 || step <= 0 || riskMoney <= 0) return 0;
+   double lots = MathFloor(riskMoney / (dist * mpp) / step) * step;
+   if(lots < vmin) return 0;
+   return NormalizeDouble(MathMin(lots, vmax), 2);
+}
+double Media(MqlRates &r[], int n, int k)   // media de los ultimos k cierres
+{
+   double s = 0;
+   for(int i = n - k; i < n; i++) s += r[i].close;
+   return s / k;
+}
+double ATR20(MqlRates &r[], int n)          // suavizado de Wilder
+{
+   double a = r[0].high - r[0].low;
+   for(int i = 1; i < n; i++)
+   {
+      double tr = MathMax(r[i].high - r[i].low, MathMax(MathAbs(r[i].high - r[i - 1].close), MathAbs(r[i].low - r[i - 1].close)));
+      a += (tr - a) / 20.0;
+   }
+   return a;
+}
+double RSI2(MqlRates &r[], int n)
+{
+   double u = 0, v = 0;
+   for(int i = 1; i < n; i++)
+   {
+      double d = r[i].close - r[i - 1].close;
+      u += ((d > 0 ? d : 0) - u) / 2.0;
+      v += ((d < 0 ? -d : 0) - v) / 2.0;
+   }
+   return v <= 0 ? 100.0 : 100.0 - 100.0 / (1.0 + u / v);
+}
+// r = velas diarias cerradas, de la mas vieja (0) a la ultima cerrada (n-1); g = las del filtro
+bool Entrada(MqlRates &r[], int n, MqlRates &g[], int ng)
+{
+   double c = r[n - 1].close;
+   if(RetrocesoRSI) return c > Media(r, n, 200) && RSI2(r, n) < RSIMax;
+   double hh = 0;
+   for(int i = n - 1 - RoturaDias; i < n - 1; i++) hh = MathMax(hh, r[i].high);
+   return c > hh && g[ng - 1].close > Media(g, ng, 200);
+}
+bool Salida(MqlRates &r[], int n)
+{
+   double c = r[n - 1].close;
+   if(RetrocesoRSI) return c > Media(r, n, 5);
+   double ll = DBL_MAX;
+   for(int i = n - 1 - SalidaDias; i < n - 1; i++) ll = MathMin(ll, r[i].low);
+   return c < ll;
+}
+
+ulong MiPosicion()
+{
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = PositionGetTicket(i);
+      if(PositionSelectByTicket(t) && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == Magic) return t;
+   }
+   return 0;
+}
+void Decidir()
+{
+   datetime hoy = iTime(_Symbol, PERIOD_D1, 0);
+   if(hoy == 0 || hoy == hecho) return;
+   datetime ahora = TimeCurrent();
+   if(ahora < hoy + HoraServidor * 3600) return;
+   MqlRates r[]; ArraySetAsSeries(r, false);
+   int n = CopyRates(_Symbol, PERIOD_D1, 1, VELAS, r);
+   if(n < 210) { static datetime av = 0; if(av != hoy) { av = hoy; Print("Faltan velas diarias: ", n, " de 210"); } return; }
+   ulong pos = MiPosicion();
+   if(pos > 0)
+   {
+      if(!PositionSelectByTicket(pos)) return;
+      if((datetime)PositionGetInteger(POSITION_TIME) >= hoy || !Salida(r, n)) { hecho = hoy; return; }
+      if(trade.PositionClose(pos)) { hecho = hoy; Print("CIERRE por regla en ", _Symbol); }
+      return;                                  // si fallo (mercado cerrado), reintenta en el proximo tick
+   }
+   MqlRates g[]; ArraySetAsSeries(g, false);
+   int ng = 0;
+   if(!RetrocesoRSI)
+   {
+      string f = FiltroSimbolo == "" ? _Symbol : FiltroSimbolo;
+      if(FiltroSimbolo != "" && StringLen(_Symbol) > 6) f = FiltroSimbolo + StringSubstr(_Symbol, 6);   // mismo sufijo del broker
+      SymbolSelect(f, true);
+      ng = CopyRates(f, PERIOD_D1, 1, VELAS, g);
+      if(ng < 210) { static datetime av2 = 0; if(av2 != hoy) { av2 = hoy; Print("Faltan velas diarias de ", f, ": ", ng); } return; }
+   }
+   if(!Entrada(r, n, g, ng)) { hecho = hoy; return; }
+   double a = ATR20(r, n), ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   if(ask <= 0 || bid <= 0 || ask - bid > SpreadMaxATR * a) return;             // spread alto: espera
+   double sl = NormalizeDouble(ask - StopATR * a, _Digits);
+   double lots = LotsFor(_Symbol, AccountInfoDouble(ACCOUNT_BALANCE) * RiskPct / 100.0, ask - sl);
+   if(lots <= 0) { hecho = hoy; Print("SALTADA: el lote minimo arriesga mas de ", RiskPct, " %"); return; }
+   double mg = 0;
+   if(OrderCalcMargin(ORDER_TYPE_BUY, _Symbol, lots, ask, mg) && mg > AccountInfoDouble(ACCOUNT_MARGIN_FREE) * 0.9) { hecho = hoy; Print("SALTADA: falta margen"); return; }
+   if(trade.Buy(lots, _Symbol, 0, sl, 0, "CC_Diario")) { hecho = hoy; Print("COMPRA ", lots, " lotes en ", _Symbol, " a ", ask, ", stop ", sl); }
+}
+int OnInit()
+{
+   trade.SetExpertMagicNumber(Magic);
+   trade.SetTypeFillingBySymbol(_Symbol);
+   trade.SetDeviationInPoints(100);
+   if(FiltroSimbolo != "") SymbolSelect(FiltroSimbolo + (StringLen(_Symbol) > 6 ? StringSubstr(_Symbol, 6) : ""), true);
+   return INIT_SUCCEEDED;
+}
+void OnTick()
+{
+   static datetime ult = 0;
+   datetime m = TimeCurrent() / 60;            // como mucho una vez por minuto
+   if(m == ult) return;
+   ult = m;
+   Decidir();
+}
