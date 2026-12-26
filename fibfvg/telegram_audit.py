@@ -162,7 +162,7 @@ def simular(sym, dr, t0, e_lo, e_hi, tp, stop, mercado_si_dentro=True):
     lim = d.index[0] + pd.Timedelta(hours=24); j = None
     for q in range(len(C)):
         if d.index[q] >= lim: break
-        if L[q] <= stop: return dict(estado="tocó el stop antes de entrar")
+        if O[q] <= stop: return dict(estado="tocó el stop antes de entrar")
         if L[q] <= e: j = q; break
     if j is None: return dict(estado="no llegó a la entrada")
     px = min(O[j], e); r = px - stop; fin = d.index[j] + pd.Timedelta(hours=72); R = None; sal = "72 h"

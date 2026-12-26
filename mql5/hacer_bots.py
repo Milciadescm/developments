@@ -9,12 +9,10 @@ import re
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = os.path.join(REPO, "descargas/CUETO_BOTS")
 # nombre: EA, preset, cambios, prefijos del gráfico, riesgo máximo normal por operación (%), pip
+# USTEC y US500 (FVG a FVG) y plata salieron el 26 dic 2026: no pasan los controles (fibfvg/ciclo.py corregido)
 BOTS = {
     "CC_ORO": ("CC_M1_Asistente", "UltimateC_XAUUSD_AMD_M15", {}, "XAUUSD,GOLD", 0.5, 0.1),
-    "CC_PLATA": ("FibFVG_Hold", "PLATA", dict(RiskProfile="Plata", RiskPctPerUnit="0.5", StartBalance="0", MaxUnits="4", SymbolsToTrade="CHART", Magic="7714690"), "XAGUSD,SILVER", 0.5, 0.01),
-    "CC_USTEC": ("CC_FVG2FVG", "UltimateC_USTEC_F2F_M15", {}, "USTEC,NAS100,US100,NDX100", 1.0, 0.1),
     "CC_BTC": ("CC_Mezcla", "BTC", dict(RiskProfile="BTC", SymbolsToTrade="CHART", UseDailySetups="false", UseH4Setups="false", Magic="7714670"), "BTCUSD", 4.5, 1.0),
-    "CC_US500": ("CC_FVG2FVG", "UltimateC_US500_F2F_M15", {}, "US500,SPX500,SP500,US.500", 1.0, 0.1),
 }
 EXTRA = '''
 //=============================================================== CUETO_BOTS: control del gráfico y resumen de la prueba

@@ -84,7 +84,7 @@ def operaciones(sym, dr, stop_tipo, salida, tope=None):
         j0 = max(m, i) + 1
         j = None
         for q in range(j0, min(j0 + ESPERA, n)):
-            if L[q] <= stop: break
+            if O[q] <= stop: break  # 26 dic 2026: antes se descartaba la vela que toca entrada Y stop (era una pérdida)
             if L[q] <= e:
                 j = q; break
         if j is None:
@@ -123,7 +123,7 @@ def con_m5(ops, sym, dr):
         a, v = T.searchsorted(o["activa"]), T.searchsorted(o["vence"])
         e, stop, tp = o["e"], o["stop"], o["tp"]; j = None
         for q in range(a, min(v, len(C))):
-            if L[q] <= stop: break
+            if O[q] <= stop: break  # 26 dic 2026: antes se descartaba la vela que toca entrada Y stop (era una pérdida)
             if L[q] <= e: j = q; break
         if j is None:
             out.append(dict(o, R5=None)); continue

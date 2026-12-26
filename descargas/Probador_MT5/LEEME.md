@@ -1,3 +1,5 @@
+> **RECHAZADO el 26 dic 2026: no usar el FVG a FVG.** El backtest tenía un error (borraba pérdidas). Corregido pierde: US500 -12 pips por operación, USTEC -13 (1R = 100 pips).
+
 # Probador de Estrategias de MT5: los bots de la cuenta de fondeo (16 dic 2026)
 
 El objetivo es repetir en MT5, con la historia del broker, lo que el backtest en Python dice (siempre hipotético).

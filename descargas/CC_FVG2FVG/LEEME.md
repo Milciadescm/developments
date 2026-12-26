@@ -1,3 +1,5 @@
+> **RECHAZADO el 26 dic 2026: no usar el FVG a FVG.** El backtest tenía un error (borraba pérdidas). Corregido pierde: US500 -12 pips por operación, USTEC -13 (1R = 100 pips).
+
 # CC_FVG2FVG v1.10: barrido de niveles KZP y objetivo en la liquidez (prueba en la demo de IC, 15 dic 2026)
 
 **Hipotético.** Las reglas nuevas salen de `fibfvg/ciclo.py`. Es una prueba en la demo de IC al 0.1 %, fuera del preset por defecto.

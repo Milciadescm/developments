@@ -139,7 +139,7 @@ def operaciones(sym, dr, retraso=2):
             # entrada límite
             j = None
             for q in range(j0, min(j0 + ESPERA, n)):
-                if L[q] <= stop: break
+                if O[q] <= stop: break  # 26 dic 2026: antes se descartaba la vela que toca entrada Y stop (era una pérdida)
                 if L[q] <= e: j = q; break
             if j is None: continue
             px = min(O[j], e); r = px - stop
@@ -191,7 +191,7 @@ def con_m5(x):
             a, v = T.searchsorted(o.activa), T.searchsorted(o.vence)
             j = None
             for q in range(a, min(v, len(C))):
-                if L[q] <= o.stop: break
+                if O[q] <= o.stop: break  # 26 dic 2026: antes se descartaba la vela que toca entrada Y stop (era una pérdida)
                 if L[q] <= o.e: j = q; break
             if j is None: res.append(dict(o, R5=np.nan)); continue
             px = min(O[j], o.e); r = px - o.stop; R = None

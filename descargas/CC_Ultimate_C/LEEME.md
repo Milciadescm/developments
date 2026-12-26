@@ -1,3 +1,5 @@
+> **RECHAZADO el 26 dic 2026: no usar el FVG a FVG.** El backtest tenía un error (borraba pérdidas). Corregido pierde: US500 -12 pips por operación, USTEC -13 (1R = 100 pips).
+
 # Ultimate C — solo piezas aprobadas (26 dic 2026)
 
 Hipotético: un backtest no es un resultado en vivo.
