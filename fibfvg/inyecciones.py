@@ -29,6 +29,7 @@ INI_GFT = pd.Timestamp("2022-11-01", tz="UTC")
 FIN = pd.Timestamp("2026-12-05", tz="UTC")
 CAMINOS = 1000
 ULT = (dict(B24=4, BSLbtc=4.5, ORIoro=1.0, AMDoro=0.5, F2F=1.0), True, False)
+APR = (dict(BSLbtc=4.5, AMDoro=0.5, F2F=1.0), True, False)   # Ultimate C: solo piezas aprobadas (cuenta real desde el 26 dic 2026)
 PRU = (dict(B24=1, BSLbtc=1.5, F2F=0.5), False, False)
 MED = (dict(B24=2, BSLbtc=2.25, ORIoro=0.5, AMDoro=0.25, F2F=1.0), True, False)   # mitad del riesgo del Ultimate (17 dic 2026)
 
@@ -37,7 +38,7 @@ CAIDA = {}
 
 
 def cfg_nombre(cfg):
-    return {id(ULT): "ultimate", id(PRU): "prudente", id(MED): "media"}.get(id(cfg), "?")
+    return {id(ULT): "ultimate", id(PRU): "prudente", id(MED): "media", id(APR): "aprobadas"}.get(id(cfg), "?")
 
 
 def rend_mensuales(U, ops, cfg):

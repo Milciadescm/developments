@@ -33,9 +33,12 @@
 //|  v3.12 (26 dic 2026): si el lote pasa del máximo por orden del  |
 //|     broker (IC: 250 en USTEC/US500), se parte en varias órdenes  |
 //|     iguales con el mismo stop y objetivo. Riesgo total igual.     |
+//|  v3.13 (26 dic 2026): Probador rapido (1 revision por minuto),    |
+//|     lote limitado al 90 % del margen libre, avisos claros en el   |
+//|     Journal y BSL partido que ya no se repite en el mismo nivel.  |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "3.12"
+#property version   "3.13"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -143,9 +146,24 @@ double LotsFor(string s, double riskMoney, double dist)
    if(lots > cap) { Log("CAP", s, StringFormat("lots %.2f above the broker limit; capped at %.2f (max per order %.2f x %d, volume limit %.2f)", lots, cap, vmax, MaxSplitOrders, vlim)); lots = MathFloor(cap / step) * step; }
    return NormalizeDouble(lots, 2);
 }
+// v3.13: el margen de la operación no pasa del 90 % del margen libre (evita "not enough money")
+double FitMargin(string s, int dir, double lots)
+{
+   double px = SymbolInfoDouble(s, dir == 1 ? SYMBOL_ASK : SYMBOL_BID), vmin = SymbolInfoDouble(s, SYMBOL_VOLUME_MIN), step = SymbolInfoDouble(s, SYMBOL_VOLUME_STEP), m = 0;
+   if(px <= 0 || step <= 0 || vmin <= 0) return lots;
+   if(!OrderCalcMargin(dir == 1 ? ORDER_TYPE_BUY : ORDER_TYPE_SELL, s, vmin, px, m) || m <= 0) return lots;
+   double top = 0.9 * AccountInfoDouble(ACCOUNT_MARGIN_FREE) / m * vmin;
+   if(lots <= top) return lots;
+   double fit = MathFloor(top / step) * step;
+   if(fit < vmin) fit = 0;
+   Log("MARGIN", s, StringFormat("lots %.2f need more than 90%% of the free margin; sent %.2f (leverage 1:%d)", lots, fit, (int)AccountInfoInteger(ACCOUNT_LEVERAGE)));
+   return NormalizeDouble(fit, 2);
+}
 // v3.12: envía la operación en varias órdenes si el lote pasa del máximo por orden del broker. Devuelve true si salió al menos una.
 bool SendSplit(string s, int dir, bool limit, double lots, double entry, double sl, double tp, string cm)
 {
+   lots = FitMargin(s, dir, lots);
+   if(lots <= 0) return false;
    double vmax = SymbolInfoDouble(s, SYMBOL_VOLUME_MAX), step = SymbolInfoDouble(s, SYMBOL_VOLUME_STEP);
    if(vmax <= 0 || step <= 0) vmax = lots;
    int n = (int)MathCeil(lots / vmax - 1e-9); if(n < 1) n = 1;
@@ -167,7 +185,7 @@ bool SendSplit(string s, int dir, bool limit, double lots, double entry, double 
 }
 bool MarketOpen(string s)
 {
-   if(!TerminalInfoInteger(TERMINAL_CONNECTED) || !TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !MQLInfoInteger(MQL_TRADE_ALLOWED)) return false;
+   if(!MQLInfoInteger(MQL_TESTER)) if(!TerminalInfoInteger(TERMINAL_CONNECTED) || !TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !MQLInfoInteger(MQL_TRADE_ALLOWED)) return false;
    long mode = SymbolInfoInteger(s, SYMBOL_TRADE_MODE);
    if(mode == SYMBOL_TRADE_MODE_DISABLED || mode == SYMBOL_TRADE_MODE_CLOSEONLY) return false;
    datetime now = TimeTradeServer();
@@ -391,7 +409,7 @@ void CloseAll(string why)
 //=============================================================== guard
 bool Guard()
 {
-   CalcClosed();
+   if(!MQLInfoInteger(MQL_TESTER)) CalcClosed();                         // en el probador se actualiza en cada cierre
    if(VBal() > Peak()) GlobalVariableSet(GV("peak"), VBal());
    if(TrailOnEquity && VEq() > Peak()) GlobalVariableSet(GV("peak"), VEq());
    MqlDateTime t; TimeToStruct(TimeTradeServer(), t);
@@ -405,6 +423,7 @@ bool Guard()
    if(VEq() - Floor() <= 0.5 / 100.0 * startBal)
    {
       CloseAll("max-loss emergency line"); halted = true; GlobalVariableSet(GV("halt"), 1);
+      Print("ULTIMATE C - STOP DURO: caida de ", DoubleToString(DDpct(), 1), " % del saldo inicial. El bot deja de operar; saldo ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2));
       Log("HALT", "", StringFormat("drawdown %.2f%% reached the emergency line", DDpct())); return false;
    }
    if(DailyLossPct > 0 && DayStart() - VEq() >= (DailyLossPct - 0.3) / 100.0 * startBal) { CloseAll("daily emergency line"); return false; }
@@ -592,8 +611,9 @@ void KeepAlive()
 
 
 //=============================================================== MEZCLA: BSL BTC (Magic + 30)
-datetime XNY(datetime srv) { datetime g = srv - ServerOffset(); return g + NYOffset(g) * 3600; }
-datetime XSrv(datetime ny) { datetime g = ny + 5 * 3600; g = ny - NYOffset(g) * 3600; return g + ServerOffset(); }
+bool     XTester() { return MQLInfoInteger(MQL_TESTER) && TesterServerNYplus7; }
+datetime XNY(datetime srv) { if(XTester()) return srv - 7 * 3600; datetime g = srv - ServerOffset(); return g + NYOffset(g) * 3600; }
+datetime XSrv(datetime ny) { if(XTester()) return ny + 7 * 3600; datetime g = ny + 5 * 3600; g = ny - NYOffset(g) * 3600; return g + ServerOffset(); }
 struct XBar { datetime t; double o, h, l, c; };
 int XBuildH4(string s, XBar &b[], int nH1)
 {
@@ -634,18 +654,19 @@ double XPrevWeekEQ(string s, datetime tNY)
    for(int i = 0; i < n; i++) { hi = MathMax(hi, r[i].high); lo = MathMin(lo, r[i].low); }
    return (hi + lo) / 2.0;
 }
+bool XMismoId(string c, string id) { return c == id || StringFind(c, id + " ") == 0; }   // v3.13: la orden partida lleva " i/n"
 bool XYaOperado(string id)
 {
    for(int i = PositionsTotal() - 1; i >= 0; i--)
    {
       ulong t = PositionGetTicket(i);
-      if(PositionSelectByTicket(t) && PositionGetInteger(POSITION_MAGIC) == Magic + 30 && PositionGetString(POSITION_COMMENT) == id) return true;
+      if(PositionSelectByTicket(t) && PositionGetInteger(POSITION_MAGIC) == Magic + 30 && XMismoId(PositionGetString(POSITION_COMMENT), id)) return true;
    }
    if(!HistorySelect(TimeTradeServer() - 15 * 86400, TimeTradeServer() + 60)) return false;
    for(int i = HistoryDealsTotal() - 1; i >= 0; i--)
    {
       ulong t = HistoryDealGetTicket(i);
-      if(HistoryDealGetInteger(t, DEAL_MAGIC) == Magic + 30 && HistoryDealGetString(t, DEAL_COMMENT) == id) return true;
+      if(HistoryDealGetInteger(t, DEAL_MAGIC) == Magic + 30 && XMismoId(HistoryDealGetString(t, DEAL_COMMENT), id)) return true;
    }
    return false;
 }
@@ -736,9 +757,20 @@ int OnInit()
    CalcClosed();
    if(!GlobalVariableCheck(GV("peak"))) GlobalVariableSet(GV("peak"), startBal);
    if(!GlobalVariableCheck(GV("last_open"))) GlobalVariableSet(GV("last_open"), (double)TimeCurrent());
-   EventSetTimer(5);
+   if(NS == 0)
+   {
+      Print("ULTIMATE C - ERROR: no encuentro los simbolos '", SymbolsToTrade, "' en este broker. Revisa SymbolsToTrade.");
+      if(MQLInfoInteger(MQL_TESTER)) return INIT_PARAMETERS_INCORRECT;
+   }
+   if(MQLInfoInteger(MQL_TESTER))
+   {
+      Print("ULTIMATE C - PROBADOR: deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE), "; riesgo ", RiskPct, " % / BSL ", BSLRiskPct, " %");
+      if(AccountInfoInteger(ACCOUNT_LEVERAGE) < 30) { Print("ULTIMATE C - ERROR: APALANCAMIENTO_BAJO. Pon 1:100 o mas en el Probador."); return INIT_PARAMETERS_INCORRECT; }
+      if(StartBalance > 0 && MathAbs(StartBalance / AccountInfoDouble(ACCOUNT_BALANCE) - 1) > 0.05) Print("ULTIMATE C - AVISO: StartBalance ", StartBalance, " no coincide con el deposito: el riesgo se calcula sobre StartBalance.");
+   }
+   EventSetTimer(MQLInfoInteger(MQL_TESTER) ? 60 : 5);
    string list = ""; for(int k = 0; k < NS; k++) list += (k ? " " : "") + Sym[k];
-   Log("START", "", StringFormat("bsl=%s %.2f%% noweekend=%s; profile=%s; risk=%.2f%%; start=%.0f; symbols=%s; server_offset_h=%.1f; entry_hours_NY=%d-%d; brake=%d losses x%.2f, dd %.0f%% -> %.2f%%; max_open_trades=%d; version=3.12-mezcla", UseBSL ? "on" : "off", BSLRiskPct, BSLNoWeekend ? "yes" : "no", RiskProfile, RiskPct, startBal, list, ServerOffset() / 3600.0, EntryFromHourNY, EntryToHourNY, BrakeAfterLosses, BrakeFactor, DDBrakePct, DDBrakeRiskPct, MaxOpenTrades));
+   Log("START", "", StringFormat("bsl=%s %.2f%% noweekend=%s; profile=%s; risk=%.2f%%; start=%.0f; symbols=%s; server_offset_h=%.1f; entry_hours_NY=%d-%d; brake=%d losses x%.2f, dd %.0f%% -> %.2f%%; max_open_trades=%d; version=3.13-mezcla", UseBSL ? "on" : "off", BSLRiskPct, BSLNoWeekend ? "yes" : "no", RiskProfile, RiskPct, startBal, list, ServerOffset() / 3600.0, EntryFromHourNY, EntryToHourNY, BrakeAfterLosses, BrakeFactor, DDBrakePct, DDBrakeRiskPct, MaxOpenTrades));
    if(NS < 3) Print("FibFVG Prop24: only ", NS, " of 3 markets found. Set SymbolsToTrade to your broker's names.");
    return INIT_SUCCEEDED;
 }
@@ -759,7 +791,7 @@ void OnTimer()
       if(h4 != lastH4[k]) { bool first = lastH4[k] == 0; lastH4[k] = h4; if(UseH4Setups && !first) NewBar(k, PERIOD_H4, Magic + 1); }
    }
    BSLTick();
-   if(ShowPanel) Panel();
+   if(ShowPanel && (!MQLInfoInteger(MQL_TESTER) || MQLInfoInteger(MQL_VISUAL_MODE))) Panel();
 }
 void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq, const MqlTradeResult &rs)
 {

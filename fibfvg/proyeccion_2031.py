@@ -1,7 +1,8 @@
 """Proyección 2027-2031, cuenta de fondeo (GFT) y cuenta real, año por año (16 dic 2026). Hipotético.
 
 Reglas (CLAUDE.md, 16 dic 2026): GFT con P6 (Prop24 0.75 % + FVG a FVG 0.2 %, tope 1 %), retiro colchón de $1,000,
-reparto 80 % cuenta real / 20 % gastos de vida, compra de cuentas hasta 10 y recompra; cuenta real con Ultimate SIEMPRE
+reparto 80 % cuenta real / 20 % gastos de vida, compra de cuentas hasta 10 y recompra; cuenta real con Ultimate C
+(solo piezas aprobadas, 26 dic 2026; CUENTA_REAL=anterior repite la versión completa) SIEMPRE
 (rendimientos mensuales del backtest nov 2022 - nov 2026, re-muestreados). 1,000 caminos desde el 4 ene 2027.
 Por año: percentiles 5/50/95 de cada cifra (cada columna por separado) y cinco caminos completos elegidos por su saldo a fin de 2031.
     python -m fibfvg.proyeccion_2031 <carpeta largo3> -> results/proyeccion_2031.json
@@ -20,7 +21,7 @@ ANIOS = list(range(2027, 2032))
 
 
 def main(carpeta):
-    from .inyecciones import INI_GFT, FIN, ULT, rend_mensuales
+    from .inyecciones import APR, INI_GFT, FIN, ULT, rend_mensuales
     os.chdir(carpeta)
     from .largo import ampliar
     ampliar("2017-01-01", str(FIN.date()))
@@ -30,7 +31,8 @@ def main(carpeta):
     from .plan_cuentas import INICIO
     _, _, _, con_f2f = completo_real.construir()
     oo = [o for o in con_f2f if INI_GFT <= o[0] < FIN]
-    RU = rend_mensuales(U, oo, ULT)
+    anterior = os.environ.get("CUENTA_REAL") == "anterior"      # Ultimate completo (antes del 26 dic 2026)
+    RU = rend_mensuales(U, oo, ULT if anterior else APR)
     meses_gft = pickle.load(open(os.path.join(REPO, "data/largo/meses_P6.pkl"), "rb"))
     fechas = pd.bdate_range(INICIO, "2032-01-05"); B.ANIOS = 5
     rng = np.random.default_rng(20261217)
@@ -75,7 +77,7 @@ def main(carpeta):
                           real_bajo_100k_2031_pct=round(100 * float((fin < 100_000).mean()), 1))
     for y in ANIOS: print(y, json.dumps({c: out["percentiles"][y][c] for c in ("retiros_gft", "cuentas_fin", "quemadas", "inyeccion_neta", "ganancia_bot", "saldo_fin", "peor_caida_pct")}))
     print(out["resumen"])
-    json.dump(out, open(os.path.join(REPO, "results/proyeccion_2031.json"), "w"), indent=1, ensure_ascii=False, default=str)
+    json.dump(out, open(os.path.join(REPO, "results/proyeccion_2031_anterior.json" if anterior else "results/proyeccion_2031.json"), "w"), indent=1, ensure_ascii=False, default=str)
 
 
 if __name__ == "__main__":

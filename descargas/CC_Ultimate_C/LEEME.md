@@ -12,7 +12,7 @@ Hipotético: un backtest no es un resultado en vivo.
 **Carga siempre el preset**: sin él, el EA usa sus valores por defecto, que no son los del Ultimate C.
 
 ## Pasos
-1. `.mq5` a `MQL5\Experts`, `.set` a `MQL5\Presets`. Compila `CC_UltimateC_Oro` (cambió a v1.21); los otros dos no cambiaron.
+1. `.mq5` a `MQL5\Experts`, `.set` a `MQL5\Presets`. Compila `CC_UltimateC_Oro` (v1.21) y `CC_UltimateC_Mezcla` (v3.13).
 2. Probador (Ctrl+R): 2017.01.01 a 2026.12.15, depósito 10000 USD, 1:500, "1 minute OHLC" (FVG a FVG: mejor con ticks reales).
 3. Inputs → clic derecho → Load → preset → Start.
 4. Backtest → clic derecho → Report → Open XML, y mándame el archivo. El Journal dice desde qué fecha hay historia.

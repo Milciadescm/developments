@@ -1,0 +1,87 @@
+# Cueto & Co. - Ultimate C H1: compila y corre las dos versiones en el Probador de MT5.
+# No pide ni guarda contrasenas. No cierra programas: si MT5 esta abierto, espera a que lo cierres tu.
+# (texto sin acentos a proposito: Windows PowerShell 5 los muestra mal)
+param([string]$Desde = "2018.01.01", [string]$Hasta = "2026.12.15", [int]$Deposito = 10000,
+      [string]$SimboloBTC = "BTCUSD", [string]$SimboloSP = "US500", [string]$Salida = "")
+$ErrorActionPreference = "Stop"
+$aqui = Split-Path -Parent $MyInvocation.MyCommand.Path
+$base = Join-Path $env:APPDATA "MetaQuotes"
+
+function Buscar-MT5 {
+  $r = @()
+  foreach ($o in (Get-ChildItem -Path (Join-Path $base "Terminal/*/origin.txt") -ErrorAction SilentlyContinue)) {
+    $inst = (Get-Content $o.FullName -Raw).Trim([char]0xFEFF, [char]0, " ", "`r", "`n")
+    $exe = Join-Path $inst "terminal64.exe"; $datos = Split-Path -Parent $o.FullName
+    if ((Test-Path $exe) -and (Test-Path (Join-Path $datos "MQL5"))) {
+      $r += [pscustomobject]@{ Inst = $inst; Exe = $exe; Datos = $datos; Hash = (Split-Path -Leaf $datos) } }
+  }
+  return ,$r
+}
+function Compilar($m, $nombre) {
+  $dest = Join-Path $m.Datos "MQL5/Experts/CuetoCo"; New-Item -ItemType Directory -Force $dest | Out-Null
+  $src = Join-Path $dest "$nombre.mq5"; $ex5 = Join-Path $dest "$nombre.ex5"; $log = Join-Path $dest "$nombre.log"
+  Copy-Item (Join-Path $aqui "$nombre.mq5") $src -Force
+  if (Test-Path $ex5) { Remove-Item $ex5 }
+  $med = Join-Path $m.Inst "MetaEditor64.exe"
+  if (-not (Test-Path $med)) { throw "No encuentro MetaEditor64.exe en $($m.Inst)" }
+  Start-Process -FilePath $med -ArgumentList "/compile:`"$src`"", "/log:`"$log`"" -Wait
+  if (-not (Test-Path $ex5)) {
+    if (Test-Path $log) { Copy-Item $log $script:sal; Get-Content $log | Select-Object -Last 15 | Write-Host }
+    throw "No compilo $nombre. Mandame la carpeta de resultados." }
+  Write-Host "  Compilado: $nombre" -ForegroundColor Green
+}
+function Correr($m, $nombre, $simbolo, $apal) {
+  $ini = Join-Path $script:sal "$nombre.ini"; $rep = "UltC_$nombre"
+  foreach ($d in @($m.Datos, $m.Inst)) { Get-ChildItem -Path $d -Filter "$rep*" -File -ErrorAction SilentlyContinue | Remove-Item -ErrorAction SilentlyContinue }
+  @("[Tester]", "Expert=CuetoCo\$nombre", "Symbol=$simbolo", "Period=H1", "Model=1", "ExecutionMode=0", "Optimization=0",
+    "FromDate=$Desde", "ToDate=$Hasta", "ForwardMode=0", "Deposit=$Deposito", "Currency=USD", "Leverage=$apal",
+    "Visual=0", "Report=$rep", "ReplaceReport=1", "ShutdownTerminal=1") | Set-Content -Path $ini -Encoding ASCII
+  Start-Process -FilePath $m.Exe -ArgumentList "/config:`"$ini`"" -Wait
+  $f = @()
+  foreach ($d in @($m.Datos, $m.Inst)) { $f += @(Get-ChildItem -Path $d -Filter "$rep*" -File -ErrorAction SilentlyContinue) }
+  $f | ForEach-Object { Copy-Item $_.FullName $script:sal -Force }
+  return ($f.Count -gt 0)
+}
+function Guardar-Registros($m, $nombre, $desdeHora) {
+  $t = Join-Path $base "Tester/$($m.Hash)"
+  if (-not (Test-Path $t)) { return "" }
+  $txt = ""
+  foreach ($l in (Get-ChildItem $t -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -ge $desdeHora -and ($_.Extension -eq ".log" -or $_.Name -like "FibFVG_UltC*.csv") })) {
+    $n = "{0}_{1}_{2}" -f $nombre, $l.Directory.Parent.Name, $l.Name
+    Copy-Item $l.FullName (Join-Path $script:sal $n) -Force
+    if ($l.Extension -eq ".log") { $txt += (Get-Content $l.FullName -Raw) }
+  }
+  return $txt
+}
+
+if (-not $Salida) { $Salida = Join-Path ([Environment]::GetFolderPath("Desktop")) "Resultados_UltimateC" }
+$script:sal = Join-Path $Salida (Get-Date -Format "yyyyMMdd_HHmmss"); New-Item -ItemType Directory -Force $script:sal | Out-Null
+try {
+  $lista = Buscar-MT5
+  if ($lista.Count -eq 0) { throw "No encontre MetaTrader 5 en este ordenador. Abrelo una vez, cierralo y repite." }
+  $m = $lista[0]
+  if ($lista.Count -gt 1) {
+    Write-Host "Hay varios MT5. Elige el de IC Markets:"
+    for ($i = 0; $i -lt $lista.Count; $i++) { Write-Host "  $($i + 1)) $($lista[$i].Inst)" }
+    $k = 0; while ($k -lt 1 -or $k -gt $lista.Count) { [void][int]::TryParse((Read-Host "Numero"), [ref]$k) }
+    $m = $lista[$k - 1]
+  }
+  Write-Host "MT5: $($m.Inst)"
+  while (@(Get-Process terminal64 -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $m.Exe }).Count -gt 0) {
+    Read-Host "MT5 esta abierto. Cierralo tu (los bots de la demo se paran mientras tanto) y pulsa Enter" | Out-Null }
+  $pruebas = @(@("CC_UltimateC_H1_Actual", $SimboloBTC), @("CC_UltimateC_H1_Anterior", $SimboloSP))
+  foreach ($p in $pruebas) { Compilar $m $p[0] }
+  $fallo = $false
+  foreach ($p in $pruebas) {
+    Write-Host "Probando $($p[0]) en $($p[1]) H1. MT5 se abre y se cierra solo; no lo toques..." -ForegroundColor Cyan
+    $ini0 = Get-Date
+    $ok = Correr $m $p[0] $p[1] "1:100"; $txt = Guardar-Registros $m $p[0] $ini0
+    if ($txt -match "APALANCAMIENTO_BAJO") { $ini0 = Get-Date; $ok = Correr $m $p[0] $p[1] "100"; $txt = Guardar-Registros $m $p[0] $ini0 }
+    if ($ok) { Write-Host "  Listo: reporte guardado" -ForegroundColor Green }
+    else { $fallo = $true; Write-Host "  MT5 no dejo reporte. Guarde los registros para revisarlos." -ForegroundColor Yellow }
+  }
+  if ($fallo) { Write-Host "Alguna prueba no termino. Mandame igual el .zip." -ForegroundColor Yellow }
+} catch { Write-Host "ERROR: $($_.Exception.Message)" -ForegroundColor Red; $_ | Out-String | Set-Content (Join-Path $script:sal "ERROR.txt") }
+$zip = "$($script:sal).zip"
+Compress-Archive -Path (Join-Path $script:sal "*") -DestinationPath $zip -Force
+Write-Host ""; Write-Host "Mandame este archivo: $zip" -ForegroundColor Green
