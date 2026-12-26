@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//|  Cueto & Co. - ULTIMATE C (pieza 2 de 3): CC_FVG2FVG v1.21      |
+//|  Cueto & Co. - ULTIMATE C (FVG a FVG, v1.22)
 //|  Cueto & Co. - De FVG a FVG (prueba en demo, 15 dic 2026)         |
 //|  Reglas de fibfvg/fvg2fvg.py, stop B, salida 24 h (hipotético:    |
 //|  NAS100 +0.61R t 2.18; US500 +0.26R; oro +0.16R; plata negativa). |
@@ -27,7 +27,7 @@
 //|     + pendientes). GFT: 1. Sin stop = riesgo infinito.           |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.21"
+#property version   "1.22"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -480,8 +480,8 @@ int OnInit()
    if(RiskPct <= 0 || RiskPct > 1) { Alert("CC_FVG2FVG: RiskPct entre 0 y 1 (prueba: 0.1)"); return INIT_PARAMETERS_INCORRECT; }
    trade.SetExpertMagicNumber(Magic);
    trade.SetTypeFillingBySymbol(S);
-   Say("START", StringFormat("version=1.10-fvg2fvg modo=%s retraso=%d objetivo=%s riesgo=%.2f tope=%.1f horas=%d magic=%I64d pip=%s", SweepMode == SWEEP_KZP ? "KZP" : "32", FVGDelay, TargetLiquidity ? "liquidez" : "FVG", RiskPct, TargetCapR, MaxHoldHours, Magic, DoubleToString(PIPSZ, 4)));
-   EventSetTimer(5);
+   Say("START", StringFormat("version=1.22-fvg2fvg modo=%s retraso=%d objetivo=%s riesgo=%.2f tope=%.1f horas=%d magic=%I64d pip=%s", SweepMode == SWEEP_KZP ? "KZP" : "32", FVGDelay, TargetLiquidity ? "liquidez" : "FVG", RiskPct, TargetCapR, MaxHoldHours, Magic, DoubleToString(PIPSZ, 4)));
+   EventSetTimer(MQLInfoInteger(MQL_TESTER) ? 60 : 5);              // v1.22: en el Probador, 1 revisión por minuto
    return INIT_SUCCEEDED;
 }
 void OnDeinit(const int reason) { EventKillTimer(); Comment(""); Log("FIN", StringFormat("razón %d", reason)); }
@@ -496,6 +496,6 @@ void OnTimer()
       Evaluar();
       estado = StringFormat("última revisión %s NY", TimeToString(ServerToNY(TimeTradeServer()), TIME_DATE | TIME_MINUTES));
    }
-   Panel();
+   if(!MQLInfoInteger(MQL_TESTER) || MQLInfoInteger(MQL_VISUAL_MODE)) Panel();
 }
 //+------------------------------------------------------------------+

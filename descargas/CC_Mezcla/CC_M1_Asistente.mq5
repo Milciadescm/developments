@@ -33,7 +33,7 @@
 //|  Uso : primero en la demo de IC. Un plan = una instancia.        |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.21"
+#property version   "1.22"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -899,7 +899,7 @@ int OnInit()
    Say("INICIO", StringFormat("%s HH %.2f LL %.2f eq %.2f OB %.2f TP %.2f riesgo %.2f%% noticia '%s' (servidor %s, espera hasta %s)",
        Direction == DIR_SELL ? "venta" : "compra", RangeHigh, RangeLow, Eq(), OBOrigin, TakeProfit, RiskPct, NewsTimeNY,
        newsSrv > 0 ? TimeToString(newsSrv, TIME_DATE | TIME_MINUTES) : "-", waitEndSrv > 0 ? TimeToString(waitEndSrv, TIME_DATE | TIME_MINUTES) : "-"));
-   EventSetTimer(5);
+   EventSetTimer(MQLInfoInteger(MQL_TESTER) ? 60 : 5);              // v1.22: en el Probador, 1 revisión por minuto
    return INIT_SUCCEEDED;
 }
 void OnDeinit(const int r) { EventKillTimer(); Comment(""); Log("FIN", StringFormat("razón %d", r)); }
@@ -912,6 +912,6 @@ void OnTimer()
    else if(Mode == MODE_ORIGEN) OrigenLogic();
    else if(Mode == MODE_CC_AMD) AMDLogic();
    else { GuardManualTrades(); Evaluate(); }
-   Panel();
+   if(!MQLInfoInteger(MQL_TESTER) || MQLInfoInteger(MQL_VISUAL_MODE)) Panel();
 }
 //+------------------------------------------------------------------+

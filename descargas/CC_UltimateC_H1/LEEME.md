@@ -1,26 +1,20 @@
-# Ultimate C H1: prueba de dos versiones con doble clic (26 dic 2026)
+# Ultimate C: pruebas limpias con doble clic (26 dic 2026)
 
-1. Clic derecho en el .zip → **Extraer todo**.
-2. Cierra MT5 (los bots de la demo quedan parados mientras tanto).
-3. Doble clic en **`PROBAR.bat`**. Si Windows avisa: Más información → Ejecutar de todas formas.
-4. MT5 se abre y se cierra solo, dos veces. La primera vez baja historia y puede tardar.
-5. Mándame el `.zip` que deja en Escritorio → `Resultados_UltimateC`. Lleva los reportes y registros (incluyen tu número de cuenta, ninguna contraseña).
-6. Vuelve a abrir MT5 para que la demo siga.
+1. Borra la carpeta del zip anterior y extrae este (**Extraer todo**).
+2. Cierra MT5 y haz doble clic en **`PROBAR.bat`**. Corre 5 pruebas; no toques MT5 mientras tanto.
+3. Mándame el `.zip` de Escritorio → `Resultados_UltimateC` (lleva tu número de cuenta, ninguna contraseña). Luego abre MT5 otra vez.
 
-| Versión | Qué opera en H1 | Gráfico |
+No hace falta borrar nada a mano: los bots van a una carpeta nueva (`Experts\CuetoCo`) y los valores recordados y registros viejos
+de estos bots se apartan a la carpeta `antes`.
+
+Todas: 2018.01.01 a 2026.12.15, $10,000, 1:100, "1 minute OHLC", valores dentro del bot (**sin preset**).
+
+| Prueba | Gráfico | Con qué comparar (Python, hipotético) |
 |---|---|---|
-| `CC_UltimateC_H1_Actual` | BTC: venta BSL 4.5 % | BTCUSD H1 |
-| `CC_UltimateC_H1_Anterior` | US500 y USTEC: Bot 24 h 4 %; BTC: venta BSL 4.5 % | US500 H1 (abre solo los otros dos) |
+| `CC_UltimateC_H1_Actual` (BSL) | BTCUSD H1 | desde 2018: 164 operaciones, +26 pips cada una, 54 % ganadoras |
+| `CC_UltimateC_H1_Anterior` (Bot 24 h + BSL) | US500 H1 | desde 2018: 352, +16 pips, 49 % |
+| `CC_UltimateC_M15_F2F_USTEC` | USTEC M15 | desde sep 2022: 321, +50 pips, 30 % |
+| `CC_UltimateC_M15_F2F_US500` | US500 M15 | desde sep 2022: 447, +45 pips, 34 % |
+| `CC_UltimateC_M15_Oro_AMD` | XAUUSD M15 | desde oct 2022: 197, +14 pips, 53 % |
 
-## A mano
-Copia los `.mq5` a `MQL5\Experts`, compila (F7) y en el Probador elige bot, gráfico de la tabla, H1, 2018.01.01 a 2026.12.15,
-"1 minute OHLC", depósito 10000, 1:100. **No cargues ningún preset**: los valores ya están dentro. Si cambiaste algo: Inputs → clic derecho → Defaults.
-
-## Con qué comparar (Python, hipotético, $10,000, ene 2018 a dic 2026)
-| | Operaciones | Saldo final | Peor caída |
-|---|---|---|---|
-| Actual | 164 | $46,580 | 20.9 % |
-| Anterior | 352 | $28,703 | 28.7 % |
-
-El FVG a FVG y el oro son M15 y no entran en esta prueba: el resultado no es el del Ultimate C completo.
-Si el Journal dice `STOP DURO`, el bot llegó a su límite de pérdida y dejó de operar.
+1R = 100 pips. Lo anterior a 2022 en M15 nunca se ha probado.
