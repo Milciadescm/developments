@@ -56,8 +56,12 @@ function Guardar-Registros($m, $nombre, $desdeHora) {
   $txt = ""
   foreach ($l in (Get-ChildItem $t -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -ge $desdeHora -and ($_.Extension -eq ".log" -or $_.Name -match $script:propios) })) {
     $n = "{0}_{1}_{2}" -f $nombre, $l.Directory.Parent.Name, $l.Name
-    Copy-Item $l.FullName (Join-Path $script:sal $n) -Force
-    if ($l.Extension -eq ".log") { $txt += (Get-Content $l.FullName -Raw) }
+    if ($l.Extension -eq ".log") {   # zip ligero: solo las lineas utiles
+      $todo = @(Get-Content $l.FullName)
+      $util = @($todo | Select-Object -First 150) + @($todo | Where-Object { $_ -match "ULTIMATE C|error|fail|stop out|history|quality|synchron|balance" } | Select-Object -First 4000) + @($todo | Select-Object -Last 60)
+      $util | Set-Content (Join-Path $script:sal $n) -Encoding UTF8
+      $txt += ($util -join "`n")
+    } else { Copy-Item $l.FullName (Join-Path $script:sal $n) -Force }
   }
   return $txt
 }
@@ -93,5 +97,6 @@ try {
   if ($fallo) { Write-Host "Alguna prueba no termino. Mandame igual el .zip." -ForegroundColor Yellow }
 } catch { Write-Host "ERROR: $($_.Exception.Message)" -ForegroundColor Red; $_ | Out-String | Set-Content (Join-Path $script:sal "ERROR.txt") }
 $zip = "$($script:sal).zip"
-Compress-Archive -Path (Join-Path $script:sal "*") -DestinationPath $zip -Force
+Compress-Archive -Path @(Get-ChildItem $script:sal | Where-Object { $_.Name -ne "antes" } | ForEach-Object { $_.FullName }) -DestinationPath $zip -Force
+if ($env:OS -eq "Windows_NT") { Start-Process explorer.exe "/select,`"$zip`"" }
 Write-Host ""; Write-Host "Mandame este archivo: $zip" -ForegroundColor Green

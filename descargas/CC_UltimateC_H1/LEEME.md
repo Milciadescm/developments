@@ -4,6 +4,8 @@
 2. Cierra MT5 y haz doble clic en **`PROBAR.bat`**. Corre 5 pruebas; no toques MT5 mientras tanto.
 3. Mándame el `.zip` de Escritorio → `Resultados_UltimateC` (lleva tu número de cuenta, ninguna contraseña). Luego abre MT5 otra vez.
 
+Al terminar se abre la carpeta con el `.zip` ya seleccionado: arrástralo al chat.
+
 No hace falta borrar nada a mano: los bots van a una carpeta nueva (`Experts\CuetoCo`) y los valores recordados y registros viejos
 de estos bots se apartan a la carpeta `antes`.
 

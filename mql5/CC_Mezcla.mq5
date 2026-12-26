@@ -38,7 +38,7 @@
 //|     Journal y BSL partido que ya no se repite en el mismo nivel.  |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "3.13"
+#property version   "3.14"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -130,15 +130,41 @@ double MoneyPerPrice(string s)
    if(tv <= 0) tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE);
    return ts > 0 ? tv / ts : 0;
 }
+// v3.14: pérdida real de 1 lote hasta el stop. Se calcula de dos formas (valor del tick y OrderCalcProfit) y manda la mayor
+string avisoTick = "|";
+double LossPerLot(string s, double dist)
+{
+   double a = dist * MoneyPerPrice(s), px = SymbolInfoDouble(s, SYMBOL_ASK), b = 0;
+   if(px <= dist || !OrderCalcProfit(ORDER_TYPE_BUY, s, 1.0, px, px - dist, b)) return a;
+   b = MathAbs(b);
+   if(a > 0 && b > 0 && MathAbs(a / b - 1) > 0.05 && StringFind(avisoTick, "|" + s + "|") < 0)
+   { avisoTick += s + "|"; Print("ULTIMATE C - AVISO VALOR DEL TICK en ", s, ": por tick ", a, " y por contrato ", b, " por lote. Se usa el mayor."); }
+   return MathMax(a, b);
+}
+// v3.14: no se abre nada con datos rotos (huecos o precio que no cuadra con las últimas velas)
+string avisoDatos = "";
+bool DataOK(string s)
+{
+   datetime now = TimeTradeServer(); datetime h[]; double bid = SymbolInfoDouble(s, SYMBOL_BID), c = iClose(s, PERIOD_M15, 1);
+   int n = CopyTime(s, PERIOD_H1, now - 10 * 86400, now, h);
+   bool ok = bid > 0 && c > 0 && MathAbs(bid / c - 1) <= 0.10 && n >= 60;
+   if(!ok)
+   {
+      string k = s + TimeToString(now, TIME_DATE);
+      if(k != avisoDatos) { avisoDatos = k; Print("ULTIMATE C - DATOS MALOS en ", s, ": precio ", bid, ", cierre M15 anterior ", c, ", velas H1 en 10 dias ", n, ". No se abre la operacion."); }
+      Log("SKIP", s, StringFormat("reason=bad data; bid=%.2f; prev_m15_close=%.2f; h1_bars_10d=%d", bid, c, n));
+   }
+   return ok;
+}
 double LotsFor(string s, double riskMoney, double dist)
 {
-   double mpp = MoneyPerPrice(s), step = SymbolInfoDouble(s, SYMBOL_VOLUME_STEP), vmin = SymbolInfoDouble(s, SYMBOL_VOLUME_MIN), vmax = SymbolInfoDouble(s, SYMBOL_VOLUME_MAX);
-   if(mpp <= 0 || dist <= 0 || step <= 0 || riskMoney <= 0) return 0;
-   double lots = MathFloor(riskMoney / (dist * mpp) / step) * step;
+   double lpl = LossPerLot(s, dist), step = SymbolInfoDouble(s, SYMBOL_VOLUME_STEP), vmin = SymbolInfoDouble(s, SYMBOL_VOLUME_MIN), vmax = SymbolInfoDouble(s, SYMBOL_VOLUME_MAX);
+   if(lpl <= 0 || dist <= 0 || step <= 0 || riskMoney <= 0) return 0;
+   double lots = MathFloor(riskMoney / lpl / step) * step;
    if(lots < vmin)
    {
       double base = CompoundOnBalance ? AccountInfoDouble(ACCOUNT_BALANCE) : startBal;
-      if(!MinLotIfBelow || vmin * dist * mpp > MaxRiskPctAtMinLot / 100.0 * base) return 0;   // never oversize past the cap
+      if(!MinLotIfBelow || vmin * lpl > MaxRiskPctAtMinLot / 100.0 * base) return 0;   // never oversize past the cap
       lots = vmin;
    }
    double cap = vmax * MathMax(1, MaxSplitOrders), vlim = SymbolInfoDouble(s, SYMBOL_VOLUME_LIMIT);
@@ -162,6 +188,7 @@ double FitMargin(string s, int dir, double lots)
 // v3.12: envía la operación en varias órdenes si el lote pasa del máximo por orden del broker. Devuelve true si salió al menos una.
 bool SendSplit(string s, int dir, bool limit, double lots, double entry, double sl, double tp, string cm)
 {
+   if(!DataOK(s)) return false;
    lots = FitMargin(s, dir, lots);
    if(lots <= 0) return false;
    double vmax = SymbolInfoDouble(s, SYMBOL_VOLUME_MAX), step = SymbolInfoDouble(s, SYMBOL_VOLUME_STEP);
@@ -406,6 +433,14 @@ void CloseAll(string why)
    for(int k = 0; k < NS; k++) { DeleteOrders(Sym[k], Magic, why); DeleteOrders(Sym[k], Magic + 1, why); }
 }
 
+// v3.14: con el bot detenido, sigue intentando cerrar lo que quedó abierto (p. ej. el mercado estaba cerrado)
+void CloseRest()
+{
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   { ulong tk = PositionGetTicket(i); if(PositionSelectByTicket(tk) && Ours(PositionGetInteger(POSITION_MAGIC)) && MarketOpen(PositionGetString(POSITION_SYMBOL))) ClosePos(tk, 4, "halted"); }
+   for(int k = 0; k < NS; k++) if(OrdersTotal() > 0 && MarketOpen(Sym[k])) { DeleteOrders(Sym[k], Magic, "halted"); DeleteOrders(Sym[k], Magic + 1, "halted"); }
+}
+
 //=============================================================== guard
 bool Guard()
 {
@@ -419,7 +454,7 @@ bool Guard()
       if(lastDayKey != 0) Log("DAY", "", Stats());
       lastDayKey = key; GlobalVariableSet(GV("day"), VEq());
    }
-   if(halted) return false;
+   if(halted) { CloseRest(); return false; }
    if(VEq() - Floor() <= 0.5 / 100.0 * startBal)
    {
       CloseAll("max-loss emergency line"); halted = true; GlobalVariableSet(GV("halt"), 1);
@@ -770,7 +805,7 @@ int OnInit()
    }
    EventSetTimer(MQLInfoInteger(MQL_TESTER) ? 60 : 5);
    string list = ""; for(int k = 0; k < NS; k++) list += (k ? " " : "") + Sym[k];
-   Log("START", "", StringFormat("bsl=%s %.2f%% noweekend=%s; profile=%s; risk=%.2f%%; start=%.0f; symbols=%s; server_offset_h=%.1f; entry_hours_NY=%d-%d; brake=%d losses x%.2f, dd %.0f%% -> %.2f%%; max_open_trades=%d; version=3.13-mezcla", UseBSL ? "on" : "off", BSLRiskPct, BSLNoWeekend ? "yes" : "no", RiskProfile, RiskPct, startBal, list, ServerOffset() / 3600.0, EntryFromHourNY, EntryToHourNY, BrakeAfterLosses, BrakeFactor, DDBrakePct, DDBrakeRiskPct, MaxOpenTrades));
+   Log("START", "", StringFormat("bsl=%s %.2f%% noweekend=%s; profile=%s; risk=%.2f%%; start=%.0f; symbols=%s; server_offset_h=%.1f; entry_hours_NY=%d-%d; brake=%d losses x%.2f, dd %.0f%% -> %.2f%%; max_open_trades=%d; version=3.14-mezcla", UseBSL ? "on" : "off", BSLRiskPct, BSLNoWeekend ? "yes" : "no", RiskProfile, RiskPct, startBal, list, ServerOffset() / 3600.0, EntryFromHourNY, EntryToHourNY, BrakeAfterLosses, BrakeFactor, DDBrakePct, DDBrakeRiskPct, MaxOpenTrades));
    if(NS < 3) Print("FibFVG Prop24: only ", NS, " of 3 markets found. Set SymbolsToTrade to your broker's names.");
    return INIT_SUCCEEDED;
 }
@@ -818,6 +853,8 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
          }
          NP = 0;
       }
+      if(MQLInfoInteger(MQL_TESTER)) Print("ULTIMATE C - ABRE ", s, " ", SetupName(mg), " lotes ", vol, " a ", px, " stop ", sl, " riesgo $", DoubleToString(risk, 2), " saldo ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2),
+         " contrato ", SymbolInfoDouble(s, SYMBOL_TRADE_CONTRACT_SIZE), " tick ", SymbolInfoDouble(s, SYMBOL_TRADE_TICK_SIZE), "/", SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE));
       Log("FILL", s, StringFormat("setup=%s; dir=%s; price=%s; lots=%.2f; sl=%s; risk_usd=%.2f; position=%s", SetupName(mg),
                                   HistoryDealGetInteger(tr.deal, DEAL_TYPE) == DEAL_TYPE_BUY ? "buy" : "sell", DoubleToString(px, (int)SymbolInfoInteger(s, SYMBOL_DIGITS)),
                                   vol, DoubleToString(sl, (int)SymbolInfoInteger(s, SYMBOL_DIGITS)), risk, id));
@@ -844,6 +881,7 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
          if(code != 8) GlobalVariableSet(GV("streak"), gp < 0 ? GlobalVariableGet(GV("streak")) + 1 : 0);   // racha de pérdidas (freno V2)
       }
       CalcClosed();
+      if(risk > 0 && R < -1.5) Print("ULTIMATE C - ALERTA: ", s, " perdio ", DoubleToString(-R, 1), " veces el riesgo ($", DoubleToString(pnl, 2), "). Salida ", px, ", motivo ", why);
       Log("EXIT", s, StringFormat("setup=%s; price=%s; lots=%.2f; pnl=%.2f; R=%.2f; reason=%s; position=%s", SetupName(mg),
                                   DoubleToString(px, (int)SymbolInfoInteger(s, SYMBOL_DIGITS)), vol, pnl, R, why, id));
       GlobalVariableDel(GV("why_" + id));
