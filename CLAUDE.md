@@ -70,6 +70,9 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   Recompra: una cuenta quemada se recompra desde la cuenta real (dejando al menos $2,500); si se queman todas dos veces en
   6 meses, 3 meses sin recomprar. Sigue así hasta que la cuenta real llegue a $500K o gane más de $10K al mes por sí sola;
   entonces se decide la estrategia siguiente (goteo, activos duros, distribuir el bot con nuestros resultados).
+- **SOLO ORO Y BTC (decisión del usuario, 26 dic 2026, manda sobre todo lo demás de este archivo)**: únicos bots `CC_ORO` (AMD) y `CC_BTC` (BSL).
+  Plata, USTEC y US500 fuera de las dos carteras, con cualquier bot (FVG a FVG, Prop24, Bot 24 h, FibFVG_Hold). No se compran ni se
+  recompran cuentas GFT hasta que oro y BTC pasen los controles con las reglas de GFT.
 - **FVG a FVG RECHAZADO (26 dic 2026, manda sobre todo lo que lo mencione aquí)**: `fibfvg/ciclo.py` descartaba las velas que tocan entrada
   y stop a la vez (eran pérdidas). Corregido: US500 -0.12R, USTEC -0.13R, t -1.5; el Probador de MT5 del usuario también pierde.
   Sin él, Prop24 en fondeo da +0.14R, t 0.7, 13 operaciones al año, segunda mitad negativa: **la cartera de fondeo no pasa los controles**.
