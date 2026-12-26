@@ -23,6 +23,10 @@ El bot cambia solo si una regla nueva supera a la mejor actual en los cuatro con
 4. Peor caída en una cuenta de $100K < 5 % (línea de la firma 6 %).
 Todo lo que falle se registra como rechazado u opcional y queda fuera del preset por defecto.
 
+## Solo lo aprobado (regla del 26 dic 2026)
+Los bots o piezas que pierden o no pasan los controles no se muestran al usuario ni se preparan para descargar, salvo que él
+pregunte y lo confirme. Se registran igual en el Documento Maestro. Si una pieza que ya está en uso deja de pasar, se avisa.
+
 ## Pips en todo (regla del 9 dic 2026)
 Toda prueba, ejemplo y operación se reporta también en pips, por mercado: stop, objetivo y resultado (`fibfvg/pips.py`).
 Oro 1 pip = 0.10 ($10 por lote), plata 0.01 ($50 por lote), BTC 1.0 ($1), US500 y NAS100 0.1 ($0.10). Nunca se suman pips de

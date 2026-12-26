@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//|  Cueto & Co. - ULTIMATE C (pieza 3 de 3): CC_M1_Asistente (oro)  |
+//|  Cueto & Co. - ULTIMATE C (oro, modo AMD): CC_M1_Asistente v1.21  |
 //|  Cueto & Co. - asistente de ejecución de las reglas manuales     |
 //|  CC-M1 (docs/CC-M1_REGLAS.md).                                   |
 //|                                                                  |
@@ -33,7 +33,7 @@
 //|  Uso : primero en la demo de IC. Un plan = una instancia.        |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.20"
+#property version   "1.21"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -85,7 +85,7 @@ input bool      BSLOnlyBTC      = true;         // BSL: solo en BTC (solo se pro
 input bool      LockStop        = true;         // devolver el stop si alguien lo aleja
 input bool      GuardManual     = true;         // revisar operaciones manuales del mismo símbolo
 input bool      CloseManualViolations = false;  // true = cerrar las manuales que rompen la regla (false = solo avisar)
-input int       ServerGMTOffset = 99;           // horas del servidor sobre GMT (99 = automático; en el Probador de Estrategias pon 2 para IC)
+input int       ServerGMTOffset = 99;           // horas del servidor sobre GMT (99 = automático; en el Probador: NY + 7 h)
 input bool      WriteLog        = true;
 input bool      ShowPanel       = true;
 input bool      ResetPlan       = false;        // poner true una vez para reiniciar el estado del plan
@@ -122,12 +122,14 @@ long SrvOffset()
 }
 datetime NYToServer(datetime ny)
 {
+   if(ServerGMTOffset == 99 && MQLInfoInteger(MQL_TESTER)) return (datetime)(ny + 7 * 3600);    // v1.21: probador, servidor = NY + 7 h todo el año (IC)
    datetime gmt = ny + NYOffsetForLocal(ny) * 3600;
    long srvMinusGmt = SrvOffset();
    return (datetime)(gmt + srvMinusGmt);
 }
 datetime ServerToNY(datetime srv)
 {
+   if(ServerGMTOffset == 99 && MQLInfoInteger(MQL_TESTER)) return (datetime)(srv - 7 * 3600);   // v1.21
    long srvMinusGmt = SrvOffset();
    datetime gmt = (datetime)(srv - srvMinusGmt);
    datetime ny = gmt - 5 * 3600;

@@ -1,4 +1,4 @@
-> v3.12 (26 dic 2026): si el lote pasa del máximo por orden del broker (IC: 250 lotes en USTEC/US500), la orden se parte en varias. Pruebas por mercado en `descargas/Probador_Ultimate`.
+> v3.12 (26 dic 2026): si el lote pasa del máximo por orden del broker (IC: 250 lotes en USTEC/US500), la orden se parte en varias.
 
 # CC Mezcla v3.10 — versión ULTIMATE para la cuenta real (13 dic 2026)
 
