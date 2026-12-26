@@ -71,10 +71,11 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   6 meses, 3 meses sin recomprar. Sigue así hasta que la cuenta real llegue a $500K o gane más de $10K al mes por sí sola;
   entonces se decide la estrategia siguiente (goteo, activos duros, distribuir el bot con nuestros resultados).
 - **UN BOT POR MERCADO Y POR CARTERA (decisión del usuario, 26 dic 2026, manda sobre lo anterior)**, paquete `descargas/CUETO_BOTS`:
-  - Real: `CC_USTEC` y `CC_US500` (retroceso RSI(2) < 15 sobre la media de 200, 3 %, varios días; `mql5/CC_Diario.mq5`; IC 2013-2026:
-    USTEC +0.10R t 3.0, US500 +0.07R t 2.4) + `CC_ORO` 0.5 % desde $5K + `CC_BTC` 4.5 %. Unas 96 operaciones al año con $100K.
-  - GFT: `GFT_ORO` 0.5 % + `GFT_BTC` 0.45 %, sin fin de semana: 59 al año, +0.17R, t 2.8, dos mitades positivas, caída 4.5 %: PASA.
-  - `CC_PLATA` solo para probar: no aprobada (una sola operación de +25R hace todo el resultado).
+  - Real: `CC_USTEC` 2 % (`mql5/CC_Sesion.mq5`: fuerza de la sesión de NY fuera de la zona normal de 14 días, a favor de la media de 20;
+    95 al año, +0.11R, t 2.5; H1 2016-2022 sin usar también gana) + `CC_US500` 3 % (`CC_Diario.mq5`, RSI(2), t 2.4) + `CC_ORO` 1 % desde $5K +
+    `CC_BTC` 3 %. 163 operaciones al año. Nov 2022 - dic 2026 desde $2,500: $17,579, caída 10.6 %.
+  - GFT: `GFT_USTEC` 0.35 % + `GFT_ORO` 0.35 % + `GFT_BTC` 0.25 % (suma < 1 %): 140 al año, +0.15R, t 3.8, caída 2.7 %: PASA.
+  - Plata: fuera; se probaron más de 80 variantes y ninguna gana. El objetivo del usuario es de unas 160 operaciones al año por cartera.
   - Todo bot nuevo se entrega solo si sus señales coinciden una a una con la prueba (`investigacion/diario`).
 - **FVG a FVG RECHAZADO (26 dic 2026, manda sobre todo lo que lo mencione aquí)**: `fibfvg/ciclo.py` descartaba las velas que tocan entrada
   y stop a la vez (eran pérdidas). Corregido: US500 -0.12R, USTEC -0.13R, t -1.5; el Probador de MT5 del usuario también pierde.

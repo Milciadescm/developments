@@ -2,7 +2,7 @@
 # No pide ni guarda contrasenas. No cierra programas: si MT5 esta abierto, espera a que lo cierres tu.
 # (texto sin acentos a proposito: Windows PowerShell 5 los muestra mal)
 param([string]$Hasta = "2026.12.04", [int]$Deposito = 100000,
-      [string]$SimboloBTC = "BTCUSD", [string]$SimboloOro = "XAUUSD", [string]$SimboloSP = "US500", [string]$SimboloNQ = "USTEC", [string]$SimboloPlata = "XAGUSD", [string]$Salida = "")
+      [string]$SimboloBTC = "BTCUSD", [string]$SimboloOro = "XAUUSD", [string]$SimboloSP = "US500", [string]$SimboloNQ = "USTEC", [string]$Salida = "")
 $ErrorActionPreference = "Stop"
 $aqui = Split-Path -Parent $MyInvocation.MyCommand.Path
 $base = Join-Path $env:APPDATA "MetaQuotes"
@@ -81,8 +81,8 @@ try {
   Write-Host "MT5: $($m.Inst)"
   while (@(Get-Process terminal64 -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $m.Exe }).Count -gt 0) {
     Read-Host "MT5 esta abierto. Cierralo tu (los bots de la demo se paran mientras tanto) y pulsa Enter" | Out-Null }
-  $pruebas = @(@("CC_USTEC", $SimboloNQ, "H1", "2020.01.01"), @("CC_US500", $SimboloSP, "H1", "2020.01.01"), @("CC_PLATA", $SimboloPlata, "H1", "2020.01.01"),
-    @("CC_ORO", $SimboloOro, "M15", "2022.11.01"), @("CC_BTC", $SimboloBTC, "H1", "2022.11.01"), @("GFT_ORO", $SimboloOro, "M15", "2022.11.01"), @("GFT_BTC", $SimboloBTC, "H1", "2022.11.01"))
+  $pruebas = @(@("CC_USTEC", $SimboloNQ, "M15", "2022.11.01"), @("CC_US500", $SimboloSP, "H1", "2020.01.01"), @("CC_ORO", $SimboloOro, "M15", "2022.11.01"), @("CC_BTC", $SimboloBTC, "H1", "2022.11.01"),
+    @("GFT_USTEC", $SimboloNQ, "M15", "2022.11.01"), @("GFT_ORO", $SimboloOro, "M15", "2022.11.01"), @("GFT_BTC", $SimboloBTC, "H1", "2022.11.01"))
   Limpiar $m
   foreach ($p in $pruebas) { Compilar $m $p[0] }
   $fallo = $false

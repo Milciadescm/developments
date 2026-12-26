@@ -66,7 +66,7 @@ input int       WindowHoursAfterWait = 24;      // tiempo para entrar después d
 input double    BufferATR       = 0.10;         // colchón del stop = spread + esta fracción del ATR diario de 14 días
 input double    BreakevenAtR    = 0;            // 0 = no mover el stop (como la prueba); 1 = breakeven en +1R
 input int       MaxHoldDays     = 5;            // salida por tiempo (como la prueba)
-input double    AMDRiskPct      = 0.5;          // CC-AMD: % del saldo por operación (probado 1 % y 2 %)
+input double    AMDRiskPct      = 1.0;          // CC-AMD: % del saldo por operación (probado 1 % y 2 %)
 input double    AMDTargetR      = 2.0;          // CC-AMD: objetivo en R (probado 2R)
 input bool      AMDUseBias      = true;         // CC-AMD: solo a favor del sesgo semanal y diario (probado)
 input double    AMDGoldMinBalance = 5000;       // CC-AMD: en oro solo con la cuenta >= este saldo (regla de cuentas pequeñas)
@@ -958,14 +958,14 @@ double OnTester()                          // al final de la prueba: una línea 
          if(j >= 0)
          {
             net[j] += r; double pp = (HistoryDealGetDouble(d, DEAL_PRICE) - px[j]) * dir[j] / 0.1, pct = bb[j] > 0 ? 100 * net[j] / bb[j] : 0;
-            pips += pp; if(net[j] > 0) w++; if(pct < peor) peor = pct; if(pct < -1.5 * 0.5) mal++;
+            pips += pp; if(net[j] > 0) w++; if(pct < peor) peor = pct; if(pct < -1.5 * 1.0) mal++;
             Print("CUETO - OP ", TimeToString(ti[j]), " ", dir[j] == 1 ? "compra" : "venta", " ", vol[j], " lotes de ", px[j], " a ", HistoryDealGetDouble(d, DEAL_PRICE), " = ", DoubleToString(pp, 0), " pips; $", DoubleToString(net[j], 2), " (", DoubleToString(pct, 2), " % del saldo)");
          }
       }
       bal += r;
    }
    Print("CUETO - RESUMEN CC_ORO: ", n, " operaciones; ganadoras ", n > 0 ? DoubleToString(100.0 * w / n, 0) : "0", " %; saldo final ", DoubleToString(bal, 2), "; peor caida ", DoubleToString(TesterStatistics(STAT_EQUITY_DDREL_PERCENT), 1),
-         " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -0.5 %)");
+         " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -1.0 %)");
    Print("CUETO - VEREDICTO: ", mal == 0 ? "lotes correctos" : "HAY " + IntegerToString(mal) + " OPERACIONES QUE PERDIERON MAS DE LO PREVISTO: revisar datos o lote");
    return bal;
 }

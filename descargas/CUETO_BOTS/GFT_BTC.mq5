@@ -44,7 +44,7 @@
 CTrade trade;
 
 input string RiskProfile       = "GFT-BTC";   // label in the log: Normal (Exness) or Aggressive (Vantage)
-input double RiskPct           = 0.45;        // % of StartBalance per trade: Normal 0.5, Aggressive 0.75
+input double RiskPct           = 0.25;        // % of StartBalance per trade: Normal 0.5, Aggressive 0.75
 input double StartBalance      = 100000;     // the virtual account this bot trades and is judged on
 input double MaxLossPct        = 6;          // firm max loss
 input bool   TrailingMaxLoss   = true;       // FundedNext Instant: trailing, stops rising once it reaches the start balance
@@ -74,7 +74,7 @@ input double DDBrakePct        = 0;          // cuenta real: si el saldo cae est
 input double DDBrakeRiskPct    = 0.8;          // ...riesgo % durante esa caída
 input bool   B24OnBTC          = false;      // v3.11 (16 dic 2026): el Bot 24 h NO opera BTC (2018-2026: -0.16R); BTC queda solo para el BSL
 input bool   UseBSL            = true;       // MEZCLA: activar BSL BTC (barrido del alto H4 en premium + MSS M15)
-input double BSLRiskPct        = 0.45;        // MEZCLA: % de riesgo por venta BSL (GFT 0.3; Real $2,500: 1.5)
+input double BSLRiskPct        = 0.25;        // MEZCLA: % de riesgo por venta BSL (GFT 0.3; Real $2,500: 1.5)
 input double BSLTargetR        = 2.0;        // MEZCLA: objetivo BSL en R (probado 2R)
 input bool   BSLNoWeekend      = true;       // MEZCLA: sin entradas BSL del viernes 16:00 al domingo 18:00 NY (GFT true; real false)
 input int    MaxSplitOrders    = 20;         // v3.12: si el lote pasa del máximo por orden, se parte en hasta N órdenes (1 = sin partir)
@@ -950,14 +950,14 @@ double OnTester()                          // al final de la prueba: una línea 
          if(j >= 0)
          {
             net[j] += r; double pp = (HistoryDealGetDouble(d, DEAL_PRICE) - px[j]) * dir[j] / 1.0, pct = bb[j] > 0 ? 100 * net[j] / bb[j] : 0;
-            pips += pp; if(net[j] > 0) w++; if(pct < peor) peor = pct; if(pct < -1.5 * 0.45) mal++;
+            pips += pp; if(net[j] > 0) w++; if(pct < peor) peor = pct; if(pct < -1.5 * 0.25) mal++;
             Print("CUETO - OP ", TimeToString(ti[j]), " ", dir[j] == 1 ? "compra" : "venta", " ", vol[j], " lotes de ", px[j], " a ", HistoryDealGetDouble(d, DEAL_PRICE), " = ", DoubleToString(pp, 0), " pips; $", DoubleToString(net[j], 2), " (", DoubleToString(pct, 2), " % del saldo)");
          }
       }
       bal += r;
    }
    Print("CUETO - RESUMEN GFT_BTC: ", n, " operaciones; ganadoras ", n > 0 ? DoubleToString(100.0 * w / n, 0) : "0", " %; saldo final ", DoubleToString(bal, 2), "; peor caida ", DoubleToString(TesterStatistics(STAT_EQUITY_DDREL_PERCENT), 1),
-         " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -0.45 %)");
+         " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -0.25 %)");
    Print("CUETO - VEREDICTO: ", mal == 0 ? "lotes correctos" : "HAY " + IntegerToString(mal) + " OPERACIONES QUE PERDIERON MAS DE LO PREVISTO: revisar datos o lote");
    return bal;
 }

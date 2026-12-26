@@ -10,15 +10,15 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = os.path.join(REPO, "descargas/CUETO_BOTS")
 # nombre: EA, preset, cambios, prefijos del gráfico, riesgo máximo normal por operación (%), pip
 BOTS = {
-    "CC_USTEC": ("CC_Diario", None, dict(Magic="7714801"), "USTEC,NAS100,US100,NDX100", 3.0, 0.1),
+    "CC_USTEC": ("CC_Sesion", None, dict(RiskPct="2.0", Magic="7714811"), "USTEC,NAS100,US100,NDX100", 2.0, 0.1),
     "CC_US500": ("CC_Diario", None, dict(Magic="7714802"), "US500,SPX500,SP500,US.500", 3.0, 0.1),
-    "CC_PLATA": ("CC_Diario", None, dict(RetrocesoRSI="false", StopATR="2.0", RiskPct="1.0", FiltroSimbolo="XAUUSD", Magic="7714803"), "XAGUSD", 1.0, 0.01),   # experimental
-    "GFT_ORO": ("CC_M1_Asistente", "UltimateC_XAUUSD_AMD_M15", dict(Magic="7714901"), "XAUUSD,GOLD", 0.5, 0.1),
-    "GFT_BTC": ("CC_Mezcla", "BTC", dict(RiskProfile="GFT-BTC", SymbolsToTrade="CHART", UseDailySetups="false", UseH4Setups="false", Magic="7714902", RiskPct="0.45",
-                BSLRiskPct="0.45", BSLNoWeekend="true", StartBalance="100000", CompoundOnBalance="false", MinLotIfBelow="false", MaxLossPct="6", TrailOnEquity="true",
-                DailyLossPct="3", MaxOpenRiskPct="1", BrakeAfterLosses="0", DDBrakePct="0"), "BTCUSD", 0.45, 1.0),
-    "CC_ORO": ("CC_M1_Asistente", "UltimateC_XAUUSD_AMD_M15", {}, "XAUUSD,GOLD", 0.5, 0.1),
-    "CC_BTC": ("CC_Mezcla", "BTC", dict(RiskProfile="BTC", SymbolsToTrade="CHART", UseDailySetups="false", UseH4Setups="false", Magic="7714670"), "BTCUSD", 4.5, 1.0),
+    "CC_ORO": ("CC_M1_Asistente", "UltimateC_XAUUSD_AMD_M15", dict(AMDRiskPct="1.0"), "XAUUSD,GOLD", 1.0, 0.1),
+    "CC_BTC": ("CC_Mezcla", "BTC", dict(RiskProfile="BTC", SymbolsToTrade="CHART", UseDailySetups="false", UseH4Setups="false", Magic="7714670", BSLRiskPct="3.0", DDBrakeRiskPct="0.6"), "BTCUSD", 3.0, 1.0),
+    "GFT_USTEC": ("CC_Sesion", None, dict(RiskPct="0.35", LimiteCaidaPct="5", LimiteDiaPct="2", Magic="7714903"), "USTEC,NAS100,US100,NDX100", 0.35, 0.1),
+    "GFT_ORO": ("CC_M1_Asistente", "UltimateC_XAUUSD_AMD_M15", dict(AMDRiskPct="0.35", Magic="7714901"), "XAUUSD,GOLD", 0.35, 0.1),
+    "GFT_BTC": ("CC_Mezcla", "BTC", dict(RiskProfile="GFT-BTC", SymbolsToTrade="CHART", UseDailySetups="false", UseH4Setups="false", Magic="7714902", RiskPct="0.25",
+                BSLRiskPct="0.25", BSLNoWeekend="true", StartBalance="100000", CompoundOnBalance="false", MinLotIfBelow="false", MaxLossPct="6", TrailOnEquity="true",
+                DailyLossPct="3", MaxOpenRiskPct="1", BrakeAfterLosses="0", DDBrakePct="0"), "BTCUSD", 0.25, 1.0),
 }
 EXTRA = '''
 //=============================================================== CUETO_BOTS: control del gráfico y resumen de la prueba
