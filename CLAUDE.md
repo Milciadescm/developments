@@ -71,10 +71,11 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   6 meses, 3 meses sin recomprar. Sigue así hasta que la cuenta real llegue a $500K o gane más de $10K al mes por sí sola;
   entonces se decide la estrategia siguiente (goteo, activos duros, distribuir el bot con nuestros resultados).
 - Cuenta real (decisión del 26 dic 2026, `fibfvg/solo_aprobadas.py`): **Ultimate C, solo piezas aprobadas**, SIEMPRE: FVG a FVG 1 %
-  en USTEC y US500 (CC_FVG2FVG) + venta BSL BTC 4.5 % (CC_Mezcla 3.14) + AMD oro 0.5 % desde $5K (CC_M1_Asistente 1.22).
+  en USTEC y US500 (CC_FVG2FVG) + venta BSL BTC 4.5 % (CC_Mezcla 3.15) + AMD oro 0.5 % desde $5K (CC_M1_Asistente 1.23).
   Fuera: Bot 24 h y Origen oro. Freno: tras 2 pérdidas seguidas la mitad; bajo el 80 % del máximo, una quinta parte (en vivo solo
   lo tiene CC_Mezcla). Backtest nov 2022 - dic 2026 desde $2,500: +139 %/año, peor caída 16.8 % (21.5 % sin freno). La versión
   anterior (con Bot 24 h 4 % y Origen 1 %) daba +212 %/año y 20.8 %. Prueba de 1 año en demo antes de usarse en real.
+  Paquete único para probar en MT5: `descargas/CUETO_BOTS` (un bot por mercado, se genera con `mql5/hacer_bots.py`); la plata va solo como prueba.
   Por encima de unos $5-10M el broker y la liquidez limitan el lote: revisar al llegar.
 - Reparto a $5M (cifras con la versión anterior, por recalcular; decisión del 16 dic 2026, `fibfvg/reparto_5m.py`): al llegar la cuenta real a $5M se abren 5 cuentas de $1M
   (repartidas en al menos 2 brokers, para no depender de uno solo y dividir el lote por orden entre 5), cada una con el bot

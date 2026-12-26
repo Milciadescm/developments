@@ -1,5 +1,5 @@
 ﻿//+------------------------------------------------------------------+
-//|  Cueto & Co. - ULTIMATE C H1, version ACTUAL (valores ya puestos: no necesita preset)
+//|  Cueto & Co. - CC_BTC: valores ya puestos, no necesita preset. Grafico: BTCUSD
 //|  Cueto & Co. - MEZCLA: Bot 24 h V2 + BSL BTC en un solo EA.       |
 //|  Dos perfiles (13 dic 2026, fibfvg/balance.py y mezcla2500.py):   |
 //|   GFT $100K : Bot 24 h 0.6 % + BSL 0.3 % (flotante <= 0.9 %).     |
@@ -38,12 +38,12 @@
 //|     Journal y BSL partido que ya no se repite en el mismo nivel.  |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "3.14"
+#property version   "3.15"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
 
-input string RiskProfile       = "UltimateC-Actual";   // label in the log: Normal (Exness) or Aggressive (Vantage)
+input string RiskProfile       = "BTC";   // label in the log: Normal (Exness) or Aggressive (Vantage)
 input double RiskPct           = 4.0;        // % of StartBalance per trade: Normal 0.5, Aggressive 0.75
 input double StartBalance      = 0;     // the virtual account this bot trades and is judged on
 input double MaxLossPct        = 30;          // firm max loss
@@ -52,7 +52,7 @@ input double GuardBufferPct    = 1;          // bot line = MaxLoss - buffer (5% 
 input double DailyLossPct      = 0;          // firm daily loss limit (0 = none)
 input double MaxOpenRiskPct    = 0;          // floating-loss limit of all open trades (0 = none). Goat Funded Instant Premium: 1
 input bool   TrailOnEquity     = false;      // true = the trailing line follows the equity peak (Goat Funded "intraday trailing")
-input string SymbolsToTrade    = "BTCUSD";     // AUTO or your broker's names, e.g. BTCUSDm,US500m,USTECm
+input string SymbolsToTrade    = "CHART";     // AUTO or your broker's names, e.g. BTCUSDm,US500m,USTECm
 input bool   UseDailySetups    = false;       // setup A
 input bool   UseH4Setups       = false;       // setup B
 input int    MaxHoldHours      = 24;         // prop rule
@@ -80,7 +80,7 @@ input bool   BSLNoWeekend      = false;       // MEZCLA: sin entradas BSL del vi
 input int    MaxSplitOrders    = 20;         // v3.12: si el lote pasa del máximo por orden, se parte en hasta N órdenes (1 = sin partir)
 
 #define MAXS 6
-const string BOT = "UltCActual";
+const string BOT = "Mezcla";
 const double OTE = 0.705;
 const int    BRK = 20;
 
@@ -124,18 +124,20 @@ int Bias(string s, ENUM_TIMEFRAMES tf, int look)
    return c > mid ? 1 : c < mid ? -1 : 0;
 }
 double Norm(string s, double p) { return NormalizeDouble(p, (int)SymbolInfoInteger(s, SYMBOL_DIGITS)); }
-double MoneyPerPrice(string s)
+double MoneyPerPrice(string s)            // $ por 1.0 de precio y lote: por valor del tick y por OrderCalcProfit; manda el mayor (nunca un lote de más)
 {
    double tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE_LOSS), ts = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_SIZE);
    if(tv <= 0) tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE);
-   return ts > 0 ? tv / ts : 0;
+   double a = ts > 0 ? tv / ts : 0, px = SymbolInfoDouble(s, SYMBOL_ASK), b = 0;
+   if(px > 0 && OrderCalcProfit(ORDER_TYPE_BUY, s, 1.0, px, px * 0.99, b)) b = MathAbs(b) / (px * 0.01); else b = 0;
+   return MathMax(a, b);
 }
 // v3.14: pérdida real de 1 lote hasta el stop. Se calcula de dos formas (valor del tick y OrderCalcProfit) y manda la mayor
 string avisoTick = "|";
 double LossPerLot(string s, double dist)
 {
-   double a = dist * MoneyPerPrice(s), px = SymbolInfoDouble(s, SYMBOL_ASK), b = 0;
-   if(px <= dist || !OrderCalcProfit(ORDER_TYPE_BUY, s, 1.0, px, px - dist, b)) return a;
+   double ts = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_SIZE), a = ts > 0 ? dist * SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE) / ts : 0, px = SymbolInfoDouble(s, SYMBOL_ASK), b = 0;
+   if(px <= dist || !OrderCalcProfit(ORDER_TYPE_BUY, s, 1.0, px, px - dist, b)) return dist * MoneyPerPrice(s);
    b = MathAbs(b);
    if(a > 0 && b > 0 && MathAbs(a / b - 1) > 0.05 && StringFind(avisoTick, "|" + s + "|") < 0)
    { avisoTick += s + "|"; Print("ULTIMATE C - AVISO VALOR DEL TICK en ", s, ": por tick ", a, " y por contrato ", b, " por lote. Se usa el mayor."); }
@@ -292,6 +294,7 @@ void AddSym(string n)
 void ResolveSymbols()
 {
    NS = 0;
+   if(SymbolsToTrade == "CHART") { AddSym(_Symbol); return; }              // solo el mercado del gráfico
    if(SymbolsToTrade != "AUTO")
    {
       string parts[]; int k = StringSplit(SymbolsToTrade, ',', parts);
@@ -783,6 +786,7 @@ void BSLTick()
 //=============================================================== events
 int OnInit()
 {
+   if(!CuetoOK()) return INIT_PARAMETERS_INCORRECT;
    startBal = StartBalance > 0 ? StartBalance : AccountInfoDouble(ACCOUNT_BALANCE);
    if(!GlobalVariableCheck(GV("t0"))) GlobalVariableSet(GV("t0"), (double)TimeCurrent());
    t0 = (datetime)GlobalVariableGet(GV("t0"));
@@ -805,8 +809,8 @@ int OnInit()
    }
    EventSetTimer(MQLInfoInteger(MQL_TESTER) ? 60 : 5);
    string list = ""; for(int k = 0; k < NS; k++) list += (k ? " " : "") + Sym[k];
-   Log("START", "", StringFormat("bsl=%s %.2f%% noweekend=%s; profile=%s; risk=%.2f%%; start=%.0f; symbols=%s; server_offset_h=%.1f; entry_hours_NY=%d-%d; brake=%d losses x%.2f, dd %.0f%% -> %.2f%%; max_open_trades=%d; version=3.14-mezcla", UseBSL ? "on" : "off", BSLRiskPct, BSLNoWeekend ? "yes" : "no", RiskProfile, RiskPct, startBal, list, ServerOffset() / 3600.0, EntryFromHourNY, EntryToHourNY, BrakeAfterLosses, BrakeFactor, DDBrakePct, DDBrakeRiskPct, MaxOpenTrades));
-   if(NS < 3) Print("FibFVG Prop24: only ", NS, " of 3 markets found. Set SymbolsToTrade to your broker's names.");
+   Log("START", "", StringFormat("bsl=%s %.2f%% noweekend=%s; profile=%s; risk=%.2f%%; start=%.0f; symbols=%s; server_offset_h=%.1f; entry_hours_NY=%d-%d; brake=%d losses x%.2f, dd %.0f%% -> %.2f%%; max_open_trades=%d; version=3.15-mezcla", UseBSL ? "on" : "off", BSLRiskPct, BSLNoWeekend ? "yes" : "no", RiskProfile, RiskPct, startBal, list, ServerOffset() / 3600.0, EntryFromHourNY, EntryToHourNY, BrakeAfterLosses, BrakeFactor, DDBrakePct, DDBrakeRiskPct, MaxOpenTrades));
+   if(NS < 3 && SymbolsToTrade == "AUTO") Print("FibFVG Prop24: only ", NS, " of 3 markets found. Set SymbolsToTrade to your broker's names.");
    return INIT_SUCCEEDED;
 }
 void OnDeinit(const int r) { EventKillTimer(); Comment(""); Log("STOP", "", StringFormat("reason=%d; %s", r, Stats())); }
@@ -906,3 +910,54 @@ void Panel()
    Comment(t);
 }
 //+------------------------------------------------------------------+
+
+//=============================================================== CUETO_BOTS: control del gráfico y resumen de la prueba
+bool CuetoOK()
+{
+   string u = _Symbol; string p[]; StringToUpper(u); bool ok = false;
+   int k = StringSplit("BTCUSD", ',', p);
+   for(int i = 0; i < k; i++) if(StringFind(u, p[i]) == 0) ok = true;
+   if(!ok) { string m = "CC_BTC: grafico equivocado (" + _Symbol + "). Este bot solo va en BTCUSD."; Print("CUETO - ERROR: ", m); Alert(m); return false; }
+   if(MQLInfoInteger(MQL_TESTER))
+   {
+      Print("CUETO - INICIO CC_BTC en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
+            "; contrato ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), "; tick ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE), " vale ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE),
+            "; $ por punto de precio usado ", MoneyPerPrice(_Symbol));
+      if(AccountInfoInteger(ACCOUNT_LEVERAGE) < 30) { Print("CUETO - ERROR: APALANCAMIENTO_BAJO. Pon 1:100."); return false; }
+   }
+   return true;
+}
+double OnTester()                          // al final de la prueba: una línea por operación y un veredicto
+{
+   if(!HistorySelect(0, TimeCurrent() + 86400)) return 0;
+   int n = 0, w = 0, mal = 0; double bal = 0, pips = 0, peor = 0;
+   ulong pid[]; double px[]; double bb[]; double net[]; double vol[]; int dir[]; datetime ti[];
+   for(int i = 0; i < HistoryDealsTotal(); i++)
+   {
+      ulong d = HistoryDealGetTicket(i); long e = HistoryDealGetInteger(d, DEAL_ENTRY), ty = HistoryDealGetInteger(d, DEAL_TYPE);
+      double r = HistoryDealGetDouble(d, DEAL_PROFIT) + HistoryDealGetDouble(d, DEAL_SWAP) + HistoryDealGetDouble(d, DEAL_COMMISSION);
+      if(ty != DEAL_TYPE_BUY && ty != DEAL_TYPE_SELL) { bal += r; continue; }
+      ulong id = (ulong)HistoryDealGetInteger(d, DEAL_POSITION_ID);
+      if(e == DEAL_ENTRY_IN)
+      {
+         ArrayResize(pid, n + 1); ArrayResize(px, n + 1); ArrayResize(bb, n + 1); ArrayResize(net, n + 1); ArrayResize(vol, n + 1); ArrayResize(dir, n + 1); ArrayResize(ti, n + 1);
+         pid[n] = id; px[n] = HistoryDealGetDouble(d, DEAL_PRICE); bb[n] = bal; net[n] = r; vol[n] = HistoryDealGetDouble(d, DEAL_VOLUME);
+         dir[n] = ty == DEAL_TYPE_BUY ? 1 : -1; ti[n] = (datetime)HistoryDealGetInteger(d, DEAL_TIME); n++;
+      }
+      else
+      {
+         int j = n - 1; while(j >= 0 && pid[j] != id) j--;
+         if(j >= 0)
+         {
+            net[j] += r; double pp = (HistoryDealGetDouble(d, DEAL_PRICE) - px[j]) * dir[j] / 1.0, pct = bb[j] > 0 ? 100 * net[j] / bb[j] : 0;
+            pips += pp; if(net[j] > 0) w++; if(pct < peor) peor = pct; if(pct < -1.5 * 4.5) mal++;
+            Print("CUETO - OP ", TimeToString(ti[j]), " ", dir[j] == 1 ? "compra" : "venta", " ", vol[j], " lotes de ", px[j], " a ", HistoryDealGetDouble(d, DEAL_PRICE), " = ", DoubleToString(pp, 0), " pips; $", DoubleToString(net[j], 2), " (", DoubleToString(pct, 2), " % del saldo)");
+         }
+      }
+      bal += r;
+   }
+   Print("CUETO - RESUMEN CC_BTC: ", n, " operaciones; ganadoras ", n > 0 ? DoubleToString(100.0 * w / n, 0) : "0", " %; saldo final ", DoubleToString(bal, 2), "; peor caida ", DoubleToString(TesterStatistics(STAT_EQUITY_DDREL_PERCENT), 1),
+         " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -4.5 %)");
+   Print("CUETO - VEREDICTO: ", mal == 0 ? "lotes correctos" : "HAY " + IntegerToString(mal) + " OPERACIONES QUE PERDIERON MAS DE LO PREVISTO: revisar datos o lote");
+   return bal;
+}

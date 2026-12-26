@@ -1,5 +1,5 @@
 ﻿//+------------------------------------------------------------------+
-//|  Cueto & Co. - ULTIMATE C M15_Oro_AMD (valores ya puestos: no necesita preset)
+//|  Cueto & Co. - CC_ORO: valores ya puestos, no necesita preset. Grafico: XAUUSD
 //|  Cueto & Co. - asistente de ejecución de las reglas manuales     |
 //|  CC-M1 (docs/CC-M1_REGLAS.md).                                   |
 //|                                                                  |
@@ -33,7 +33,7 @@
 //|  Uso : primero en la demo de IC. Un plan = una instancia.        |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.22"
+#property version   "1.23"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -137,11 +137,13 @@ datetime ServerToNY(datetime srv)
 }
 
 //=============================================================== utilidades
-double MoneyPerPrice(string s)
+double MoneyPerPrice(string s)            // $ por 1.0 de precio y lote: por valor del tick y por OrderCalcProfit; manda el mayor (nunca un lote de más)
 {
    double tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE_LOSS), ts = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_SIZE);
    if(tv <= 0) tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE);
-   return ts > 0 ? tv / ts : 0;
+   double a = ts > 0 ? tv / ts : 0, px = SymbolInfoDouble(s, SYMBOL_ASK), b = 0;
+   if(px > 0 && OrderCalcProfit(ORDER_TYPE_BUY, s, 1.0, px, px * 0.99, b)) b = MathAbs(b) / (px * 0.01); else b = 0;
+   return MathMax(a, b);
 }
 double LotsFor(string s, double riskMoney, double dist)
 {
@@ -867,6 +869,7 @@ void Panel()
 //=============================================================== eventos
 int OnInit()
 {
+   if(!CuetoOK()) return INIT_PARAMETERS_INCORRECT;
    S = _Symbol;
    string u = S; StringToUpper(u);
    if(StringFind(u, "XAU") == 0 || StringFind(u, "GOLD") == 0) PIPSZ = 0.1;
@@ -915,3 +918,54 @@ void OnTimer()
    if(!MQLInfoInteger(MQL_TESTER) || MQLInfoInteger(MQL_VISUAL_MODE)) Panel();
 }
 //+------------------------------------------------------------------+
+
+//=============================================================== CUETO_BOTS: control del gráfico y resumen de la prueba
+bool CuetoOK()
+{
+   string u = _Symbol; string p[]; StringToUpper(u); bool ok = false;
+   int k = StringSplit("XAUUSD,GOLD", ',', p);
+   for(int i = 0; i < k; i++) if(StringFind(u, p[i]) == 0) ok = true;
+   if(!ok) { string m = "CC_ORO: grafico equivocado (" + _Symbol + "). Este bot solo va en XAUUSD,GOLD."; Print("CUETO - ERROR: ", m); Alert(m); return false; }
+   if(MQLInfoInteger(MQL_TESTER))
+   {
+      Print("CUETO - INICIO CC_ORO en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
+            "; contrato ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), "; tick ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE), " vale ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE),
+            "; $ por punto de precio usado ", MoneyPerPrice(_Symbol));
+      if(AccountInfoInteger(ACCOUNT_LEVERAGE) < 30) { Print("CUETO - ERROR: APALANCAMIENTO_BAJO. Pon 1:100."); return false; }
+   }
+   return true;
+}
+double OnTester()                          // al final de la prueba: una línea por operación y un veredicto
+{
+   if(!HistorySelect(0, TimeCurrent() + 86400)) return 0;
+   int n = 0, w = 0, mal = 0; double bal = 0, pips = 0, peor = 0;
+   ulong pid[]; double px[]; double bb[]; double net[]; double vol[]; int dir[]; datetime ti[];
+   for(int i = 0; i < HistoryDealsTotal(); i++)
+   {
+      ulong d = HistoryDealGetTicket(i); long e = HistoryDealGetInteger(d, DEAL_ENTRY), ty = HistoryDealGetInteger(d, DEAL_TYPE);
+      double r = HistoryDealGetDouble(d, DEAL_PROFIT) + HistoryDealGetDouble(d, DEAL_SWAP) + HistoryDealGetDouble(d, DEAL_COMMISSION);
+      if(ty != DEAL_TYPE_BUY && ty != DEAL_TYPE_SELL) { bal += r; continue; }
+      ulong id = (ulong)HistoryDealGetInteger(d, DEAL_POSITION_ID);
+      if(e == DEAL_ENTRY_IN)
+      {
+         ArrayResize(pid, n + 1); ArrayResize(px, n + 1); ArrayResize(bb, n + 1); ArrayResize(net, n + 1); ArrayResize(vol, n + 1); ArrayResize(dir, n + 1); ArrayResize(ti, n + 1);
+         pid[n] = id; px[n] = HistoryDealGetDouble(d, DEAL_PRICE); bb[n] = bal; net[n] = r; vol[n] = HistoryDealGetDouble(d, DEAL_VOLUME);
+         dir[n] = ty == DEAL_TYPE_BUY ? 1 : -1; ti[n] = (datetime)HistoryDealGetInteger(d, DEAL_TIME); n++;
+      }
+      else
+      {
+         int j = n - 1; while(j >= 0 && pid[j] != id) j--;
+         if(j >= 0)
+         {
+            net[j] += r; double pp = (HistoryDealGetDouble(d, DEAL_PRICE) - px[j]) * dir[j] / 0.1, pct = bb[j] > 0 ? 100 * net[j] / bb[j] : 0;
+            pips += pp; if(net[j] > 0) w++; if(pct < peor) peor = pct; if(pct < -1.5 * 0.5) mal++;
+            Print("CUETO - OP ", TimeToString(ti[j]), " ", dir[j] == 1 ? "compra" : "venta", " ", vol[j], " lotes de ", px[j], " a ", HistoryDealGetDouble(d, DEAL_PRICE), " = ", DoubleToString(pp, 0), " pips; $", DoubleToString(net[j], 2), " (", DoubleToString(pct, 2), " % del saldo)");
+         }
+      }
+      bal += r;
+   }
+   Print("CUETO - RESUMEN CC_ORO: ", n, " operaciones; ganadoras ", n > 0 ? DoubleToString(100.0 * w / n, 0) : "0", " %; saldo final ", DoubleToString(bal, 2), "; peor caida ", DoubleToString(TesterStatistics(STAT_EQUITY_DDREL_PERCENT), 1),
+         " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -0.5 %)");
+   Print("CUETO - VEREDICTO: ", mal == 0 ? "lotes correctos" : "HAY " + IntegerToString(mal) + " OPERACIONES QUE PERDIERON MAS DE LO PREVISTO: revisar datos o lote");
+   return bal;
+}

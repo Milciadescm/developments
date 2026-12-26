@@ -1,8 +1,8 @@
-# Cueto & Co. - Ultimate C H1: compila y corre las cinco pruebas en el Probador de MT5.
+# Cueto & Co. - un bot por mercado: compila y corre las cinco pruebas en el Probador de MT5.
 # No pide ni guarda contrasenas. No cierra programas: si MT5 esta abierto, espera a que lo cierres tu.
 # (texto sin acentos a proposito: Windows PowerShell 5 los muestra mal)
-param([string]$Desde = "2018.01.01", [string]$Hasta = "2026.12.15", [int]$Deposito = 10000,
-      [string]$SimboloBTC = "BTCUSD", [string]$SimboloSP = "US500", [string]$SimboloNQ = "USTEC", [string]$SimboloOro = "XAUUSD", [string]$Salida = "")
+param([string]$Hasta = "2026.12.04", [int]$Deposito = 100000,
+      [string]$SimboloBTC = "BTCUSD", [string]$SimboloSP = "US500", [string]$SimboloNQ = "USTEC", [string]$SimboloOro = "XAUUSD", [string]$SimboloPlata = "XAGUSD", [string]$Salida = "")
 $ErrorActionPreference = "Stop"
 $aqui = Split-Path -Parent $MyInvocation.MyCommand.Path
 $base = Join-Path $env:APPDATA "MetaQuotes"
@@ -18,10 +18,10 @@ function Buscar-MT5 {
   return ,$r
 }
 # limpieza sin borrar: aparta a "antes" los valores recordados y los registros viejos de estos bots
-$script:propios = "^(FibFVG_UltC|CC_FVG2FVG_|CC_M1_Asistente_).*\.csv$"
+$script:propios = "^(FibFVG_Mezcla_|FibFVG_Hold_|CC_FVG2FVG_|CC_M1_Asistente_).*\.csv$"
 function Limpiar($m) {
   $a = Join-Path $script:sal "antes"; New-Item -ItemType Directory -Force $a | Out-Null
-  $v = @(Get-ChildItem (Join-Path $m.Datos "MQL5/Profiles/Tester") -Filter "CC_UltimateC*" -File -ErrorAction SilentlyContinue)
+  $v = @(Get-ChildItem (Join-Path $m.Datos "MQL5/Profiles/Tester") -Filter "CC_*" -File -ErrorAction SilentlyContinue)
   $v += @(Get-ChildItem (Join-Path $base "Tester/$($m.Hash)") -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $script:propios })
   $i = 0; foreach ($f in $v) { $i++; Move-Item $f.FullName (Join-Path $a "$($i)_$($f.Name)") -Force }
 }
@@ -38,8 +38,8 @@ function Compilar($m, $nombre) {
     throw "No compilo $nombre. Mandame la carpeta de resultados." }
   Write-Host "  Compilado: $nombre" -ForegroundColor Green
 }
-function Correr($m, $nombre, $simbolo, $tf, $apal) {
-  $ini = Join-Path $script:sal "$nombre.ini"; $rep = "UltC_$nombre"
+function Correr($m, $nombre, $simbolo, $tf, $Desde, $apal) {
+  $ini = Join-Path $script:sal "$nombre.ini"; $rep = "Reporte_$nombre"
   foreach ($d in @($m.Datos, $m.Inst)) { Get-ChildItem -Path $d -Filter "$rep*" -File -ErrorAction SilentlyContinue | Remove-Item -ErrorAction SilentlyContinue }
   @("[Tester]", "Expert=CuetoCo\$nombre", "Symbol=$simbolo", "Period=$tf", "Model=1", "ExecutionMode=0", "Optimization=0",
     "FromDate=$Desde", "ToDate=$Hasta", "ForwardMode=0", "Deposit=$Deposito", "Currency=USD", "Leverage=$apal",
@@ -58,7 +58,7 @@ function Guardar-Registros($m, $nombre, $desdeHora) {
     $n = "{0}_{1}_{2}" -f $nombre, $l.Directory.Parent.Name, $l.Name
     if ($l.Extension -eq ".log") {   # zip ligero: solo las lineas utiles
       $todo = @(Get-Content $l.FullName)
-      $util = @($todo | Select-Object -First 150) + @($todo | Where-Object { $_ -match "ULTIMATE C|error|fail|stop out|history|quality|synchron|balance" } | Select-Object -First 4000) + @($todo | Select-Object -Last 60)
+      $util = @($todo | Select-Object -First 150) + @($todo | Where-Object { $_ -match "CUETO|ULTIMATE C|error|fail|stop out|history|quality|synchron|balance" } | Select-Object -First 4000) + @($todo | Select-Object -Last 60)
       $util | Set-Content (Join-Path $script:sal $n) -Encoding UTF8
       $txt += ($util -join "`n")
     } else { Copy-Item $l.FullName (Join-Path $script:sal $n) -Force }
@@ -66,7 +66,7 @@ function Guardar-Registros($m, $nombre, $desdeHora) {
   return $txt
 }
 
-if (-not $Salida) { $Salida = Join-Path ([Environment]::GetFolderPath("Desktop")) "Resultados_UltimateC" }
+if (-not $Salida) { $Salida = Join-Path ([Environment]::GetFolderPath("Desktop")) "Resultados_CUETO" }
 $script:sal = Join-Path $Salida (Get-Date -Format "yyyyMMdd_HHmmss"); New-Item -ItemType Directory -Force $script:sal | Out-Null
 try {
   $lista = Buscar-MT5
@@ -81,16 +81,18 @@ try {
   Write-Host "MT5: $($m.Inst)"
   while (@(Get-Process terminal64 -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $m.Exe }).Count -gt 0) {
     Read-Host "MT5 esta abierto. Cierralo tu (los bots de la demo se paran mientras tanto) y pulsa Enter" | Out-Null }
-  $pruebas = @(@("CC_UltimateC_H1_Actual", $SimboloBTC, "H1"), @("CC_UltimateC_H1_Anterior", $SimboloSP, "H1"),
-    @("CC_UltimateC_M15_F2F_USTEC", $SimboloNQ, "M15"), @("CC_UltimateC_M15_F2F_US500", $SimboloSP, "M15"), @("CC_UltimateC_M15_Oro_AMD", $SimboloOro, "M15"))
+  $pruebas = @(@("CC_ORO", $SimboloOro, "M15", "2022.11.01"), @("CC_PLATA", $SimboloPlata, "H1", "2024.01.01"), @("CC_USTEC", $SimboloNQ, "M15", "2022.11.01"),
+    @("CC_BTC", $SimboloBTC, "H1", "2022.11.01"), @("CC_US500", $SimboloSP, "M15", "2022.11.01"))
   Limpiar $m
   foreach ($p in $pruebas) { Compilar $m $p[0] }
   $fallo = $false
   foreach ($p in $pruebas) {
     Write-Host "Probando $($p[0]) en $($p[1]) $($p[2]). MT5 se abre y se cierra solo; no lo toques..." -ForegroundColor Cyan
     $ini0 = Get-Date
-    $ok = Correr $m $p[0] $p[1] $p[2] "1:100"; $txt = Guardar-Registros $m $p[0] $ini0; Limpiar $m
-    if ($txt -match "APALANCAMIENTO_BAJO") { $ini0 = Get-Date; $ok = Correr $m $p[0] $p[1] $p[2] "100"; $txt = Guardar-Registros $m $p[0] $ini0 }
+    $ok = Correr $m $p[0] $p[1] $p[2] $p[3] "1:100"; $txt = Guardar-Registros $m $p[0] $ini0; Limpiar $m
+    if ($txt -match "APALANCAMIENTO_BAJO") { $ini0 = Get-Date; $ok = Correr $m $p[0] $p[1] $p[2] $p[3] "100"; $txt = Guardar-Registros $m $p[0] $ini0 }
+    $res = @($txt -split "`n" | Where-Object { $_ -match "CUETO - (RESUMEN|VEREDICTO|ERROR)" } | ForEach-Object { $_ -replace "^.*CUETO - ", "" })
+    $res | ForEach-Object { Write-Host "  $_" }; $res | Add-Content (Join-Path $script:sal "RESUMEN.txt")
     if ($ok) { Write-Host "  Listo: reporte guardado" -ForegroundColor Green }
     else { $fallo = $true; Write-Host "  MT5 no dejo reporte. Guarde los registros para revisarlos." -ForegroundColor Yellow }
   }

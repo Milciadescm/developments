@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//|  Cueto & Co. - ULTIMATE C (oro AMD, v1.22)
+//|  Cueto & Co. - ULTIMATE C (oro AMD, v1.23)
 //|  Cueto & Co. - asistente de ejecución de las reglas manuales     |
 //|  CC-M1 (docs/CC-M1_REGLAS.md).                                   |
 //|                                                                  |
@@ -33,7 +33,7 @@
 //|  Uso : primero en la demo de IC. Un plan = una instancia.        |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.22"
+#property version   "1.23"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -137,11 +137,13 @@ datetime ServerToNY(datetime srv)
 }
 
 //=============================================================== utilidades
-double MoneyPerPrice(string s)
+double MoneyPerPrice(string s)            // $ por 1.0 de precio y lote: por valor del tick y por OrderCalcProfit; manda el mayor (nunca un lote de más)
 {
    double tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE_LOSS), ts = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_SIZE);
    if(tv <= 0) tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE);
-   return ts > 0 ? tv / ts : 0;
+   double a = ts > 0 ? tv / ts : 0, px = SymbolInfoDouble(s, SYMBOL_ASK), b = 0;
+   if(px > 0 && OrderCalcProfit(ORDER_TYPE_BUY, s, 1.0, px, px * 0.99, b)) b = MathAbs(b) / (px * 0.01); else b = 0;
+   return MathMax(a, b);
 }
 double LotsFor(string s, double riskMoney, double dist)
 {

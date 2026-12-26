@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//|  Cueto & Co. - ULTIMATE C (FVG a FVG, v1.22)
+//|  Cueto & Co. - ULTIMATE C (FVG a FVG, v1.23)
 //|  Cueto & Co. - De FVG a FVG (prueba en demo, 15 dic 2026)         |
 //|  Reglas de fibfvg/fvg2fvg.py, stop B, salida 24 h (hipotético:    |
 //|  NAS100 +0.61R t 2.18; US500 +0.26R; oro +0.16R; plata negativa). |
@@ -27,7 +27,7 @@
 //|     + pendientes). GFT: 1. Sin stop = riesgo infinito.           |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.22"
+#property version   "1.23"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -102,11 +102,13 @@ bool CierreViernes()                     // viernes desde FridayCloseNY, sábado
 }
 
 //=============================================================== utilidades
-double MoneyPerPrice(string s)
+double MoneyPerPrice(string s)            // $ por 1.0 de precio y lote: por valor del tick y por OrderCalcProfit; manda el mayor (nunca un lote de más)
 {
    double tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE_LOSS), ts = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_SIZE);
    if(tv <= 0) tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE);
-   return ts > 0 ? tv / ts : 0;
+   double a = ts > 0 ? tv / ts : 0, px = SymbolInfoDouble(s, SYMBOL_ASK), b = 0;
+   if(px > 0 && OrderCalcProfit(ORDER_TYPE_BUY, s, 1.0, px, px * 0.99, b)) b = MathAbs(b) / (px * 0.01); else b = 0;
+   return MathMax(a, b);
 }
 double LotsFor(string s, double riskMoney, double dist)
 {

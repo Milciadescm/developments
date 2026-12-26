@@ -21,7 +21,7 @@
 //|  Log       : MQL5\Files\FibFVG_Hold_<account>.csv                |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.00"
+#property version   "1.01"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -90,11 +90,13 @@ int Bias(string s, ENUM_TIMEFRAMES tf, int look)
 }
 double Norm(string s, double p) { return NormalizeDouble(p, (int)SymbolInfoInteger(s, SYMBOL_DIGITS)); }
 int    Dg(string s) { return (int)SymbolInfoInteger(s, SYMBOL_DIGITS); }
-double MoneyPerPrice(string s)
+double MoneyPerPrice(string s)            // $ por 1.0 de precio y lote: por valor del tick y por OrderCalcProfit; manda el mayor (nunca un lote de más)
 {
    double tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE_LOSS), ts = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_SIZE);
    if(tv <= 0) tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE);
-   return ts > 0 ? tv / ts : 0;
+   double a = ts > 0 ? tv / ts : 0, px = SymbolInfoDouble(s, SYMBOL_ASK), b = 0;
+   if(px > 0 && OrderCalcProfit(ORDER_TYPE_BUY, s, 1.0, px, px * 0.99, b)) b = MathAbs(b) / (px * 0.01); else b = 0;
+   return MathMax(a, b);
 }
 double LotsFor(string s, double riskMoney, double dist)
 {
@@ -106,7 +108,7 @@ double LotsFor(string s, double riskMoney, double dist)
 }
 bool MarketOpen(string s)
 {
-   if(!TerminalInfoInteger(TERMINAL_CONNECTED) || !TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !MQLInfoInteger(MQL_TRADE_ALLOWED)) return false;
+   if(!MQLInfoInteger(MQL_TESTER)) if(!TerminalInfoInteger(TERMINAL_CONNECTED) || !TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !MQLInfoInteger(MQL_TRADE_ALLOWED)) return false;
    long mode = SymbolInfoInteger(s, SYMBOL_TRADE_MODE);
    if(mode == SYMBOL_TRADE_MODE_DISABLED || mode == SYMBOL_TRADE_MODE_CLOSEONLY) return false;
    datetime now = TimeTradeServer();
@@ -149,6 +151,7 @@ void AddSym(string n)
 void ResolveSymbols()
 {
    NS = 0;
+   if(SymbolsToTrade == "CHART") { AddSym(_Symbol); return; }              // solo el mercado del gráfico
    if(SymbolsToTrade != "AUTO")
    {
       string parts[]; int k = StringSplit(SymbolsToTrade, ',', parts);
@@ -461,11 +464,11 @@ int OnInit()
    CalcClosed();
    if(!GlobalVariableCheck(GV("peak"))) GlobalVariableSet(GV("peak"), startBal);
    if(!GlobalVariableCheck(GV("last_open"))) GlobalVariableSet(GV("last_open"), (double)TimeCurrent());
-   EventSetTimer(5);
+   EventSetTimer(MQLInfoInteger(MQL_TESTER) ? 60 : 5);
    string list = ""; for(int k = 0; k < NS; k++) list += (k ? " " : "") + Sym[k];
    Log("START", "", StringFormat("profile=%s; risk_per_unit=%.2f%%; start=%.0f; exit=%s; hard_stop=%.0f%%; symbols=%s", RiskProfile, RiskPctPerUnit, startBal,
                                  ExitMode == EXIT_YEAR ? "year" : "chandelier", HardStopPct, list));
-   if(NS < (AllFiveMarkets ? 5 : 2)) Print("FibFVG Hold: only ", NS, " markets found. Set SymbolsToTrade to your broker's names.");
+   if(SymbolsToTrade == "AUTO" && NS < (AllFiveMarkets ? 5 : 2)) Print("FibFVG Hold: only ", NS, " markets found. Set SymbolsToTrade to your broker's names.");
    return INIT_SUCCEEDED;
 }
 void OnDeinit(const int r) { EventKillTimer(); Comment(""); Log("STOP", "", StringFormat("reason=%d; %s", r, Stats())); }
@@ -483,7 +486,7 @@ void OnTimer()
       if(d1 == 0) continue;
       if(d1 != lastD1[k]) { bool first = lastD1[k] == 0; lastD1[k] = d1; if(!first) NewDay(k); }
    }
-   if(ShowPanel) Panel();
+   if(ShowPanel && (!MQLInfoInteger(MQL_TESTER) || MQLInfoInteger(MQL_VISUAL_MODE))) Panel();
 }
 void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq, const MqlTradeResult &rs)
 {

@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//|  Cueto & Co. - ULTIMATE C (BTC, venta BSL): CC_Mezcla v3.14       |
+//|  Cueto & Co. - ULTIMATE C (BTC, venta BSL): CC_Mezcla v3.15       |
 //|  Cueto & Co. - MEZCLA: Bot 24 h V2 + BSL BTC en un solo EA.       |
 //|  Dos perfiles (13 dic 2026, fibfvg/balance.py y mezcla2500.py):   |
 //|   GFT $100K : Bot 24 h 0.6 % + BSL 0.3 % (flotante <= 0.9 %).     |
@@ -38,7 +38,7 @@
 //|     Journal y BSL partido que ya no se repite en el mismo nivel.  |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "3.14"
+#property version   "3.15"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -124,18 +124,20 @@ int Bias(string s, ENUM_TIMEFRAMES tf, int look)
    return c > mid ? 1 : c < mid ? -1 : 0;
 }
 double Norm(string s, double p) { return NormalizeDouble(p, (int)SymbolInfoInteger(s, SYMBOL_DIGITS)); }
-double MoneyPerPrice(string s)
+double MoneyPerPrice(string s)            // $ por 1.0 de precio y lote: por valor del tick y por OrderCalcProfit; manda el mayor (nunca un lote de más)
 {
    double tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE_LOSS), ts = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_SIZE);
    if(tv <= 0) tv = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE);
-   return ts > 0 ? tv / ts : 0;
+   double a = ts > 0 ? tv / ts : 0, px = SymbolInfoDouble(s, SYMBOL_ASK), b = 0;
+   if(px > 0 && OrderCalcProfit(ORDER_TYPE_BUY, s, 1.0, px, px * 0.99, b)) b = MathAbs(b) / (px * 0.01); else b = 0;
+   return MathMax(a, b);
 }
 // v3.14: pérdida real de 1 lote hasta el stop. Se calcula de dos formas (valor del tick y OrderCalcProfit) y manda la mayor
 string avisoTick = "|";
 double LossPerLot(string s, double dist)
 {
-   double a = dist * MoneyPerPrice(s), px = SymbolInfoDouble(s, SYMBOL_ASK), b = 0;
-   if(px <= dist || !OrderCalcProfit(ORDER_TYPE_BUY, s, 1.0, px, px - dist, b)) return a;
+   double ts = SymbolInfoDouble(s, SYMBOL_TRADE_TICK_SIZE), a = ts > 0 ? dist * SymbolInfoDouble(s, SYMBOL_TRADE_TICK_VALUE) / ts : 0, px = SymbolInfoDouble(s, SYMBOL_ASK), b = 0;
+   if(px <= dist || !OrderCalcProfit(ORDER_TYPE_BUY, s, 1.0, px, px - dist, b)) return dist * MoneyPerPrice(s);
    b = MathAbs(b);
    if(a > 0 && b > 0 && MathAbs(a / b - 1) > 0.05 && StringFind(avisoTick, "|" + s + "|") < 0)
    { avisoTick += s + "|"; Print("ULTIMATE C - AVISO VALOR DEL TICK en ", s, ": por tick ", a, " y por contrato ", b, " por lote. Se usa el mayor."); }
@@ -292,6 +294,7 @@ void AddSym(string n)
 void ResolveSymbols()
 {
    NS = 0;
+   if(SymbolsToTrade == "CHART") { AddSym(_Symbol); return; }              // solo el mercado del gráfico
    if(SymbolsToTrade != "AUTO")
    {
       string parts[]; int k = StringSplit(SymbolsToTrade, ',', parts);
@@ -805,8 +808,8 @@ int OnInit()
    }
    EventSetTimer(MQLInfoInteger(MQL_TESTER) ? 60 : 5);
    string list = ""; for(int k = 0; k < NS; k++) list += (k ? " " : "") + Sym[k];
-   Log("START", "", StringFormat("bsl=%s %.2f%% noweekend=%s; profile=%s; risk=%.2f%%; start=%.0f; symbols=%s; server_offset_h=%.1f; entry_hours_NY=%d-%d; brake=%d losses x%.2f, dd %.0f%% -> %.2f%%; max_open_trades=%d; version=3.14-mezcla", UseBSL ? "on" : "off", BSLRiskPct, BSLNoWeekend ? "yes" : "no", RiskProfile, RiskPct, startBal, list, ServerOffset() / 3600.0, EntryFromHourNY, EntryToHourNY, BrakeAfterLosses, BrakeFactor, DDBrakePct, DDBrakeRiskPct, MaxOpenTrades));
-   if(NS < 3) Print("FibFVG Prop24: only ", NS, " of 3 markets found. Set SymbolsToTrade to your broker's names.");
+   Log("START", "", StringFormat("bsl=%s %.2f%% noweekend=%s; profile=%s; risk=%.2f%%; start=%.0f; symbols=%s; server_offset_h=%.1f; entry_hours_NY=%d-%d; brake=%d losses x%.2f, dd %.0f%% -> %.2f%%; max_open_trades=%d; version=3.15-mezcla", UseBSL ? "on" : "off", BSLRiskPct, BSLNoWeekend ? "yes" : "no", RiskProfile, RiskPct, startBal, list, ServerOffset() / 3600.0, EntryFromHourNY, EntryToHourNY, BrakeAfterLosses, BrakeFactor, DDBrakePct, DDBrakeRiskPct, MaxOpenTrades));
+   if(NS < 3 && SymbolsToTrade == "AUTO") Print("FibFVG Prop24: only ", NS, " of 3 markets found. Set SymbolsToTrade to your broker's names.");
    return INIT_SUCCEEDED;
 }
 void OnDeinit(const int r) { EventKillTimer(); Comment(""); Log("STOP", "", StringFormat("reason=%d; %s", r, Stats())); }
