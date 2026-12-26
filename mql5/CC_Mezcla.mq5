@@ -30,9 +30,12 @@
 //|     (fuera de horario la orden se estaciona); freno opcional     |
 //|     para cuentas reales: riesgo a la mitad tras N pérdidas       |
 //|     seguidas y riesgo mínimo si el saldo cae X % desde su máximo. |
+//|  v3.12 (26 dic 2026): si el lote pasa del máximo por orden del  |
+//|     broker (IC: 250 en USTEC/US500), se parte en varias órdenes  |
+//|     iguales con el mismo stop y objetivo. Riesgo total igual.     |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "3.11"
+#property version   "3.12"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -71,6 +74,7 @@ input bool   UseBSL            = true;       // MEZCLA: activar BSL BTC (barrido
 input double BSLRiskPct        = 0.3;        // MEZCLA: % de riesgo por venta BSL (GFT 0.3; Real $2,500: 1.5)
 input double BSLTargetR        = 2.0;        // MEZCLA: objetivo BSL en R (probado 2R)
 input bool   BSLNoWeekend      = true;       // MEZCLA: sin entradas BSL del viernes 16:00 al domingo 18:00 NY (GFT true; real false)
+input int    MaxSplitOrders    = 20;         // v3.12: si el lote pasa del máximo por orden, se parte en hasta N órdenes (1 = sin partir)
 
 #define MAXS 6
 const string BOT = "Mezcla";
@@ -134,7 +138,32 @@ double LotsFor(string s, double riskMoney, double dist)
       if(!MinLotIfBelow || vmin * dist * mpp > MaxRiskPctAtMinLot / 100.0 * base) return 0;   // never oversize past the cap
       lots = vmin;
    }
-   return NormalizeDouble(MathMin(lots, vmax), 2);
+   double cap = vmax * MathMax(1, MaxSplitOrders), vlim = SymbolInfoDouble(s, SYMBOL_VOLUME_LIMIT);
+   if(vlim > 0) cap = MathMin(cap, vlim);
+   if(lots > cap) { Log("CAP", s, StringFormat("lots %.2f above the broker limit; capped at %.2f (max per order %.2f x %d, volume limit %.2f)", lots, cap, vmax, MaxSplitOrders, vlim)); lots = MathFloor(cap / step) * step; }
+   return NormalizeDouble(lots, 2);
+}
+// v3.12: envía la operación en varias órdenes si el lote pasa del máximo por orden del broker. Devuelve true si salió al menos una.
+bool SendSplit(string s, int dir, bool limit, double lots, double entry, double sl, double tp, string cm)
+{
+   double vmax = SymbolInfoDouble(s, SYMBOL_VOLUME_MAX), step = SymbolInfoDouble(s, SYMBOL_VOLUME_STEP);
+   if(vmax <= 0 || step <= 0) vmax = lots;
+   int n = (int)MathCeil(lots / vmax - 1e-9); if(n < 1) n = 1;
+   double piece = MathFloor(lots / n / step) * step, sent = 0; int okN = 0;
+   for(int q = 0; q < n; q++)
+   {
+      double v = NormalizeDouble(q == n - 1 ? lots - sent : piece, 2);
+      if(v < SymbolInfoDouble(s, SYMBOL_VOLUME_MIN)) break;
+      string c = n > 1 ? StringFormat("%s %d/%d", cm, q + 1, n) : cm;
+      bool ok;
+      if(!limit) ok = dir == 1 ? trade.Buy(v, s, 0, Norm(s, sl), tp > 0 ? Norm(s, tp) : 0, c) : trade.Sell(v, s, 0, Norm(s, sl), tp > 0 ? Norm(s, tp) : 0, c);
+      else       ok = dir == 1 ? trade.BuyLimit(v, Norm(s, entry), s, Norm(s, sl), tp > 0 ? Norm(s, tp) : 0, ORDER_TIME_GTC, 0, c)
+                               : trade.SellLimit(v, Norm(s, entry), s, Norm(s, sl), tp > 0 ? Norm(s, tp) : 0, ORDER_TIME_GTC, 0, c);
+      if(ok) { okN++; sent += v; }
+      else { Log("ERROR", s, StringFormat("piece %d/%d (%.2f lots) rejected: %d %s", q + 1, n, v, trade.ResultRetcode(), trade.ResultRetcodeDescription())); break; }
+   }
+   if(n > 1) Log("SPLIT", s, StringFormat("%.2f lots sent as %d of %d orders (max %.2f per order)", sent, okN, n, vmax));
+   return okN > 0;
 }
 bool MarketOpen(string s)
 {
@@ -277,8 +306,9 @@ double RiskBase() { return CompoundOnBalance ? AccountInfoDouble(ACCOUNT_BALANCE
 // operaciones abiertas del bot en todos los mercados (sin la de keep-alive)
 int OpenTrades()
 {
-   int n = 0;
-   for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong tk = PositionGetTicket(i); if(PositionSelectByTicket(tk)) { long m = PositionGetInteger(POSITION_MAGIC); if(Ours(m) && m != Magic + 9 && m != Magic + 30) n++; } }
+   int n = 0; string seen = "|";                                           // v3.12: las piezas de una misma operación cuentan como una
+   for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong tk = PositionGetTicket(i); if(PositionSelectByTicket(tk)) { long m = PositionGetInteger(POSITION_MAGIC); if(Ours(m) && m != Magic + 9 && m != Magic + 30)
+      { string key = PositionGetString(POSITION_SYMBOL) + "_" + IntegerToString(m) + "|"; if(StringFind(seen, "|" + key) < 0) { seen += key; n++; } } } }
    return n;
 }
 // riesgo % efectivo (V2): freno por racha de pérdidas y por caída desde el máximo del saldo
@@ -384,8 +414,9 @@ bool Guard()
 //=============================================================== horario de entrada (órdenes estacionadas)
 void Unpark(int i) { for(int j = i; j < NP - 1; j++) { pSym[j] = pSym[j + 1]; pMg[j] = pMg[j + 1]; pDir[j] = pDir[j + 1]; pEntry[j] = pEntry[j + 1]; pSl[j] = pSl[j + 1]; pTp[j] = pTp[j + 1]; pLots[j] = pLots[j + 1]; pExp[j] = pExp[j + 1]; pCm[j] = pCm[j + 1]; } NP--; }
 void DropParked(string s, long mg) { for(int i = NP - 1; i >= 0; i--) if(pSym[i] == s && pMg[i] == mg) Unpark(i); }
-void Park(string s, long mg, int dir, double entry, double sl, double tp, double lots, datetime exp, string cm)
+void Park(string s, long mg, int dir, double entry, double sl, double tp, double lots, datetime exp, string cm, bool add = false)
 {
+   if(add) for(int i = 0; i < NP; i++) if(pSym[i] == s && pMg[i] == mg && MathAbs(pEntry[i] - entry) < 1e-9) { pLots[i] = NormalizeDouble(pLots[i] + lots, 2); return; }   // v3.12: piezas de la misma orden
    DropParked(s, mg);
    if(NP >= MAXP) return;
    pSym[NP] = s; pMg[NP] = mg; pDir[NP] = dir; pEntry[NP] = entry; pSl[NP] = sl; pTp[NP] = tp; pLots[NP] = lots; pExp[NP] = exp; pCm[NP] = cm; NP++;
@@ -403,8 +434,9 @@ void ParkPending(string s)
       int dir = OrderGetInteger(ORDER_TYPE) == ORDER_TYPE_BUY_LIMIT ? 1 : -1;
       double e = OrderGetDouble(ORDER_PRICE_OPEN), sl = OrderGetDouble(ORDER_SL), tp = OrderGetDouble(ORDER_TP), lots = OrderGetDouble(ORDER_VOLUME_CURRENT);
       string cm = OrderGetString(ORDER_COMMENT);
+      int sp = StringFind(cm, " ", 4); if(StringFind(cm, "/") > 0 && sp > 0) { int k2 = StringLen(cm) - 1; while(k2 > 0 && StringGetCharacter(cm, k2) != ' ') k2--; if(k2 > 0) cm = StringSubstr(cm, 0, k2); }   // quitar " i/n"
       datetime exp = (datetime)GlobalVariableGet(GV("exp_" + s + "_" + IntegerToString(mg)));
-      if(trade.OrderDelete(tk)) Park(s, mg, dir, e, sl, tp, lots, exp, cm);
+      if(trade.OrderDelete(tk)) Park(s, mg, dir, e, sl, tp, lots, exp, cm, true);
    }
 }
 // dentro del horario: volver a poner lo estacionado si sigue vigente
@@ -425,11 +457,10 @@ void ReleaseParked(string s)
       trade.SetExpertMagicNumber(pMg[i]); trade.SetTypeFillingBySymbol(s);
       bool ok; string how;
       if((px - pEntry[i]) * pDir[i] <= 0)
-      { ok = pDir[i] == 1 ? trade.Buy(pLots[i], s, 0, Norm(s, pSl[i]), pTp[i] > 0 ? Norm(s, pTp[i]) : 0, pCm[i]) : trade.Sell(pLots[i], s, 0, Norm(s, pSl[i]), pTp[i] > 0 ? Norm(s, pTp[i]) : 0, pCm[i]); how = "market"; }
+      { ok = SendSplit(s, pDir[i], false, pLots[i], pEntry[i], pSl[i], pTp[i], pCm[i]); how = "market"; }
       else
       {
-         ok = pDir[i] == 1 ? trade.BuyLimit(pLots[i], Norm(s, pEntry[i]), s, Norm(s, pSl[i]), pTp[i] > 0 ? Norm(s, pTp[i]) : 0, ORDER_TIME_GTC, 0, pCm[i])
-                           : trade.SellLimit(pLots[i], Norm(s, pEntry[i]), s, Norm(s, pSl[i]), pTp[i] > 0 ? Norm(s, pTp[i]) : 0, ORDER_TIME_GTC, 0, pCm[i]);
+         ok = SendSplit(s, pDir[i], true, pLots[i], pEntry[i], pSl[i], pTp[i], pCm[i]);
          how = "limit";
          if(ok) GlobalVariableSet(GV("exp_" + s + "_" + IntegerToString(pMg[i])), (double)pExp[i]);
       }
@@ -491,13 +522,12 @@ void NewBar(int k, ENUM_TIMEFRAMES tf, long mg)
    string how;
    if((px - entry) * dir <= 0)                                             // price already at the 0.705 level: enter now
    {
-      ok = dir == 1 ? trade.Buy(lots, s, 0, Norm(s, sl), tp > 0 ? Norm(s, tp) : 0, cm) : trade.Sell(lots, s, 0, Norm(s, sl), tp > 0 ? Norm(s, tp) : 0, cm);
+      ok = SendSplit(s, dir, false, lots, entry, sl, tp, cm);
       how = "market";
    }
    else
    {
-      ok = dir == 1 ? trade.BuyLimit(lots, Norm(s, entry), s, Norm(s, sl), tp > 0 ? Norm(s, tp) : 0, ORDER_TIME_GTC, 0, cm)
-                    : trade.SellLimit(lots, Norm(s, entry), s, Norm(s, sl), tp > 0 ? Norm(s, tp) : 0, ORDER_TIME_GTC, 0, cm);
+      ok = SendSplit(s, dir, true, lots, entry, sl, tp, cm);
       how = "limit";
       datetime exp = TimeTradeServer() + (tf == PERIOD_D1 ? 15 * 86400 : 24 * 3600);
       if(ok) GlobalVariableSet(GV("exp_" + s + "_" + IntegerToString(mg)), (double)exp);
@@ -686,7 +716,7 @@ void BSLTick()
       if(lots <= 0) { Log("SKIP", s, StringFormat("setup=BSL-btc; reason=lot below minimum or no room; room=%.2f", room)); continue; }
       double tp = bid - BSLTargetR * dist;
       trade.SetExpertMagicNumber(Magic + 30); trade.SetTypeFillingBySymbol(s);
-      if(trade.Sell(lots, s, 0, Norm(s, stop), Norm(s, tp), id))
+      if(SendSplit(s, -1, false, lots, 0, stop, tp, id))
          Log("ORDER", s, StringFormat("setup=BSL-btc; type=market; dir=sell; level=%.2f; week_eq=%.2f; mss_close=%.2f<%.2f; sl=%.2f; tp=%.2f; lots=%.2f; risk_usd=%.2f; stop_pips=%.0f",
              nivel, eq, r[ult].close, ref, stop, tp, lots, lots * dist * MoneyPerPrice(s), dist));
       else Log("ERROR", s, StringFormat("setup=BSL-btc; order rejected: %d %s", trade.ResultRetcode(), trade.ResultRetcodeDescription()));
@@ -708,7 +738,7 @@ int OnInit()
    if(!GlobalVariableCheck(GV("last_open"))) GlobalVariableSet(GV("last_open"), (double)TimeCurrent());
    EventSetTimer(5);
    string list = ""; for(int k = 0; k < NS; k++) list += (k ? " " : "") + Sym[k];
-   Log("START", "", StringFormat("bsl=%s %.2f%% noweekend=%s; profile=%s; risk=%.2f%%; start=%.0f; symbols=%s; server_offset_h=%.1f; entry_hours_NY=%d-%d; brake=%d losses x%.2f, dd %.0f%% -> %.2f%%; max_open_trades=%d; version=3.10-mezcla", UseBSL ? "on" : "off", BSLRiskPct, BSLNoWeekend ? "yes" : "no", RiskProfile, RiskPct, startBal, list, ServerOffset() / 3600.0, EntryFromHourNY, EntryToHourNY, BrakeAfterLosses, BrakeFactor, DDBrakePct, DDBrakeRiskPct, MaxOpenTrades));
+   Log("START", "", StringFormat("bsl=%s %.2f%% noweekend=%s; profile=%s; risk=%.2f%%; start=%.0f; symbols=%s; server_offset_h=%.1f; entry_hours_NY=%d-%d; brake=%d losses x%.2f, dd %.0f%% -> %.2f%%; max_open_trades=%d; version=3.12-mezcla", UseBSL ? "on" : "off", BSLRiskPct, BSLNoWeekend ? "yes" : "no", RiskProfile, RiskPct, startBal, list, ServerOffset() / 3600.0, EntryFromHourNY, EntryToHourNY, BrakeAfterLosses, BrakeFactor, DDBrakePct, DDBrakeRiskPct, MaxOpenTrades));
    if(NS < 3) Print("FibFVG Prop24: only ", NS, " of 3 markets found. Set SymbolsToTrade to your broker's names.");
    return INIT_SUCCEEDED;
 }
@@ -751,6 +781,7 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
          {
             ulong tk = OrderGetTicket(i); if(!OrderSelect(tk) || !Ours(OrderGetInteger(ORDER_MAGIC))) continue;
             string os = OrderGetString(ORDER_SYMBOL); long om = OrderGetInteger(ORDER_MAGIC);
+            if(os == s && om == mg) continue;                                // v3.12: piezas de la misma operación
             if(trade.OrderDelete(tk)) Log("CANCEL", os, StringFormat("setup=%s; order=%I64u; reason=one trade at a time: another trade is open", SetupName(om), tk));
          }
          NP = 0;
@@ -767,10 +798,19 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
       long rsn = HistoryDealGetInteger(tr.deal, DEAL_REASON);
       string why = code == 1 ? "24 hours" : code == 2 ? "Friday close" : code == 4 ? "guard" : code == 8 ? "keep-alive" :
                    rsn == DEAL_REASON_SL ? "stop loss" : rsn == DEAL_REASON_TP ? "take profit +1R" : rsn == DEAL_REASON_SO ? "stop out" : "other";
-      GlobalVariableSet(GV("n"), GlobalVariableGet(GV("n")) + 1); GlobalVariableSet(GV("sr"), GlobalVariableGet(GV("sr")) + R);
-      if(pnl > 0) { GlobalVariableSet(GV("w"), GlobalVariableGet(GV("w")) + 1); GlobalVariableSet(GV("sw"), GlobalVariableGet(GV("sw")) + R); }
-      if(code != 8) GlobalVariableSet(GV("streak"), pnl < 0 ? GlobalVariableGet(GV("streak")) + 1 : 0);   // racha de pérdidas (freno V2)
-      else GlobalVariableSet(GV("sl"), GlobalVariableGet(GV("sl")) + R);
+      // v3.12: una operación partida en varias órdenes cuenta una sola vez (al cerrar la última pieza)
+      string gk = "grp_" + s + "_" + IntegerToString(mg);
+      double gp = GlobalVariableGet(GV(gk + "_p")) + pnl, gr = GlobalVariableGet(GV(gk + "_r")) + risk;
+      if(PosCount(s, mg) > 0) { GlobalVariableSet(GV(gk + "_p"), gp); GlobalVariableSet(GV(gk + "_r"), gr); }
+      else
+      {
+         GlobalVariableDel(GV(gk + "_p")); GlobalVariableDel(GV(gk + "_r"));
+         double GR = gr > 0 ? gp / gr : 0;
+         GlobalVariableSet(GV("n"), GlobalVariableGet(GV("n")) + 1); GlobalVariableSet(GV("sr"), GlobalVariableGet(GV("sr")) + GR);
+         if(gp > 0) { GlobalVariableSet(GV("w"), GlobalVariableGet(GV("w")) + 1); GlobalVariableSet(GV("sw"), GlobalVariableGet(GV("sw")) + GR); }
+         else GlobalVariableSet(GV("sl"), GlobalVariableGet(GV("sl")) + GR);
+         if(code != 8) GlobalVariableSet(GV("streak"), gp < 0 ? GlobalVariableGet(GV("streak")) + 1 : 0);   // racha de pérdidas (freno V2)
+      }
       CalcClosed();
       Log("EXIT", s, StringFormat("setup=%s; price=%s; lots=%.2f; pnl=%.2f; R=%.2f; reason=%s; position=%s", SetupName(mg),
                                   DoubleToString(px, (int)SymbolInfoInteger(s, SYMBOL_DIGITS)), vol, pnl, R, why, id));

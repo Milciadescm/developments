@@ -1,0 +1,20 @@
+; OPCIONAL - la plata NO esta en el Ultimate. Este es el bot de posiciones de la Billetera 2 (plan desde $100K): FibFVG Hold, 0.5 % por unidad, salida chandelier, stop duro 10 %.
+; Grafico XAGUSD H1, deposito 100000. Para el oro con el mismo bot: cambia SymbolsToTrade a XAUUSD.
+RiskProfile=Opcional-Plata-Hold
+RiskPctPerUnit=0.5
+StartBalance=100000
+ExitMode=1
+MaxUnits=4
+HardStopPct=10
+MaxLossPct=0
+TrailingMaxLoss=false
+DailyLossPct=0
+GuardBufferPct=1
+SizeOnStartBalance=false
+KeepAliveDays=0
+AllFiveMarkets=false
+SymbolsToTrade=XAGUSD
+WriteLog=true
+ShowPanel=true
+ResetHalt=false
+Magic=7714660
