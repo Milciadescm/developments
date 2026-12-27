@@ -81,6 +81,14 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   - Meta del usuario (27 dic 2026): cada bot debe dar al año tantos pips como oro o BTC. Reportar siempre "pips al año" y escribir
     "operaciones al año" completo (nunca "95 al año"). Nov 2022 - dic 2026 (`investigacion/diario/meta_pips_anio.py`): USTEC 1,719; oro 688;
     BTC 496; plata 368 (2013-2024: 0); US500 223. US500 y plata no llegan.
+  - Paquete 5 (27 dic 2026, manda sobre la versión 4). Decisión del usuario: la cartera y la proyección van solo con USTEC, oro y BTC
+    (`descargas/CUETO_BOTS`). Real desde $2,500, nov 2022 - dic 2026: $13,204, caída 18.6 %, 157 operaciones al año. GFT no cambia.
+    US500 y plata siguen en desarrollo en `descargas/CUETO_PRUEBAS` hasta que el usuario los confirme en MT5:
+    `CC_US500` con la señal del Nasdaq (`SenalSimbolo`): sesión +0.14R, t 2.2, 1,730 pips al año con el retroceso diario, correlación 0.90 con USTEC,
+    con el doble de coste t 1.2; `CC_PLATA` por capas (hasta 3, stop que sube 2.5 ATR): 743 pips al año desde nov 2022, unos 74 al año en 2013-2024;
+    entrar al azar con el mismo filtro del oro da casi lo mismo (p 0.30).
+  - Regla del usuario (27 dic 2026): nunca recomendar que se deje de buscar un bot rentable de plata, US500 o USTEC; se sigue probando.
+    Los resultados se siguen contando completos, también cuando un intento falla.
   - Todo bot se ejecuta completo en `investigacion/diario/mt5sim.py` antes de entregarlo y dice por qué no opera (línea DETALLE).
   - Todo bot nuevo se entrega solo si sus señales coinciden una a una con la prueba (`investigacion/diario`).
 - **FVG a FVG RECHAZADO (26 dic 2026, manda sobre todo lo que lo mencione aquí)**: `fibfvg/ciclo.py` descartaba las velas que tocan entrada

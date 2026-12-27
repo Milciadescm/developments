@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//|  CC_Diario.mq5 v1.20 (27 dic 2026) - Cueto & Co.                  |
+//|  CC_Diario.mq5 v1.30 (27 dic 2026) - Cueto & Co.                  |
 //|  Solo compras, una posicion, velas diarias CERRADAS del broker.   |
 //|  RetrocesoRSI=true  (USTEC, US500): cierre sobre la media de 200  |
 //|     dias y RSI(2) < RSIMax -> compra; sale cuando el cierre pasa  |
@@ -9,11 +9,13 @@
 //|     compra; sale con cierre bajo el bajo de SalidaDias.           |
 //|  v1.20: filtro IBS (cierre en la parte baja del dia), salida sobre |
 //|     el alto de ayer y stop que sube cada dia (TrailATR).          |
+//|  v1.30: capas (MaxCapas): otra unidad con cada senal nueva si el   |
+//|     cierre avanzo PasoATR desde la anterior; cada una con su stop.|
 //|  Decide una vez al dia, desde HoraServidor. Mantiene varios dias: |
 //|  es para la cuenta REAL, no para GFT (24 h). fibfvg/diario.py     |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.20"
+#property version   "1.30"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -26,7 +28,9 @@ input int    RoturaDias    = 55;        // rotura: dias del alto
 input int    SalidaDias    = 20;        // rotura: dias del bajo de salida (0 = solo stop)
 input double StopATR       = 3.0;       // stop en ATR diarios de 20
 input double TrailATR      = 0;         // stop que sube: mayor cierre desde la entrada menos esto x ATR(20) (0 = fijo)
-input double RiskPct       = 3.0;       // % del saldo por operacion
+input int    MaxCapas      = 1;         // posiciones abiertas a la vez (cuenta hedging si es mas de 1)
+input double PasoATR       = 0.5;       // avance minimo del cierre, en ATR, para otra capa
+input double RiskPct       = 3.0;       // % del saldo por operacion (por capa)
 input string FiltroSimbolo = "";        // rotura: mercado que debe estar sobre su media de 200 ("" = el mismo)
 input int    HoraServidor  = 2;         // decide desde esta hora del servidor (evita el spread de medianoche)
 input double SpreadMaxATR  = 0.05;      // no entra con un spread mayor que esta parte del ATR
@@ -115,15 +119,6 @@ string DatosLote(double dist)
    return "minimo " + DoubleToString(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), 2) + " lotes x stop " + DoubleToString(dist, 1) + " x $" + DoubleToString(MoneyPerPrice(_Symbol), 2) + " = $"
         + DoubleToString(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN) * dist * MoneyPerPrice(_Symbol), 2) + "; permitido $" + DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE) * RiskPct / 100.0, 2);
 }
-ulong MiPosicion()
-{
-   for(int i = PositionsTotal() - 1; i >= 0; i--)
-   {
-      ulong t = PositionGetTicket(i);
-      if(PositionSelectByTicket(t) && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == Magic) return t;
-   }
-   return 0;
-}
 void Decidir()
 {
    datetime hoy = iTime(_Symbol, PERIOD_D1, 0);
@@ -133,26 +128,31 @@ void Decidir()
    MqlRates r[]; ArraySetAsSeries(r, false);
    int n = CopyRates(_Symbol, PERIOD_D1, 1, VELAS, r);
    if(n < 210) { static datetime av = 0; if(av != hoy) { av = hoy; cVelas++; if(cVelas % 50 == 1) Print("Faltan velas diarias: ", n, " de 210"); } return; }
-   ulong pos = MiPosicion();
-   if(pos > 0)
+   int capas = 0; datetime ultAb = 0; bool falta = false; double at = ATR20(r, n);
+   for(int k = PositionsTotal() - 1; k >= 0; k--)
    {
-      if(!PositionSelectByTicket(pos)) return;
+      ulong pos = PositionGetTicket(k);
+      if(!PositionSelectByTicket(pos) || PositionGetString(POSITION_SYMBOL) != _Symbol || PositionGetInteger(POSITION_MAGIC) != Magic) continue;
       datetime ab = (datetime)PositionGetInteger(POSITION_TIME);
-      if(ab >= hoy) { hecho = hoy; return; }
-      if(!Salida(r, n))
+      if(ab > ultAb) ultAb = ab;
+      if(ab >= hoy) { capas++; continue; }
+      if(Salida(r, n)) { if(trade.PositionClose(pos)) Print("CIERRE por regla en ", _Symbol); else falta = true; continue; }
+      if(TrailATR > 0)
       {
-         if(TrailATR > 0)
-         {
-            double mejor = PositionGetDouble(POSITION_PRICE_OPEN), sl0 = PositionGetDouble(POSITION_SL);
-            for(int i = n - 1; i >= 0 && r[i].time + 86400 > ab; i--) mejor = MathMax(mejor, r[i].close);
-            double nsl = NormalizeDouble(mejor - TrailATR * ATR20(r, n), _Digits), b0 = SymbolInfoDouble(_Symbol, SYMBOL_BID);
-            if(nsl > sl0 && nsl >= b0) { if(trade.PositionClose(pos)) { hecho = hoy; Print("CIERRE: por debajo del stop nuevo"); } return; }
-            if(nsl > sl0 && !trade.PositionModify(pos, nsl, 0)) return;      // reintenta en el proximo minuto
-         }
-         hecho = hoy; return;
+         double mejor = PositionGetDouble(POSITION_PRICE_OPEN), sl0 = PositionGetDouble(POSITION_SL);
+         for(int i = n - 1; i >= 0 && r[i].time + 86400 > ab; i--) mejor = MathMax(mejor, r[i].close);
+         double nsl = NormalizeDouble(mejor - TrailATR * at, _Digits), b0 = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+         if(nsl > sl0 && nsl >= b0) { if(trade.PositionClose(pos)) Print("CIERRE: por debajo del stop nuevo"); else falta = true; continue; }
+         if(nsl > sl0 && !trade.PositionModify(pos, nsl, 0)) falta = true;
       }
-      if(trade.PositionClose(pos)) { hecho = hoy; Print("CIERRE por regla en ", _Symbol); }
-      return;                                  // si fallo (mercado cerrado), reintenta en el proximo tick
+      capas++;
+   }
+   if(falta) return;                           // mercado cerrado o fallo: reintenta en el proximo minuto
+   if(ultAb >= hoy || capas >= MaxCapas || (Salida(r, n) && ultAb > 0)) { hecho = hoy; return; }
+   if(capas > 0)
+   {
+      int i = n - 1; while(i > 0 && r[i].time + 86400 > ultAb) i--;                                   // cierre de la senal anterior
+      if(r[n - 1].close < r[i].close + PasoATR * at) { hecho = hoy; return; }
    }
    MqlRates g[]; ArraySetAsSeries(g, false);
    int ng = 0;
@@ -183,6 +183,7 @@ int OnInit()
    trade.SetExpertMagicNumber(Magic);
    trade.SetTypeFillingBySymbol(_Symbol);
    trade.SetDeviationInPoints(100);
+   if(MaxCapas > 1 && AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING) { Print("CUETO - ERROR: hace falta una cuenta hedging (cobertura)."); return INIT_FAILED; }
    if(FiltroSimbolo != "") SymbolSelect(FiltroSimbolo + (StringLen(_Symbol) > 6 ? StringSubstr(_Symbol, 6) : ""), true);
    return INIT_SUCCEEDED;
 }

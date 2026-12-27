@@ -9,3 +9,5 @@ Scripts de trabajo; las rutas del scratchpad de la sesión están escritas dentr
 - `cartera_datos.py`, `cartera_real.py`, `cartera_gft.py`: carteras finales y proyección (sustituyen a `cartera.py`).
 - Versión 4: `mejoras_v4.py`, `mejoras_v4_robustez.py` (búsqueda), `mt5sim.py` (ejecuta el .mq5 completo tick a tick), `ea_contra_prueba_v4.py`,
   `cartera_datos_v4.py`, `cartera_real_v4.py`, `cartera_gft_v4.py`.
+- Paquete 5: `busqueda_v5.py`, `busqueda_v5_robustez.py` (su `cruz` cierra antes de tiempo cuando el Nasdaq toca el stop: resultado inflado, no usar),
+  `us500_senal_nasdaq.py` (`cruz2`, corregido), `ea_contra_prueba_v5.py`, `cartera_real_v5.py`.

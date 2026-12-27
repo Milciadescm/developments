@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//|  CC_Sesion.mq5 v1.20 (27 dic 2026) - Cueto & Co.                  |
+//|  CC_Sesion.mq5 v1.30 (27 dic 2026) - Cueto & Co.                  |
 //|  Fuerza de la sesion de Nueva York, 9:30-16:00, velas M15.        |
 //|  Zona normal = apertura (o cierre de ayer) +/- Mult x movimiento  |
 //|     medio de los 14 dias anteriores a esa misma hora.             |
@@ -7,12 +7,14 @@
 //|     la tendencia (cierre de ayer contra su media de 20 sesiones). |
 //|  v1.20: stop 0.25 (antes 0.35) y segunda pieza opcional: compra    |
 //|     del retroceso diario (Magic + 1), solo cuenta real.           |
+//|  v1.30: SenalSimbolo = la zona, la tendencia y la salida se leen en |
+//|     otro mercado (US500 con la senal del Nasdaq); el stop es propio.|
 //|  Sale al volver a la zona o a la media de precio del dia, por     |
 //|     stop (StopRango x rango medio) o a las 15:59 NY. Nada queda   |
 //|     abierto por la noche. Prueba: investigacion/diario/n2.py      |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.20"
+#property version   "1.30"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -20,6 +22,7 @@ CTrade trade;
 input double RiskPct       = 0.5;       // % del saldo por operacion
 input double Mult          = 1.5;       // ancho de la zona normal
 input double StopRango     = 0.25;      // stop = esta parte del rango medio de la sesion
+input string SenalSimbolo  = "";        // mercado que da la senal ("" = el del grafico); lista de nombres posibles
 input int    HorasServidor = 7;         // servidor menos Nueva York (IC = 7 todo el anio)
 input double LimiteCaidaPct = 0;        // fondeo: no abre si el saldo cae este % desde el maximo de la cuenta (0 = apagado)
 input double LimiteDiaPct  = 0;         // fondeo: no abre si hoy ya perdio este % (0 = apagado)
@@ -27,6 +30,7 @@ input double DiarioRiskPct = 0;         // retroceso diario: % por operacion (0 
 input double DiarioRSIMax  = 25;        // retroceso diario: RSI(2) por debajo de esto
 input double DiarioIBSMax  = 0.3;       // retroceso diario: cierre en esta parte baja del rango del dia
 input double DiarioStopATR = 2.0;       // retroceso diario: stop en ATR(20)
+input bool   DiarioSalidaAlto = false;  // retroceso diario: true = sale con cierre sobre el alto de ayer; false = sobre la media de 5
 input long   Magic         = 7714810;
 
 #define VELAS 3600
@@ -198,7 +202,7 @@ void Diario()                              // sobre la media de 200 dias, RSI(2)
    if(pos > 0)
    {
       PositionSelectByTicket(pos);
-      if((datetime)PositionGetInteger(POSITION_TIME) >= hoy || c <= Media(r, n, 5)) { hechoD = hoy; return; }
+      if((datetime)PositionGetInteger(POSITION_TIME) >= hoy || c <= (DiarioSalidaAlto ? r[n - 2].high : Media(r, n, 5))) { hechoD = hoy; return; }
       if(trade.PositionClose(pos)) { hechoD = hoy; Print("CIERRE retroceso diario"); }
       return;
    }
@@ -213,6 +217,22 @@ void Diario()                              // sobre la media de 200 dias, RSI(2)
    if(trade.Buy(lots, _Symbol, 0, sl, 0, "CC_Diario")) { hechoD = hoy; Print("COMPRA retroceso diario ", lots, " lotes, stop ", sl); }
    else { cRech++; ultRech = trade.ResultRetcodeDescription(); }
    trade.SetExpertMagicNumber(Magic);
+}
+string fuente = "";                     // simbolo que da la senal
+bool BuscaFuente()
+{
+   fuente = _Symbol;
+   if(SenalSimbolo == "") return true;
+   int k = StringFind(_Symbol, "."); string suf = k > 0 ? StringSubstr(_Symbol, k) : "";
+   string p[];
+   int m = StringSplit(SenalSimbolo, ',', p);
+   for(int i = 0; i < m; i++)
+   {
+      if(SymbolSelect(p[i] + suf, true)) { fuente = p[i] + suf; return true; }
+      if(SymbolSelect(p[i], true)) { fuente = p[i]; return true; }
+   }
+   Print("CUETO - ERROR: no encuentro el mercado de la senal: ", SenalSimbolo);
+   return false;
 }
 bool Frenado()
 {
@@ -232,6 +252,7 @@ int OnInit()
    trade.SetTypeFillingBySymbol(_Symbol);
    trade.SetDeviationInPoints(100);
    if(DiarioRiskPct > 0 && AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING) { Print("CUETO - ERROR: hace falta una cuenta hedging (cobertura)."); return INIT_FAILED; }
+   if(!BuscaFuente()) return INIT_FAILED;
    return INIT_SUCCEEDED;
 }
 void OnTick()
@@ -256,12 +277,24 @@ void OnTick()
    if(minu < 585 || minu >= 959) { tenia = false; return; }
    MqlRates r[]; ArraySetAsSeries(r, false);
    int n = CopyRates(_Symbol, PERIOD_M15, 1, VELAS, r);
+   MqlRates x[]; ArraySetAsSeries(x, false);
+   int nx = 0;
+   if(fuente != _Symbol)                       // por hora, no por posicion: el otro mercado puede no tener aun tick en esta vela
+   {
+      nx = CopyRates(fuente, PERIOD_M15, (datetime)(v0 - 1), VELAS, x);
+      if(nx < 2500 || x[nx - 1].time < v0 - 900)
+      {
+         if(ahora < v0 + 60) { vela = 0; return; }        // espera hasta un minuto a que llegue la vela
+         cVelas++; if(cVelas % 500 == 1) Print("Faltan velas M15 de ", fuente, ": ", nx); tenia = pos > 0; return;
+      }
+   }
    if(n < 2500) { cVelas++; if(cVelas % 500 == 1) Print("Faltan velas M15: ", n); return; }
    bool stop = tenia && pos == 0;              // la vela que acaba de cerrar toco el stop: no reentra en ella
    tenia = pos > 0;
    if(stop) return;
    int senal; bool salL, salS; double rk;
    if(!Evaluar(r, n, HorasServidor * 3600, senal, salL, salS, rk)) return;
+   if(nx > 0) { double nada; if(!Evaluar(x, nx, HorasServidor * 3600, senal, salL, salS, nada)) return; }     // senal y salida del otro mercado; rk se queda
    if(pos > 0)
    {
       PositionSelectByTicket(pos);

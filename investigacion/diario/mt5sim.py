@@ -47,6 +47,7 @@ size_t cnt(vector<MqlRates>&v){return upper_bound(v.begin(),v.end(),AHORA,[](dat
 datetime iTime(string,int p,int){auto&v=p==PERIOD_D1?D1:M15;size_t c=cnt(v);return c?v[c-1].time:0;}
 double PositionGetDouble(int k){return k==POSITION_SL?SEL.sl:SEL.px;}
 int CopyRates(string sy,int p,int ini,int n,vector<MqlRates>&o){auto&v=sy!=_Symbol?G1:p==PERIOD_D1?D1:M15;long f=(long)cnt(v)-ini;long a=max(0L,f-n);if(f<=0)return -1;o.assign(v.begin()+a,v.begin()+f);return o.size();}
+int CopyRates(string sy,int p,datetime h,int n,vector<MqlRates>&o){auto&v=sy!=_Symbol?G1:p==PERIOD_D1?D1:M15;datetime t=min(h,AHORA);long f=upper_bound(v.begin(),v.end(),t,[](datetime a,const MqlRates&b){return a<b.time;})-v.begin();long a=max(0L,f-n);if(f<=0)return -1;o.assign(v.begin()+a,v.begin()+f);return o.size();}
 bool HistorySelect(datetime,datetime){return true;} int HistoryDealsTotal(){return DL.size()+1;} ulong HistoryDealGetTicket(int i){return i;} double DEP;
 double HistoryDealGetDouble(ulong i,int k){if(i==0)return k==DEAL_PROFIT?DEP:0;auto&d=DL[i-1];return k==DEAL_PROFIT?d.pr:k==DEAL_PRICE?d.px:k==DEAL_VOLUME?d.v:0;}
 long HistoryDealGetInteger(ulong i,int k){if(i==0)return k==DEAL_TYPE?2:0;auto&d=DL[i-1];return k==DEAL_ENTRY?d.e:k==DEAL_TYPE?d.ty:k==DEAL_TIME?d.t:(long)d.id;}
