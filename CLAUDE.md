@@ -78,6 +78,9 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   - GFT: `GFT_USTEC` 0.25 % + `GFT_ORO` 0.35 % + `GFT_BTC` 0.25 %: 147 al año, +0.17R, t 3.7, caída 3.0 %: PASA.
   - Plata: `CC_PLATA` experimental, solo Probador y demo (rotura de 10 días con oro sobre su media de 200, stop que sube 3 ATR):
     2005-2026 +0.54R, t 2.5, pero de 2013 a 2024 queda en cero. No entra en las carteras.
+  - Meta del usuario (27 dic 2026): cada bot debe dar al año tantos pips como oro o BTC. Reportar siempre "pips al año" y escribir
+    "operaciones al año" completo (nunca "95 al año"). Nov 2022 - dic 2026 (`investigacion/diario/meta_pips_anio.py`): USTEC 1,719; oro 688;
+    BTC 496; plata 368 (2013-2024: 0); US500 223. US500 y plata no llegan.
   - Todo bot se ejecuta completo en `investigacion/diario/mt5sim.py` antes de entregarlo y dice por qué no opera (línea DETALLE).
   - Todo bot nuevo se entrega solo si sus señales coinciden una a una con la prueba (`investigacion/diario`).
 - **FVG a FVG RECHAZADO (26 dic 2026, manda sobre todo lo que lo mencione aquí)**: `fibfvg/ciclo.py` descartaba las velas que tocan entrada
