@@ -1,8 +1,8 @@
-# Cueto & Co. - un bot por mercado: compila y corre las siete pruebas en el Probador de MT5.
+# Cueto & Co. - un bot por mercado: compila y corre las ocho pruebas en el Probador de MT5.
 # No pide ni guarda contrasenas. No cierra programas: si MT5 esta abierto, espera a que lo cierres tu.
 # (texto sin acentos a proposito: Windows PowerShell 5 los muestra mal)
 param([string]$Hasta = "2026.12.04", [int]$Deposito = 100000,
-      [string]$SimboloBTC = "BTCUSD", [string]$SimboloOro = "XAUUSD", [string]$SimboloSP = "US500", [string]$SimboloNQ = "USTEC", [string]$Salida = "")
+      [string]$SimboloBTC = "BTCUSD", [string]$SimboloOro = "XAUUSD", [string]$SimboloSP = "US500", [string]$SimboloNQ = "USTEC", [string]$SimboloPlata = "XAGUSD", [string]$Salida = "")
 $ErrorActionPreference = "Stop"
 $aqui = Split-Path -Parent $MyInvocation.MyCommand.Path
 $base = Join-Path $env:APPDATA "MetaQuotes"
@@ -81,8 +81,8 @@ try {
   Write-Host "MT5: $($m.Inst)"
   while (@(Get-Process terminal64 -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $m.Exe }).Count -gt 0) {
     Read-Host "MT5 esta abierto. Cierralo tu (los bots de la demo se paran mientras tanto) y pulsa Enter" | Out-Null }
-  $pruebas = @(@("CC_USTEC", $SimboloNQ, "M15", "2022.11.01"), @("CC_US500", $SimboloSP, "H1", "2020.01.01"), @("CC_ORO", $SimboloOro, "M15", "2022.11.01"), @("CC_BTC", $SimboloBTC, "H1", "2022.11.01"),
-    @("GFT_USTEC", $SimboloNQ, "M15", "2022.11.01"), @("GFT_ORO", $SimboloOro, "M15", "2022.11.01"), @("GFT_BTC", $SimboloBTC, "H1", "2022.11.01"))
+  $pruebas = @(@("CC_USTEC", $SimboloNQ, "M15", "2022.11.01"), @("CC_US500", $SimboloSP, "H1", "2020.01.01"), @("GFT_USTEC", $SimboloNQ, "M15", "2022.11.01"), @("CC_PLATA", $SimboloPlata, "H1", "2022.11.01"),
+    @("CC_BTC", $SimboloBTC, "H1", "2022.11.01"), @("GFT_BTC", $SimboloBTC, "H1", "2022.11.01"), @("CC_ORO", $SimboloOro, "M15", "2022.11.01"), @("GFT_ORO", $SimboloOro, "M15", "2022.11.01"))
   Limpiar $m
   foreach ($p in $pruebas) { Compilar $m $p[0] }
   $fallo = $false
@@ -91,7 +91,7 @@ try {
     $ini0 = Get-Date
     $ok = Correr $m $p[0] $p[1] $p[2] $p[3] "1:100"; $txt = Guardar-Registros $m $p[0] $ini0; Limpiar $m
     if ($txt -match "APALANCAMIENTO_BAJO") { $ini0 = Get-Date; $ok = Correr $m $p[0] $p[1] $p[2] $p[3] "100"; $txt = Guardar-Registros $m $p[0] $ini0 }
-    $res = @($txt -split "`n" | Where-Object { $_ -match "CUETO - (RESUMEN|VEREDICTO|ERROR)" } | ForEach-Object { $_ -replace "^.*CUETO - ", "" })
+    $res = @($txt -split "`n" | Where-Object { $_ -match "CUETO - (RESUMEN|DETALLE|VEREDICTO|ERROR)" } | ForEach-Object { $_ -replace "^.*CUETO - ", "" })
     $res | ForEach-Object { Write-Host "  $_" }; $res | Add-Content (Join-Path $script:sal "RESUMEN.txt")
     if ($ok) { Write-Host "  Listo: reporte guardado" -ForegroundColor Green }
     else { $fallo = $true; Write-Host "  MT5 no dejo reporte. Guarde los registros para revisarlos." -ForegroundColor Yellow }

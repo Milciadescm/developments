@@ -71,13 +71,14 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   6 meses, 3 meses sin recomprar. Sigue así hasta que la cuenta real llegue a $500K o gane más de $10K al mes por sí sola;
   entonces se decide la estrategia siguiente (goteo, activos duros, distribuir el bot con nuestros resultados).
 - **UN BOT POR MERCADO Y POR CARTERA (decisión del usuario, 26 dic 2026, manda sobre lo anterior)**, paquete `descargas/CUETO_BOTS`:
-  - Real: `CC_USTEC` 2 % (`mql5/CC_Sesion.mq5`: fuerza de la sesión de NY fuera de la zona normal de 14 días, a favor de la media de 20;
-    95 al año, +0.11R, t 2.5; H1 2016-2022 sin usar también gana) + `CC_US500` 3 % (`CC_Diario.mq5`, RSI(2), t 2.4) + `CC_ORO` 1 % desde $5K +
-    `CC_BTC` 3 %. 163 operaciones al año. Nov 2022 - dic 2026 desde $2,500: $12,206, caída 18.2 % (corregido el 27 dic: la prueba de BTC
-    contaba ventas simultáneas que el bot no abre; `investigacion/diario/btc_fiel.py`: 17 al año, +0.30R, t 2.2; las cifras BTC anteriores quedan anuladas).
-    Oro confirmado en MT5 por el usuario 2020-2026: 319 operaciones, +0.16R, t 3.4, 58 % ganadoras.
-  - GFT: `GFT_USTEC` 0.35 % + `GFT_ORO` 0.35 % + `GFT_BTC` 0.25 % (suma < 1 %): 138 al año, +0.14R, t 3.5, caída 3.0 %: PASA.
-  - Plata: fuera; se probaron más de 80 variantes y ninguna gana. El objetivo del usuario es de unas 160 operaciones al año por cartera.
+  - Versión 4 (27 dic 2026). Real: `CC_USTEC` 1.5 % sesión de NY (stop 0.25, t 2.8) + 1.5 % retroceso diario RSI(2)<25 e IBS<0.3 (t 3.9),
+    `CC_US500` 2 % (el mismo retroceso, sale sobre el alto de ayer, t 2.7), `CC_ORO` 1 % desde $5K, `CC_BTC` 3 %. 176 operaciones al año.
+    Nov 2022 - dic 2026 desde $2,500: $15,940, caída 17.7 % en operaciones cerradas. Oro confirmado en MT5 por el usuario
+    2020-2026: 319 operaciones, +0.16R, t 3.4. BTC: una venta a la vez (`investigacion/diario/btc_fiel.py`), +0.30R, t 2.2.
+  - GFT: `GFT_USTEC` 0.25 % + `GFT_ORO` 0.35 % + `GFT_BTC` 0.25 %: 147 al año, +0.17R, t 3.7, caída 3.0 %: PASA.
+  - Plata: `CC_PLATA` experimental, solo Probador y demo (rotura de 10 días con oro sobre su media de 200, stop que sube 3 ATR):
+    2005-2026 +0.54R, t 2.5, pero de 2013 a 2024 queda en cero. No entra en las carteras.
+  - Todo bot se ejecuta completo en `investigacion/diario/mt5sim.py` antes de entregarlo y dice por qué no opera (línea DETALLE).
   - Todo bot nuevo se entrega solo si sus señales coinciden una a una con la prueba (`investigacion/diario`).
 - **FVG a FVG RECHAZADO (26 dic 2026, manda sobre todo lo que lo mencione aquí)**: `fibfvg/ciclo.py` descartaba las velas que tocan entrada
   y stop a la vez (eran pérdidas). Corregido: US500 -0.12R, USTEC -0.13R, t -1.5; el Probador de MT5 del usuario también pierde.

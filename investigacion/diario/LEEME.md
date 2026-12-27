@@ -7,3 +7,5 @@ Scripts de trabajo; las rutas del scratchpad de la sesión están escritas dentr
 - `n1.py`, `n2.py`: estrategias de sesión (rotura de apertura, zona normal) y retrocesos H1/H4 en los cinco mercados; robustez y 2016-2022.
 - `sesion_igual.py`: compara `mql5/CC_Sesion.mq5` con Python (382/382 entradas; las 9 de más son medias sesiones, que el EA salta).
 - `cartera_datos.py`, `cartera_real.py`, `cartera_gft.py`: carteras finales y proyección (sustituyen a `cartera.py`).
+- Versión 4: `mejoras_v4.py`, `mejoras_v4_robustez.py` (búsqueda), `mt5sim.py` (ejecuta el .mq5 completo tick a tick), `ea_contra_prueba_v4.py`,
+  `cartera_datos_v4.py`, `cartera_real_v4.py`, `cartera_gft_v4.py`.

@@ -912,6 +912,7 @@ void Panel()
 //+------------------------------------------------------------------+
 
 //=============================================================== CUETO_BOTS: control del gráfico y resumen de la prueba
+string Motivo() { return ""; }
 bool CuetoOK()
 {
    string u = _Symbol; string p[]; StringToUpper(u); bool ok = false;
@@ -920,7 +921,7 @@ bool CuetoOK()
    if(!ok) { string m = "GFT_BTC: grafico equivocado (" + _Symbol + "). Este bot solo va en BTCUSD."; Print("CUETO - ERROR: ", m); Alert(m); return false; }
    if(MQLInfoInteger(MQL_TESTER))
    {
-      Print("CUETO - INICIO GFT_BTC en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
+      Print("CUETO - INICIO GFT_BTC (paquete 4) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
             "; contrato ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), "; tick ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE), " vale ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE),
             "; $ por punto de precio usado ", MoneyPerPrice(_Symbol));
       if(AccountInfoInteger(ACCOUNT_LEVERAGE) < 30) { Print("CUETO - ERROR: APALANCAMIENTO_BAJO. Pon 1:100."); return false; }
@@ -958,6 +959,8 @@ double OnTester()                          // al final de la prueba: una línea 
    }
    Print("CUETO - RESUMEN GFT_BTC: ", n, " operaciones; ganadoras ", n > 0 ? DoubleToString(100.0 * w / n, 0) : "0", " %; saldo final ", DoubleToString(bal, 2), "; peor caida ", DoubleToString(TesterStatistics(STAT_EQUITY_DDREL_PERCENT), 1),
          " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -0.25 %)");
-   Print("CUETO - VEREDICTO: ", mal == 0 ? "lotes correctos" : "HAY " + IntegerToString(mal) + " OPERACIONES QUE PERDIERON MAS DE LO PREVISTO: revisar datos o lote");
+   string mo = Motivo(); if(mo != "") Print("CUETO - DETALLE: ", mo);
+   if(n == 0) Print("CUETO - VEREDICTO: 0 OPERACIONES. La linea DETALLE dice por que. Mandame estas lineas.");
+   else Print("CUETO - VEREDICTO: ", mal == 0 ? "lotes correctos" : "HAY " + IntegerToString(mal) + " OPERACIONES QUE PERDIERON MAS DE LO PREVISTO: revisar datos o lote");
    return bal;
 }

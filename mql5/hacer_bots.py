@@ -10,11 +10,12 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = os.path.join(REPO, "descargas/CUETO_BOTS")
 # nombre: EA, preset, cambios, prefijos del gráfico, riesgo máximo normal por operación (%), pip
 BOTS = {
-    "CC_USTEC": ("CC_Sesion", None, dict(RiskPct="2.0", Magic="7714811"), "USTEC,NAS100,US100,NDX100", 2.0, 0.1),
-    "CC_US500": ("CC_Diario", None, dict(Magic="7714802"), "US500,SPX500,SP500,US.500", 3.0, 0.1),
+    "CC_USTEC": ("CC_Sesion", None, dict(RiskPct="1.5", DiarioRiskPct="1.5", Magic="7714811"), "USTEC,NAS100,US100,NDX100", 1.5, 0.1),
+    "CC_US500": ("CC_Diario", None, dict(RSIMax="25", IBSMax="0.3", SalidaAltoAyer="true", StopATR="2.0", RiskPct="2.0", Magic="7714802"), "US500,SPX500,SP500,US.500", 2.0, 0.1),
+    "CC_PLATA": ("CC_Diario", None, dict(RetrocesoRSI="false", RoturaDias="10", SalidaDias="0", StopATR="2.0", TrailATR="3.0", SpreadMaxATR="0.15", RiskPct="1.0", FiltroSimbolo="XAUUSD", Magic="7714803"), "XAGUSD,SILVER", 1.0, 0.01),
     "CC_ORO": ("CC_M1_Asistente", "UltimateC_XAUUSD_AMD_M15", dict(AMDRiskPct="1.0"), "XAUUSD,GOLD", 1.0, 0.1),
     "CC_BTC": ("CC_Mezcla", "BTC", dict(RiskProfile="BTC", SymbolsToTrade="CHART", UseDailySetups="false", UseH4Setups="false", Magic="7714670", BSLRiskPct="3.0", DDBrakeRiskPct="0.6"), "BTCUSD", 3.0, 1.0),
-    "GFT_USTEC": ("CC_Sesion", None, dict(RiskPct="0.35", LimiteCaidaPct="5", LimiteDiaPct="2", Magic="7714903"), "USTEC,NAS100,US100,NDX100", 0.35, 0.1),
+    "GFT_USTEC": ("CC_Sesion", None, dict(RiskPct="0.25", LimiteCaidaPct="5", LimiteDiaPct="2", Magic="7714903"), "USTEC,NAS100,US100,NDX100", 0.25, 0.1),
     "GFT_ORO": ("CC_M1_Asistente", "UltimateC_XAUUSD_AMD_M15", dict(AMDRiskPct="0.35", Magic="7714901"), "XAUUSD,GOLD", 0.35, 0.1),
     "GFT_BTC": ("CC_Mezcla", "BTC", dict(RiskProfile="GFT-BTC", SymbolsToTrade="CHART", UseDailySetups="false", UseH4Setups="false", Magic="7714902", RiskPct="0.25",
                 BSLRiskPct="0.25", BSLNoWeekend="true", StartBalance="100000", CompoundOnBalance="false", MinLotIfBelow="false", MaxLossPct="6", TrailOnEquity="true",
@@ -30,7 +31,7 @@ bool CuetoOK()
    if(!ok) { string m = "@NOM@: grafico equivocado (" + _Symbol + "). Este bot solo va en @PREF@."; Print("CUETO - ERROR: ", m); Alert(m); return false; }
    if(MQLInfoInteger(MQL_TESTER))
    {
-      Print("CUETO - INICIO @NOM@ en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
+      Print("CUETO - INICIO @NOM@ (paquete 4) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
             "; contrato ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), "; tick ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE), " vale ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE),
             "; $ por punto de precio usado ", MoneyPerPrice(_Symbol));
       if(AccountInfoInteger(ACCOUNT_LEVERAGE) < 30) { Print("CUETO - ERROR: APALANCAMIENTO_BAJO. Pon 1:100."); return false; }
@@ -68,7 +69,9 @@ double OnTester()                          // al final de la prueba: una línea 
    }
    Print("CUETO - RESUMEN @NOM@: ", n, " operaciones; ganadoras ", n > 0 ? DoubleToString(100.0 * w / n, 0) : "0", " %; saldo final ", DoubleToString(bal, 2), "; peor caida ", DoubleToString(TesterStatistics(STAT_EQUITY_DDREL_PERCENT), 1),
          " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -@RIESGO@ %)");
-   Print("CUETO - VEREDICTO: ", mal == 0 ? "lotes correctos" : "HAY " + IntegerToString(mal) + " OPERACIONES QUE PERDIERON MAS DE LO PREVISTO: revisar datos o lote");
+   string mo = Motivo(); if(mo != "") Print("CUETO - DETALLE: ", mo);
+   if(n == 0) Print("CUETO - VEREDICTO: 0 OPERACIONES. La linea DETALLE dice por que. Mandame estas lineas.");
+   else Print("CUETO - VEREDICTO: ", mal == 0 ? "lotes correctos" : "HAY " + IntegerToString(mal) + " OPERACIONES QUE PERDIERON MAS DE LO PREVISTO: revisar datos o lote");
    return bal;
 }
 '''
@@ -92,6 +95,7 @@ for nom, (ea, base, cambios, pref, riesgo, pip) in BOTS.items():
         s = s[:m.start(2)] + (f'"{v}"' if m[1] == "string" else v) + s[m.end(2):]
     s, n = re.subn(r"int OnInit\(\)\s*\n\{\n", lambda m: m[0] + "   if(!CuetoOK()) return INIT_PARAMETERS_INCORRECT;\n", s); assert n == 1, nom
     x = EXTRA
+    if "string Motivo()" not in s: x = x.replace("bool CuetoOK()", 'string Motivo() { return ""; }\nbool CuetoOK()', 1)
     for a, b in (("@PREF@", pref), ("@NOM@", nom), ("@PIP@", str(pip)), ("@RIESGO@", str(riesgo))): x = x.replace(a, b)
     L = (s.rstrip() + "\n" + x).split("\n"); i = next(q for q, l in enumerate(L) if l.startswith("//|"))
     L[i] = f"//|  Cueto & Co. - {nom}: valores ya puestos, no necesita preset. Grafico: {pref.split(',')[0]}"

@@ -5,22 +5,28 @@
 //|     medio de los 14 dias anteriores a esa misma hora.             |
 //|  Entra cuando una vela CIERRA fuera de la zona, solo a favor de   |
 //|     la tendencia (cierre de ayer contra su media de 20 sesiones). |
+//|  v1.20: stop 0.25 (antes 0.35) y segunda pieza opcional: compra    |
+//|     del retroceso diario (Magic + 1), solo cuenta real.           |
 //|  Sale al volver a la zona o a la media de precio del dia, por     |
 //|     stop (StopRango x rango medio) o a las 15:59 NY. Nada queda   |
 //|     abierto por la noche. Prueba: investigacion/diario/n2.py      |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.00"
+#property version   "1.20"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
 
-input double RiskPct       = 0.35;       // % del saldo por operacion
+input double RiskPct       = 0.25;       // % del saldo por operacion
 input double Mult          = 1.5;       // ancho de la zona normal
-input double StopRango     = 0.35;      // stop = esta parte del rango medio de la sesion
+input double StopRango     = 0.25;      // stop = esta parte del rango medio de la sesion
 input int    HorasServidor = 7;         // servidor menos Nueva York (IC = 7 todo el anio)
 input double LimiteCaidaPct = 5;        // fondeo: no abre si el saldo cae este % desde el maximo de la cuenta (0 = apagado)
 input double LimiteDiaPct  = 2;         // fondeo: no abre si hoy ya perdio este % (0 = apagado)
+input double DiarioRiskPct = 0;         // retroceso diario: % por operacion (0 = apagado; dura varios dias, NO usar en fondeo)
+input double DiarioRSIMax  = 25;        // retroceso diario: RSI(2) por debajo de esto
+input double DiarioIBSMax  = 0.3;       // retroceso diario: cierre en esta parte baja del rango del dia
+input double DiarioStopATR = 2.0;       // retroceso diario: stop en ATR(20)
 input long   Magic         = 7714903;
 
 #define VELAS 3600
@@ -128,14 +134,85 @@ bool SesionCorta(datetime ny)                  // festivos y medias sesiones de 
    return false;
 }
 
-ulong MiPosicion()
+int cEval = 0, cSenal = 0, cLote = 0, cMargen = 0, cVelas = 0, cSpread = 0, cRech = 0, cPausa = 0; string ultRech = "", ultLote = "";   // por que no opera
+string Motivo()
+{
+   string t = "decisiones " + IntegerToString(cEval) + "; senales " + IntegerToString(cSenal) + "; saltadas por lote minimo " + IntegerToString(cLote) + ", por margen " + IntegerToString(cMargen)
+            + ", por spread " + IntegerToString(cSpread) + ", por festivo o limite " + IntegerToString(cPausa) + "; sin velas suficientes " + IntegerToString(cVelas) + "; ordenes rechazadas " + IntegerToString(cRech);
+   if(ultLote != "") t += "; LOTE: " + ultLote;
+   if(ultRech != "") t += "; RECHAZO: " + ultRech;
+   return t;
+}
+string DatosLote(double dist)
+{
+   return "minimo " + DoubleToString(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), 2) + " lotes x stop " + DoubleToString(dist, 1) + " x $" + DoubleToString(MoneyPerPrice(_Symbol), 2) + " = $"
+        + DoubleToString(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN) * dist * MoneyPerPrice(_Symbol), 2) + "; permitido $" + DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE) * RiskPct / 100.0, 2);
+}
+double Media(MqlRates &r[], int n, int k)   // media de los ultimos k cierres
+{
+   double s = 0;
+   for(int i = n - k; i < n; i++) s += r[i].close;
+   return s / k;
+}
+double ATR20(MqlRates &r[], int n)          // suavizado de Wilder
+{
+   double a = r[0].high - r[0].low;
+   for(int i = 1; i < n; i++)
+   {
+      double tr = MathMax(r[i].high - r[i].low, MathMax(MathAbs(r[i].high - r[i - 1].close), MathAbs(r[i].low - r[i - 1].close)));
+      a += (tr - a) / 20.0;
+   }
+   return a;
+}
+double RSI2(MqlRates &r[], int n)
+{
+   double u = 0, v = 0;
+   for(int i = 1; i < n; i++)
+   {
+      double d = r[i].close - r[i - 1].close;
+      u += ((d > 0 ? d : 0) - u) / 2.0;
+      v += ((d < 0 ? -d : 0) - v) / 2.0;
+   }
+   return v <= 0 ? 100.0 : 100.0 - 100.0 / (1.0 + u / v);
+}
+ulong MiPosicion(long mag)
 {
    for(int i = PositionsTotal() - 1; i >= 0; i--)
    {
       ulong t = PositionGetTicket(i);
-      if(PositionSelectByTicket(t) && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == Magic) return t;
+      if(PositionSelectByTicket(t) && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == mag) return t;
    }
    return 0;
+}
+datetime hechoD = 0, minD = 0;
+void Diario()                              // sobre la media de 200 dias, RSI(2) bajo y cierre en la parte baja -> compra; sale con cierre sobre la media de 5
+{
+   datetime ahora = TimeCurrent(), hoy = iTime(_Symbol, PERIOD_D1, 0);
+   if(hoy == 0 || hoy == hechoD || ahora < hoy + 7200 || ahora / 60 == minD) return;
+   minD = ahora / 60;
+   MqlRates r[]; ArraySetAsSeries(r, false);
+   int n = CopyRates(_Symbol, PERIOD_D1, 1, 320, r);
+   if(n < 210) return;
+   double c = r[n - 1].close, al = r[n - 1].high - r[n - 1].low;
+   ulong pos = MiPosicion(Magic + 1);
+   if(pos > 0)
+   {
+      PositionSelectByTicket(pos);
+      if((datetime)PositionGetInteger(POSITION_TIME) >= hoy || c <= Media(r, n, 5)) { hechoD = hoy; return; }
+      if(trade.PositionClose(pos)) { hechoD = hoy; Print("CIERRE retroceso diario"); }
+      return;
+   }
+   if(!(c > Media(r, n, 200) && RSI2(r, n) < DiarioRSIMax && al > 0 && (c - r[n - 1].low) / al < DiarioIBSMax)) { hechoD = hoy; return; }
+   double a = ATR20(r, n), ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   if(ask <= 0 || bid <= 0 || ask - bid > 0.05 * a) return;
+   double sl = NormalizeDouble(ask - DiarioStopATR * a, _Digits), mg = 0;
+   double lots = LotsFor(_Symbol, AccountInfoDouble(ACCOUNT_BALANCE) * DiarioRiskPct / 100.0, ask - sl);
+   if(lots <= 0) { hechoD = hoy; cLote++; ultLote = DatosLote(ask - sl); return; }
+   if(OrderCalcMargin(ORDER_TYPE_BUY, _Symbol, lots, ask, mg) && mg > AccountInfoDouble(ACCOUNT_MARGIN_FREE) * 0.9) { hechoD = hoy; cMargen++; return; }
+   trade.SetExpertMagicNumber(Magic + 1);
+   if(trade.Buy(lots, _Symbol, 0, sl, 0, "CC_Diario")) { hechoD = hoy; Print("COMPRA retroceso diario ", lots, " lotes, stop ", sl); }
+   else { cRech++; ultRech = trade.ResultRetcodeDescription(); }
+   trade.SetExpertMagicNumber(Magic);
 }
 bool Frenado()
 {
@@ -155,13 +232,15 @@ int OnInit()
    trade.SetExpertMagicNumber(Magic);
    trade.SetTypeFillingBySymbol(_Symbol);
    trade.SetDeviationInPoints(100);
+   if(DiarioRiskPct > 0 && AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING) { Print("CUETO - ERROR: hace falta una cuenta hedging (cobertura)."); return INIT_FAILED; }
    return INIT_SUCCEEDED;
 }
 void OnTick()
 {
    datetime ahora = TimeCurrent(), ny = ahora - HorasServidor * 3600;
    int minu = (int)((ny % 86400) / 60);
-   ulong pos = MiPosicion();
+   if(DiarioRiskPct > 0) Diario();
+   ulong pos = MiPosicion(Magic);
    if(pos > 0)                                 // fin de la sesion, o posicion de otro dia
    {
       PositionSelectByTicket(pos);
@@ -178,7 +257,7 @@ void OnTick()
    if(minu < 585 || minu >= 959) { tenia = false; return; }
    MqlRates r[]; ArraySetAsSeries(r, false);
    int n = CopyRates(_Symbol, PERIOD_M15, 1, VELAS, r);
-   if(n < 2500) { Print("Faltan velas M15: ", n); return; }
+   if(n < 2500) { cVelas++; if(cVelas % 500 == 1) Print("Faltan velas M15: ", n); return; }
    bool stop = tenia && pos == 0;              // la vela que acaba de cerrar toco el stop: no reentra en ella
    tenia = pos > 0;
    if(stop) return;
@@ -193,15 +272,20 @@ void OnTick()
       Print("CIERRE: volvio a la zona");
       tenia = false;
    }
-   if(senal == 0 || SesionCorta(ny) || Frenado()) return;
+   cEval++;
+   bool freno = Frenado();                     // siempre: mantiene el maximo y el saldo del dia
+   if(senal == 0) return;
+   cSenal++;
+   if(freno || SesionCorta(ny)) { cPausa++; return; }
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
-   if(ask <= 0 || bid <= 0 || rk <= 3 * (ask - bid)) return;
+   if(ask <= 0 || bid <= 0 || rk <= 3 * (ask - bid)) { cSpread++; return; }
    double lots = LotsFor(_Symbol, AccountInfoDouble(ACCOUNT_BALANCE) * RiskPct / 100.0, rk + ask - bid);
-   if(lots <= 0) { Print("SALTADA: el lote minimo arriesga mas de ", RiskPct, " %"); return; }
+   if(lots <= 0) { cLote++; ultLote = DatosLote(rk + ask - bid); if(cLote <= 5) Print("SALTADA: el lote minimo arriesga mas de ", RiskPct, " %: ", ultLote); return; }
    double mg = 0;
-   if(OrderCalcMargin(senal > 0 ? ORDER_TYPE_BUY : ORDER_TYPE_SELL, _Symbol, lots, ask, mg) && mg > AccountInfoDouble(ACCOUNT_MARGIN_FREE) * 0.9) { Print("SALTADA: falta margen"); return; }
+   if(OrderCalcMargin(senal > 0 ? ORDER_TYPE_BUY : ORDER_TYPE_SELL, _Symbol, lots, ask, mg) && mg > AccountInfoDouble(ACCOUNT_MARGIN_FREE) * 0.9) { cMargen++; if(cMargen <= 5) Print("SALTADA: falta margen"); return; }
    double sl = NormalizeDouble(senal > 0 ? bid - rk : ask + rk, _Digits);
    bool ok = senal > 0 ? trade.Buy(lots, _Symbol, 0, sl, 0, "CC_Sesion") : trade.Sell(lots, _Symbol, 0, sl, 0, "CC_Sesion");
+   if(!ok) { cRech++; ultRech = trade.ResultRetcodeDescription(); if(cRech <= 5) Print("ORDEN RECHAZADA: ", ultRech); }
    if(ok) { tenia = true; Print(senal > 0 ? "COMPRA " : "VENTA ", lots, " lotes, stop ", sl); }
 }
 
@@ -214,7 +298,7 @@ bool CuetoOK()
    if(!ok) { string m = "GFT_USTEC: grafico equivocado (" + _Symbol + "). Este bot solo va en USTEC,NAS100,US100,NDX100."; Print("CUETO - ERROR: ", m); Alert(m); return false; }
    if(MQLInfoInteger(MQL_TESTER))
    {
-      Print("CUETO - INICIO GFT_USTEC en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
+      Print("CUETO - INICIO GFT_USTEC (paquete 4) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
             "; contrato ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), "; tick ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE), " vale ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE),
             "; $ por punto de precio usado ", MoneyPerPrice(_Symbol));
       if(AccountInfoInteger(ACCOUNT_LEVERAGE) < 30) { Print("CUETO - ERROR: APALANCAMIENTO_BAJO. Pon 1:100."); return false; }
@@ -244,14 +328,16 @@ double OnTester()                          // al final de la prueba: una línea 
          if(j >= 0)
          {
             net[j] += r; double pp = (HistoryDealGetDouble(d, DEAL_PRICE) - px[j]) * dir[j] / 0.1, pct = bb[j] > 0 ? 100 * net[j] / bb[j] : 0;
-            pips += pp; if(net[j] > 0) w++; if(pct < peor) peor = pct; if(pct < -1.5 * 0.35) mal++;
+            pips += pp; if(net[j] > 0) w++; if(pct < peor) peor = pct; if(pct < -1.5 * 0.25) mal++;
             Print("CUETO - OP ", TimeToString(ti[j]), " ", dir[j] == 1 ? "compra" : "venta", " ", vol[j], " lotes de ", px[j], " a ", HistoryDealGetDouble(d, DEAL_PRICE), " = ", DoubleToString(pp, 0), " pips; $", DoubleToString(net[j], 2), " (", DoubleToString(pct, 2), " % del saldo)");
          }
       }
       bal += r;
    }
    Print("CUETO - RESUMEN GFT_USTEC: ", n, " operaciones; ganadoras ", n > 0 ? DoubleToString(100.0 * w / n, 0) : "0", " %; saldo final ", DoubleToString(bal, 2), "; peor caida ", DoubleToString(TesterStatistics(STAT_EQUITY_DDREL_PERCENT), 1),
-         " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -0.35 %)");
-   Print("CUETO - VEREDICTO: ", mal == 0 ? "lotes correctos" : "HAY " + IntegerToString(mal) + " OPERACIONES QUE PERDIERON MAS DE LO PREVISTO: revisar datos o lote");
+         " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -0.25 %)");
+   string mo = Motivo(); if(mo != "") Print("CUETO - DETALLE: ", mo);
+   if(n == 0) Print("CUETO - VEREDICTO: 0 OPERACIONES. La linea DETALLE dice por que. Mandame estas lineas.");
+   else Print("CUETO - VEREDICTO: ", mal == 0 ? "lotes correctos" : "HAY " + IntegerToString(mal) + " OPERACIONES QUE PERDIERON MAS DE LO PREVISTO: revisar datos o lote");
    return bal;
 }
