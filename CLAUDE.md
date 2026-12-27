@@ -73,8 +73,10 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
 - **UN BOT POR MERCADO Y POR CARTERA (decisión del usuario, 26 dic 2026, manda sobre lo anterior)**, paquete `descargas/CUETO_BOTS`:
   - Real: `CC_USTEC` 2 % (`mql5/CC_Sesion.mq5`: fuerza de la sesión de NY fuera de la zona normal de 14 días, a favor de la media de 20;
     95 al año, +0.11R, t 2.5; H1 2016-2022 sin usar también gana) + `CC_US500` 3 % (`CC_Diario.mq5`, RSI(2), t 2.4) + `CC_ORO` 1 % desde $5K +
-    `CC_BTC` 3 %. 163 operaciones al año. Nov 2022 - dic 2026 desde $2,500: $17,579, caída 10.6 %.
-  - GFT: `GFT_USTEC` 0.35 % + `GFT_ORO` 0.35 % + `GFT_BTC` 0.25 % (suma < 1 %): 140 al año, +0.15R, t 3.8, caída 2.7 %: PASA.
+    `CC_BTC` 3 %. 163 operaciones al año. Nov 2022 - dic 2026 desde $2,500: $12,206, caída 18.2 % (corregido el 27 dic: la prueba de BTC
+    contaba ventas simultáneas que el bot no abre; `investigacion/diario/btc_fiel.py`: 17 al año, +0.30R, t 2.2; las cifras BTC anteriores quedan anuladas).
+    Oro confirmado en MT5 por el usuario 2020-2026: 319 operaciones, +0.16R, t 3.4, 58 % ganadoras.
+  - GFT: `GFT_USTEC` 0.35 % + `GFT_ORO` 0.35 % + `GFT_BTC` 0.25 % (suma < 1 %): 138 al año, +0.14R, t 3.5, caída 3.0 %: PASA.
   - Plata: fuera; se probaron más de 80 variantes y ninguna gana. El objetivo del usuario es de unas 160 operaciones al año por cartera.
   - Todo bot nuevo se entrega solo si sus señales coinciden una a una con la prueba (`investigacion/diario`).
 - **FVG a FVG RECHAZADO (26 dic 2026, manda sobre todo lo que lo mencione aquí)**: `fibfvg/ciclo.py` descartaba las velas que tocan entrada

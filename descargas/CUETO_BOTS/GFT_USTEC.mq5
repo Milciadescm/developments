@@ -123,8 +123,8 @@ bool SesionCorta(datetime ny)                  // festivos y medias sesiones de 
    if(m == 6 && (d == 19 || (d == 18 && w == 5) || (d == 20 && w == 1))) return true;
    if(m == 7 && (d == 3 || d == 4 || (d == 5 && w == 1))) return true;
    if(m == 9 && d == NDia(y, 9, 1, 1)) return true;
-   if(m == 11 && (d == NDia(y, 11, 4, 4) || d == NDia(y, 11, 4, 4) + 1)) return true;
-   if(m == 12 && (d == 24 || d == 25 || d == 26 && w == 1)) return true;
+   if(m == 11 && (d == NDia(y, 11, 4, 4) || d == (NDia(y, 11, 4, 4) + 1))) return true;
+   if(m == 12 && (d == 24 || d == 25 || (d == 26 && w == 1))) return true;
    return false;
 }
 
