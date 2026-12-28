@@ -21,13 +21,13 @@ A mano: `1 minute OHLC`, 1:100, Parámetros -> botón derecho -> Valores por def
 | `REAL/CC_US500` | US500 M15 | 457 | 42 % | 1 % | $196,859 | 12.5 % | Probador y demo |
 | `REAL/CC_PLATA` | XAGUSD H1 | 53 | 47 % | 0.5 % por capa | $115,741 | 6.1 % | Probador y demo |
 | `GFT/GFT_USTEC` | USTEC M15 | 380 | 40 % | 0.25 % | $117,549 | 3.8 % | cartera |
-| `GFT/GFT_ORO` | XAUUSD M15 | 193 | 53 % | 0.35 % | $110,241 | 2.4 % | cartera |
+| `GFT/GFT_ORO` | XAUUSD M15 | 319 (2020-2026) | - | 0.60 %, 0.30 % tras caer 3 % | 2025-2026: unos $108,900 | 4 % | a prueba |
 | `GFT/GFT_BTC` | BTCUSD H1 | hasta 67 | 57 % | 0.25 % | $105,177 | 1.0 % | cartera |
 | `GFT/GFT_US500` | US500 M15 | 384 | 37 % | 0.10 % | $106,320 | 1.5 % | Probador y demo |
 
 - No hay GFT de plata: ninguna versión que cierre en 24 horas pasó los controles.
 - **Nunca pongas un `CC_` en GFT**: mantienen posiciones varios días y arriesgan más.
-- No subas el riesgo de los `GFT_`: juntos suman 0.95 % y el tope abierto es 1 %.
+- `GFT_ORO` va al 0.60 %: ponlo solo o con `GFT_USTEC` (suman 0.85 %). Con BTC o US500 además se pasaría cerca o por encima del 1 % abierto.
 - US500 y USTEC ganan y pierden casi los mismos días (correlación 0.90).
 - `CC_US500` y `GFT_US500` leen el Nasdaq; `CC_PLATA` lee el oro. Los `CC_` de USTEC, US500 y plata necesitan una cuenta hedging.
 - Oro y BTC: caída en operaciones cerradas; los demás, con las posiciones abiertas.

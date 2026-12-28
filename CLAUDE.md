@@ -101,7 +101,9 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
     también da 0; con mínimo de $1 por punto hacen 170 y 174 y sale el retroceso diario. Falta saber el servidor y la Especificación de sus símbolos,
     sobre todo en la cuenta GFT. Con $2,500 en ese MT5 no se podría operar USTEC, US500 ni BTC. No subir el riesgo para esquivar el mínimo.
   - Riesgo de GFT_ORO (`investigacion/diario/riesgo_oro_gft.py`, 319 operaciones MT5 2020-2026): 0.35 % caída 2.3 %, 5 retiros $11,003; 0.45 % 3.0 %, 6 = $15,088,
-    quema estimada a 5 años 2.1 %; 0.60 % 12.8 %. Propuesto 0.45 % (sin US500, para no pasar del 1 % abierto); pendiente de que el usuario decida.
+    quema estimada a 5 años 2.1 %; 0.60 % 12.8 %. DECISIÓN del usuario (28 dic 2026): probar
+    GFT_ORO al 0.60 % aceptando el riesgo, solo o con GFT_USTEC (no con BTC ni US500: tope de 1 % abierto). Se añadió un freno: si la cuenta cae 3 % desde
+    su máximo, 0.30 % (`AMDFrenoPct`, `freno_oro_gft_ea.py`): quema a 5 años 2.8 % en vez de 12.1 %, 9 retiros $23,230. Falta su prueba en MT5.
   - Avisador de retiros `mql5/CC_Retiros.mq5` (28 dic 2026; `AVISO_RETIROS_GFT` y `AVISO_RETIROS_REAL`): no opera, solo avisa. GFT: regla
     `colchon1000`. Real: 30 % de la ganancia nueva de cada mes (propuesta, pendiente de decisión del usuario; hoy manda la bola de nieve).
   - Cuentas GFT (`investigacion/diario/cuentas_por_mercado.py`): mejor el mismo grupo de bots en cada cuenta que un mercado por cuenta (3 cuentas:

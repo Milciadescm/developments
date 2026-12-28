@@ -17,7 +17,7 @@ BOTS = {
     "CC_BTC": ("CC_Mezcla", "BTC", dict(RiskProfile="BTC", SymbolsToTrade="CHART", UseDailySetups="false", UseH4Setups="false", Magic="7714670", BSLRiskPct="3.0", DDBrakeRiskPct="0.6"), "BTCUSD", 3.0, 1.0),
     "GFT_USTEC": ("CC_Sesion", None, dict(RiskPct="0.25", LimiteCaidaPct="5", LimiteDiaPct="2", Magic="7714903"), "USTEC,NAS100,US100,NDX100", 0.25, 0.1),
     "GFT_US500": ("CC_Sesion", None, dict(RiskPct="0.10", SenalSimbolo="USTEC,NAS100,US100,NDX100", LimiteCaidaPct="5", LimiteDiaPct="2", Magic="7714904"), "US500,SPX500,SP500,US.500", 0.1, 0.1),
-    "GFT_ORO": ("CC_M1_Asistente", "UltimateC_XAUUSD_AMD_M15", dict(AMDRiskPct="0.35", Magic="7714901"), "XAUUSD,GOLD", 0.35, 0.1),
+    "GFT_ORO": ("CC_M1_Asistente", "UltimateC_XAUUSD_AMD_M15", dict(AMDRiskPct="0.60", AMDFrenoPct="3.0", AMDFrenoRiskPct="0.30", Magic="7714901"), "XAUUSD,GOLD", 0.6, 0.1),
     "GFT_BTC": ("CC_Mezcla", "BTC", dict(RiskProfile="GFT-BTC", SymbolsToTrade="CHART", UseDailySetups="false", UseH4Setups="false", Magic="7714902", RiskPct="0.25",
                 BSLRiskPct="0.25", BSLNoWeekend="true", StartBalance="100000", CompoundOnBalance="false", MinLotIfBelow="false", MaxLossPct="6", TrailOnEquity="true",
                 DailyLossPct="3", MaxOpenRiskPct="1", BrakeAfterLosses="0", DDBrakePct="0"), "BTCUSD", 0.25, 1.0),

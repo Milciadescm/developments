@@ -66,8 +66,10 @@ input int       WindowHoursAfterWait = 24;      // tiempo para entrar después d
 input double    BufferATR       = 0.10;         // colchón del stop = spread + esta fracción del ATR diario de 14 días
 input double    BreakevenAtR    = 0;            // 0 = no mover el stop (como la prueba); 1 = breakeven en +1R
 input int       MaxHoldDays     = 5;            // salida por tiempo (como la prueba)
-input double    AMDRiskPct      = 0.35;          // CC-AMD: % del saldo por operación (probado 1 % y 2 %)
+input double    AMDRiskPct      = 0.60;          // CC-AMD: % del saldo por operación (probado 1 % y 2 %)
 input double    AMDTargetR      = 2.0;          // CC-AMD: objetivo en R (probado 2R)
+input double    AMDFrenoPct     = 3.0;            // CC-AMD: freno: si la cuenta cae este % desde su máximo (0 = apagado)...
+input double    AMDFrenoRiskPct = 0.30;         // ...el riesgo baja a este % hasta que se recupere
 input bool      AMDUseBias      = true;         // CC-AMD: solo a favor del sesgo semanal y diario (probado)
 input double    AMDGoldMinBalance = 5000;       // CC-AMD: en oro solo con la cuenta >= este saldo (regla de cuentas pequeñas)
 input double    OrigenRiskPct   = 0.5;          // Origen: % del saldo por operación (Billetera 2)
@@ -419,6 +421,32 @@ int BiasD()
    return c[0] > m ? 1 : c[0] < m ? -1 : 0;
 }
 bool IsGold() { string u = S; StringToUpper(u); return StringFind(u, "XAU") == 0 || StringFind(u, "GOLD") == 0; }
+// --- freno: caída del saldo desde su máximo, en %. Un retiro o depósito mueve también el máximo (no cuenta como caída)
+double CaidaPct(const double &v[], const bool &mov[], int n)
+{
+   double b = 0, pk = 0;
+   for(int i = 0; i < n; i++) { b += v[i]; if(mov[i]) pk += v[i]; pk = MathMax(pk, b); }
+   return pk > 0 ? 100.0 * (pk - b) / pk : 0;
+}
+// --- fin del freno
+double RiesgoAMD()
+{
+   if(AMDFrenoPct <= 0 || AMDFrenoRiskPct >= AMDRiskPct) return AMDRiskPct;
+   if(!HistorySelect(0, TimeCurrent() + 86400)) return AMDFrenoRiskPct;      // sin historial: lo prudente
+   int n = HistoryDealsTotal(); double v[]; bool mov[];
+   ArrayResize(v, n); ArrayResize(mov, n);
+   for(int i = 0; i < n; i++)
+   {
+      ulong d = HistoryDealGetTicket(i);
+      long tipo = HistoryDealGetInteger(d, DEAL_TYPE);
+      v[i] = HistoryDealGetDouble(d, DEAL_PROFIT) + HistoryDealGetDouble(d, DEAL_SWAP) + HistoryDealGetDouble(d, DEAL_COMMISSION) + HistoryDealGetDouble(d, DEAL_FEE);
+      mov[i] = tipo == DEAL_TYPE_BALANCE || tipo == DEAL_TYPE_CREDIT;
+   }
+   double c = CaidaPct(v, mov, n);
+   if(c < AMDFrenoPct) return AMDRiskPct;
+   Print("FRENO: la cuenta va ", DoubleToString(c, 2), " % bajo su maximo; riesgo ", DoubleToString(AMDFrenoRiskPct, 2), " %");
+   return AMDFrenoRiskPct;
+}
 void AMDLogic()
 {
    datetime ny = ServerToNY(TimeTradeServer());
@@ -467,8 +495,8 @@ void AMDLogic()
    double sp = SymbolInfoInteger(S, SYMBOL_SPREAD) * SymbolInfoDouble(S, SYMBOL_POINT);
    if(dist <= 2 * sp) { Say("AMD SIN JUGADA", "stop demasiado cerca del precio"); return; }
    double tp = NormalizeDouble(e + dir * AMDTargetR * dist, dg);
-   double lots = LotsFor(S, AccountInfoDouble(ACCOUNT_BALANCE) * AMDRiskPct / 100.0, dist);
-   if(lots <= 0) { Say("AMD SIN JUGADA", StringFormat("0.01 lote arriesga más de %.2f %% (stop %.1f pips)", AMDRiskPct, Pips(dist))); return; }
+   double riesgo = RiesgoAMD(), lots = LotsFor(S, AccountInfoDouble(ACCOUNT_BALANCE) * riesgo / 100.0, dist);
+   if(lots <= 0) { Say("AMD SIN JUGADA", StringFormat("0.01 lote arriesga más de %.2f %% (stop %.1f pips)", riesgo, Pips(dist))); return; }
    trade.SetExpertMagicNumber(Magic); trade.SetDeviationInPoints(30);
    bool ok = dir == 1 ? trade.Buy(lots, S, 0, stop, tp, "CC-AMD") : trade.Sell(lots, S, 0, stop, tp, "CC-AMD");
    if(!ok) { Say("ERROR", StringFormat("orden rechazada: %d %s", trade.ResultRetcode(), trade.ResultRetcodeDescription())); return; }
@@ -959,14 +987,14 @@ double OnTester()                          // al final de la prueba: una línea 
          if(j >= 0)
          {
             net[j] += r; double pp = (HistoryDealGetDouble(d, DEAL_PRICE) - px[j]) * dir[j] / 0.1, pct = bb[j] > 0 ? 100 * net[j] / bb[j] : 0;
-            pips += pp; if(net[j] > 0) w++; if(pct < peor) peor = pct; if(pct < -1.5 * 0.35) mal++;
+            pips += pp; if(net[j] > 0) w++; if(pct < peor) peor = pct; if(pct < -1.5 * 0.6) mal++;
             Print("CUETO - OP ", TimeToString(ti[j]), " ", dir[j] == 1 ? "compra" : "venta", " ", vol[j], " lotes de ", px[j], " a ", HistoryDealGetDouble(d, DEAL_PRICE), " = ", DoubleToString(pp, 0), " pips; $", DoubleToString(net[j], 2), " (", DoubleToString(pct, 2), " % del saldo)");
          }
       }
       bal += r;
    }
    Print("CUETO - RESUMEN GFT_ORO: ", n, " operaciones; ganadoras ", n > 0 ? DoubleToString(100.0 * w / n, 0) : "0", " %; saldo final ", DoubleToString(bal, 2), "; peor caida ", DoubleToString(TesterStatistics(STAT_EQUITY_DDREL_PERCENT), 1),
-         " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -0.35 %)");
+         " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -0.6 %)");
    string mo = Motivo(); if(mo != "") Print("CUETO - DETALLE: ", mo);
    if(n == 0) Print("CUETO - VEREDICTO: 0 OPERACIONES. La linea DETALLE dice por que. Mandame estas lineas.");
    else Print("CUETO - VEREDICTO: ", mal == 0 ? "lotes correctos" : "HAY " + IntegerToString(mal) + " OPERACIONES QUE PERDIERON MAS DE LO PREVISTO: revisar datos o lote");
