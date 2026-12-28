@@ -96,7 +96,12 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
     Especificación (`investigacion/diario/btc_lote_minimo.py`): GFT_BTC 2020-2025 hace 12 operaciones en vez de 74 y CC_BTC con $2,500 no
     abriría ninguna. Si se confirma, hay que rehacer las carteras y la proyección que incluyen BTC.
   - Segunda tanda MT5 del usuario (2025-2026, $100,000): CC_USTEC $136,677, CC_US500 $127,921; 85 de 87 y 89 de 91 días iguales al simulador, pero
-    sin ninguna operación del retroceso diario (el simulador hace 35 y 34): causa por encontrar (pedir línea DETALLE y pestaña Inputs).
+    sin ninguna operación del retroceso diario. CAUSA: el MT5 del usuario tiene un mínimo de $10 por punto en USTEC y US500 (y 1 BTC).
+  - Tercera tanda (GFT, 28 dic 2026): GFT_ORO $105,090, caída flotante 1.7 %. GFT_USTEC, GFT_US500 y GFT_BTC, 0 operaciones: con ese mínimo el simulador
+    también da 0; con mínimo de $1 por punto hacen 170 y 174 y sale el retroceso diario. Falta saber el servidor y la Especificación de sus símbolos,
+    sobre todo en la cuenta GFT. Con $2,500 en ese MT5 no se podría operar USTEC, US500 ni BTC. No subir el riesgo para esquivar el mínimo.
+  - Riesgo de GFT_ORO (`investigacion/diario/riesgo_oro_gft.py`, 319 operaciones MT5 2020-2026): 0.35 % caída 2.3 %, 5 retiros $11,003; 0.45 % 3.0 %, 6 = $15,088,
+    quema estimada a 5 años 2.1 %; 0.60 % 12.8 %. Propuesto 0.45 % (sin US500, para no pasar del 1 % abierto); pendiente de que el usuario decida.
   - Avisador de retiros `mql5/CC_Retiros.mq5` (28 dic 2026; `AVISO_RETIROS_GFT` y `AVISO_RETIROS_REAL`): no opera, solo avisa. GFT: regla
     `colchon1000`. Real: 30 % de la ganancia nueva de cada mes (propuesta, pendiente de decisión del usuario; hoy manda la bola de nieve).
   - Cuentas GFT (`investigacion/diario/cuentas_por_mercado.py`): mejor el mismo grupo de bots en cada cuenta que un mercado por cuenta (3 cuentas:
