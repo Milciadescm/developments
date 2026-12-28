@@ -91,6 +91,10 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
     `GFT/` (USTEC, US500, oro, BTC); `CUETO_PRUEBAS` ya no existe. La cartera sigue siendo USTEC, oro y BTC. `GFT_US500` 0.10 % (sesión con la
     señal del Nasdaq): 384 operaciones, caída 1.5 %; sumado a GFT no da más retiros (8 = $20,285 frente a $21,965). GFT de plata: 24 h o menos
     no pasa ninguna versión (`investigacion/diario/gft_us500_plata.py`); no se entrega.
+  - Primeros resultados del usuario en MT5 (28 dic 2026, desde 2025): plata 25 operaciones, $117,085, caída 4.5 % (simulador: 24, $114,660); oro
+    93 de 96 operaciones iguales. BTC: las gráficas encajan con un lote mínimo de 1.00 en su BTCUSD (no 0.01), por confirmar en
+    Especificación (`investigacion/diario/btc_lote_minimo.py`): GFT_BTC 2020-2025 hace 12 operaciones en vez de 74 y CC_BTC con $2,500 no
+    abriría ninguna. Si se confirma, hay que rehacer las carteras y la proyección que incluyen BTC.
   - Regla del usuario (27 dic 2026): nunca recomendar que se deje de buscar un bot rentable de plata, US500 o USTEC; se sigue probando.
     Los resultados se siguen contando completos, también cuando un intento falla.
   - Todo bot se ejecuta completo en `investigacion/diario/mt5sim.py` antes de entregarlo y dice por qué no opera (línea DETALLE).
