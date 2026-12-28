@@ -1,5 +1,5 @@
 ﻿//+------------------------------------------------------------------+
-//|  Cueto & Co. - CC_ORO: valores ya puestos, no necesita preset. Grafico: XAUUSD
+//|  Cueto & Co. - GFT_ORO: valores ya puestos, no necesita preset. Grafico: XAUUSD
 //|  Cueto & Co. - asistente de ejecución de las reglas manuales     |
 //|  CC-M1 (docs/CC-M1_REGLAS.md).                                   |
 //|                                                                  |
@@ -66,7 +66,7 @@ input int       WindowHoursAfterWait = 24;      // tiempo para entrar después d
 input double    BufferATR       = 0.10;         // colchón del stop = spread + esta fracción del ATR diario de 14 días
 input double    BreakevenAtR    = 0;            // 0 = no mover el stop (como la prueba); 1 = breakeven en +1R
 input int       MaxHoldDays     = 5;            // salida por tiempo (como la prueba)
-input double    AMDRiskPct      = 1.0;          // CC-AMD: % del saldo por operación (probado 1 % y 2 %)
+input double    AMDRiskPct      = 0.35;          // CC-AMD: % del saldo por operación (probado 1 % y 2 %)
 input double    AMDTargetR      = 2.0;          // CC-AMD: objetivo en R (probado 2R)
 input bool      AMDUseBias      = true;         // CC-AMD: solo a favor del sesgo semanal y diario (probado)
 input double    AMDGoldMinBalance = 5000;       // CC-AMD: en oro solo con la cuenta >= este saldo (regla de cuentas pequeñas)
@@ -89,7 +89,7 @@ input int       ServerGMTOffset = 99;           // horas del servidor sobre GMT 
 input bool      WriteLog        = true;
 input bool      ShowPanel       = true;
 input bool      ResetPlan       = false;        // poner true una vez para reiniciar el estado del plan
-input long      Magic           = 7714612;
+input long      Magic           = 7714901;
 
 string   S;
 double   PIPSZ = 0.1;
@@ -926,10 +926,10 @@ bool CuetoOK()
    string u = _Symbol; string p[]; StringToUpper(u); bool ok = false;
    int k = StringSplit("XAUUSD,GOLD", ',', p);
    for(int i = 0; i < k; i++) if(StringFind(u, p[i]) == 0) ok = true;
-   if(!ok) { string m = "CC_ORO: grafico equivocado (" + _Symbol + "). Este bot solo va en XAUUSD,GOLD."; Print("CUETO - ERROR: ", m); Alert(m); return false; }
+   if(!ok) { string m = "GFT_ORO: grafico equivocado (" + _Symbol + "). Este bot solo va en XAUUSD,GOLD."; Print("CUETO - ERROR: ", m); Alert(m); return false; }
    if(MQLInfoInteger(MQL_TESTER))
    {
-      Print("CUETO - INICIO CC_ORO (paquete 5) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
+      Print("CUETO - INICIO GFT_ORO (paquete 6) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
             "; contrato ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), "; tick ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE), " vale ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE),
             "; $ por punto de precio usado ", MoneyPerPrice(_Symbol));
       if(AccountInfoInteger(ACCOUNT_LEVERAGE) < 30) { Print("CUETO - ERROR: APALANCAMIENTO_BAJO. Pon 1:100."); return false; }
@@ -959,14 +959,14 @@ double OnTester()                          // al final de la prueba: una línea 
          if(j >= 0)
          {
             net[j] += r; double pp = (HistoryDealGetDouble(d, DEAL_PRICE) - px[j]) * dir[j] / 0.1, pct = bb[j] > 0 ? 100 * net[j] / bb[j] : 0;
-            pips += pp; if(net[j] > 0) w++; if(pct < peor) peor = pct; if(pct < -1.5 * 1.0) mal++;
+            pips += pp; if(net[j] > 0) w++; if(pct < peor) peor = pct; if(pct < -1.5 * 0.35) mal++;
             Print("CUETO - OP ", TimeToString(ti[j]), " ", dir[j] == 1 ? "compra" : "venta", " ", vol[j], " lotes de ", px[j], " a ", HistoryDealGetDouble(d, DEAL_PRICE), " = ", DoubleToString(pp, 0), " pips; $", DoubleToString(net[j], 2), " (", DoubleToString(pct, 2), " % del saldo)");
          }
       }
       bal += r;
    }
-   Print("CUETO - RESUMEN CC_ORO: ", n, " operaciones; ganadoras ", n > 0 ? DoubleToString(100.0 * w / n, 0) : "0", " %; saldo final ", DoubleToString(bal, 2), "; peor caida ", DoubleToString(TesterStatistics(STAT_EQUITY_DDREL_PERCENT), 1),
-         " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -1.0 %)");
+   Print("CUETO - RESUMEN GFT_ORO: ", n, " operaciones; ganadoras ", n > 0 ? DoubleToString(100.0 * w / n, 0) : "0", " %; saldo final ", DoubleToString(bal, 2), "; peor caida ", DoubleToString(TesterStatistics(STAT_EQUITY_DDREL_PERCENT), 1),
+         " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -0.35 %)");
    string mo = Motivo(); if(mo != "") Print("CUETO - DETALLE: ", mo);
    if(n == 0) Print("CUETO - VEREDICTO: 0 OPERACIONES. La linea DETALLE dice por que. Mandame estas lineas.");
    else Print("CUETO - VEREDICTO: ", mal == 0 ? "lotes correctos" : "HAY " + IntegerToString(mal) + " OPERACIONES QUE PERDIERON MAS DE LO PREVISTO: revisar datos o lote");

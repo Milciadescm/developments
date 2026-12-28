@@ -1,4 +1,4 @@
-# Cueto & Co. - un bot por mercado: compila y corre las pruebas de esta carpeta en el Probador de MT5.
+# Cueto & Co. - un bot por mercado: compila y corre las pruebas de las carpetas REAL y GFT en el Probador de MT5.
 # No pide ni guarda contrasenas. No cierra programas: si MT5 esta abierto, espera a que lo cierres tu.
 # (texto sin acentos a proposito: Windows PowerShell 5 los muestra mal)
 param([string]$Hasta = "2026.12.04", [int]$Deposito = 100000,
@@ -25,10 +25,11 @@ function Limpiar($m) {
   $v += @(Get-ChildItem (Join-Path $base "Tester/$($m.Hash)") -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $script:propios })
   $i = 0; foreach ($f in $v) { $i++; Move-Item $f.FullName (Join-Path $a "$($i)_$($f.Name)") -Force }
 }
+function Fuente($nombre) { foreach ($d in @("REAL", "GFT")) { $f = Join-Path $aqui "$d/$nombre.mq5"; if (Test-Path $f) { return $f } }; return $null }
 function Compilar($m, $nombre) {
   $dest = Join-Path $m.Datos "MQL5/Experts/CuetoCo"; New-Item -ItemType Directory -Force $dest | Out-Null
   $src = Join-Path $dest "$nombre.mq5"; $ex5 = Join-Path $dest "$nombre.ex5"; $log = Join-Path $dest "$nombre.log"
-  Copy-Item (Join-Path $aqui "$nombre.mq5") $src -Force
+  Copy-Item (Fuente $nombre) $src -Force
   if (Test-Path $ex5) { Remove-Item $ex5 }
   $med = Join-Path $m.Inst "MetaEditor64.exe"
   if (-not (Test-Path $med)) { throw "No encuentro MetaEditor64.exe en $($m.Inst)" }
@@ -81,8 +82,8 @@ try {
   Write-Host "MT5: $($m.Inst)"
   while (@(Get-Process terminal64 -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $m.Exe }).Count -gt 0) {
     Read-Host "MT5 esta abierto. Cierralo tu (los bots de la demo se paran mientras tanto) y pulsa Enter" | Out-Null }
-  $pruebas = @(@("CC_USTEC", $SimboloNQ, "M15", "2022.11.01"), @("CC_US500", $SimboloSP, "M15", "2022.11.01"), @("GFT_USTEC", $SimboloNQ, "M15", "2022.11.01"), @("CC_PLATA", $SimboloPlata, "H1", "2022.11.01"),
-    @("CC_BTC", $SimboloBTC, "H1", "2022.11.01"), @("GFT_BTC", $SimboloBTC, "H1", "2022.11.01"), @("CC_ORO", $SimboloOro, "M15", "2022.11.01"), @("GFT_ORO", $SimboloOro, "M15", "2022.11.01")) | Where-Object { Test-Path (Join-Path $aqui "$($_[0]).mq5") }
+  $pruebas = @(@("CC_USTEC", $SimboloNQ, "M15", "2022.11.01"), @("CC_US500", $SimboloSP, "M15", "2022.11.01"), @("GFT_USTEC", $SimboloNQ, "M15", "2022.11.01"), @("GFT_US500", $SimboloSP, "M15", "2022.11.01"), @("CC_PLATA", $SimboloPlata, "H1", "2022.11.01"),
+    @("CC_BTC", $SimboloBTC, "H1", "2022.11.01"), @("GFT_BTC", $SimboloBTC, "H1", "2022.11.01"), @("CC_ORO", $SimboloOro, "M15", "2022.11.01"), @("GFT_ORO", $SimboloOro, "M15", "2022.11.01")) | Where-Object { Fuente $_[0] }
   Limpiar $m
   foreach ($p in $pruebas) { Compilar $m $p[0] }
   $fallo = $false

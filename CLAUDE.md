@@ -87,6 +87,10 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
     `CC_US500` con la señal del Nasdaq (`SenalSimbolo`): sesión +0.14R, t 2.2, 1,730 pips al año con el retroceso diario, correlación 0.90 con USTEC,
     con el doble de coste t 1.2; `CC_PLATA` por capas (hasta 3, stop que sube 2.5 ATR): 743 pips al año desde nov 2022, unos 74 al año en 2013-2024;
     entrar al azar con el mismo filtro del oro da casi lo mismo (p 0.30).
+  - Paquete 6 (28 dic 2026, a petición del usuario): un solo paquete `descargas/CUETO_BOTS` con `REAL/` (USTEC, US500, oro, BTC, plata) y
+    `GFT/` (USTEC, US500, oro, BTC); `CUETO_PRUEBAS` ya no existe. La cartera sigue siendo USTEC, oro y BTC. `GFT_US500` 0.10 % (sesión con la
+    señal del Nasdaq): 384 operaciones, caída 1.5 %; sumado a GFT no da más retiros (8 = $20,285 frente a $21,965). GFT de plata: 24 h o menos
+    no pasa ninguna versión (`investigacion/diario/gft_us500_plata.py`); no se entrega.
   - Regla del usuario (27 dic 2026): nunca recomendar que se deje de buscar un bot rentable de plata, US500 o USTEC; se sigue probando.
     Los resultados se siguen contando completos, también cuando un intento falla.
   - Todo bot se ejecuta completo en `investigacion/diario/mt5sim.py` antes de entregarlo y dice por qué no opera (línea DETALLE).

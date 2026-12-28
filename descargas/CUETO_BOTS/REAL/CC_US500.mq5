@@ -1,5 +1,5 @@
 ﻿//+------------------------------------------------------------------+
-//|  Cueto & Co. - GFT_USTEC: valores ya puestos, no necesita preset. Grafico: USTEC
+//|  Cueto & Co. - CC_US500: valores ya puestos, no necesita preset. Grafico: US500
 //|  Fuerza de la sesion de Nueva York, 9:30-16:00, velas M15.        |
 //|  Zona normal = apertura (o cierre de ayer) +/- Mult x movimiento  |
 //|     medio de los 14 dias anteriores a esa misma hora.             |
@@ -19,19 +19,19 @@
 #include <Trade/Trade.mqh>
 CTrade trade;
 
-input double RiskPct       = 0.25;       // % del saldo por operacion
+input double RiskPct       = 1.0;       // % del saldo por operacion
 input double Mult          = 1.5;       // ancho de la zona normal
 input double StopRango     = 0.25;      // stop = esta parte del rango medio de la sesion
-input string SenalSimbolo  = "";        // mercado que da la senal ("" = el del grafico); lista de nombres posibles
+input string SenalSimbolo  = "USTEC,NAS100,US100,NDX100";        // mercado que da la senal ("" = el del grafico); lista de nombres posibles
 input int    HorasServidor = 7;         // servidor menos Nueva York (IC = 7 todo el anio)
-input double LimiteCaidaPct = 5;        // fondeo: no abre si el saldo cae este % desde el maximo de la cuenta (0 = apagado)
-input double LimiteDiaPct  = 2;         // fondeo: no abre si hoy ya perdio este % (0 = apagado)
-input double DiarioRiskPct = 0;         // retroceso diario: % por operacion (0 = apagado; dura varios dias, NO usar en fondeo)
+input double LimiteCaidaPct = 0;        // fondeo: no abre si el saldo cae este % desde el maximo de la cuenta (0 = apagado)
+input double LimiteDiaPct  = 0;         // fondeo: no abre si hoy ya perdio este % (0 = apagado)
+input double DiarioRiskPct = 1.0;         // retroceso diario: % por operacion (0 = apagado; dura varios dias, NO usar en fondeo)
 input double DiarioRSIMax  = 25;        // retroceso diario: RSI(2) por debajo de esto
 input double DiarioIBSMax  = 0.3;       // retroceso diario: cierre en esta parte baja del rango del dia
 input double DiarioStopATR = 2.0;       // retroceso diario: stop en ATR(20)
-input bool   DiarioSalidaAlto = false;  // retroceso diario: true = sale con cierre sobre el alto de ayer; false = sobre la media de 5
-input long   Magic         = 7714903;
+input bool   DiarioSalidaAlto = true;  // retroceso diario: true = sale con cierre sobre el alto de ayer; false = sobre la media de 5
+input long   Magic         = 7714821;
 
 #define VELAS 3600
 datetime vela = 0;                      // ultima vela M15 ya evaluada
@@ -326,12 +326,12 @@ void OnTick()
 bool CuetoOK()
 {
    string u = _Symbol; string p[]; StringToUpper(u); bool ok = false;
-   int k = StringSplit("USTEC,NAS100,US100,NDX100", ',', p);
+   int k = StringSplit("US500,SPX500,SP500,US.500", ',', p);
    for(int i = 0; i < k; i++) if(StringFind(u, p[i]) == 0) ok = true;
-   if(!ok) { string m = "GFT_USTEC: grafico equivocado (" + _Symbol + "). Este bot solo va en USTEC,NAS100,US100,NDX100."; Print("CUETO - ERROR: ", m); Alert(m); return false; }
+   if(!ok) { string m = "CC_US500: grafico equivocado (" + _Symbol + "). Este bot solo va en US500,SPX500,SP500,US.500."; Print("CUETO - ERROR: ", m); Alert(m); return false; }
    if(MQLInfoInteger(MQL_TESTER))
    {
-      Print("CUETO - INICIO GFT_USTEC (paquete 5) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
+      Print("CUETO - INICIO CC_US500 (paquete 6) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
             "; contrato ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), "; tick ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE), " vale ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE),
             "; $ por punto de precio usado ", MoneyPerPrice(_Symbol));
       if(AccountInfoInteger(ACCOUNT_LEVERAGE) < 30) { Print("CUETO - ERROR: APALANCAMIENTO_BAJO. Pon 1:100."); return false; }
@@ -361,14 +361,14 @@ double OnTester()                          // al final de la prueba: una línea 
          if(j >= 0)
          {
             net[j] += r; double pp = (HistoryDealGetDouble(d, DEAL_PRICE) - px[j]) * dir[j] / 0.1, pct = bb[j] > 0 ? 100 * net[j] / bb[j] : 0;
-            pips += pp; if(net[j] > 0) w++; if(pct < peor) peor = pct; if(pct < -1.5 * 0.25) mal++;
+            pips += pp; if(net[j] > 0) w++; if(pct < peor) peor = pct; if(pct < -1.5 * 1.0) mal++;
             Print("CUETO - OP ", TimeToString(ti[j]), " ", dir[j] == 1 ? "compra" : "venta", " ", vol[j], " lotes de ", px[j], " a ", HistoryDealGetDouble(d, DEAL_PRICE), " = ", DoubleToString(pp, 0), " pips; $", DoubleToString(net[j], 2), " (", DoubleToString(pct, 2), " % del saldo)");
          }
       }
       bal += r;
    }
-   Print("CUETO - RESUMEN GFT_USTEC: ", n, " operaciones; ganadoras ", n > 0 ? DoubleToString(100.0 * w / n, 0) : "0", " %; saldo final ", DoubleToString(bal, 2), "; peor caida ", DoubleToString(TesterStatistics(STAT_EQUITY_DDREL_PERCENT), 1),
-         " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -0.25 %)");
+   Print("CUETO - RESUMEN CC_US500: ", n, " operaciones; ganadoras ", n > 0 ? DoubleToString(100.0 * w / n, 0) : "0", " %; saldo final ", DoubleToString(bal, 2), "; peor caida ", DoubleToString(TesterStatistics(STAT_EQUITY_DDREL_PERCENT), 1),
+         " %; peor operacion ", DoubleToString(peor, 2), " % del saldo (normal hasta -1.0 %)");
    string mo = Motivo(); if(mo != "") Print("CUETO - DETALLE: ", mo);
    if(n == 0) Print("CUETO - VEREDICTO: 0 OPERACIONES. La linea DETALLE dice por que. Mandame estas lineas.");
    else Print("CUETO - VEREDICTO: ", mal == 0 ? "lotes correctos" : "HAY " + IntegerToString(mal) + " OPERACIONES QUE PERDIERON MAS DE LO PREVISTO: revisar datos o lote");

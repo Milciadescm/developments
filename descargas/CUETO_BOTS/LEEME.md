@@ -1,19 +1,33 @@
-# CUETO_BOTS versión 5 (27 dic 2026): USTEC, oro y BTC
+# CUETO_BOTS paquete 6 (28 dic 2026): un bot por mercado, REAL y GFT
 
-**Antes de empezar borra la carpeta `MQL5/Experts/CuetoCo`.** Los valores van dentro de cada bot: no cargues presets.
+## Antes de borrar los bots viejos
+1. Mira la pestaña Operaciones de cada MT5. Si hay posiciones u órdenes de un bot, anótalas: al quitar el bot, **la posición sigue abierta** y nadie la gestiona.
+2. Decide tú si las cierras o las dejas con su stop.
+3. Quita los bots de los gráficos, cierra MT5 y borra `MQL5/Experts/CuetoCo` y los `CC_`, `GFT_` y `FibFVG_` antiguos de `MQL5/Experts`.
 
-1. Extrae todo el zip y cierra MT5.
-2. Doble clic en `PROBAR.bat`: compila y prueba los seis con $100,000.
-3. Manda una captura de la ventana final. Si un bot no opera, `DETALLE` dice por qué.
+## Probar
+1. Extrae todo el zip, con MT5 cerrado.
+2. Doble clic en `PROBAR.bat`: compila y prueba los nueve con $100,000.
+3. Manda una captura de la ventana final (`RESUMEN`, `DETALLE`, `VEREDICTO`).
 
-| Bot | Gráfico | Operaciones | Ganadoras | Riesgo | Final con $100,000 | Peor caída |
-|---|---|---|---|---|---|---|
-| `CC_USTEC` | USTEC M15 | 454 | 46 % | 1.5 % | $293,843 | 18.6 % |
-| `CC_ORO` | XAUUSD M15 | 193 | 53 % | 1 % | $131,385 | 6.6 % |
-| `CC_BTC` | BTCUSD H1 | 67 | 57 % | 3 % | $176,860 | 11.5 % |
-| `GFT_USTEC` | USTEC M15 | 380 | 40 % | 0.25 % | $117,549 | 3.8 % |
-| `GFT_ORO` | XAUUSD M15 | 193 | 53 % | 0.35 % | $110,241 | 2.4 % |
-| `GFT_BTC` | BTCUSD H1 | hasta 67 | 57 % | 0.25 % | $105,177 | 1.0 % |
+A mano: `1 minute OHLC`, 1:100, Parámetros -> botón derecho -> Valores por defecto. En el Diario debe poner `paquete 6`.
 
-Hipotético, 2022.11.01 - 2026.12.04. `CC_` = cuenta real, `GFT_` = fondeo de $100K; no los mezcles.
-`CC_USTEC` necesita una cuenta hedging. Oro y BTC: caída en operaciones cerradas; USTEC, con las posiciones abiertas.
+## Lo que debería salir (hipotético, 2022.11.01 - 2026.12.04, $100,000)
+| Bot | Gráfico | Operaciones | Ganadoras | Riesgo | Saldo final | Peor caída | Estado |
+|---|---|---|---|---|---|---|---|
+| `REAL/CC_USTEC` | USTEC M15 | 454 | 46 % | 1.5 % | $293,843 | 18.6 % | cartera |
+| `REAL/CC_ORO` | XAUUSD M15 | 193 | 53 % | 1 % | $131,385 | 6.6 % | cartera, desde $5,000 |
+| `REAL/CC_BTC` | BTCUSD H1 | 67 | 57 % | 3 % | $176,860 | 11.5 % | cartera |
+| `REAL/CC_US500` | US500 M15 | 457 | 42 % | 1 % | $196,859 | 12.5 % | Probador y demo |
+| `REAL/CC_PLATA` | XAGUSD H1 | 53 | 47 % | 0.5 % por capa | $115,741 | 6.1 % | Probador y demo |
+| `GFT/GFT_USTEC` | USTEC M15 | 380 | 40 % | 0.25 % | $117,549 | 3.8 % | cartera |
+| `GFT/GFT_ORO` | XAUUSD M15 | 193 | 53 % | 0.35 % | $110,241 | 2.4 % | cartera |
+| `GFT/GFT_BTC` | BTCUSD H1 | hasta 67 | 57 % | 0.25 % | $105,177 | 1.0 % | cartera |
+| `GFT/GFT_US500` | US500 M15 | 384 | 37 % | 0.10 % | $106,320 | 1.5 % | Probador y demo |
+
+- No hay GFT de plata: ninguna versión que cierre en 24 horas pasó los controles.
+- **Nunca pongas un `CC_` en GFT**: mantienen posiciones varios días y arriesgan más.
+- No subas el riesgo de los `GFT_`: juntos suman 0.95 % y el tope abierto es 1 %.
+- US500 y USTEC ganan y pierden casi los mismos días (correlación 0.90).
+- `CC_US500` y `GFT_US500` leen el Nasdaq; `CC_PLATA` lee el oro. Los `CC_` de USTEC, US500 y plata necesitan una cuenta hedging.
+- Oro y BTC: caída en operaciones cerradas; los demás, con las posiciones abiertas.
