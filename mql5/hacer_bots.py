@@ -101,3 +101,9 @@ for nom, (ea, base, cambios, pref, riesgo, pip) in BOTS.items():
     L = (s.rstrip() + "\n" + x).split("\n"); i = next(q for q, l in enumerate(L) if l.startswith("//|"))
     L[i] = f"//|  Cueto & Co. - {nom}: valores ya puestos, no necesita preset. Grafico: {pref.split(',')[0]}"
     open(os.path.join(DEST, "GFT" if nom.startswith("GFT_") else "REAL", f"{nom}.mq5"), "w", encoding="utf-8-sig", newline="\r\n").write("\n".join(L))
+
+# avisador de retiros: no opera; uno por cartera con su modo ya puesto
+s = open(os.path.join(REPO, "mql5/CC_Retiros.mq5"), encoding="utf-8").read()
+for d, f, v in (("GFT", "AVISO_RETIROS_GFT", "true"), ("REAL", "AVISO_RETIROS_REAL", "false")):
+    t, n = re.subn(r"(input bool\s+EsFondeo\s*=\s*)true", rf"\g<1>{v}", s); assert n == 1
+    open(os.path.join(DEST, d, f"{f}.mq5"), "w", encoding="utf-8-sig", newline="\r\n").write(t)

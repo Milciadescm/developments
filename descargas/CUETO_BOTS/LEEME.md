@@ -31,3 +31,7 @@ A mano: `1 minute OHLC`, 1:100, Parámetros -> botón derecho -> Valores por def
 - US500 y USTEC ganan y pierden casi los mismos días (correlación 0.90).
 - `CC_US500` y `GFT_US500` leen el Nasdaq; `CC_PLATA` lee el oro. Los `CC_` de USTEC, US500 y plata necesitan una cuenta hedging.
 - Oro y BTC: caída en operaciones cerradas; los demás, con las posiciones abiertas.
+
+## Avisador de retiros (no opera)
+`GFT/AVISO_RETIROS_GFT` y `REAL/AVISO_RETIROS_REAL`: uno por cuenta, en un gráfico aparte. Ábrelo en MetaEditor, pulsa F7 y arrástralo al gráfico.
+Avisa en pantalla y, si pones tu MetaQuotes ID en Opciones -> Notificaciones, en el teléfono. No sirve en el Probador.
