@@ -1,4 +1,4 @@
-# CUETO_BOTS paquete 6 (28 dic 2026): un bot por mercado, REAL y GFT
+# CUETO_BOTS paquete 7 (29 dic 2026): un bot por mercado, REAL y GFT
 
 ## Antes de borrar los bots viejos
 1. Mira la pestaña Operaciones de cada MT5. Si hay posiciones u órdenes de un bot, anótalas: al quitar el bot, **la posición sigue abierta** y nadie la gestiona.
@@ -10,7 +10,13 @@
 2. Doble clic en `PROBAR.bat`: compila y prueba los nueve con $100,000.
 3. Manda una captura de la ventana final (`RESUMEN`, `DETALLE`, `VEREDICTO`).
 
-A mano: `1 minute OHLC`, 1:100, Parámetros -> botón derecho -> Valores por defecto. En el Diario debe poner `paquete 6`.
+A mano: `1 minute OHLC`, 1:100, Parámetros -> botón derecho -> Valores por defecto. En el Diario debe poner `paquete 7`.
+
+## Cómo saber si un bot está activo en el gráfico
+- Todos muestran un panel arriba a la izquierda. En USTEC, US500 y plata la primera línea dice `ACTIVO` o el motivo por el que no puede operar.
+- `CC_ORO` debe decir `riesgo 1.00 %` y `CC_BTC`, `BSL BTC 3.00% encendido`. Si sale otro número, hay una versión o unos valores viejos.
+- El panel de USTEC, US500, plata y BTC muestra también el lote mínimo del bróker.
+- El paquete 7 solo cambia los paneles: entradas y salidas son las mismas del paquete 6.
 
 ## Lo que debería salir (hipotético, 2022.11.01 - 2026.12.04, $100,000)
 | Bot | Gráfico | Operaciones | Ganadoras | Riesgo | Saldo final | Peor caída | Estado |

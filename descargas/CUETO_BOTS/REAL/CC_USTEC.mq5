@@ -14,7 +14,7 @@
 //|     abierto por la noche. Prueba: investigacion/diario/n2.py      |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.30"
+#property version   "1.31"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -34,6 +34,7 @@ input bool   DiarioSalidaAlto = false;  // retroceso diario: true = sale con cie
 input long   Magic         = 7714811;
 
 #define VELAS 3600
+datetime pVela = 0; int pSenal = 0;         // solo para el panel
 datetime vela = 0;                      // ultima vela M15 ya evaluada
 bool tenia = false;                     // habia posicion al evaluar la vela anterior
 double maximo = 0, saldoDia = 0; long diaSaldo = 0;
@@ -246,6 +247,46 @@ bool Frenado()
    if(LimiteDiaPct > 0 && e < saldoDia * (1.0 - LimiteDiaPct / 100.0)) return true;
    return false;
 }
+//=============================================================== panel: solo informa, no decide nada
+string CabezaPanel(string nombre, string riesgo)
+{
+   string p = "";
+   if(TerminalInfoInteger(TERMINAL_CONNECTED) == 0) p = "SIN CONEXION con el broker";
+   else if(TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) == 0) p = "NO PUEDE OPERAR: enciende Algo Trading";
+   else if(MQLInfoInteger(MQL_TRADE_ALLOWED) == 0) p = "NO PUEDE OPERAR: marca Allow Algo Trading en las propiedades del bot (F7)";
+   else if(AccountInfoInteger(ACCOUNT_TRADE_ALLOWED) == 0 || AccountInfoInteger(ACCOUNT_TRADE_EXPERT) == 0) p = "NO PUEDE OPERAR: la cuenta no permite bots";
+   else p = "ACTIVO";
+   return nombre + "  |  " + _Symbol + "  |  " + p + "\nRiesgo: " + riesgo + "\nLote minimo " + DoubleToString(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), 2) + ", paso " + DoubleToString(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP), 2)
+        + "; 1 lote = $" + DoubleToString(MoneyPerPrice(_Symbol), 2) + " por punto de precio\n";
+}
+void Panel()
+{
+   datetime ahora = TimeCurrent(), ny = ahora - HorasServidor * 3600;
+   int minu = (int)((ny % 86400) / 60);
+   string t = CabezaPanel("CC_USTEC (paquete 7)", DoubleToString(RiskPct, 2) + " % sesion" + (DiarioRiskPct > 0 ? " + " + DoubleToString(DiarioRiskPct, 2) + " % retroceso diario" : ""));
+   int velas = Bars(fuente, PERIOD_M15);
+   t += "Hora NY " + TimeToString(ny, TIME_DATE | TIME_MINUTES) + "; senal de " + fuente + "; velas M15 " + IntegerToString(velas) + (velas < 2500 ? " (FALTAN: hacen falta 2500)" : " (bien)") + "\n";
+   string e = "";
+   if(MiPosicion(Magic) > 0) e = "OPERACION ABIERTA; cierra como tarde a las 15:59 NY";
+   else if(SesionCorta(ny)) e = "hoy no abre (fin de semana, festivo o media sesion)";
+   else if(minu < 570) e = "espera la apertura de las 9:30 NY";
+   else if(minu < 930) e = "vigilando: decide al cerrar cada vela de 15 minutos";
+   else e = "sesion terminada; vuelve en la proxima, a las 9:30 NY";
+   t += "Sesion: " + e + "\n";
+   if(pVela > 0) t += "Ultima vela revisada " + TimeToString(pVela - HorasServidor * 3600, TIME_DATE | TIME_MINUTES) + " NY: " + (pSenal > 0 ? "senal de compra" : pSenal < 0 ? "senal de venta" : "sin senal") + "\n";
+   if(DiarioRiskPct > 0)
+   {
+      datetime hoy = iTime(_Symbol, PERIOD_D1, 0);
+      string q = "pendiente de revisar hoy";
+      if(hoy > 0 && hechoD == hoy) q = "revisado hoy, sin compra abierta";
+      if(MiPosicion(Magic + 1) > 0) q = "COMPRA ABIERTA";
+      t += "Retroceso diario: " + q + "\n";
+   }
+   t += "Desde que se cargo: " + Motivo();
+   Comment(t);
+}
+void OnTimer() { Panel(); }
+void OnDeinit(const int r) { EventKillTimer(); Comment(""); }
 int OnInit()
 {
    if(!CuetoOK()) return INIT_PARAMETERS_INCORRECT;
@@ -254,6 +295,7 @@ int OnInit()
    trade.SetDeviationInPoints(100);
    if(DiarioRiskPct > 0 && AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING) { Print("CUETO - ERROR: hace falta una cuenta hedging (cobertura)."); return INIT_FAILED; }
    if(!BuscaFuente()) return INIT_FAILED;
+   if(!MQLInfoInteger(MQL_TESTER)) { EventSetTimer(5); Panel(); }
    return INIT_SUCCEEDED;
 }
 void OnTick()
@@ -296,6 +338,7 @@ void OnTick()
    int senal; bool salL, salS; double rk;
    if(!Evaluar(r, n, HorasServidor * 3600, senal, salL, salS, rk)) return;
    if(nx > 0) { double nada; if(!Evaluar(x, nx, HorasServidor * 3600, senal, salL, salS, nada)) return; }     // senal y salida del otro mercado; rk se queda
+   pVela = v0; pSenal = senal;
    if(pos > 0)
    {
       PositionSelectByTicket(pos);
@@ -331,7 +374,7 @@ bool CuetoOK()
    if(!ok) { string m = "CC_USTEC: grafico equivocado (" + _Symbol + "). Este bot solo va en USTEC,NAS100,US100,NDX100."; Print("CUETO - ERROR: ", m); Alert(m); return false; }
    if(MQLInfoInteger(MQL_TESTER))
    {
-      Print("CUETO - INICIO CC_USTEC (paquete 6) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
+      Print("CUETO - INICIO CC_USTEC (paquete 7) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
             "; contrato ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), "; tick ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE), " vale ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE),
             "; $ por punto de precio usado ", MoneyPerPrice(_Symbol));
       if(AccountInfoInteger(ACCOUNT_LEVERAGE) < 30) { Print("CUETO - ERROR: APALANCAMIENTO_BAJO. Pon 1:100."); return false; }

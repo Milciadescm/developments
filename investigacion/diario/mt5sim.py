@@ -27,7 +27,8 @@ void TimeToStruct(datetime x,MqlDateTime&o){time_t q=x;struct tm t;gmtime_r(&q,&
 int StringLen(string s){return s.size();} string StringSubstr(string s,int a,int n=-1){return a>=(int)s.size()?"":s.substr(a,n<0?string::npos:n);} void StringToUpper(string&s){for(auto&c:s)c=toupper(c);} int StringFind(string a,string b){auto p=a.find(b);return p==string::npos?-1:(int)p;}
 int StringSplit(string s,char c,vector<string>&o){o.clear();stringstream q(s);string x;while(getline(q,x,c))o.push_back(x);return o.size();}
 template<class T> void ArrayResize(vector<T>&v,int n){v.resize(n);} template<class T> void ArraySetAsSeries(vector<T>&,bool){} int INICIA=0;
-bool SymbolSelect(string,bool){return true;} datetime TimeCurrent(){return AHORA;} long MQLInfoInteger(int){return 1;}
+enum{MQL_TRADE_ALLOWED=2,TERMINAL_TRADE_ALLOWED=1,TERMINAL_CONNECTED=2,ACCOUNT_TRADE_ALLOWED=101,ACCOUNT_TRADE_EXPERT=102,TIME_DATE=1,TIME_MINUTES=2}; long TerminalInfoInteger(int){return 1;} void EventSetTimer(int){} void EventKillTimer(){} string TimeToString(datetime t,int){return TimeToString(t);} string COMENT; void Comment(string s){COMENT=s;}
+bool SymbolSelect(string,bool){return true;} datetime TimeCurrent(){return AHORA;} long MQLInfoInteger(int k){return k==MQL_TESTER&&getenv("PANEL")?0:1;}   // PANEL=1: como en un grafico en vivo
 double NormalizeDouble(double x,int d){double k=pow(10,d);return round(x*k)/k;}
 double SymbolInfoDouble(string,int k){switch(k){case SYMBOL_ASK:return ASK;case SYMBOL_BID:return BID;case SYMBOL_TRADE_TICK_SIZE:return .01;case SYMBOL_TRADE_TICK_VALUE:case SYMBOL_TRADE_TICK_VALUE_LOSS:return .01*TV;case SYMBOL_VOLUME_STEP:case SYMBOL_VOLUME_MIN:return VMIN;case SYMBOL_VOLUME_MAX:return 250;default:return 1;}}
 double Eq(){double e=BAL;for(auto&p:P)e+=Pl(p);return e;}
@@ -48,6 +49,7 @@ datetime iTime(string,int p,int){auto&v=p==PERIOD_D1?D1:M15;size_t c=cnt(v);retu
 double PositionGetDouble(int k){return k==POSITION_SL?SEL.sl:SEL.px;}
 int CopyRates(string sy,int p,int ini,int n,vector<MqlRates>&o){auto&v=sy!=_Symbol?G1:p==PERIOD_D1?D1:M15;long f=(long)cnt(v)-ini;long a=max(0L,f-n);if(f<=0)return -1;o.assign(v.begin()+a,v.begin()+f);return o.size();}
 int CopyRates(string sy,int p,datetime h,int n,vector<MqlRates>&o){auto&v=sy!=_Symbol?G1:p==PERIOD_D1?D1:M15;datetime t=min(h,AHORA);long f=upper_bound(v.begin(),v.end(),t,[](datetime a,const MqlRates&b){return a<b.time;})-v.begin();long a=max(0L,f-n);if(f<=0)return -1;o.assign(v.begin()+a,v.begin()+f);return o.size();}
+int Bars(string sy,int p){return cnt(sy!=_Symbol?G1:p==PERIOD_D1?D1:M15);}
 bool HistorySelect(datetime,datetime){return true;} int HistoryDealsTotal(){return DL.size()+1;} ulong HistoryDealGetTicket(int i){return i;} double DEP;
 double HistoryDealGetDouble(ulong i,int k){if(i==0)return k==DEAL_PROFIT?DEP:0;auto&d=DL[i-1];return k==DEAL_PROFIT?d.pr:k==DEAL_PRICE?d.px:k==DEAL_VOLUME?d.v:0;}
 long HistoryDealGetInteger(ulong i,int k){if(i==0)return k==DEAL_TYPE?2:0;auto&d=DL[i-1];return k==DEAL_ENTRY?d.e:k==DEAL_TYPE?d.ty:k==DEAL_TIME?d.t:(long)d.id;}
@@ -60,11 +62,12 @@ int main(int c,char**a){_Symbol=a[2];datetime des=atol(a[3]);BAL=DEP=PEAK=atof(a
  if(getenv("G1")){ifstream g(getenv("G1"));while(g>>r.time>>k>>r.open>>k>>r.high>>k>>r.low>>k>>r.close)G1.push_back(r);} if(getenv("D1")){vector<MqlRates>q;ifstream g(getenv("D1"));while(g>>r.time>>k>>r.open>>k>>r.high>>k>>r.low>>k>>r.close)if(r.time<D1[0].time)q.push_back(r);D1.insert(D1.begin(),q.begin(),q.end());} if(getenv("DIG"))_Digits=atoi(getenv("DIG"));
  size_t i=0;while(i<M15.size()&&M15[i].time<des)i++;AHORA=M15[i].time;ASK=(BID=M15[i].open)+SPR;int z=OnInit();if(z){Print("OnInit fallo ",z);return 1;}
  for(;i<M15.size();i++){auto&x=M15[i];bool up=x.close>=x.open;long g=paso*60;tick(x.time,x.open,true);if(getenv("APERTURA"))continue;tick(x.time+g/3,up?x.low:x.high);tick(x.time+g*2/3,up?x.high:x.low);tick(x.time+g-1,x.close);}
- while(!P.empty())cierra(0,BID);OnTester();}
+ if(getenv("PANEL")){OnTimer();cout<<"PANEL\n"<<COMENT<<"\n";}while(!P.empty())cierra(0,BID);OnTester();}
 '''
 def construir(src):
     s=open(src,encoding='utf-8-sig').read().replace('\r',''); s=re.sub(r'^#(property|include).*$','',s,flags=re.M); s=re.sub(r'^input ','',s,flags=re.M)
     s=re.sub(r'(\w+)\s*&(\w+)\[\]',r'vector<\1> &\2',s); s=re.sub(r'\b(MqlRates|string|double|int|ulong|datetime) (\w+)\[\];',r'vector<\1> \2;',s)
+    if 'void OnTimer()' not in s: s+='\nvoid OnTimer(){}\n'
     prot='\n'.join(f'{m[1]} {m[2]}({m[3]});' for m in re.finditer(r'^(bool|double|int|void|string|ulong)\s+(\w+)\(([^)]*)\)\s*\n?(?=\{)',s,flags=re.M))
     c=PRE+prot+'\n'+s+MAIN; h='/tmp/claude-0/s/006726243663/scratchpad/mt/'+hashlib.md5(c.encode()).hexdigest()[:10]
     if not os.path.exists(h):

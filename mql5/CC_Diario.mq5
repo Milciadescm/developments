@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//|  CC_Diario.mq5 v1.30 (27 dic 2026) - Cueto & Co.                  |
+//|  CC_Diario.mq5 v1.31 (27 dic 2026) - Cueto & Co.                  |
 //|  Solo compras, una posicion, velas diarias CERRADAS del broker.   |
 //|  RetrocesoRSI=true  (USTEC, US500): cierre sobre la media de 200  |
 //|     dias y RSI(2) < RSIMax -> compra; sale cuando el cierre pasa  |
@@ -15,7 +15,7 @@
 //|  es para la cuenta REAL, no para GFT (24 h). fibfvg/diario.py     |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.30"
+#property version   "1.31"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -178,6 +178,36 @@ void Decidir()
    if(trade.Buy(lots, _Symbol, 0, sl, 0, "CC_Diario")) { hecho = hoy; Print("COMPRA ", lots, " lotes en ", _Symbol, " a ", ask, ", stop ", sl); }
    else { cRech++; ultRech = trade.ResultRetcodeDescription(); if(cRech <= 5) Print("ORDEN RECHAZADA: ", ultRech); }
 }
+//=============================================================== panel: solo informa, no decide nada
+string CabezaPanel(string nombre, string riesgo)
+{
+   string p = "";
+   if(TerminalInfoInteger(TERMINAL_CONNECTED) == 0) p = "SIN CONEXION con el broker";
+   else if(TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) == 0) p = "NO PUEDE OPERAR: enciende Algo Trading";
+   else if(MQLInfoInteger(MQL_TRADE_ALLOWED) == 0) p = "NO PUEDE OPERAR: marca Allow Algo Trading en las propiedades del bot (F7)";
+   else if(AccountInfoInteger(ACCOUNT_TRADE_ALLOWED) == 0 || AccountInfoInteger(ACCOUNT_TRADE_EXPERT) == 0) p = "NO PUEDE OPERAR: la cuenta no permite bots";
+   else p = "ACTIVO";
+   return nombre + "  |  " + _Symbol + "  |  " + p + "\nRiesgo: " + riesgo + "\nLote minimo " + DoubleToString(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), 2) + ", paso " + DoubleToString(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP), 2)
+        + "; 1 lote = $" + DoubleToString(MoneyPerPrice(_Symbol), 2) + " por punto de precio\n";
+}
+void Panel()
+{
+   string t = CabezaPanel("DIARIO", DoubleToString(RiskPct, 2) + " % por capa, hasta " + IntegerToString(MaxCapas));
+   datetime hoy = iTime(_Symbol, PERIOD_D1, 0);
+   int velas = Bars(_Symbol, PERIOD_D1), capas = 0;
+   for(int k = PositionsTotal() - 1; k >= 0; k--)
+   {
+      ulong pos = PositionGetTicket(k);
+      if(PositionSelectByTicket(pos) && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == Magic) capas++;
+   }
+   t += "Hora del servidor " + TimeToString(TimeCurrent(), TIME_DATE | TIME_MINUTES) + "; velas diarias " + IntegerToString(velas) + (velas < 211 ? " (FALTAN: hacen falta 211)" : " (bien)") + "\n";
+   t += "Posiciones abiertas: " + IntegerToString(capas) + " de " + IntegerToString(MaxCapas) + "\n";
+   t += "Decision de hoy: " + (hoy > 0 && hecho == hoy ? "tomada; vuelve a revisar manana" : "pendiente (una vez al dia, desde las " + IntegerToString(HoraServidor) + ":00 del servidor)") + "\n";
+   t += "Desde que se cargo: " + Motivo();
+   Comment(t);
+}
+void OnTimer() { Panel(); }
+void OnDeinit(const int r) { EventKillTimer(); Comment(""); }
 int OnInit()
 {
    trade.SetExpertMagicNumber(Magic);
@@ -185,6 +215,7 @@ int OnInit()
    trade.SetDeviationInPoints(100);
    if(MaxCapas > 1 && AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING) { Print("CUETO - ERROR: hace falta una cuenta hedging (cobertura)."); return INIT_FAILED; }
    if(FiltroSimbolo != "") SymbolSelect(FiltroSimbolo + (StringLen(_Symbol) > 6 ? StringSubstr(_Symbol, 6) : ""), true);
+   if(!MQLInfoInteger(MQL_TESTER)) { EventSetTimer(5); Panel(); }
    return INIT_SUCCEEDED;
 }
 void OnTick()

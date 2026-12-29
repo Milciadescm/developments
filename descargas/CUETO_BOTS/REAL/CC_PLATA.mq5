@@ -15,7 +15,7 @@
 //|  es para la cuenta REAL, no para GFT (24 h). fibfvg/diario.py     |
 //+------------------------------------------------------------------+
 #property copyright "Cueto & Co."
-#property version   "1.30"
+#property version   "1.31"
 #property strict
 #include <Trade/Trade.mqh>
 CTrade trade;
@@ -178,6 +178,36 @@ void Decidir()
    if(trade.Buy(lots, _Symbol, 0, sl, 0, "CC_Diario")) { hecho = hoy; Print("COMPRA ", lots, " lotes en ", _Symbol, " a ", ask, ", stop ", sl); }
    else { cRech++; ultRech = trade.ResultRetcodeDescription(); if(cRech <= 5) Print("ORDEN RECHAZADA: ", ultRech); }
 }
+//=============================================================== panel: solo informa, no decide nada
+string CabezaPanel(string nombre, string riesgo)
+{
+   string p = "";
+   if(TerminalInfoInteger(TERMINAL_CONNECTED) == 0) p = "SIN CONEXION con el broker";
+   else if(TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) == 0) p = "NO PUEDE OPERAR: enciende Algo Trading";
+   else if(MQLInfoInteger(MQL_TRADE_ALLOWED) == 0) p = "NO PUEDE OPERAR: marca Allow Algo Trading en las propiedades del bot (F7)";
+   else if(AccountInfoInteger(ACCOUNT_TRADE_ALLOWED) == 0 || AccountInfoInteger(ACCOUNT_TRADE_EXPERT) == 0) p = "NO PUEDE OPERAR: la cuenta no permite bots";
+   else p = "ACTIVO";
+   return nombre + "  |  " + _Symbol + "  |  " + p + "\nRiesgo: " + riesgo + "\nLote minimo " + DoubleToString(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN), 2) + ", paso " + DoubleToString(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP), 2)
+        + "; 1 lote = $" + DoubleToString(MoneyPerPrice(_Symbol), 2) + " por punto de precio\n";
+}
+void Panel()
+{
+   string t = CabezaPanel("CC_PLATA (paquete 7)", DoubleToString(RiskPct, 2) + " % por capa, hasta " + IntegerToString(MaxCapas));
+   datetime hoy = iTime(_Symbol, PERIOD_D1, 0);
+   int velas = Bars(_Symbol, PERIOD_D1), capas = 0;
+   for(int k = PositionsTotal() - 1; k >= 0; k--)
+   {
+      ulong pos = PositionGetTicket(k);
+      if(PositionSelectByTicket(pos) && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == Magic) capas++;
+   }
+   t += "Hora del servidor " + TimeToString(TimeCurrent(), TIME_DATE | TIME_MINUTES) + "; velas diarias " + IntegerToString(velas) + (velas < 211 ? " (FALTAN: hacen falta 211)" : " (bien)") + "\n";
+   t += "Posiciones abiertas: " + IntegerToString(capas) + " de " + IntegerToString(MaxCapas) + "\n";
+   t += "Decision de hoy: " + (hoy > 0 && hecho == hoy ? "tomada; vuelve a revisar manana" : "pendiente (una vez al dia, desde las " + IntegerToString(HoraServidor) + ":00 del servidor)") + "\n";
+   t += "Desde que se cargo: " + Motivo();
+   Comment(t);
+}
+void OnTimer() { Panel(); }
+void OnDeinit(const int r) { EventKillTimer(); Comment(""); }
 int OnInit()
 {
    if(!CuetoOK()) return INIT_PARAMETERS_INCORRECT;
@@ -186,6 +216,7 @@ int OnInit()
    trade.SetDeviationInPoints(100);
    if(MaxCapas > 1 && AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING) { Print("CUETO - ERROR: hace falta una cuenta hedging (cobertura)."); return INIT_FAILED; }
    if(FiltroSimbolo != "") SymbolSelect(FiltroSimbolo + (StringLen(_Symbol) > 6 ? StringSubstr(_Symbol, 6) : ""), true);
+   if(!MQLInfoInteger(MQL_TESTER)) { EventSetTimer(5); Panel(); }
    return INIT_SUCCEEDED;
 }
 void OnTick()
@@ -206,7 +237,7 @@ bool CuetoOK()
    if(!ok) { string m = "CC_PLATA: grafico equivocado (" + _Symbol + "). Este bot solo va en XAGUSD,SILVER."; Print("CUETO - ERROR: ", m); Alert(m); return false; }
    if(MQLInfoInteger(MQL_TESTER))
    {
-      Print("CUETO - INICIO CC_PLATA (paquete 6) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
+      Print("CUETO - INICIO CC_PLATA (paquete 7) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
             "; contrato ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), "; tick ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE), " vale ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE),
             "; $ por punto de precio usado ", MoneyPerPrice(_Symbol));
       if(AccountInfoInteger(ACCOUNT_LEVERAGE) < 30) { Print("CUETO - ERROR: APALANCAMIENTO_BAJO. Pon 1:100."); return false; }

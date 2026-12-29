@@ -32,7 +32,7 @@ bool CuetoOK()
    if(!ok) { string m = "@NOM@: grafico equivocado (" + _Symbol + "). Este bot solo va en @PREF@."; Print("CUETO - ERROR: ", m); Alert(m); return false; }
    if(MQLInfoInteger(MQL_TESTER))
    {
-      Print("CUETO - INICIO @NOM@ (paquete 6) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
+      Print("CUETO - INICIO @NOM@ (paquete 7) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
             "; contrato ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), "; tick ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE), " vale ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE),
             "; $ por punto de precio usado ", MoneyPerPrice(_Symbol));
       if(AccountInfoInteger(ACCOUNT_LEVERAGE) < 30) { Print("CUETO - ERROR: APALANCAMIENTO_BAJO. Pon 1:100."); return false; }
@@ -98,6 +98,7 @@ for nom, (ea, base, cambios, pref, riesgo, pip) in BOTS.items():
     x = EXTRA
     if "string Motivo()" not in s: x = x.replace("bool CuetoOK()", 'string Motivo() { return ""; }\nbool CuetoOK()', 1)
     for a, b in (("@PREF@", pref), ("@NOM@", nom), ("@PIP@", str(pip)), ("@RIESGO@", str(riesgo))): x = x.replace(a, b)
+    s = re.sub(r'CabezaPanel\("(SESION NY|DIARIO)"', f'CabezaPanel("{nom} (paquete 7)"', s)
     L = (s.rstrip() + "\n" + x).split("\n"); i = next(q for q, l in enumerate(L) if l.startswith("//|"))
     L[i] = f"//|  Cueto & Co. - {nom}: valores ya puestos, no necesita preset. Grafico: {pref.split(',')[0]}"
     open(os.path.join(DEST, "GFT" if nom.startswith("GFT_") else "REAL", f"{nom}.mq5"), "w", encoding="utf-8-sig", newline="\r\n").write("\n".join(L))

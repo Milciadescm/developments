@@ -895,7 +895,7 @@ void OnTradeTransaction(const MqlTradeTransaction &tr, const MqlTradeRequest &rq
 //=============================================================== panel
 void Panel()
 {
-   string t = StringFormat("CC Mezcla (Bot 24 h + BSL BTC %.2f%%) |", BSLRiskPct);
+   string t = StringFormat("CC Mezcla | BSL BTC %.2f%% %s | Bot 24 h %s |", BSLRiskPct, UseBSL ? "encendido" : "apagado", UseDailySetups || UseH4Setups ? "encendido" : "apagado");
    t += StringFormat(" | %s | risk %.2f%% (now %.2f%%) | entries %02d-%02d NY%s\n", RiskProfile, RiskPct, EffRiskPct(), EntryFromHourNY, EntryToHourNY, halted ? " | HALTED" : "");
    t += StringFormat("virtual balance %.2f  equity %.2f  peak %.2f  drawdown %.2f%% (bot line %.1f%%)\n", VBal(), VEq(), Peak(), DDpct(), MaxLossPct - GuardBufferPct);
    t += StringFormat("open stop-risk %.2f  room %.2f\n%s\n", OpenRisk(), Room(), Stats());
@@ -905,6 +905,7 @@ void Panel()
       t += StringFormat("%-10s %s  open A:%d B:%d  bias W %d / M %d\n", s, MarketOpen(s) ? "open  " : "closed", a, b, Bias(s, PERIOD_W1, 4), Bias(s, PERIOD_MN1, 6));
    }
    if(NS == 0) t += "!! NINGUN MERCADO ENCONTRADO: el bot no analiza nada. Revisa SymbolsToTrade y la pestana Expertos\n";
+   if(NS > 0) t += StringFormat("Lote minimo %.2f, paso %.2f; 1 lote = $%.2f por punto de precio\n", SymbolInfoDouble(Sym[0], SYMBOL_VOLUME_MIN), SymbolInfoDouble(Sym[0], SYMBOL_VOLUME_STEP), MoneyPerPrice(Sym[0]));
    t += xEstado + "\n";
    t += "log: MQL5\\Files\\" + LogName();
    Comment(t);
@@ -921,7 +922,7 @@ bool CuetoOK()
    if(!ok) { string m = "GFT_BTC: grafico equivocado (" + _Symbol + "). Este bot solo va en BTCUSD."; Print("CUETO - ERROR: ", m); Alert(m); return false; }
    if(MQLInfoInteger(MQL_TESTER))
    {
-      Print("CUETO - INICIO GFT_BTC (paquete 6) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
+      Print("CUETO - INICIO GFT_BTC (paquete 7) en ", _Symbol, "; deposito ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "; apalancamiento 1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
             "; contrato ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), "; tick ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE), " vale ", SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE),
             "; $ por punto de precio usado ", MoneyPerPrice(_Symbol));
       if(AccountInfoInteger(ACCOUNT_LEVERAGE) < 30) { Print("CUETO - ERROR: APALANCAMIENTO_BAJO. Pon 1:100."); return false; }
