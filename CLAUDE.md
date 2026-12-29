@@ -104,6 +104,9 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
     quema estimada a 5 años 2.1 %; 0.60 % 12.8 %. DECISIÓN del usuario (28 dic 2026): probar
     GFT_ORO al 0.60 % aceptando el riesgo, solo o con GFT_USTEC (no con BTC ni US500: tope de 1 % abierto). Se añadió un freno: si la cuenta cae 3 % desde
     su máximo, 0.30 % (`AMDFrenoPct`, `freno_oro_gft_ea.py`): quema a 5 años 2.8 % en vez de 12.1 %, 9 retiros $23,230. Falta su prueba en MT5.
+  - Cuenta real de $2,500 (29 dic 2026, `investigacion/diario/cuenta_2500.py`, con lote mínimo real): recomendado `CC_USTEC` + `CC_BTC` juntos, y `CC_ORO`
+    desde $5,000. Nov 2022 - dic 2026: $10,113, caída 14.1 %; un año: mediana $3,409, pierde 5 %. Exige mínimo de $0.10 por punto en USTEC y 0.01 BTC. Con los
+    mínimos vistos en el MT5 del usuario no se abre casi nada; con $1 por punto en índices, USTEC tampoco (solo US500 y BTC).
   - Avisador de retiros `mql5/CC_Retiros.mq5` (28 dic 2026; `AVISO_RETIROS_GFT` y `AVISO_RETIROS_REAL`): no opera, solo avisa. GFT: regla
     `colchon1000`. Real: 30 % de la ganancia nueva de cada mes (propuesta, pendiente de decisión del usuario; hoy manda la bola de nieve).
   - Cuentas GFT (`investigacion/diario/cuentas_por_mercado.py`): mejor el mismo grupo de bots en cada cuenta que un mercado por cuenta (3 cuentas:
