@@ -112,6 +112,9 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
     coste (t 7.7 en 60 días) no se repite en 14 días nuevos (t 0.4). Cesta de horas en BTC: con spread y swap no pasa. Falta Nasdaq en ticks.
   - Paquete 7 (29 dic 2026): USTEC, US500 y plata muestran panel (ACTIVO o motivo, lote mínimo, última revisión); la lógica no cambia (operaciones idénticas en
     `mt5sim.py`). Demo del usuario: ICMarketsInternational-Demo, hedging, $1,002,680; su CC_ORO mostraba 0.50 % (versión o valores viejos; el correcto es 1 %).
+  - Modelo del usuario "venta a la apertura de ayer" (31 dic 2026, `investigacion/diario/apertura_ayer.py`, `apertura_ayer2.py`): barrida de un máximo, venta y
+    objetivo en el número redondo junto a la apertura del día. Oro, nov 2022 - dic 2026: 474 variantes de venta, ninguna llega a t 2 (la mejor 1.2): NO PASA como bot.
+    Dato útil: tras un día como el 31 dic (cierre a 0.5-0.75 del rango sobre su apertura, 158 días) el nivel se toca al día siguiente el 23 % y en 5 días el 56 %.
   - Avisador de retiros `mql5/CC_Retiros.mq5` (28 dic 2026; `AVISO_RETIROS_GFT` y `AVISO_RETIROS_REAL`): no opera, solo avisa. GFT: regla
     `colchon1000`. Real: 30 % de la ganancia nueva de cada mes (propuesta, pendiente de decisión del usuario; hoy manda la bola de nieve).
   - Cuentas GFT (`investigacion/diario/cuentas_por_mercado.py`): mejor el mismo grupo de bots en cada cuenta que un mercado por cuenta (3 cuentas:
