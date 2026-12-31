@@ -115,10 +115,11 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
   - Modelo del usuario "venta a la apertura de ayer" (31 dic 2026, `investigacion/diario/apertura_ayer.py`, `apertura_ayer2.py`): barrida de un máximo, venta y
     objetivo en el número redondo junto a la apertura del día. Oro, nov 2022 - dic 2026: 474 variantes de venta, ninguna llega a t 2 (la mejor 1.2): NO PASA como bot.
     Dato útil: tras un día como el 31 dic (cierre a 0.5-0.75 del rango sobre su apertura, 158 días) el nivel se toca al día siguiente el 23 % y en 5 días el 56 %.
-  - Seller model del usuario con Killzone (31 dic 2026, `investigacion/diario/killzone_*.py`): CANDIDATO en oro, no aprobado. NYAM (9:30-11:00) supera el máximo de
+  - Seller model del usuario con Killzone (31 dic 2026, `investigacion/diario/killzone_*.py`): NO PASA (era candidato en oro). NYAM (9:30-11:00) supera el máximo de
     8:30-9:30 y falla; venta limitada al 79 % del rebote, stop sobre el máximo de NYAM, objetivo número redondo junto a la apertura de ayer, cierre a las 17:00:
-    76 operaciones, +0.42R, t 2.3, ambas mitades; elegido entre más de 600 variantes, falta confirmarlo en oro M15 2015-2022 (el usuario debe exportarlo;
-    PAXG no sirve, poco líquido). El filtro de 4 h no mejora; el Buyer model (espejo) da +0.15R, t 0.7; en US500 y USTEC la venta no pasa.
+    76 operaciones, +0.42R, t 2.3, ambas mitades; elegido entre más de 600 variantes, comprobado con los datos ya cargados, a petición del usuario:
+    en plata pierde (-0.50R, t -2.8); en oro H4 antes de nov 2022 la versión en velas de 4 h da -0.04R (462 operaciones); con 594 variantes, el azar da un
+    t así el 65 % de las veces; andando hacia adelante +0.13R, t 0.5. No se programa el bot; se sigue buscando con ejemplos marcados del usuario. El filtro de 4 h no mejora; el Buyer model (espejo) da +0.15R, t 0.7; en US500 y USTEC la venta no pasa.
   - Avisador de retiros `mql5/CC_Retiros.mq5` (28 dic 2026; `AVISO_RETIROS_GFT` y `AVISO_RETIROS_REAL`): no opera, solo avisa. GFT: regla
     `colchon1000`. Real: 30 % de la ganancia nueva de cada mes (propuesta, pendiente de decisión del usuario; hoy manda la bola de nieve).
   - Cuentas GFT (`investigacion/diario/cuentas_por_mercado.py`): mejor el mismo grupo de bots en cada cuenta que un mercado por cuenta (3 cuentas:
