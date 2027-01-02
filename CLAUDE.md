@@ -122,7 +122,9 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
     t así el 65 % de las veces; andando hacia adelante +0.13R, t 0.5. No se programa el bot; se sigue buscando con ejemplos marcados del usuario. El filtro de 4 h no mejora; el Buyer model (espejo) da +0.15R, t 0.7; en US500 y USTEC la venta no pasa.
   - Compra de BTC del usuario (2 ene 2027, `investigacion/diario/btc_compra_mss4h.py`, `btc_fin_de_semana.py`, Binance 1 h 2017-2027): comprar tras un MSS bajista de 4 h con
     FVG bajista encima y menos de 2 semanas: 384 casos, +0.01R, t 0.1 (bajo la media de 200: 221, +0.03R): NO PASA. El fin de semana va contra la semana el 51 % de las veces.
-    El panel de CC_BTC en su demo es de una versión anterior al paquete 7.
+    Escenario 50,301 o 43,000 (`btc_43000_o_50300.py`, 382 casos, 14 días): 45 % y 36 %; su stop en 45,990 salta antes que el objetivo el 76 %.
+    Demo del usuario (2 ene 2027): aceptó 0.17 BTC (el mínimo NO es 1 BTC ahí, corrige la sospecha del 28 dic) y su plata es de 1,000 onzas ($10 por pip y lote).
+    Bots anteriores al paquete 7 en BTC, oro (0.50 %), plata y USTEC; US500 sin bot. Las posiciones abiertas son manuales.
   - Avisador de retiros `mql5/CC_Retiros.mq5` (28 dic 2026; `AVISO_RETIROS_GFT` y `AVISO_RETIROS_REAL`): no opera, solo avisa. GFT: regla
     `colchon1000`. Real: 30 % de la ganancia nueva de cada mes (propuesta, pendiente de decisión del usuario; hoy manda la bola de nieve).
   - Cuentas GFT (`investigacion/diario/cuentas_por_mercado.py`): mejor el mismo grupo de bots en cada cuenta que un mercado por cuenta (3 cuentas:
