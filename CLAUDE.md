@@ -125,6 +125,8 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
     Escenario 50,301 o 43,000 (`btc_43000_o_50300.py`, 382 casos, 14 días): 45 % y 36 %; su stop en 45,990 salta antes que el objetivo el 76 %.
     Demo del usuario (2 ene 2027): aceptó 0.17 BTC (el mínimo NO es 1 BTC ahí, corrige la sospecha del 28 dic) y su plata es de 1,000 onzas ($10 por pip y lote).
     Bots anteriores al paquete 7 en BTC, oro (0.50 %), plata y USTEC; US500 sin bot. Las posiciones abiertas son manuales.
+  - BTC, oro y Nasdaq (2 ene 2027, `investigacion/diario/btc_oro_nasdaq.py`, 2017-2026): correlación diaria BTC-oro 0.13 (2026: 0.35), BTC-Nasdaq 0.30 (2026: 0.50);
+    el oro no se adelanta a BTC (1 a 90 días) y BTC barato en onzas no predice subida: NO sirve como filtro. Rango diario 2026: BTC 3.6 %, oro 2.2 %.
   - Avisador de retiros `mql5/CC_Retiros.mq5` (28 dic 2026; `AVISO_RETIROS_GFT` y `AVISO_RETIROS_REAL`): no opera, solo avisa. GFT: regla
     `colchon1000`. Real: 30 % de la ganancia nueva de cada mes (propuesta, pendiente de decisión del usuario; hoy manda la bola de nieve).
   - Cuentas GFT (`investigacion/diario/cuentas_por_mercado.py`): mejor el mismo grupo de bots en cada cuenta que un mercado por cuenta (3 cuentas:
