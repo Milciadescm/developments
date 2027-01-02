@@ -127,6 +127,8 @@ hacia abajo; si sale menos de 0.01 no se opera. GFT $100K al 0.75 %; Billetera 2
     Bots anteriores al paquete 7 en BTC, oro (0.50 %), plata y USTEC; US500 sin bot. Las posiciones abiertas son manuales.
   - BTC, oro y Nasdaq (2 ene 2027, `investigacion/diario/btc_oro_nasdaq.py`, 2017-2026): correlación diaria BTC-oro 0.13 (2026: 0.35), BTC-Nasdaq 0.30 (2026: 0.50);
     el oro no se adelanta a BTC (1 a 90 días) y BTC barato en onzas no predice subida: NO sirve como filtro. Rango diario 2026: BTC 3.6 %, oro 2.2 %.
+  - CRT + turtle soup en H4 (imagen de Telegram del usuario, 2 ene 2027, `investigacion/diario/crt_h4.py`, `crt_h4_azar.py`, 2016-2026): venta en oro 557 operaciones, -0.24R, t -3.6;
+    486 variantes en oro, US500, USTEC y BTC, ninguna pasa. Única pista: compra en oro tras barrer un mínimo en la vela de 9:00-13:00 NY, 150 operaciones, +0.34R, t 1.7 (no aprobada).
   - Avisador de retiros `mql5/CC_Retiros.mq5` (28 dic 2026; `AVISO_RETIROS_GFT` y `AVISO_RETIROS_REAL`): no opera, solo avisa. GFT: regla
     `colchon1000`. Real: 30 % de la ganancia nueva de cada mes (propuesta, pendiente de decisión del usuario; hoy manda la bola de nieve).
   - Cuentas GFT (`investigacion/diario/cuentas_por_mercado.py`): mejor el mismo grupo de bots en cada cuenta que un mercado por cuenta (3 cuentas:
