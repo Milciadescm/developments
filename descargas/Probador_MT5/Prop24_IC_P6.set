@@ -1,0 +1,33 @@
+; PROBADOR IC (US500, USTEC) - preset P6 por defecto: setup B apagado solo en Nasdaq.
+; Backtest Python (hipotético) nov 2022 - dic 2026 junto con FVG a FVG: +0.464R, caída 4.0 %.
+RiskProfile=Probador-IC-P6
+RiskPct=0.75
+StartBalance=100000
+MaxLossPct=6
+TrailingMaxLoss=true
+TrailOnEquity=true
+GuardBufferPct=1
+DailyLossPct=3
+MaxOpenRiskPct=1
+KeepAliveDays=0
+CompoundOnBalance=false
+MinLotIfBelow=false
+MaxRiskPctAtMinLot=3
+BrakeAfterLosses=0
+BrakeFactor=0.5
+DDBrakePct=0
+DDBrakeRiskPct=1
+SymbolsToTrade=US500,USTEC
+UseDailySetups=true
+UseH4Setups=true
+MaxHoldHours=24
+FridayCloseHourNY=16
+WriteLog=true
+ShowPanel=true
+Magic=7712400
+EntryFromHourNY=8
+EntryToHourNY=18
+MaxOpenTrades=0
+DayCandleFilter=false
+TradeBTC=false
+H4SetupsOnNasdaq=false

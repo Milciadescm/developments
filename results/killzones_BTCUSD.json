@@ -1,0 +1,88 @@
+{
+ "simbolo": "BTCUSD",
+ "datos": "2024-01-22 a 2026-12-06",
+ "toque_pct": {
+  "ASIA": {
+   "alto": 82.0,
+   "bajo": 79.9
+  },
+  "LNDN": {
+   "alto": 84.8,
+   "bajo": 84.9
+  },
+  "NYAM": {
+   "alto": 76.4,
+   "bajo": 76.9
+  },
+  "NYPM": {
+   "alto": 81.1,
+   "bajo": 77.9
+  }
+ },
+ "judas_londres": {
+  "2R": {
+   "todas": {
+    "n": 525,
+    "R": -0.118,
+    "t": -2.08,
+    "gana": 0.36,
+    "mitad1": -0.1,
+    "mitad2": -0.139,
+    "caida_pct": 45.7,
+    "pips_media": -31.9
+   },
+   "con_sesgo": {
+    "n": 255,
+    "R": -0.025,
+    "t": -0.3,
+    "gana": 0.39,
+    "mitad1": -0.077,
+    "mitad2": 0.029,
+    "caida_pct": 16.5,
+    "pips_media": 26.4
+   },
+   "contra_sesgo": {
+    "n": 270,
+    "R": -0.206,
+    "t": -2.69,
+    "gana": 0.34,
+    "mitad1": -0.119,
+    "mitad2": -0.316,
+    "caida_pct": 38.7,
+    "pips_media": -87.1
+   }
+  },
+  "asia_opuesto": {
+   "todas": {
+    "n": 524,
+    "R": -0.15,
+    "t": -2.8,
+    "gana": 0.4,
+    "mitad1": -0.137,
+    "mitad2": -0.165,
+    "caida_pct": 49.0,
+    "pips_media": -50.4
+   },
+   "con_sesgo": {
+    "n": 255,
+    "R": -0.08,
+    "t": -1.01,
+    "gana": 0.42,
+    "mitad1": -0.146,
+    "mitad2": -0.011,
+    "caida_pct": 20.8,
+    "pips_media": -15.2
+   },
+   "contra_sesgo": {
+    "n": 269,
+    "R": -0.216,
+    "t": -2.98,
+    "gana": 0.38,
+    "mitad1": -0.129,
+    "mitad2": -0.328,
+    "caida_pct": 36.5,
+    "pips_media": -83.7
+   }
+  }
+ }
+}

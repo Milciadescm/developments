@@ -1,0 +1,509 @@
+{
+ "nota": "hipotético; ver encabezado",
+ "piezas": {
+  "F2F F2F NAS100": {
+   "n": 321,
+   "desde": "2022-09-02",
+   "por_anio": 76.2,
+   "R": 0.502,
+   "t": 2.53,
+   "antes_2025_08_19": 0.294,
+   "despues": 0.92,
+   "mitad1": 0.257,
+   "mitad2": 0.724,
+   "aciertos_pct": 30,
+   "stop_pips": 145,
+   "pips_por_op": 78
+  },
+  "F2F F2F US500": {
+   "n": 447,
+   "desde": "2022-09-12",
+   "por_anio": 105.8,
+   "R": 0.449,
+   "t": 3.08,
+   "antes_2025_08_19": 0.266,
+   "despues": 0.868,
+   "mitad1": 0.17,
+   "mitad2": 0.752,
+   "aciertos_pct": 34,
+   "stop_pips": 32,
+   "pips_por_op": 14
+  },
+  "P24 A BTCUSD": {
+   "n": 21,
+   "desde": "2019-10-25",
+   "por_anio": 3.1,
+   "R": 0.006,
+   "t": 0.04,
+   "antes_2025_08_19": 0.01,
+   "despues": -0.033,
+   "mitad1": -0.107,
+   "mitad2": 0.108,
+   "aciertos_pct": 48,
+   "stop_pips": 2085,
+   "pips_por_op": 94
+  },
+  "P24 A NAS100": {
+   "n": 13,
+   "desde": "2022-10-25",
+   "por_anio": 3.3,
+   "R": 0.264,
+   "t": 1.81,
+   "antes_2025_08_19": 0.318,
+   "despues": 0.178,
+   "mitad1": -0.195,
+   "mitad2": 0.348,
+   "aciertos_pct": 69,
+   "stop_pips": 4824,
+   "pips_por_op": 1976
+  },
+  "P24 A US500": {
+   "n": 16,
+   "desde": "2022-10-24",
+   "por_anio": 4.3,
+   "R": 0.006,
+   "t": 0.05,
+   "antes_2025_08_19": -0.085,
+   "despues": 0.28,
+   "mitad1": 0.084,
+   "mitad2": -0.054,
+   "aciertos_pct": 56,
+   "stop_pips": 812,
+   "pips_por_op": -24
+  },
+  "P24 B BTCUSD": {
+   "n": 64,
+   "desde": "2018-09-19",
+   "por_anio": 7.9,
+   "R": -0.22,
+   "t": -1.68,
+   "antes_2025_08_19": -0.387,
+   "despues": 0.504,
+   "mitad1": -0.355,
+   "mitad2": -0.127,
+   "aciertos_pct": 41,
+   "stop_pips": 868,
+   "pips_por_op": -68
+  },
+  "P24 B NAS100": {
+   "n": 35,
+   "desde": "2022-09-07",
+   "por_anio": 8.4,
+   "R": 0.316,
+   "t": 0.91,
+   "antes_2025_08_19": 0.046,
+   "despues": 1.618,
+   "mitad1": 0.147,
+   "mitad2": 0.541,
+   "aciertos_pct": 49,
+   "stop_pips": 1250,
+   "pips_por_op": 651
+  },
+  "P24 B US500": {
+   "n": 33,
+   "desde": "2022-09-28",
+   "por_anio": 8.7,
+   "R": 0.135,
+   "t": 0.43,
+   "antes_2025_08_19": 0.268,
+   "despues": -0.17,
+   "mitad1": 0.145,
+   "mitad2": 0.125,
+   "aciertos_pct": 42,
+   "stop_pips": 254,
+   "pips_por_op": 15
+  },
+  "P24 B BTCUSD vela a favor": {
+   "n": 48,
+   "desde": "2019-06-27",
+   "por_anio": 6.6,
+   "R": -0.298,
+   "t": -2.06,
+   "antes_2025_08_19": -0.482,
+   "despues": 0.401,
+   "mitad1": -0.589,
+   "mitad2": -0.124,
+   "aciertos_pct": 35,
+   "stop_pips": 834,
+   "pips_por_op": -147
+  },
+  "P24 B BTCUSD vela en contra": {
+   "n": 16,
+   "desde": "2018-09-19",
+   "por_anio": 2.0,
+   "R": 0.015,
+   "t": 0.05,
+   "antes_2025_08_19": -0.128,
+   "despues": 1.019,
+   "mitad1": 0.17,
+   "mitad2": -0.14,
+   "aciertos_pct": 56,
+   "stop_pips": 932,
+   "pips_por_op": 170
+  },
+  "P24 B US500 vela a favor": {
+   "n": 24,
+   "desde": "2022-09-28",
+   "por_anio": 6.3,
+   "R": 0.273,
+   "t": 0.66,
+   "antes_2025_08_19": 0.386,
+   "despues": 0.049,
+   "mitad1": 0.136,
+   "mitad2": 0.41,
+   "aciertos_pct": 42,
+   "stop_pips": 246,
+   "pips_por_op": 26
+  },
+  "P24 B US500 vela en contra": {
+   "n": 9,
+   "desde": "2023-05-02",
+   "por_anio": 3.6,
+   "R": -0.233,
+   "t": -0.69,
+   "antes_2025_08_19": -0.001,
+   "despues": -1.044,
+   "mitad1": 0.164,
+   "mitad2": -0.73,
+   "aciertos_pct": 44,
+   "stop_pips": 261,
+   "pips_por_op": -15
+  },
+  "P24 B NAS100 vela a favor": {
+   "n": 25,
+   "desde": "2022-09-07",
+   "por_anio": 6.7,
+   "R": 0.325,
+   "t": 0.74,
+   "antes_2025_08_19": 0.114,
+   "despues": 1.17,
+   "mitad1": -0.432,
+   "mitad2": 1.024,
+   "aciertos_pct": 48,
+   "stop_pips": 1293,
+   "pips_por_op": 231
+  },
+  "P24 B NAS100 vela en contra": {
+   "n": 10,
+   "desde": "2022-09-28",
+   "por_anio": 2.4,
+   "R": 0.293,
+   "t": 0.54,
+   "antes_2025_08_19": -0.103,
+   "despues": 3.858,
+   "mitad1": -0.115,
+   "mitad2": 0.7,
+   "aciertos_pct": 50,
+   "stop_pips": 1237,
+   "pips_por_op": 1702
+  }
+ },
+ "presets": {
+  "P1 actual (3 mercados + F2F)": {
+   "operaciones": {
+    "n": 843,
+    "desde": "2022-11-02",
+    "por_anio": 206.4,
+    "R": 0.439,
+    "t": 4.07,
+    "antes_2025_08_19": 0.248,
+    "despues": 0.839,
+    "mitad1": 0.167,
+    "mitad2": 0.707,
+    "aciertos_pct": 35,
+    "stop_pips": 75,
+    "pips_por_op": 96
+   },
+   "controles": {
+    "R_mayor_046": false,
+    "mitades_regla": true,
+    "mitades_serie": true,
+    "t_2": true,
+    "caida_5": false
+   },
+   "pasa_los_4": false,
+   "gft": {
+    "por_mes": 1210,
+    "pagos": 22,
+    "quemada": null,
+    "mediana_12m": 11436,
+    "peor_12m": 3335,
+    "mejor_12m": 33530,
+    "quemadas_12m": "0 de 38",
+    "peor_caida_pct": 5.41,
+    "meses_negativos": "16 de 50"
+   },
+   "pips_semana": {
+    "BTCUSD": 34,
+    "US500": 28,
+    "NAS100": 316
+   },
+   "por_anio": {
+    "2022": {
+     "ops": 34,
+     "R": -3.7
+    },
+    "2023": {
+     "ops": 196,
+     "R": 53.3
+    },
+    "2024": {
+     "ops": 211,
+     "R": 29.7
+    },
+    "2025": {
+     "ops": 215,
+     "R": 108.9
+    },
+    "2026": {
+     "ops": 187,
+     "R": 181.5
+    }
+   }
+  },
+  "P2 sin BTC": {
+   "operaciones": {
+    "n": 801,
+    "desde": "2022-11-02",
+    "por_anio": 196.1,
+    "R": 0.462,
+    "t": 4.09,
+    "antes_2025_08_19": 0.275,
+    "despues": 0.852,
+    "mitad1": 0.189,
+    "mitad2": 0.73,
+    "aciertos_pct": 35,
+    "stop_pips": 68,
+    "pips_por_op": 95
+   },
+   "controles": {
+    "R_mayor_046": true,
+    "mitades_regla": true,
+    "mitades_serie": true,
+    "t_2": true,
+    "caida_5": true
+   },
+   "pasa_los_4": true,
+   "gft": {
+    "por_mes": 1173,
+    "pagos": 22,
+    "quemada": null,
+    "mediana_12m": 12759,
+    "peor_12m": 2249,
+    "mejor_12m": 28445,
+    "quemadas_12m": "0 de 38",
+    "peor_caida_pct": 4.72,
+    "meses_negativos": "15 de 50"
+   },
+   "pips_semana": {
+    "US500": 25,
+    "NAS100": 333
+   },
+   "por_anio": {
+    "2022": {
+     "ops": 34,
+     "R": -3.7
+    },
+    "2023": {
+     "ops": 186,
+     "R": 57.3
+    },
+    "2024": {
+     "ops": 198,
+     "R": 32.9
+    },
+    "2025": {
+     "ops": 204,
+     "R": 105.0
+    },
+    "2026": {
+     "ops": 179,
+     "R": 178.7
+    }
+   }
+  },
+  "P3 sin BTC + vela de ayer en B": {
+   "operaciones": {
+    "n": 789,
+    "desde": "2022-11-02",
+    "por_anio": 193.2,
+    "R": 0.465,
+    "t": 4.06,
+    "antes_2025_08_19": 0.276,
+    "despues": 0.855,
+    "mitad1": 0.189,
+    "mitad2": 0.735,
+    "aciertos_pct": 34,
+    "stop_pips": 67,
+    "pips_por_op": 74
+   },
+   "controles": {
+    "R_mayor_046": true,
+    "mitades_regla": true,
+    "mitades_serie": true,
+    "t_2": true,
+    "caida_5": true
+   },
+   "pasa_los_4": true,
+   "gft": {
+    "por_mes": 1178,
+    "pagos": 20,
+    "quemada": null,
+    "mediana_12m": 13030,
+    "peor_12m": 2771,
+    "mejor_12m": 29729,
+    "quemadas_12m": "0 de 38",
+    "peor_caida_pct": 4.72,
+    "meses_negativos": "16 de 50"
+   },
+   "pips_semana": {
+    "US500": 26,
+    "NAS100": 247
+   },
+   "por_anio": {
+    "2022": {
+     "ops": 34,
+     "R": -3.7
+    },
+    "2023": {
+     "ops": 182,
+     "R": 54.9
+    },
+    "2024": {
+     "ops": 195,
+     "R": 33.9
+    },
+    "2025": {
+     "ops": 200,
+     "R": 107.0
+    },
+    "2026": {
+     "ops": 178,
+     "R": 174.9
+    }
+   }
+  },
+  "P4 solo F2F 0.4 %": {
+   "operaciones": {
+    "n": 735,
+    "desde": "2022-11-02",
+    "por_anio": 179.9,
+    "R": 0.486,
+    "t": 3.98,
+    "antes_2025_08_19": 0.283,
+    "despues": 0.9,
+    "mitad1": 0.187,
+    "mitad2": 0.779,
+    "aciertos_pct": 33,
+    "stop_pips": 60,
+    "pips_por_op": 43
+   },
+   "controles": {
+    "R_mayor_046": true,
+    "mitades_regla": true,
+    "mitades_serie": true,
+    "t_2": true,
+    "caida_5": false
+   },
+   "pasa_los_4": false,
+   "gft": {
+    "por_mes": 512,
+    "pagos": 13,
+    "quemada": "2024-08-21",
+    "mediana_12m": 17349,
+    "peor_12m": 0,
+    "mejor_12m": 59300,
+    "quemadas_12m": "11 de 38",
+    "peor_caida_pct": 8.42,
+    "meses_negativos": "17 de 50"
+   },
+   "pips_semana": {
+    "US500": 29,
+    "NAS100": 119
+   },
+   "por_anio": {
+    "2022": {
+     "ops": 32,
+     "R": -4.7
+    },
+    "2023": {
+     "ops": 172,
+     "R": 56.8
+    },
+    "2024": {
+     "ops": 177,
+     "R": 26.4
+    },
+    "2025": {
+     "ops": 184,
+     "R": 103.8
+    },
+    "2026": {
+     "ops": 170,
+     "R": 175.1
+    }
+   }
+  },
+  "P5 sin BTC, F2F 0.3 %": {
+   "operaciones": {
+    "n": 764,
+    "desde": "2022-11-02",
+    "por_anio": 187.0,
+    "R": 0.462,
+    "t": 3.99,
+    "antes_2025_08_19": 0.27,
+    "despues": 0.854,
+    "mitad1": 0.168,
+    "mitad2": 0.753,
+    "aciertos_pct": 34,
+    "stop_pips": 68,
+    "pips_por_op": 90
+   },
+   "controles": {
+    "R_mayor_046": true,
+    "mitades_regla": true,
+    "mitades_serie": true,
+    "t_2": true,
+    "caida_5": false
+   },
+   "pasa_los_4": false,
+   "gft": {
+    "por_mes": 352,
+    "pagos": 10,
+    "quemada": "2024-09-18",
+    "mediana_12m": 15070,
+    "peor_12m": 0,
+    "mejor_12m": 42142,
+    "quemadas_12m": "8 de 38",
+    "peor_caida_pct": 6.83,
+    "meses_negativos": "15 de 50"
+   },
+   "pips_semana": {
+    "US500": 22,
+    "NAS100": 301
+   },
+   "por_anio": {
+    "2022": {
+     "ops": 34,
+     "R": -3.7
+    },
+    "2023": {
+     "ops": 179,
+     "R": 55.0
+    },
+    "2024": {
+     "ops": 189,
+     "R": 24.2
+    },
+    "2025": {
+     "ops": 188,
+     "R": 110.3
+    },
+    "2026": {
+     "ops": 174,
+     "R": 167.0
+    }
+   }
+  }
+ }
+}

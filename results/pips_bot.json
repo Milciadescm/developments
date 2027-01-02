@@ -1,0 +1,299 @@
+{
+ "nota": "hipotético; pips netos de spread; nunca se suman pips de mercados distintos salvo con dinero fijo por pip",
+ "todas": {
+  "XAUUSD": {
+   "n": 443,
+   "por_semana": 2.01,
+   "stop": 20,
+   "obj": 94,
+   "pips_por_op": 15.2,
+   "pips_por_semana": 31,
+   "t": 3.3,
+   "m1": 3.6,
+   "m2": 36.3,
+   "aciertos_pct": 30
+  },
+  "US500": {
+   "n": 447,
+   "por_semana": 2.03,
+   "stop": 32,
+   "obj": 147,
+   "pips_por_op": 13.9,
+   "pips_por_semana": 28,
+   "t": 2.37,
+   "m1": 8.9,
+   "m2": 25.3,
+   "aciertos_pct": 34
+  },
+  "NAS100": {
+   "n": 321,
+   "por_semana": 1.46,
+   "stop": 145,
+   "obj": 722,
+   "pips_por_op": 77.7,
+   "pips_por_semana": 113,
+   "t": 1.88,
+   "m1": 48.5,
+   "m2": 136.8,
+   "aciertos_pct": 30
+  },
+  "BTCUSD": {
+   "n": 338,
+   "por_semana": 2.26,
+   "stop": 134,
+   "obj": 630,
+   "pips_por_op": 16.1,
+   "pips_por_semana": 36,
+   "t": 0.67,
+   "m1": 55.0,
+   "m2": -28.7,
+   "aciertos_pct": 32
+  },
+  "XAGUSD": {
+   "n": 230,
+   "por_semana": 1.05,
+   "stop": 10,
+   "obj": 38,
+   "pips_por_op": -1.8,
+   "pips_por_semana": -2,
+   "t": -0.79,
+   "m1": -4.8,
+   "m2": 0.8,
+   "aciertos_pct": 28
+  },
+  "TODOS (dinero fijo por pip)": {
+   "n": 1211,
+   "por_semana": 5.46,
+   "stop": 37,
+   "obj": 175,
+   "pips_por_op": 31.3,
+   "pips_por_semana": 171,
+   "t": 2.77,
+   "m1": 17.5,
+   "m2": 59.3,
+   "aciertos_pct": 31
+  }
+ },
+ "stop <= 100": {
+  "XAUUSD": {
+   "n": 431,
+   "por_semana": 1.96,
+   "stop": 19,
+   "obj": 91,
+   "pips_por_op": 15.9,
+   "pips_por_semana": 31,
+   "t": 3.65,
+   "m1": 3.6,
+   "m2": 40.1,
+   "aciertos_pct": 29
+  },
+  "US500": {
+   "n": 409,
+   "por_semana": 1.86,
+   "stop": 31,
+   "obj": 139,
+   "pips_por_op": 8.9,
+   "pips_por_semana": 16,
+   "t": 1.85,
+   "m1": 6.9,
+   "m2": 13.5,
+   "aciertos_pct": 33
+  },
+  "NAS100": {
+   "n": 106,
+   "por_semana": 0.48,
+   "stop": 71,
+   "obj": 506,
+   "pips_por_op": 27.4,
+   "pips_por_semana": 13,
+   "t": 1.12,
+   "m1": 12.4,
+   "m2": 100.7,
+   "aciertos_pct": 25
+  },
+  "BTCUSD": {
+   "n": 67,
+   "por_semana": 0.46,
+   "stop": 91,
+   "obj": 457,
+   "pips_por_op": 17.8,
+   "pips_por_semana": 8,
+   "t": 0.62,
+   "m1": -6.8,
+   "m2": 52.0,
+   "aciertos_pct": 33
+  },
+  "XAGUSD": {
+   "n": 229,
+   "por_semana": 1.04,
+   "stop": 10,
+   "obj": 38,
+   "pips_por_op": -1.2,
+   "pips_por_semana": -1,
+   "t": -0.55,
+   "m1": -4.8,
+   "m2": 1.9,
+   "aciertos_pct": 28
+  },
+  "TODOS (dinero fijo por pip)": {
+   "n": 946,
+   "por_semana": 4.26,
+   "stop": 29,
+   "obj": 130,
+   "pips_por_op": 14.1,
+   "pips_por_semana": 60,
+   "t": 3.56,
+   "m1": 6.2,
+   "m2": 32.6,
+   "aciertos_pct": 30
+  }
+ },
+ "stop <= 100 y objetivo >= 100": {
+  "XAUUSD": {
+   "n": 195,
+   "por_semana": 0.9,
+   "stop": 29,
+   "obj": 188,
+   "pips_por_op": 33.6,
+   "pips_por_semana": 30,
+   "t": 3.72,
+   "m1": 16.8,
+   "m2": 44.1,
+   "aciertos_pct": 29
+  },
+  "US500": {
+   "n": 275,
+   "por_semana": 1.25,
+   "stop": 36,
+   "obj": 190,
+   "pips_por_op": 10.4,
+   "pips_por_semana": 13,
+   "t": 1.52,
+   "m1": 5.9,
+   "m2": 18.4,
+   "aciertos_pct": 25
+  },
+  "NAS100": {
+   "n": 105,
+   "por_semana": 0.48,
+   "stop": 71,
+   "obj": 509,
+   "pips_por_op": 27.1,
+   "pips_por_semana": 13,
+   "t": 1.09,
+   "m1": 11.8,
+   "m2": 100.7,
+   "aciertos_pct": 24
+  },
+  "BTCUSD": {
+   "n": 67,
+   "por_semana": 0.46,
+   "stop": 91,
+   "obj": 457,
+   "pips_por_op": 17.8,
+   "pips_por_semana": 8,
+   "t": 0.62,
+   "m1": -6.8,
+   "m2": 52.0,
+   "aciertos_pct": 33
+  },
+  "XAGUSD": {
+   "n": 39,
+   "por_semana": 0.68,
+   "stop": 18,
+   "obj": 146,
+   "pips_por_op": -5.7,
+   "pips_por_semana": -4,
+   "t": -0.62,
+   "m1": NaN,
+   "m2": -5.7,
+   "aciertos_pct": 13
+  },
+  "TODOS (dinero fijo por pip)": {
+   "n": 575,
+   "por_semana": 2.59,
+   "stop": 39,
+   "obj": 219,
+   "pips_por_op": 21.3,
+   "pips_por_semana": 55,
+   "t": 3.35,
+   "m1": 9.8,
+   "m2": 37.7,
+   "aciertos_pct": 26
+  }
+ },
+ "stop <= 100 y objetivo >= 200": {
+  "XAUUSD": {
+   "n": 92,
+   "por_semana": 0.43,
+   "stop": 36,
+   "obj": 339,
+   "pips_por_op": 47.6,
+   "pips_por_semana": 21,
+   "t": 2.82,
+   "m1": 28.8,
+   "m2": 52.5,
+   "aciertos_pct": 27
+  },
+  "US500": {
+   "n": 131,
+   "por_semana": 0.6,
+   "stop": 37,
+   "obj": 320,
+   "pips_por_op": 4.1,
+   "pips_por_semana": 2,
+   "t": 0.34,
+   "m1": -2.8,
+   "m2": 13.3,
+   "aciertos_pct": 16
+  },
+  "NAS100": {
+   "n": 90,
+   "por_semana": 0.41,
+   "stop": 74,
+   "obj": 571,
+   "pips_por_op": 31.0,
+   "pips_por_semana": 13,
+   "t": 1.08,
+   "m1": 14.4,
+   "m2": 107.5,
+   "aciertos_pct": 21
+  },
+  "BTCUSD": {
+   "n": 62,
+   "por_semana": 0.42,
+   "stop": 90,
+   "obj": 495,
+   "pips_por_op": 18.3,
+   "pips_por_semana": 8,
+   "t": 0.6,
+   "m1": -10.4,
+   "m2": 58.1,
+   "aciertos_pct": 31
+  },
+  "XAGUSD": {
+   "n": 10,
+   "por_semana": 0.24,
+   "stop": 14,
+   "obj": 242,
+   "pips_por_op": 1.3,
+   "pips_por_semana": 0,
+   "t": 0.05,
+   "m1": NaN,
+   "m2": 1.3,
+   "aciertos_pct": 10
+  },
+  "TODOS (dinero fijo por pip)": {
+   "n": 313,
+   "por_semana": 1.41,
+   "stop": 47,
+   "obj": 359,
+   "pips_por_op": 24.6,
+   "pips_por_semana": 35,
+   "t": 2.27,
+   "m1": 8.4,
+   "m2": 43.4,
+   "aciertos_pct": 21
+  }
+ }
+}

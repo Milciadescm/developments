@@ -1,0 +1,332 @@
+{
+ "XAUUSD": {
+  "compras (origen en discount)": {
+   "pierna 1": {
+    "n": 342,
+    "gana_pct": 25.7,
+    "R": 0.203,
+    "t": 1.45,
+    "m1": 0.212,
+    "m2": 0.185
+   },
+   "llega al objetivo %": 19.9,
+   "pierna 2A (stop 0.5 ATR)": {
+    "n": 68,
+    "gana_pct": 19.1,
+    "R": -0.466,
+    "t": -3.51,
+    "m1": -0.542,
+    "m2": -0.255
+   },
+   "pierna 2B (MSS M15)": {
+    "n": 7,
+    "gana_pct": 0.0,
+    "R": -1.047,
+    "t": -71.93,
+    "m1": -1.063,
+    "m2": -1.007
+   },
+   "stop1 pips mediana": 94,
+   "obj1 pips mediana": 412,
+   "stop2A pips mediana": 178,
+   "obj2 pips mediana": 324,
+   "las 2 ganan (2A) %": 3.8
+  },
+  "ambos lados": {
+   "pierna 1": {
+    "n": 724,
+    "gana_pct": 22.8,
+    "R": 0.028,
+    "t": 0.32,
+    "m1": -0.061,
+    "m2": 0.238
+   },
+   "llega al objetivo %": 17.4,
+   "pierna 2A (stop 0.5 ATR)": {
+    "n": 126,
+    "gana_pct": 27.8,
+    "R": -0.276,
+    "t": -2.6,
+    "m1": -0.199,
+    "m2": -0.425
+   },
+   "pierna 2B (MSS M15)": {
+    "n": 8,
+    "gana_pct": 0.0,
+    "R": -1.044,
+    "t": -80.05,
+    "m1": -1.063,
+    "m2": -1.012
+   },
+   "stop1 pips mediana": 96,
+   "obj1 pips mediana": 425,
+   "stop2A pips mediana": 196,
+   "obj2 pips mediana": 344,
+   "las 2 ganan (2A) %": 4.8
+  }
+ },
+ "XAGUSD": {
+  "compras (origen en discount)": {
+   "pierna 1": {
+    "n": 329,
+    "gana_pct": 23.4,
+    "R": -0.179,
+    "t": -1.56,
+    "m1": -0.168,
+    "m2": -0.201
+   },
+   "llega al objetivo %": 19.1,
+   "pierna 2A (stop 0.5 ATR)": {
+    "n": 63,
+    "gana_pct": 33.3,
+    "R": -0.265,
+    "t": -1.78,
+    "m1": -0.263,
+    "m2": -0.269
+   },
+   "pierna 2B (MSS M15)": {
+    "n": 9,
+    "gana_pct": 33.3,
+    "R": -0.213,
+    "t": -0.46,
+    "m1": 0.202,
+    "m2": -1.044
+   },
+   "stop1 pips mediana": 26,
+   "obj1 pips mediana": 104,
+   "stop2A pips mediana": 39,
+   "obj2 pips mediana": 81,
+   "las 2 ganan (2A) %": 6.4
+  },
+  "ambos lados": {
+   "pierna 1": {
+    "n": 757,
+    "gana_pct": 21.1,
+    "R": -0.223,
+    "t": -2.79,
+    "m1": -0.221,
+    "m2": -0.226
+   },
+   "llega al objetivo %": 16.9,
+   "pierna 2A (stop 0.5 ATR)": {
+    "n": 128,
+    "gana_pct": 34.4,
+    "R": -0.159,
+    "t": -1.37,
+    "m1": -0.221,
+    "m2": 0.0
+   },
+   "pierna 2B (MSS M15)": {
+    "n": 23,
+    "gana_pct": 34.8,
+    "R": -0.129,
+    "t": -0.46,
+    "m1": -0.101,
+    "m2": -0.193
+   },
+   "stop1 pips mediana": 23,
+   "obj1 pips mediana": 98,
+   "stop2A pips mediana": 39,
+   "obj2 pips mediana": 82,
+   "las 2 ganan (2A) %": 5.8
+  }
+ },
+ "NAS100": {
+  "compras (origen en discount)": {
+   "pierna 1": {
+    "n": 309,
+    "gana_pct": 21.4,
+    "R": 0.142,
+    "t": 0.91,
+    "m1": 0.267,
+    "m2": -0.102
+   },
+   "llega al objetivo %": 18.8,
+   "pierna 2A (stop 0.5 ATR)": {
+    "n": 58,
+    "gana_pct": 25.9,
+    "R": -0.299,
+    "t": -1.83,
+    "m1": -0.268,
+    "m2": -0.361
+   },
+   "pierna 2B (MSS M15)": {
+    "n": 10,
+    "gana_pct": 60.0,
+    "R": 0.172,
+    "t": 0.45,
+    "m1": 0.125,
+    "m2": 0.359
+   },
+   "stop1 pips mediana": 937,
+   "obj1 pips mediana": 4161,
+   "stop2A pips mediana": 1740,
+   "obj2 pips mediana": 3926,
+   "las 2 ganan (2A) %": 4.9
+  },
+  "ambos lados": {
+   "pierna 1": {
+    "n": 758,
+    "gana_pct": 20.7,
+    "R": 0.005,
+    "t": 0.06,
+    "m1": 0.002,
+    "m2": 0.012
+   },
+   "llega al objetivo %": 16.9,
+   "pierna 2A (stop 0.5 ATR)": {
+    "n": 128,
+    "gana_pct": 30.5,
+    "R": -0.21,
+    "t": -1.88,
+    "m1": -0.187,
+    "m2": -0.257
+   },
+   "pierna 2B (MSS M15)": {
+    "n": 19,
+    "gana_pct": 68.4,
+    "R": 0.243,
+    "t": 1.01,
+    "m1": 0.356,
+    "m2": -0.073
+   },
+   "stop1 pips mediana": 776,
+   "obj1 pips mediana": 3764,
+   "stop2A pips mediana": 1627,
+   "obj2 pips mediana": 3367,
+   "las 2 ganan (2A) %": 5.1
+  }
+ },
+ "US500": {
+  "compras (origen en discount)": {
+   "pierna 1": {
+    "n": 324,
+    "gana_pct": 22.2,
+    "R": -0.006,
+    "t": -0.05,
+    "m1": 0.2,
+    "m2": -0.443
+   },
+   "llega al objetivo %": 17.6,
+   "pierna 2A (stop 0.5 ATR)": {
+    "n": 57,
+    "gana_pct": 36.8,
+    "R": -0.108,
+    "t": -0.68,
+    "m1": -0.185,
+    "m2": 0.182
+   },
+   "pierna 2B (MSS M15)": {
+    "n": 7,
+    "gana_pct": 14.3,
+    "R": -0.783,
+    "t": -3.15,
+    "m1": -1.036,
+    "m2": -0.153
+   },
+   "stop1 pips mediana": 203,
+   "obj1 pips mediana": 845,
+   "stop2A pips mediana": 386,
+   "obj2 pips mediana": 695,
+   "las 2 ganan (2A) %": 6.5
+  },
+  "ambos lados": {
+   "pierna 1": {
+    "n": 757,
+    "gana_pct": 22.3,
+    "R": 0.071,
+    "t": 0.78,
+    "m1": 0.13,
+    "m2": -0.06
+   },
+   "llega al objetivo %": 18.2,
+   "pierna 2A (stop 0.5 ATR)": {
+    "n": 138,
+    "gana_pct": 31.2,
+    "R": -0.192,
+    "t": -1.82,
+    "m1": -0.1,
+    "m2": -0.428
+   },
+   "pierna 2B (MSS M15)": {
+    "n": 11,
+    "gana_pct": 36.4,
+    "R": -0.566,
+    "t": -2.82,
+    "m1": -0.658,
+    "m2": -0.153
+   },
+   "stop1 pips mediana": 172,
+   "obj1 pips mediana": 793,
+   "stop2A pips mediana": 357,
+   "obj2 pips mediana": 688,
+   "las 2 ganan (2A) %": 5.7
+  }
+ },
+ "BTCUSDT": {
+  "compras (origen en discount)": {
+   "pierna 1": {
+    "n": 380,
+    "gana_pct": 25.0,
+    "R": -0.002,
+    "t": -0.02,
+    "m1": -0.053,
+    "m2": 0.046
+   },
+   "llega al objetivo %": 21.6,
+   "pierna 2A (stop 0.5 ATR)": {
+    "n": 82,
+    "gana_pct": 32.9,
+    "R": -0.12,
+    "t": -0.82,
+    "m1": -0.292,
+    "m2": 0.061
+   },
+   "pierna 2B (MSS M15)": {
+    "n": 12,
+    "gana_pct": 66.7,
+    "R": 0.399,
+    "t": 1.17,
+    "m1": 0.528,
+    "m2": 0.142
+   },
+   "stop1 pips mediana": 724,
+   "obj1 pips mediana": 2729,
+   "stop2A pips mediana": 1609,
+   "obj2 pips mediana": 2371,
+   "las 2 ganan (2A) %": 7.1
+  },
+  "ambos lados": {
+   "pierna 1": {
+    "n": 760,
+    "gana_pct": 24.7,
+    "R": -0.017,
+    "t": -0.24,
+    "m1": -0.072,
+    "m2": 0.048
+   },
+   "llega al objetivo %": 20.8,
+   "pierna 2A (stop 0.5 ATR)": {
+    "n": 158,
+    "gana_pct": 39.2,
+    "R": -0.066,
+    "t": -0.67,
+    "m1": -0.097,
+    "m2": -0.028
+   },
+   "pierna 2B (MSS M15)": {
+    "n": 18,
+    "gana_pct": 66.7,
+    "R": 0.382,
+    "t": 1.31,
+    "m1": 0.273,
+    "m2": 0.666
+   },
+   "stop1 pips mediana": 688,
+   "obj1 pips mediana": 2648,
+   "stop2A pips mediana": 1638,
+   "obj2 pips mediana": 2266,
+   "las 2 ganan (2A) %": 8.2
+  }
+ }
+}

@@ -1,0 +1,957 @@
+{
+ "$500 | 50/50 | FIJO 1x": {
+  "final": 700,
+  "ganancia_pct": 40.0,
+  "caida_max_pct": 54.9,
+  "peor_mes_pct": -18.4,
+  "mejor_mes_pct": 38.2,
+  "meses_en_perdida_pct": 49,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 1.57,
+  "apalancamiento_max": 1.79,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1064,
+   "2025-12-31 00:00:00": 1075,
+   "2026-12-31 00:00:00": 700
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 457,
+   "p10": 9,
+   "p90": 1062,
+   "peor": 0,
+   "en_perdida_pct": 57,
+   "caida_max_mediana_pct": 52.2,
+   "caida_max_peor_pct": 100.0
+  }
+ },
+ "$500 | 50/50 | ESCALERA": {
+  "final": 668,
+  "ganancia_pct": 33.6,
+  "caida_max_pct": 56.2,
+  "peor_mes_pct": -19.0,
+  "mejor_mes_pct": 37.2,
+  "meses_en_perdida_pct": 49,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 1.57,
+  "apalancamiento_max": 1.79,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1058,
+   "2025-12-31 00:00:00": 1054,
+   "2026-12-31 00:00:00": 668
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 446,
+   "p10": 7,
+   "p90": 1042,
+   "peor": 0,
+   "en_perdida_pct": 57,
+   "caida_max_mediana_pct": 52.5,
+   "caida_max_peor_pct": 100.0
+  }
+ },
+ "$500 | 50/50 | ESCALERA+FRENO": {
+  "final": 772,
+  "ganancia_pct": 54.3,
+  "caida_max_pct": 11.3,
+  "peor_mes_pct": -0.4,
+  "mejor_mes_pct": 37.2,
+  "meses_en_perdida_pct": 37,
+  "dias_con_freno_pct": 95,
+  "apalancamiento_btc_inicial": 1.57,
+  "apalancamiento_max": 1.72,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 756,
+   "2025-12-31 00:00:00": 766,
+   "2026-12-31 00:00:00": 772
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 500,
+   "p10": 437,
+   "p90": 690,
+   "peor": 400,
+   "en_perdida_pct": 52,
+   "caida_max_mediana_pct": 12.8,
+   "caida_max_peor_pct": 21.3
+  }
+ },
+ "$500 | 75 US500/25 BTC | FIJO 1x": {
+  "final": 777,
+  "ganancia_pct": 55.3,
+  "caida_max_pct": 51.9,
+  "peor_mes_pct": -17.1,
+  "mejor_mes_pct": 39.4,
+  "meses_en_perdida_pct": 46,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 3.14,
+  "apalancamiento_max": 3.54,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1075,
+   "2025-12-31 00:00:00": 1125,
+   "2026-12-31 00:00:00": 777
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 473,
+   "p10": 9,
+   "p90": 1092,
+   "peor": 0,
+   "en_perdida_pct": 57,
+   "caida_max_mediana_pct": 52.2,
+   "caida_max_peor_pct": 100.0
+  }
+ },
+ "$500 | 75 US500/25 BTC | ESCALERA": {
+  "final": 721,
+  "ganancia_pct": 44.2,
+  "caida_max_pct": 53.9,
+  "peor_mes_pct": -18.0,
+  "mejor_mes_pct": 37.7,
+  "meses_en_perdida_pct": 46,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 3.14,
+  "apalancamiento_max": 3.6,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1056,
+   "2025-12-31 00:00:00": 1084,
+   "2026-12-31 00:00:00": 721
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 454,
+   "p10": 8,
+   "p90": 1064,
+   "peor": 0,
+   "en_perdida_pct": 57,
+   "caida_max_mediana_pct": 52.3,
+   "caida_max_peor_pct": 100.0
+  }
+ },
+ "$500 | 75 US500/25 BTC | ESCALERA+FRENO": {
+  "final": 790,
+  "ganancia_pct": 57.9,
+  "caida_max_pct": 11.4,
+  "peor_mes_pct": -0.6,
+  "mejor_mes_pct": 37.7,
+  "meses_en_perdida_pct": 37,
+  "dias_con_freno_pct": 95,
+  "apalancamiento_btc_inicial": 3.14,
+  "apalancamiento_max": 3.44,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 761,
+   "2025-12-31 00:00:00": 778,
+   "2026-12-31 00:00:00": 790
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 498,
+   "p10": 438,
+   "p90": 696,
+   "peor": 400,
+   "en_perdida_pct": 52,
+   "caida_max_mediana_pct": 12.8,
+   "caida_max_peor_pct": 21.4
+  }
+ },
+ "$500 | solo US500 | FIJO 1x": {
+  "final": 655,
+  "ganancia_pct": 31.0,
+  "caida_max_pct": 8.7,
+  "peor_mes_pct": -3.3,
+  "mejor_mes_pct": 5.6,
+  "meses_en_perdida_pct": 37,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 0.97,
+  "apalancamiento_max": 0.99,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 540,
+   "2025-12-31 00:00:00": 609,
+   "2026-12-31 00:00:00": 655
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 546,
+   "p10": 514,
+   "p90": 588,
+   "peor": 503,
+   "en_perdida_pct": 0,
+   "caida_max_mediana_pct": 5.7,
+   "caida_max_peor_pct": 8.6
+  }
+ },
+ "$500 | solo US500 | ESCALERA": {
+  "final": 585,
+  "ganancia_pct": 17.1,
+  "caida_max_pct": 4.7,
+  "peor_mes_pct": -2.0,
+  "mejor_mes_pct": 3.2,
+  "meses_en_perdida_pct": 37,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 0.58,
+  "apalancamiento_max": 0.6,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 524,
+   "2025-12-31 00:00:00": 562,
+   "2026-12-31 00:00:00": 585
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 528,
+   "p10": 509,
+   "p90": 554,
+   "peor": 502,
+   "en_perdida_pct": 0,
+   "caida_max_mediana_pct": 3.2,
+   "caida_max_peor_pct": 5.0
+  }
+ },
+ "$500 | solo US500 | ESCALERA+FRENO": {
+  "final": 552,
+  "ganancia_pct": 10.4,
+  "caida_max_pct": 3.3,
+  "peor_mes_pct": -1.2,
+  "mejor_mes_pct": 2.9,
+  "meses_en_perdida_pct": 37,
+  "dias_con_freno_pct": 79,
+  "apalancamiento_btc_inicial": 0.58,
+  "apalancamiento_max": 0.6,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 525,
+   "2025-12-31 00:00:00": 541,
+   "2026-12-31 00:00:00": 552
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 515,
+   "p10": 506,
+   "p90": 539,
+   "peor": 503,
+   "en_perdida_pct": 0,
+   "caida_max_mediana_pct": 3.0,
+   "caida_max_peor_pct": 3.5
+  }
+ },
+ "$1,000 | 50/50 | FIJO 1x": {
+  "final": 1280,
+  "ganancia_pct": 28.0,
+  "caida_max_pct": 39.1,
+  "peor_mes_pct": -11.7,
+  "mejor_mes_pct": 23.0,
+  "meses_en_perdida_pct": 46,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 0.78,
+  "apalancamiento_max": 1.25,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1586,
+   "2025-12-31 00:00:00": 1633,
+   "2026-12-31 00:00:00": 1280
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 982,
+   "p10": 665,
+   "p90": 1592,
+   "peor": 525,
+   "en_perdida_pct": 57,
+   "caida_max_mediana_pct": 32.3,
+   "caida_max_peor_pct": 61.9
+  }
+ },
+ "$1,000 | 50/50 | ESCALERA": {
+  "final": 1239,
+  "ganancia_pct": 23.9,
+  "caida_max_pct": 39.9,
+  "peor_mes_pct": -12.0,
+  "mejor_mes_pct": 22.6,
+  "meses_en_perdida_pct": 46,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 0.78,
+  "apalancamiento_max": 1.26,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1576,
+   "2025-12-31 00:00:00": 1600,
+   "2026-12-31 00:00:00": 1239
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 972,
+   "p10": 660,
+   "p90": 1575,
+   "peor": 511,
+   "en_perdida_pct": 57,
+   "caida_max_mediana_pct": 32.2,
+   "caida_max_peor_pct": 62.3
+  }
+ },
+ "$1,000 | 50/50 | ESCALERA+FRENO": {
+  "final": 1279,
+  "ganancia_pct": 27.9,
+  "caida_max_pct": 10.4,
+  "peor_mes_pct": -9.2,
+  "mejor_mes_pct": 20.4,
+  "meses_en_perdida_pct": 37,
+  "dias_con_freno_pct": 91,
+  "apalancamiento_btc_inicial": 0.78,
+  "apalancamiento_max": 1.07,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1231,
+   "2025-12-31 00:00:00": 1262,
+   "2026-12-31 00:00:00": 1279
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 995,
+   "p10": 904,
+   "p90": 1284,
+   "peor": 888,
+   "en_perdida_pct": 57,
+   "caida_max_mediana_pct": 10.9,
+   "caida_max_peor_pct": 14.0
+  }
+ },
+ "$1,000 | 75 US500/25 BTC | FIJO 1x": {
+  "final": 1399,
+  "ganancia_pct": 39.9,
+  "caida_max_pct": 36.5,
+  "peor_mes_pct": -11.7,
+  "mejor_mes_pct": 24.3,
+  "meses_en_perdida_pct": 46,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 1.57,
+  "apalancamiento_max": 2.45,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1603,
+   "2025-12-31 00:00:00": 1709,
+   "2026-12-31 00:00:00": 1399
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 1007,
+   "p10": 667,
+   "p90": 1638,
+   "peor": 543,
+   "en_perdida_pct": 48,
+   "caida_max_mediana_pct": 31.8,
+   "caida_max_peor_pct": 62.2
+  }
+ },
+ "$1,000 | 75 US500/25 BTC | ESCALERA": {
+  "final": 1330,
+  "ganancia_pct": 33.0,
+  "caida_max_pct": 37.8,
+  "peor_mes_pct": -11.4,
+  "mejor_mes_pct": 23.4,
+  "meses_en_perdida_pct": 46,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 1.57,
+  "apalancamiento_max": 2.48,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1590,
+   "2025-12-31 00:00:00": 1663,
+   "2026-12-31 00:00:00": 1330
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 995,
+   "p10": 660,
+   "p90": 1606,
+   "peor": 531,
+   "en_perdida_pct": 52,
+   "caida_max_mediana_pct": 32.3,
+   "caida_max_peor_pct": 62.6
+  }
+ },
+ "$1,000 | 75 US500/25 BTC | ESCALERA+FRENO": {
+  "final": 1322,
+  "ganancia_pct": 32.2,
+  "caida_max_pct": 10.4,
+  "peor_mes_pct": -9.5,
+  "mejor_mes_pct": 21.4,
+  "meses_en_perdida_pct": 37,
+  "dias_con_freno_pct": 91,
+  "apalancamiento_btc_inicial": 1.57,
+  "apalancamiento_max": 2.13,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1246,
+   "2025-12-31 00:00:00": 1293,
+   "2026-12-31 00:00:00": 1322
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 1004,
+   "p10": 906,
+   "p90": 1317,
+   "peor": 893,
+   "en_perdida_pct": 48,
+   "caida_max_mediana_pct": 11.3,
+   "caida_max_peor_pct": 14.2
+  }
+ },
+ "$1,000 | solo US500 | FIJO 1x": {
+  "final": 1314,
+  "ganancia_pct": 31.4,
+  "caida_max_pct": 8.8,
+  "peor_mes_pct": -3.3,
+  "mejor_mes_pct": 5.6,
+  "meses_en_perdida_pct": 37,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 0.97,
+  "apalancamiento_max": 0.99,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1078,
+   "2025-12-31 00:00:00": 1216,
+   "2026-12-31 00:00:00": 1314
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 1097,
+   "p10": 1031,
+   "p90": 1186,
+   "peor": 1005,
+   "en_perdida_pct": 0,
+   "caida_max_mediana_pct": 5.9,
+   "caida_max_peor_pct": 8.8
+  }
+ },
+ "$1,000 | solo US500 | ESCALERA": {
+  "final": 1243,
+  "ganancia_pct": 24.3,
+  "caida_max_pct": 6.9,
+  "peor_mes_pct": -2.7,
+  "mejor_mes_pct": 4.4,
+  "meses_en_perdida_pct": 37,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 0.78,
+  "apalancamiento_max": 0.8,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1061,
+   "2025-12-31 00:00:00": 1168,
+   "2026-12-31 00:00:00": 1243
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 1066,
+   "p10": 1018,
+   "p90": 1149,
+   "peor": 991,
+   "en_perdida_pct": 4,
+   "caida_max_mediana_pct": 4.7,
+   "caida_max_peor_pct": 7.1
+  }
+ },
+ "$1,000 | solo US500 | ESCALERA+FRENO": {
+  "final": 1136,
+  "ganancia_pct": 13.6,
+  "caida_max_pct": 5.1,
+  "peor_mes_pct": -2.6,
+  "mejor_mes_pct": 3.9,
+  "meses_en_perdida_pct": 37,
+  "dias_con_freno_pct": 73,
+  "apalancamiento_btc_inicial": 0.78,
+  "apalancamiento_max": 0.8,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1067,
+   "2025-12-31 00:00:00": 1120,
+   "2026-12-31 00:00:00": 1136
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 1035,
+   "p10": 1019,
+   "p90": 1096,
+   "peor": 992,
+   "en_perdida_pct": 9,
+   "caida_max_mediana_pct": 4.4,
+   "caida_max_peor_pct": 5.4
+  }
+ },
+ "$1,500 | 50/50 | FIJO 1x": {
+  "final": 1894,
+  "ganancia_pct": 26.2,
+  "caida_max_pct": 30.1,
+  "peor_mes_pct": -9.0,
+  "mejor_mes_pct": 17.5,
+  "meses_en_perdida_pct": 46,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 0.52,
+  "apalancamiento_max": 1.07,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 2106,
+   "2025-12-31 00:00:00": 2189,
+   "2026-12-31 00:00:00": 1894
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 1507,
+   "p10": 1180,
+   "p90": 2121,
+   "peor": 1053,
+   "en_perdida_pct": 48,
+   "caida_max_mediana_pct": 23.1,
+   "caida_max_peor_pct": 41.9
+  }
+ },
+ "$1,500 | 50/50 | ESCALERA": {
+  "final": 1798,
+  "ganancia_pct": 19.8,
+  "caida_max_pct": 31.0,
+  "peor_mes_pct": -9.0,
+  "mejor_mes_pct": 16.9,
+  "meses_en_perdida_pct": 46,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 0.52,
+  "apalancamiento_max": 0.99,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 2089,
+   "2025-12-31 00:00:00": 2141,
+   "2026-12-31 00:00:00": 1798
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 1492,
+   "p10": 1176,
+   "p90": 2101,
+   "peor": 1037,
+   "en_perdida_pct": 52,
+   "caida_max_mediana_pct": 22.9,
+   "caida_max_peor_pct": 41.8
+  }
+ },
+ "$1,500 | 50/50 | ESCALERA+FRENO": {
+  "final": 1718,
+  "ganancia_pct": 14.5,
+  "caida_max_pct": 11.6,
+  "peor_mes_pct": -6.9,
+  "mejor_mes_pct": 14.4,
+  "meses_en_perdida_pct": 43,
+  "dias_con_freno_pct": 78,
+  "apalancamiento_btc_inicial": 0.52,
+  "apalancamiento_max": 0.83,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1668,
+   "2025-12-31 00:00:00": 1707,
+   "2026-12-31 00:00:00": 1718
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 1486,
+   "p10": 1372,
+   "p90": 1795,
+   "peor": 1351,
+   "en_perdida_pct": 52,
+   "caida_max_mediana_pct": 11.0,
+   "caida_max_peor_pct": 12.4
+  }
+ },
+ "$1,500 | 75 US500/25 BTC | FIJO 1x": {
+  "final": 2022,
+  "ganancia_pct": 34.8,
+  "caida_max_pct": 27.8,
+  "peor_mes_pct": -9.5,
+  "mejor_mes_pct": 18.7,
+  "meses_en_perdida_pct": 46,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 1.05,
+  "apalancamiento_max": 1.89,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 2136,
+   "2025-12-31 00:00:00": 2297,
+   "2026-12-31 00:00:00": 2022
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 1548,
+   "p10": 1188,
+   "p90": 2176,
+   "peor": 1083,
+   "en_perdida_pct": 43,
+   "caida_max_mediana_pct": 23.4,
+   "caida_max_peor_pct": 42.7
+  }
+ },
+ "$1,500 | 75 US500/25 BTC | ESCALERA": {
+  "final": 1915,
+  "ganancia_pct": 27.6,
+  "caida_max_pct": 29.6,
+  "peor_mes_pct": -9.3,
+  "mejor_mes_pct": 18.0,
+  "meses_en_perdida_pct": 46,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 1.05,
+  "apalancamiento_max": 1.91,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 2116,
+   "2025-12-31 00:00:00": 2219,
+   "2026-12-31 00:00:00": 1915
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 1523,
+   "p10": 1178,
+   "p90": 2145,
+   "peor": 1058,
+   "en_perdida_pct": 48,
+   "caida_max_mediana_pct": 23.1,
+   "caida_max_peor_pct": 42.1
+  }
+ },
+ "$1,500 | 75 US500/25 BTC | ESCALERA+FRENO": {
+  "final": 1792,
+  "ganancia_pct": 19.5,
+  "caida_max_pct": 12.2,
+  "peor_mes_pct": -7.3,
+  "mejor_mes_pct": 15.3,
+  "meses_en_perdida_pct": 40,
+  "dias_con_freno_pct": 78,
+  "apalancamiento_btc_inicial": 1.05,
+  "apalancamiento_max": 1.55,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1688,
+   "2025-12-31 00:00:00": 1752,
+   "2026-12-31 00:00:00": 1792
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 1492,
+   "p10": 1374,
+   "p90": 1842,
+   "peor": 1355,
+   "en_perdida_pct": 57,
+   "caida_max_mediana_pct": 11.4,
+   "caida_max_peor_pct": 12.7
+  }
+ },
+ "$1,500 | solo US500 | FIJO 1x": {
+  "final": 1982,
+  "ganancia_pct": 32.2,
+  "caida_max_pct": 8.8,
+  "peor_mes_pct": -3.3,
+  "mejor_mes_pct": 5.6,
+  "meses_en_perdida_pct": 40,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 0.97,
+  "apalancamiento_max": 0.99,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1618,
+   "2025-12-31 00:00:00": 1833,
+   "2026-12-31 00:00:00": 1982
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 1644,
+   "p10": 1545,
+   "p90": 1785,
+   "peor": 1507,
+   "en_perdida_pct": 0,
+   "caida_max_mediana_pct": 6.0,
+   "caida_max_peor_pct": 8.8
+  }
+ },
+ "$1,500 | solo US500 | ESCALERA": {
+  "final": 1877,
+  "ganancia_pct": 25.1,
+  "caida_max_pct": 7.0,
+  "peor_mes_pct": -2.7,
+  "mejor_mes_pct": 4.5,
+  "meses_en_perdida_pct": 37,
+  "dias_con_freno_pct": 0,
+  "apalancamiento_btc_inicial": 0.78,
+  "apalancamiento_max": 0.81,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1594,
+   "2025-12-31 00:00:00": 1762,
+   "2026-12-31 00:00:00": 1877
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 1614,
+   "p10": 1539,
+   "p90": 1726,
+   "peor": 1505,
+   "en_perdida_pct": 0,
+   "caida_max_mediana_pct": 4.8,
+   "caida_max_peor_pct": 7.0
+  }
+ },
+ "$1,500 | solo US500 | ESCALERA+FRENO": {
+  "final": 1710,
+  "ganancia_pct": 14.0,
+  "caida_max_pct": 5.3,
+  "peor_mes_pct": -2.6,
+  "mejor_mes_pct": 3.9,
+  "meses_en_perdida_pct": 37,
+  "dias_con_freno_pct": 73,
+  "apalancamiento_btc_inicial": 0.78,
+  "apalancamiento_max": 0.8,
+  "us500_operaciones": 13,
+  "us500_pips_media": 1352.1,
+  "us500_pips_total": 17578,
+  "por_año": {
+   "2024-12-31 00:00:00": 1602,
+   "2025-12-31 00:00:00": 1686,
+   "2026-12-31 00:00:00": 1710
+  },
+  "12_meses": {
+   "arranques": 23,
+   "mediana": 1565,
+   "p10": 1536,
+   "p90": 1647,
+   "peor": 1501,
+   "en_perdida_pct": 0,
+   "caida_max_mediana_pct": 4.4,
+   "caida_max_peor_pct": 5.3
+  }
+ },
+ "bot_por_etapas": {
+  "$500 | bot por etapas | sin escalera ni freno": {
+   "final": 655,
+   "ganancia_pct": 31.0,
+   "caida_max_pct": 8.7,
+   "dias_con_freno_pct": 0,
+   "cambios_de_mercado": [],
+   "por_año": {
+    "2024": 540,
+    "2025": 609,
+    "2026": 655
+   },
+   "12_meses": {
+    "arranques": 23,
+    "mediana": 546,
+    "p10": 514,
+    "p90": 588,
+    "peor": 503,
+    "en_perdida_pct": 0,
+    "caida_max_peor_pct": 8.6
+   }
+  },
+  "$500 | bot por etapas | escalera + freno": {
+   "final": 552,
+   "ganancia_pct": 10.4,
+   "caida_max_pct": 3.3,
+   "dias_con_freno_pct": 79,
+   "cambios_de_mercado": [],
+   "por_año": {
+    "2024": 525,
+    "2025": 541,
+    "2026": 552
+   },
+   "12_meses": {
+    "arranques": 23,
+    "mediana": 514,
+    "p10": 506,
+    "p90": 539,
+    "peor": 503,
+    "en_perdida_pct": 0,
+    "caida_max_peor_pct": 3.5
+   }
+  },
+  "$1,000 | bot por etapas | sin escalera ni freno": {
+   "final": 1280,
+   "ganancia_pct": 28.0,
+   "caida_max_pct": 39.1,
+   "dias_con_freno_pct": 0,
+   "cambios_de_mercado": [
+    [
+     "2024-01-23",
+     "entra BTCUSD",
+     1000
+    ]
+   ],
+   "por_año": {
+    "2024": 1586,
+    "2025": 1633,
+    "2026": 1280
+   },
+   "12_meses": {
+    "arranques": 23,
+    "mediana": 1098,
+    "p10": 1031,
+    "p90": 1190,
+    "peor": 1005,
+    "en_perdida_pct": 0,
+    "caida_max_peor_pct": 16.2
+   }
+  },
+  "$1,000 | bot por etapas | escalera + freno": {
+   "final": 1319,
+   "ganancia_pct": 31.9,
+   "caida_max_pct": 10.5,
+   "dias_con_freno_pct": 85,
+   "cambios_de_mercado": [
+    [
+     "2024-01-23",
+     "entra BTCUSD",
+     1000
+    ],
+    [
+     "2024-05-01",
+     "sale BTCUSD",
+     1225
+    ]
+   ],
+   "por_año": {
+    "2024": 1238,
+    "2025": 1302,
+    "2026": 1319
+   },
+   "12_meses": {
+    "arranques": 23,
+    "mediana": 1035,
+    "p10": 1019,
+    "p90": 1096,
+    "peor": 992,
+    "en_perdida_pct": 9,
+    "caida_max_peor_pct": 5.4
+   }
+  },
+  "$1,500 | bot por etapas | sin escalera ni freno": {
+   "final": 1862,
+   "ganancia_pct": 24.1,
+   "caida_max_pct": 30.1,
+   "dias_con_freno_pct": 0,
+   "cambios_de_mercado": [
+    [
+     "2024-01-23",
+     "entra BTCUSD",
+     1500
+    ]
+   ],
+   "por_año": {
+    "2024": 2106,
+    "2025": 2189,
+    "2026": 1862
+   },
+   "12_meses": {
+    "arranques": 23,
+    "mediana": 1699,
+    "p10": 1515,
+    "p90": 2121,
+    "peor": 1446,
+    "en_perdida_pct": 13,
+    "caida_max_peor_pct": 17.0
+   }
+  },
+  "$1,500 | bot por etapas | escalera + freno": {
+   "final": 1746,
+   "ganancia_pct": 16.4,
+   "caida_max_pct": 11.9,
+   "dias_con_freno_pct": 63,
+   "cambios_de_mercado": [
+    [
+     "2024-01-23",
+     "entra BTCUSD",
+     1500
+    ],
+    [
+     "2024-10-01",
+     "sale BTCUSD",
+     1662
+    ],
+    [
+     "2026-06-01",
+     "entra BTCUSD",
+     1828
+    ],
+    [
+     "2026-12-01",
+     "sale BTCUSD",
+     1746
+    ]
+   ],
+   "por_año": {
+    "2024": 1676,
+    "2025": 1761,
+    "2026": 1746
+   },
+   "12_meses": {
+    "arranques": 23,
+    "mediana": 1586,
+    "p10": 1488,
+    "p90": 1714,
+    "peor": 1455,
+    "en_perdida_pct": 13,
+    "caida_max_peor_pct": 12.0
+   }
+  }
+ }
+}

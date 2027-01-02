@@ -1,0 +1,422 @@
+{
+ "oro como 2024-26 | A préstamo $5,000": {
+  "años": {
+   "año 1": {
+    "cuenta_mediana": 6335,
+    "cuenta_p10": 5000,
+    "cuenta_p90": 16919,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": 58.9,
+    "intereses_pagados_mediana": 3000,
+    "abono_del_año_mediana": 5000,
+    "neto_mediana": 3335,
+    "neto_p10": -2510,
+    "neto_en_contra_pct": 25.9
+   },
+   "año 2": {
+    "cuenta_mediana": 14973,
+    "cuenta_p10": 5000,
+    "cuenta_p90": 42696,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": 87.3,
+    "intereses_pagados_mediana": 3000,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 11614,
+    "neto_p10": -816,
+    "neto_en_contra_pct": 11.7
+   },
+   "año 3": {
+    "cuenta_mediana": 31227,
+    "cuenta_p10": 9040,
+    "cuenta_p90": 98438,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": 94.9,
+    "intereses_pagados_mediana": 3000,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 27818,
+    "neto_p10": 3880,
+    "neto_en_contra_pct": 6.0
+   },
+   "año 4": {
+    "cuenta_mediana": 62422,
+    "cuenta_p10": 17203,
+    "cuenta_p90": 232256,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": 97.4,
+    "intereses_pagados_mediana": 3000,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 58896,
+    "neto_p10": 12066,
+    "neto_en_contra_pct": 3.6
+   },
+   "año 5": {
+    "cuenta_mediana": 122295,
+    "cuenta_p10": 28582,
+    "cuenta_p90": 545926,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": 98.8,
+    "intereses_pagados_mediana": 3000,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 118861,
+    "neto_p10": 23776,
+    "neto_en_contra_pct": 2.2
+   }
+  },
+  "año1_antes_de_abono": {
+   "llega_10k_pct": 58.9,
+   "sobre_5k_pct": 92.3,
+   "bajo_2500_pct": 0.0,
+   "mediana": 11335
+  }
+ },
+ "oro como 2024-26 | B herencia $5,000": {
+  "años": {
+   "año 1": {
+    "cuenta_mediana": 11335,
+    "cuenta_p10": 5490,
+    "cuenta_p90": 21919,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 6335,
+    "neto_p10": 490,
+    "neto_en_contra_pct": 7.7
+   },
+   "año 2": {
+    "cuenta_mediana": 23345,
+    "cuenta_p10": 9856,
+    "cuenta_p90": 57572,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 18345,
+    "neto_p10": 4856,
+    "neto_en_contra_pct": 3.5
+   },
+   "año 3": {
+    "cuenta_mediana": 47449,
+    "cuenta_p10": 17073,
+    "cuenta_p90": 136735,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 42449,
+    "neto_p10": 12073,
+    "neto_en_contra_pct": 1.7
+   },
+   "año 4": {
+    "cuenta_mediana": 94403,
+    "cuenta_p10": 29364,
+    "cuenta_p90": 331935,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 89403,
+    "neto_p10": 24364,
+    "neto_en_contra_pct": 0.8
+   },
+   "año 5": {
+    "cuenta_mediana": 188360,
+    "cuenta_p10": 49394,
+    "cuenta_p90": 773822,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 183360,
+    "neto_p10": 44394,
+    "neto_en_contra_pct": 0.3
+   }
+  },
+  "año1_antes_de_abono": {
+   "llega_10k_pct": 58.9,
+   "sobre_5k_pct": 92.3,
+   "bajo_2500_pct": 0.0,
+   "mediana": 11335
+  }
+ },
+ "oro 20 años | A préstamo $5,000": {
+  "años": {
+   "año 1": {
+    "cuenta_mediana": 5000,
+    "cuenta_p10": 4857,
+    "cuenta_p90": 11663,
+    "deuda_mediana": 1554,
+    "prestamo_saldado_pct": 37.0,
+    "intereses_pagados_mediana": 3000,
+    "abono_del_año_mediana": 3446,
+    "neto_mediana": 446,
+    "neto_p10": -3143,
+    "neto_en_contra_pct": 45.5
+   },
+   "año 2": {
+    "cuenta_mediana": 8103,
+    "cuenta_p10": 4861,
+    "cuenta_p90": 24264,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": 69.2,
+    "intereses_pagados_mediana": 3932,
+    "abono_del_año_mediana": 188,
+    "neto_mediana": 4198,
+    "neto_p10": -4272,
+    "neto_en_contra_pct": 28.9
+   },
+   "año 3": {
+    "cuenta_mediana": 14009,
+    "cuenta_p10": 5000,
+    "cuenta_p90": 48000,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": 85.0,
+    "intereses_pagados_mediana": 4044,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 9917,
+    "neto_p10": -3592,
+    "neto_en_contra_pct": 18.3
+   },
+   "año 4": {
+    "cuenta_mediana": 23082,
+    "cuenta_p10": 5725,
+    "cuenta_p90": 93371,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": 92.2,
+    "intereses_pagados_mediana": 4058,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 18629,
+    "neto_p10": -1150,
+    "neto_en_contra_pct": 11.9
+   },
+   "año 5": {
+    "cuenta_mediana": 37584,
+    "cuenta_p10": 8854,
+    "cuenta_p90": 179123,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": 95.9,
+    "intereses_pagados_mediana": 4060,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 33319,
+    "neto_p10": 2120,
+    "neto_en_contra_pct": 7.6
+   }
+  },
+  "año1_antes_de_abono": {
+   "llega_10k_pct": 37.0,
+   "sobre_5k_pct": 88.6,
+   "bajo_2500_pct": 0.0,
+   "mediana": 8446
+  }
+ },
+ "oro 20 años | B herencia $5,000": {
+  "años": {
+   "año 1": {
+    "cuenta_mediana": 8446,
+    "cuenta_p10": 4857,
+    "cuenta_p90": 16663,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 3446,
+    "neto_p10": -143,
+    "neto_en_contra_pct": 11.4
+   },
+   "año 2": {
+    "cuenta_mediana": 14339,
+    "cuenta_p10": 5991,
+    "cuenta_p90": 36549,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 9339,
+    "neto_p10": 991,
+    "neto_en_contra_pct": 5.7
+   },
+   "año 3": {
+    "cuenta_mediana": 23838,
+    "cuenta_p10": 7987,
+    "cuenta_p90": 73683,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 18838,
+    "neto_p10": 2987,
+    "neto_en_contra_pct": 3.2
+   },
+   "año 4": {
+    "cuenta_mediana": 38817,
+    "cuenta_p10": 11088,
+    "cuenta_p90": 145419,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 33817,
+    "neto_p10": 6088,
+    "neto_en_contra_pct": 1.5
+   },
+   "año 5": {
+    "cuenta_mediana": 63394,
+    "cuenta_p10": 15707,
+    "cuenta_p90": 283419,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 58394,
+    "neto_p10": 10707,
+    "neto_en_contra_pct": 0.5
+   }
+  },
+  "año1_antes_de_abono": {
+   "llega_10k_pct": 37.0,
+   "sobre_5k_pct": 88.6,
+   "bajo_2500_pct": 0.0,
+   "mediana": 8446
+  }
+ },
+ "sin oro | A préstamo $5,000": {
+  "años": {
+   "año 1": {
+    "cuenta_mediana": 5000,
+    "cuenta_p10": 4828,
+    "cuenta_p90": 10453,
+    "deuda_mediana": 1797,
+    "prestamo_saldado_pct": 33.7,
+    "intereses_pagados_mediana": 3000,
+    "abono_del_año_mediana": 3203,
+    "neto_mediana": 203,
+    "neto_p10": -3172,
+    "neto_en_contra_pct": 47.9
+   },
+   "año 2": {
+    "cuenta_mediana": 7253,
+    "cuenta_p10": 4888,
+    "cuenta_p90": 20804,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": 66.3,
+    "intereses_pagados_mediana": 4078,
+    "abono_del_año_mediana": 398,
+    "neto_mediana": 3350,
+    "neto_p10": -4362,
+    "neto_en_contra_pct": 31.7
+   },
+   "año 3": {
+    "cuenta_mediana": 12340,
+    "cuenta_p10": 5000,
+    "cuenta_p90": 41819,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": 83.8,
+    "intereses_pagados_mediana": 4220,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 8072,
+    "neto_p10": -3698,
+    "neto_en_contra_pct": 20.1
+   },
+   "año 4": {
+    "cuenta_mediana": 20438,
+    "cuenta_p10": 5332,
+    "cuenta_p90": 81574,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": 91.8,
+    "intereses_pagados_mediana": 4233,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 15944,
+    "neto_p10": -1881,
+    "neto_en_contra_pct": 13.5
+   },
+   "año 5": {
+    "cuenta_mediana": 33440,
+    "cuenta_p10": 7800,
+    "cuenta_p90": 151699,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": 95.9,
+    "intereses_pagados_mediana": 4235,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 28923,
+    "neto_p10": 868,
+    "neto_en_contra_pct": 9.0
+   }
+  },
+  "año1_antes_de_abono": {
+   "llega_10k_pct": 33.7,
+   "sobre_5k_pct": 88.2,
+   "bajo_2500_pct": 0.0,
+   "mediana": 8203
+  }
+ },
+ "sin oro | B herencia $5,000": {
+  "años": {
+   "año 1": {
+    "cuenta_mediana": 8203,
+    "cuenta_p10": 4828,
+    "cuenta_p90": 15453,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 3203,
+    "neto_p10": -172,
+    "neto_en_contra_pct": 11.8
+   },
+   "año 2": {
+    "cuenta_mediana": 13420,
+    "cuenta_p10": 5938,
+    "cuenta_p90": 32258,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 8420,
+    "neto_p10": 938,
+    "neto_en_contra_pct": 5.4
+   },
+   "año 3": {
+    "cuenta_mediana": 21803,
+    "cuenta_p10": 7883,
+    "cuenta_p90": 65715,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 16803,
+    "neto_p10": 2883,
+    "neto_en_contra_pct": 2.4
+   },
+   "año 4": {
+    "cuenta_mediana": 35246,
+    "cuenta_p10": 10562,
+    "cuenta_p90": 133013,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 30246,
+    "neto_p10": 5562,
+    "neto_en_contra_pct": 1.1
+   },
+   "año 5": {
+    "cuenta_mediana": 57939,
+    "cuenta_p10": 14110,
+    "cuenta_p90": 254572,
+    "deuda_mediana": 0,
+    "prestamo_saldado_pct": null,
+    "intereses_pagados_mediana": 0,
+    "abono_del_año_mediana": 0,
+    "neto_mediana": 52939,
+    "neto_p10": 9110,
+    "neto_en_contra_pct": 0.5
+   }
+  },
+  "año1_antes_de_abono": {
+   "llega_10k_pct": 33.7,
+   "sobre_5k_pct": 88.2,
+   "bajo_2500_pct": 0.0,
+   "mediana": 8203
+  }
+ }
+}

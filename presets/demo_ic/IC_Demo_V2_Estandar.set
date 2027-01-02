@@ -1,0 +1,31 @@
+; DEMO IC MARKETS (cuenta hedge de $1,000,000) - Prop24 V2 perfil ESTANDAR: varias operaciones a la vez (sin tope).
+; Opera BTC, S&P 500 y Nasdaq desde UN grafico (el de BTCUSD o US500). Riesgo 0.9 % de una cuenta virtual de $100,000 ($900 por operacion).
+; Entradas 08:00-18:00 Nueva York, todo cerrado en 24 h y antes del viernes 16:00 NY. Linea de proteccion 5 % y diaria 2.7 % de los $100,000.
+RiskProfile=Demo-IC-Estandar
+RiskPct=0.9
+StartBalance=100000
+MaxLossPct=6
+TrailingMaxLoss=true
+TrailOnEquity=true
+GuardBufferPct=1
+DailyLossPct=3
+MaxOpenRiskPct=0
+KeepAliveDays=0
+CompoundOnBalance=false
+MinLotIfBelow=false
+MaxRiskPctAtMinLot=3
+BrakeAfterLosses=0
+BrakeFactor=0.5
+DDBrakePct=0
+DDBrakeRiskPct=1
+SymbolsToTrade=BTCUSD,US500,USTEC
+UseDailySetups=true
+UseH4Setups=true
+MaxHoldHours=24
+FridayCloseHourNY=16
+WriteLog=true
+ShowPanel=true
+Magic=7712400
+EntryFromHourNY=8
+EntryToHourNY=18
+MaxOpenTrades=0

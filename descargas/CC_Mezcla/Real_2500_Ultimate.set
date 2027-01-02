@@ -1,0 +1,37 @@
+; CC MEZCLA ULTIMATE - CUENTA REAL $2,500 (Cueto & Co. Real - Live funds). Hipotetico; backtest jul 2024 - dic 2026.
+; Bot 24 h 4 % + BSL BTC 4.5 % del saldo ACTUAL. Freno: tras 2 perdidas seguidas la mitad; si la cuenta cae 20 % desde su maximo, 0.8 % (una quinta parte).
+; Caidas esperadas de 20-26 %. El bot se detiene si cae 30 % (MaxLossPct 30). Desde $5K se suman los dos presets de oro del Asistente.
+RiskProfile=Real-2500-Ultimate
+RiskPct=4.0
+StartBalance=0
+MaxLossPct=30
+TrailingMaxLoss=true
+TrailOnEquity=false
+GuardBufferPct=1
+DailyLossPct=0
+MaxOpenRiskPct=0
+KeepAliveDays=0
+CompoundOnBalance=true
+MinLotIfBelow=true
+MaxRiskPctAtMinLot=6
+BrakeAfterLosses=2
+BrakeFactor=0.5
+DDBrakePct=20
+DDBrakeRiskPct=0.8
+SymbolsToTrade=AUTO
+UseDailySetups=true
+UseH4Setups=true
+MaxHoldHours=24
+FridayCloseHourNY=16
+WriteLog=true
+ShowPanel=true
+Magic=7714600
+EntryFromHourNY=8
+EntryToHourNY=18
+MaxOpenTrades=0
+TesterServerNYplus7=true
+UseBSL=true
+BSLRiskPct=4.5
+BSLTargetR=2.0
+BSLNoWeekend=false
+B24OnBTC=false

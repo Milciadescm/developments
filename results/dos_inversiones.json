@@ -1,0 +1,150 @@
+{
+ "real": {
+  "$500 | 3 meses": {
+   "mediana": 506,
+   "p10": 493,
+   "peor": 489,
+   "mejor": 533,
+   "arranques": 32,
+   "en_perdida_pct": 31
+  },
+  "$500 | 6 meses": {
+   "mediana": 509,
+   "p10": 496,
+   "peor": 488,
+   "mejor": 550,
+   "arranques": 29,
+   "en_perdida_pct": 24
+  },
+  "$500 | 9 meses": {
+   "mediana": 515,
+   "p10": 502,
+   "peor": 493,
+   "mejor": 542,
+   "arranques": 26,
+   "en_perdida_pct": 8
+  },
+  "$500 | 12 meses": {
+   "mediana": 514,
+   "p10": 506,
+   "peor": 503,
+   "mejor": 547,
+   "arranques": 23,
+   "en_perdida_pct": 0
+  },
+  "$1,000 | 3 meses": {
+   "mediana": 1010,
+   "p10": 978,
+   "peor": 972,
+   "mejor": 1087,
+   "arranques": 32,
+   "en_perdida_pct": 31
+  },
+  "$1,000 | 6 meses": {
+   "mediana": 1024,
+   "p10": 988,
+   "peor": 970,
+   "mejor": 1131,
+   "arranques": 29,
+   "en_perdida_pct": 28
+  },
+  "$1,000 | 9 meses": {
+   "mediana": 1038,
+   "p10": 993,
+   "peor": 985,
+   "mejor": 1105,
+   "arranques": 26,
+   "en_perdida_pct": 19
+  },
+  "$1,000 | 12 meses": {
+   "mediana": 1035,
+   "p10": 1019,
+   "peor": 992,
+   "mejor": 1119,
+   "arranques": 23,
+   "en_perdida_pct": 9
+  },
+  "$1,500 | 3 meses": {
+   "mediana": 1540,
+   "p10": 1475,
+   "peor": 1453,
+   "mejor": 1903,
+   "arranques": 32,
+   "en_perdida_pct": 28
+  },
+  "$1,500 | 6 meses": {
+   "mediana": 1547,
+   "p10": 1468,
+   "peor": 1445,
+   "mejor": 1935,
+   "arranques": 29,
+   "en_perdida_pct": 28
+  },
+  "$1,500 | 9 meses": {
+   "mediana": 1584,
+   "p10": 1492,
+   "peor": 1455,
+   "mejor": 1823,
+   "arranques": 26,
+   "en_perdida_pct": 19
+  },
+  "$1,500 | 12 meses": {
+   "mediana": 1586,
+   "p10": 1488,
+   "peor": 1455,
+   "mejor": 1888,
+   "arranques": 23,
+   "en_perdida_pct": 13
+  }
+ },
+ "gft": {
+  "3 meses": {
+   "mediana": 0,
+   "p10": 0,
+   "peor": 0,
+   "mejor": 0,
+   "arranques": 25,
+   "neto_mediana": -760,
+   "sin_pago_pct": 100,
+   "quemadas_pct": 0,
+   "pagos_mediana": 0.0,
+   "recupera_fee_pct": 0
+  },
+  "6 meses": {
+   "mediana": 1144,
+   "p10": 0,
+   "peor": 0,
+   "mejor": 6904,
+   "arranques": 22,
+   "neto_mediana": 384,
+   "sin_pago_pct": 45,
+   "quemadas_pct": 0,
+   "pagos_mediana": 1.0,
+   "recupera_fee_pct": 50
+  },
+  "9 meses": {
+   "mediana": 3973,
+   "p10": 0,
+   "peor": 0,
+   "mejor": 6904,
+   "arranques": 19,
+   "neto_mediana": 3213,
+   "sin_pago_pct": 16,
+   "quemadas_pct": 0,
+   "pagos_mediana": 1.0,
+   "recupera_fee_pct": 79
+  },
+  "12 meses": {
+   "mediana": 6654,
+   "p10": 4746,
+   "peor": 3973,
+   "mejor": 9768,
+   "arranques": 16,
+   "neto_mediana": 5894,
+   "sin_pago_pct": 0,
+   "quemadas_pct": 0,
+   "pagos_mediana": 2.0,
+   "recupera_fee_pct": 100
+  }
+ }
+}

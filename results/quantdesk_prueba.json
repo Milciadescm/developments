@@ -1,0 +1,228 @@
+{
+ "nota": "hipotético; ver encabezado de fibfvg/quantdesk_prueba.py",
+ "sharpe": {
+  "P6 GFT desde nov 2022": {
+   "operaciones": 794,
+   "sharpe_por_op": 0.143,
+   "PSR": 1.0,
+   "DSR_50_ideas": 0.9862,
+   "DSR_200_ideas": 0.9434,
+   "DSR_1000_ideas": 0.8324
+  },
+  "P6 GFT desde 2017": {
+   "operaciones": 903,
+   "sharpe_por_op": 0.134,
+   "PSR": 1.0,
+   "DSR_50_ideas": 0.9859,
+   "DSR_200_ideas": 0.9431,
+   "DSR_1000_ideas": 0.8331
+  },
+  "P7 GFT desde 2017": {
+   "operaciones": 834,
+   "sharpe_por_op": 0.141,
+   "PSR": 1.0,
+   "DSR_50_ideas": 0.9879,
+   "DSR_200_ideas": 0.9491,
+   "DSR_1000_ideas": 0.8455
+  }
+ },
+ "kelly": {
+  "AMDnas": {
+   "operaciones": 218,
+   "R_medio": 0.116,
+   "kelly_pct": 7.4,
+   "medio_kelly_pct": 3.7
+  },
+  "AMDoro": {
+   "operaciones": 193,
+   "R_medio": 0.146,
+   "kelly_pct": 17.6,
+   "medio_kelly_pct": 8.8
+  },
+  "B24": {
+   "operaciones": 88,
+   "R_medio": 0.251,
+   "kelly_pct": 13.7,
+   "medio_kelly_pct": 6.9
+  },
+  "BSLbtc": {
+   "operaciones": 74,
+   "R_medio": 0.377,
+   "kelly_pct": 35.1,
+   "medio_kelly_pct": 17.6
+  },
+  "F2F": {
+   "operaciones": 737,
+   "R_medio": 0.482,
+   "kelly_pct": 7.1,
+   "medio_kelly_pct": 3.6
+  },
+  "ORIoro": {
+   "operaciones": 336,
+   "R_medio": 0.226,
+   "kelly_pct": 4.3,
+   "medio_kelly_pct": 2.2
+  },
+  "GFT P24": {
+   "operaciones": 57,
+   "R_medio": 0.146,
+   "kelly_pct": 10.3,
+   "medio_kelly_pct": 5.2
+  },
+  "GFT F2F": {
+   "operaciones": 737,
+   "R_medio": 0.482,
+   "kelly_pct": 7.1,
+   "medio_kelly_pct": 3.6
+  }
+ },
+ "gft": {
+  "P6 desde nov 2022": {
+   "actual": {
+    "R": 0.464,
+    "t": 4.02,
+    "antes": 0.277,
+    "despues": 0.848,
+    "n": 783,
+    "caida_pct": 4.03,
+    "pagado": 57113,
+    "quemada": null,
+    "pasa_4": true
+   },
+   "vol objetivo": {
+    "R": 0.493,
+    "t": 4.04,
+    "antes": 0.305,
+    "despues": 0.879,
+    "n": 783,
+    "caida_pct": 4.64,
+    "pagado": 57067,
+    "quemada": null,
+    "pasa_4": true
+   },
+   "vol objetivo, mismo riesgo medio": {
+    "R": 0.465,
+    "t": 4.04,
+    "antes": 0.288,
+    "despues": 0.83,
+    "n": 783,
+    "caida_pct": 4.38,
+    "pagado": 53880,
+    "quemada": null,
+    "pasa_4": true
+   },
+   "peso_medio": 1.059
+  },
+  "P6 desde 2017": {
+   "actual": {
+    "R": 0.415,
+    "t": 4.0,
+    "antes": 0.239,
+    "despues": 0.848,
+    "n": 887,
+    "caida_pct": 8.01,
+    "pagado": 1398,
+    "quemada": "2019-04-17",
+    "pasa_4": false
+   },
+   "vol objetivo": {
+    "R": 0.433,
+    "t": 3.96,
+    "antes": 0.252,
+    "despues": 0.878,
+    "n": 887,
+    "caida_pct": 9.71,
+    "pagado": 1772,
+    "quemada": "2019-04-17",
+    "pasa_4": false
+   },
+   "vol objetivo, mismo riesgo medio": {
+    "R": 0.41,
+    "t": 3.96,
+    "antes": 0.238,
+    "despues": 0.831,
+    "n": 887,
+    "caida_pct": 9.19,
+    "pagado": 1677,
+    "quemada": "2019-04-17",
+    "pasa_4": false
+   },
+   "peso_medio": 1.057
+  },
+  "P7 desde 2017": {
+   "actual": {
+    "R": 0.447,
+    "t": 4.03,
+    "antes": 0.259,
+    "despues": 0.88,
+    "n": 822,
+    "caida_pct": 4.21,
+    "pagado": 59005,
+    "quemada": null,
+    "pasa_4": true
+   },
+   "vol objetivo": {
+    "R": 0.478,
+    "t": 4.09,
+    "antes": 0.29,
+    "despues": 0.91,
+    "n": 822,
+    "caida_pct": 4.03,
+    "pagado": 66671,
+    "quemada": null,
+    "pasa_4": true
+   },
+   "vol objetivo, mismo riesgo medio": {
+    "R": 0.456,
+    "t": 4.09,
+    "antes": 0.277,
+    "despues": 0.868,
+    "n": 822,
+    "caida_pct": 3.84,
+    "pagado": 58384,
+    "quemada": null,
+    "pasa_4": true
+   },
+   "peso_medio": 1.048
+  }
+ },
+ "real": {
+  "Ultimate actual": {
+   "anual_pct": 277.6,
+   "caida_pct": 20.8,
+   "operaciones": 1428,
+   "riesgos": {
+    "B24": 4,
+    "BSLbtc": 4.5,
+    "ORIoro": 1.0,
+    "AMDoro": 0.5,
+    "F2F": 1.0
+   }
+  },
+  "Medio Kelly (con freno)": {
+   "anual_pct": 1079.5,
+   "caida_pct": 39.8,
+   "operaciones": 1646,
+   "riesgos": {
+    "AMDnas": 3.7,
+    "AMDoro": 8.8,
+    "B24": 6.9,
+    "BSLbtc": 17.6,
+    "F2F": 3.6,
+    "ORIoro": 2.2
+   }
+  },
+  "Ultimate + vol objetivo (BTC y oro)": {
+   "anual_pct": 282.1,
+   "caida_pct": 21.4,
+   "operaciones": 1428,
+   "riesgos": {
+    "B24": 4,
+    "BSLbtc": 4.5,
+    "ORIoro": 1.0,
+    "AMDoro": 0.5,
+    "F2F": 1.0
+   }
+  }
+ }
+}

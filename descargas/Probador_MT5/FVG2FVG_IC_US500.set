@@ -1,0 +1,22 @@
+; PROBADOR IC: gráfico US500 M15. En el probador el tope compartido solo ve las operaciones de este EA.
+SweepMode=1
+FVGDelay=0
+TargetLiquidity=true
+RiskPct=0.2
+MinRR=1.0
+TargetCapR=0
+MaxHoldHours=24
+FridayCloseNY=16
+AllowBuys=true
+AllowSells=true
+SweepBars=32
+MSSBars=16
+RefBars=8
+WaitBars=32
+MemoryBars=480
+ServerGMTOffset=99
+WriteLog=true
+ShowPanel=true
+Magic=7714702
+SharedRiskCapPct=1
+SharedCapBase=100000

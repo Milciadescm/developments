@@ -1,0 +1,561 @@
+{
+ "nota": "hipotético; confluencias medidas antes de la entrada; elegir con mitad 1, juzgar con mitad 2",
+ "P24": {
+  "base": {
+   "n": 70,
+   "R": 0.464,
+   "t": 2.12,
+   "m1": 0.453,
+   "m2": 0.477,
+   "aciertos_pct": 61,
+   "pips_por_op": {
+    "BTCUSD": 939,
+    "NAS100": 992,
+    "US500": 55
+   }
+  },
+  "confluencias": {
+   "C1 sesgo": {
+    "con": {
+     "n": 66,
+     "R": 0.5,
+     "t": 2.16,
+     "m1": 0.5,
+     "m2": 0.5,
+     "aciertos_pct": 62,
+     "pips_por_op": {
+      "BTCUSD": 948,
+      "NAS100": 1281,
+      "US500": 56
+     }
+    },
+    "sin": {
+     "n": 4
+    },
+    "dif_m1": 0.879,
+    "dif_m2": 0.372
+   },
+   "C2 killzone": {
+    "con": {
+     "n": 9,
+     "R": 0.474,
+     "t": 1.34,
+     "m1": 0.308,
+     "m2": 1.805,
+     "aciertos_pct": 78,
+     "pips_por_op": {
+      "BTCUSD": 2915,
+      "NAS100": 3263,
+      "US500": -210
+     }
+    },
+    "sin": {
+     "n": 61,
+     "R": 0.463,
+     "t": 1.87,
+     "m1": 0.492,
+     "m2": 0.434,
+     "aciertos_pct": 59,
+     "pips_por_op": {
+      "BTCUSD": 543,
+      "NAS100": 740,
+      "US500": 90
+     }
+    },
+    "dif_m1": -0.184,
+    "dif_m2": 1.372
+   },
+   "C3 día": {
+    "con": {
+     "n": 47,
+     "R": 0.71,
+     "t": 2.26,
+     "m1": 0.864,
+     "m2": 0.575,
+     "aciertos_pct": 64,
+     "pips_por_op": {
+      "BTCUSD": 914,
+      "NAS100": 1419,
+      "US500": 115
+     }
+    },
+    "sin": {
+     "n": 23,
+     "R": -0.039,
+     "t": -0.28,
+     "m1": -0.111,
+     "m2": 0.125,
+     "aciertos_pct": 57,
+     "pips_por_op": {
+      "BTCUSD": 989,
+      "NAS100": -715,
+      "US500": -26
+     }
+    },
+    "dif_m1": 0.974,
+    "dif_m2": 0.451
+   },
+   "C4 zona": {
+    "con": {
+     "n": 32,
+     "R": 0.129,
+     "t": 0.71,
+     "m1": -0.092,
+     "m2": 0.414,
+     "aciertos_pct": 53,
+     "pips_por_op": {
+      "BTCUSD": 976,
+      "NAS100": 1530,
+      "US500": -49
+     }
+    },
+    "sin": {
+     "n": 38,
+     "R": 0.746,
+     "t": 2.02,
+     "m1": 0.944,
+     "m2": 0.526,
+     "aciertos_pct": 68,
+     "pips_por_op": {
+      "BTCUSD": 907,
+      "NAS100": 634,
+      "US500": 159
+     }
+    },
+    "dif_m1": -1.036,
+    "dif_m2": -0.112
+   },
+   "C5 lunes": {
+    "con": {
+     "n": 21,
+     "R": 1.139,
+     "t": 1.89,
+     "m1": 1.686,
+     "m2": 0.409,
+     "aciertos_pct": 76,
+     "pips_por_op": {
+      "BTCUSD": 602,
+      "NAS100": 650,
+      "US500": 284
+     }
+    },
+    "sin": {
+     "n": 49,
+     "R": 0.175,
+     "t": 1.05,
+     "m1": -0.116,
+     "m2": 0.503,
+     "aciertos_pct": 55,
+     "pips_por_op": {
+      "BTCUSD": 1107,
+      "NAS100": 1220,
+      "US500": 1
+     }
+    },
+    "dif_m1": 1.802,
+    "dif_m2": -0.094
+   }
+  },
+  "puntaje": {
+   "0": {
+    "n": 0
+   },
+   "1": {
+    "n": 8,
+    "R": -0.274,
+    "t": -1.14,
+    "m1": -0.362,
+    "m2": -0.011,
+    "aciertos_pct": 50,
+    "pips_por_op": {
+     "BTCUSD": -137,
+     "NAS100": 295,
+     "US500": -97
+    }
+   },
+   "2": {
+    "n": 28,
+    "R": 0.251,
+    "t": 1.2,
+    "m1": -0.147,
+    "m2": 0.55,
+    "aciertos_pct": 61,
+    "pips_por_op": {
+     "BTCUSD": 1344,
+     "NAS100": -44,
+     "US500": 125
+    }
+   },
+   "3": {
+    "n": 26,
+    "R": 0.915,
+    "t": 1.75,
+    "m1": 1.398,
+    "m2": 0.255,
+    "aciertos_pct": 62,
+    "pips_por_op": {
+     "BTCUSD": 808,
+     "NAS100": 1023,
+     "US500": 63
+    }
+   },
+   "4": {
+    "n": 7
+   },
+   "5": {
+    "n": 1
+   }
+  },
+  "elegido": {
+   "confluencias": [
+    "C1 sesgo",
+    "C3 día",
+    "C5 lunes"
+   ],
+   "corte": 2,
+   "filtrado": {
+    "n": 47,
+    "R": 0.719,
+    "t": 2.29,
+    "m1": 0.844,
+    "m2": 0.599,
+    "aciertos_pct": 66,
+    "pips_por_op": {
+     "BTCUSD": 885,
+     "NAS100": 1419,
+     "US500": 123
+    }
+   },
+   "descartado": {
+    "n": 23,
+    "R": -0.058,
+    "t": -0.42,
+    "m1": -0.147,
+    "m2": 0.109,
+    "aciertos_pct": 52,
+    "pips_por_op": {
+     "BTCUSD": 1068,
+     "NAS100": -715,
+     "US500": -24
+    }
+   }
+  }
+ },
+ "F2F": {
+  "base": {
+   "n": 1211,
+   "R": 0.524,
+   "t": 5.17,
+   "m1": 0.239,
+   "m2": 1.103,
+   "aciertos_pct": 31,
+   "pips_por_op": {
+    "NAS100": 78,
+    "US500": 14,
+    "XAUUSD": 15
+   }
+  },
+  "confluencias": {
+   "C1 sesgo": {
+    "con": {
+     "n": 361,
+     "R": 0.681,
+     "t": 3.4,
+     "m1": 0.531,
+     "m2": 0.953,
+     "aciertos_pct": 32,
+     "pips_por_op": {
+      "NAS100": 55,
+      "US500": 8,
+      "XAUUSD": 17
+     }
+    },
+    "sin": {
+     "n": 850,
+     "R": 0.457,
+     "t": 3.92,
+     "m1": 0.121,
+     "m2": 1.173,
+     "aciertos_pct": 31,
+     "pips_por_op": {
+      "NAS100": 89,
+      "US500": 16,
+      "XAUUSD": 14
+     }
+    },
+    "dif_m1": 0.41,
+    "dif_m2": -0.22
+   },
+   "C2 killzone": {
+    "con": {
+     "n": 654,
+     "R": 0.486,
+     "t": 3.64,
+     "m1": 0.201,
+     "m2": 1.09,
+     "aciertos_pct": 30,
+     "pips_por_op": {
+      "NAS100": 87,
+      "US500": 18,
+      "XAUUSD": 15
+     }
+    },
+    "sin": {
+     "n": 557,
+     "R": 0.568,
+     "t": 3.66,
+     "m1": 0.284,
+     "m2": 1.117,
+     "aciertos_pct": 33,
+     "pips_por_op": {
+      "NAS100": 65,
+      "US500": 9,
+      "XAUUSD": 16
+     }
+    },
+    "dif_m1": -0.083,
+    "dif_m2": -0.028
+   },
+   "C3 día": {
+    "con": {
+     "n": 528,
+     "R": 0.579,
+     "t": 4.2,
+     "m1": 0.331,
+     "m2": 1.044,
+     "aciertos_pct": 35,
+     "pips_por_op": {
+      "NAS100": 69,
+      "US500": 21,
+      "XAUUSD": 15
+     }
+    },
+    "sin": {
+     "n": 683,
+     "R": 0.481,
+     "t": 3.32,
+     "m1": 0.171,
+     "m2": 1.153,
+     "aciertos_pct": 29,
+     "pips_por_op": {
+      "NAS100": 83,
+      "US500": 9,
+      "XAUUSD": 16
+     }
+    },
+    "dif_m1": 0.16,
+    "dif_m2": -0.109
+   },
+   "C4 zona": {
+    "con": {
+     "n": 682,
+     "R": 0.502,
+     "t": 3.46,
+     "m1": -0.02,
+     "m2": 1.475,
+     "aciertos_pct": 28,
+     "pips_por_op": {
+      "NAS100": 116,
+      "US500": 9,
+      "XAUUSD": 16
+     }
+    },
+    "sin": {
+     "n": 529,
+     "R": 0.553,
+     "t": 4.01,
+     "m1": 0.552,
+     "m2": 0.555,
+     "aciertos_pct": 36,
+     "pips_por_op": {
+      "NAS100": 29,
+      "US500": 20,
+      "XAUUSD": 15
+     }
+    },
+    "dif_m1": -0.572,
+    "dif_m2": 0.92
+   },
+   "C5 lunes": {
+    "con": {
+     "n": 460,
+     "R": 0.347,
+     "t": 2.65,
+     "m1": 0.278,
+     "m2": 0.489,
+     "aciertos_pct": 33,
+     "pips_por_op": {
+      "NAS100": 39,
+      "US500": 14,
+      "XAUUSD": 8
+     }
+    },
+    "sin": {
+     "n": 751,
+     "R": 0.632,
+     "t": 4.44,
+     "m1": 0.214,
+     "m2": 1.471,
+     "aciertos_pct": 30,
+     "pips_por_op": {
+      "NAS100": 99,
+      "US500": 14,
+      "XAUUSD": 20
+     }
+    },
+    "dif_m1": 0.064,
+    "dif_m2": -0.981
+   }
+  },
+  "puntaje": {
+   "0": {
+    "n": 22,
+    "R": -0.468,
+    "t": -1.57,
+    "m1": -0.522,
+    "m2": -0.326,
+    "aciertos_pct": 23,
+    "pips_por_op": {
+     "NAS100": -197,
+     "US500": -4,
+     "XAUUSD": -27
+    }
+   },
+   "1": {
+    "n": 238,
+    "R": 0.646,
+    "t": 2.45,
+    "m1": 0.36,
+    "m2": 1.258,
+    "aciertos_pct": 32,
+    "pips_por_op": {
+     "NAS100": 19,
+     "US500": 11,
+     "XAUUSD": 36
+    }
+   },
+   "2": {
+    "n": 518,
+    "R": 0.581,
+    "t": 3.65,
+    "m1": 0.251,
+    "m2": 1.328,
+    "aciertos_pct": 32,
+    "pips_por_op": {
+     "NAS100": 125,
+     "US500": 17,
+     "XAUUSD": 5
+    }
+   },
+   "3": {
+    "n": 325,
+    "R": 0.466,
+    "t": 2.67,
+    "m1": 0.227,
+    "m2": 0.864,
+    "aciertos_pct": 32,
+    "pips_por_op": {
+     "NAS100": 127,
+     "US500": 10,
+     "XAUUSD": 21
+    }
+   },
+   "4": {
+    "n": 104,
+    "R": 0.298,
+    "t": 0.96,
+    "m1": 0.144,
+    "m2": 0.602,
+    "aciertos_pct": 29,
+    "pips_por_op": {
+     "NAS100": -132,
+     "US500": 24,
+     "XAUUSD": -2
+    }
+   },
+   "5": {
+    "n": 4
+   }
+  },
+  "elegido": {
+   "confluencias": [
+    "C1 sesgo",
+    "C3 día",
+    "C5 lunes"
+   ],
+   "corte": 1,
+   "filtrado": {
+    "n": 841,
+    "R": 0.612,
+    "t": 5.21,
+    "m1": 0.392,
+    "m2": 1.036,
+    "aciertos_pct": 34,
+    "pips_por_op": {
+     "NAS100": 76,
+     "US500": 16,
+     "XAUUSD": 15
+    }
+   },
+   "descartado": {
+    "n": 370,
+    "R": 0.324,
+    "t": 1.64,
+    "m1": -0.093,
+    "m2": 1.273,
+    "aciertos_pct": 26,
+    "pips_por_op": {
+     "NAS100": 81,
+     "US500": 10,
+     "XAUUSD": 16
+    }
+   }
+  }
+ },
+ "gft": {
+  "sin filtro": {
+   "operaciones": 587,
+   "por_mes": 1689,
+   "mediana_12m": 26489,
+   "peor_12m": 15170,
+   "quemadas_12m": 0,
+   "peor_caida_pct": 4.77,
+   "pips_semana": {
+    "BTCUSD": 149,
+    "US500": 34,
+    "NAS100": 234
+   }
+  },
+  "con filtro": {
+   "operaciones": 419,
+   "por_mes": 1380,
+   "mediana_12m": 21523,
+   "peor_12m": 14763,
+   "quemadas_12m": 0,
+   "peor_caida_pct": 3.32,
+   "pips_semana": {
+    "BTCUSD": 100,
+    "US500": 22,
+    "NAS100": 204
+   }
+  }
+ },
+ "decision": {
+  "prop24": "C3 vela de ayer a favor (DayCandleFilter, EA v2.02): +0.46R -> +0.71R por operación, t 2.26, mitades +0.86/+0.58; GFT 0.75 %+0.2 %: $1,740/mes vs $1,670, peor caída 4.10 % vs 4.27 %, 0 quemadas",
+  "f2f": "sin filtro: ninguna confluencia mejora ambas mitades (las descartadas dan +1.27R en la mitad 2)",
+  "pips_semana_gft": {
+   "sin filtro": {
+    "BTCUSD": 149,
+    "US500": 42,
+    "NAS100": 200,
+    "R100": 3.9
+   },
+   "con C3": {
+    "BTCUSD": 97,
+    "US500": 41,
+    "NAS100": 220,
+    "R100": 3.6
+   }
+  }
+ }
+}

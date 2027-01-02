@@ -1,0 +1,1519 @@
+{
+ "A_smt_apertura_ny": [
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "solo sesgo + hora",
+   "n": 585,
+   "R": -0.251,
+   "t": -4.83,
+   "aciertos": 44,
+   "mitad1": -0.269,
+   "mitad2": -0.234,
+   "por_semana": 4.72
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento",
+   "n": 169,
+   "R": -0.667,
+   "t": -5.16,
+   "aciertos": 35,
+   "mitad1": -0.647,
+   "mitad2": -0.683,
+   "por_semana": 1.36
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "+ SMT",
+   "n": 54,
+   "R": -0.209,
+   "t": -1.17,
+   "aciertos": 41,
+   "mitad1": -0.07,
+   "mitad2": -0.273,
+   "por_semana": 0.44
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 34,
+   "R": -0.38,
+   "t": -1.53,
+   "aciertos": 35,
+   "mitad1": -0.218,
+   "mitad2": -0.469,
+   "por_semana": 0.27
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "solo sesgo + hora",
+   "n": 585,
+   "R": -0.23,
+   "t": -4.06,
+   "aciertos": 41,
+   "mitad1": -0.258,
+   "mitad2": -0.206,
+   "por_semana": 4.72
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento",
+   "n": 169,
+   "R": -0.675,
+   "t": -5.08,
+   "aciertos": 31,
+   "mitad1": -0.654,
+   "mitad2": -0.692,
+   "por_semana": 1.36
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "+ SMT",
+   "n": 54,
+   "R": -0.211,
+   "t": -1.11,
+   "aciertos": 37,
+   "mitad1": 0.041,
+   "mitad2": -0.327,
+   "por_semana": 0.44
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 34,
+   "R": -0.369,
+   "t": -1.42,
+   "aciertos": 29,
+   "mitad1": -0.112,
+   "mitad2": -0.51,
+   "por_semana": 0.27
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "solo sesgo + hora",
+   "n": 413,
+   "R": -0.27,
+   "t": -2.71,
+   "aciertos": 41,
+   "mitad1": -0.214,
+   "mitad2": -0.318,
+   "por_semana": 3.33
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento",
+   "n": 169,
+   "R": -0.449,
+   "t": -2.07,
+   "aciertos": 31,
+   "mitad1": -0.392,
+   "mitad2": -0.494,
+   "por_semana": 1.36
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "+ SMT",
+   "n": 51,
+   "R": 0.248,
+   "t": 0.57,
+   "aciertos": 45,
+   "mitad1": -0.094,
+   "mitad2": 0.419,
+   "por_semana": 0.41
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 34,
+   "R": 0.324,
+   "t": 0.51,
+   "aciertos": 35,
+   "mitad1": -0.278,
+   "mitad2": 0.652,
+   "por_semana": 0.27
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "solo sesgo + hora",
+   "n": 413,
+   "R": -0.24,
+   "t": -1.92,
+   "aciertos": 39,
+   "mitad1": -0.174,
+   "mitad2": -0.298,
+   "por_semana": 3.33
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento",
+   "n": 169,
+   "R": -0.415,
+   "t": -1.48,
+   "aciertos": 25,
+   "mitad1": -0.274,
+   "mitad2": -0.524,
+   "por_semana": 1.36
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "+ SMT",
+   "n": 51,
+   "R": 0.354,
+   "t": 0.73,
+   "aciertos": 39,
+   "mitad1": -0.067,
+   "mitad2": 0.564,
+   "por_semana": 0.41
+  },
+  {
+   "indice": "ES",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 34,
+   "R": 0.486,
+   "t": 0.68,
+   "aciertos": 24,
+   "mitad1": -0.239,
+   "mitad2": 0.881,
+   "por_semana": 0.27
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "solo sesgo + hora",
+   "n": 407,
+   "R": -0.244,
+   "t": -4.42,
+   "aciertos": 44,
+   "mitad1": -0.174,
+   "mitad2": -0.311,
+   "por_semana": 3.28
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento",
+   "n": 170,
+   "R": -0.363,
+   "t": -3.39,
+   "aciertos": 42,
+   "mitad1": -0.228,
+   "mitad2": -0.468,
+   "por_semana": 1.37
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "+ SMT",
+   "n": 43,
+   "R": -0.346,
+   "t": -2.05,
+   "aciertos": 40,
+   "mitad1": -0.122,
+   "mitad2": -0.508,
+   "por_semana": 0.35
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 32,
+   "R": -0.371,
+   "t": -1.81,
+   "aciertos": 41,
+   "mitad1": -0.123,
+   "mitad2": -0.54,
+   "por_semana": 0.26
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "solo sesgo + hora",
+   "n": 407,
+   "R": -0.274,
+   "t": -4.47,
+   "aciertos": 40,
+   "mitad1": -0.219,
+   "mitad2": -0.327,
+   "por_semana": 3.28
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento",
+   "n": 170,
+   "R": -0.457,
+   "t": -4.12,
+   "aciertos": 34,
+   "mitad1": -0.336,
+   "mitad2": -0.55,
+   "por_semana": 1.37
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "+ SMT",
+   "n": 43,
+   "R": -0.373,
+   "t": -1.98,
+   "aciertos": 33,
+   "mitad1": -0.073,
+   "mitad2": -0.588,
+   "por_semana": 0.35
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 32,
+   "R": -0.432,
+   "t": -1.91,
+   "aciertos": 31,
+   "mitad1": -0.107,
+   "mitad2": -0.654,
+   "por_semana": 0.26
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "solo sesgo + hora",
+   "n": 314,
+   "R": -0.206,
+   "t": -2.17,
+   "aciertos": 45,
+   "mitad1": -0.09,
+   "mitad2": -0.309,
+   "por_semana": 2.53
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento",
+   "n": 170,
+   "R": -0.17,
+   "t": -1.04,
+   "aciertos": 42,
+   "mitad1": -0.039,
+   "mitad2": -0.271,
+   "por_semana": 1.37
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "+ SMT",
+   "n": 42,
+   "R": 0.24,
+   "t": 0.5,
+   "aciertos": 43,
+   "mitad1": 0.587,
+   "mitad2": 0.004,
+   "por_semana": 0.34
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 32,
+   "R": 0.394,
+   "t": 0.64,
+   "aciertos": 41,
+   "mitad1": 0.723,
+   "mitad2": 0.169,
+   "por_semana": 0.26
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "solo sesgo + hora",
+   "n": 314,
+   "R": -0.286,
+   "t": -2.85,
+   "aciertos": 40,
+   "mitad1": -0.122,
+   "mitad2": -0.432,
+   "por_semana": 2.53
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento",
+   "n": 170,
+   "R": -0.325,
+   "t": -1.89,
+   "aciertos": 31,
+   "mitad1": -0.053,
+   "mitad2": -0.534,
+   "por_semana": 1.37
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "+ SMT",
+   "n": 42,
+   "R": 0.282,
+   "t": 0.52,
+   "aciertos": 36,
+   "mitad1": 1.183,
+   "mitad2": -0.331,
+   "por_semana": 0.34
+  },
+  {
+   "indice": "ES",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 32,
+   "R": 0.447,
+   "t": 0.63,
+   "aciertos": 28,
+   "mitad1": 1.503,
+   "mitad2": -0.275,
+   "por_semana": 0.26
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "solo sesgo + hora",
+   "n": 589,
+   "R": -0.287,
+   "t": -5.14,
+   "aciertos": 41,
+   "mitad1": -0.314,
+   "mitad2": -0.262,
+   "por_semana": 4.75
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento",
+   "n": 174,
+   "R": -0.727,
+   "t": -4.89,
+   "aciertos": 29,
+   "mitad1": -0.68,
+   "mitad2": -0.767,
+   "por_semana": 1.4
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "+ SMT",
+   "n": 52,
+   "R": -0.359,
+   "t": -1.51,
+   "aciertos": 37,
+   "mitad1": -0.585,
+   "mitad2": -0.24,
+   "por_semana": 0.42
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 34,
+   "R": -0.535,
+   "t": -1.58,
+   "aciertos": 29,
+   "mitad1": -0.856,
+   "mitad2": -0.381,
+   "por_semana": 0.27
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "solo sesgo + hora",
+   "n": 589,
+   "R": -0.274,
+   "t": -4.65,
+   "aciertos": 39,
+   "mitad1": -0.308,
+   "mitad2": -0.244,
+   "por_semana": 4.75
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento",
+   "n": 174,
+   "R": -0.714,
+   "t": -4.69,
+   "aciertos": 27,
+   "mitad1": -0.712,
+   "mitad2": -0.716,
+   "por_semana": 1.4
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "+ SMT",
+   "n": 52,
+   "R": -0.341,
+   "t": -1.4,
+   "aciertos": 37,
+   "mitad1": -0.514,
+   "mitad2": -0.25,
+   "por_semana": 0.42
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 34,
+   "R": -0.499,
+   "t": -1.45,
+   "aciertos": 32,
+   "mitad1": -0.856,
+   "mitad2": -0.329,
+   "por_semana": 0.27
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "solo sesgo + hora",
+   "n": 414,
+   "R": -0.371,
+   "t": -4.08,
+   "aciertos": 38,
+   "mitad1": -0.399,
+   "mitad2": -0.344,
+   "por_semana": 3.34
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento",
+   "n": 174,
+   "R": -0.601,
+   "t": -3.12,
+   "aciertos": 27,
+   "mitad1": -0.692,
+   "mitad2": -0.524,
+   "por_semana": 1.4
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "+ SMT",
+   "n": 50,
+   "R": -0.004,
+   "t": -0.01,
+   "aciertos": 38,
+   "mitad1": -0.524,
+   "mitad2": 0.288,
+   "por_semana": 0.4
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 34,
+   "R": -0.058,
+   "t": -0.09,
+   "aciertos": 26,
+   "mitad1": -0.793,
+   "mitad2": 0.294,
+   "por_semana": 0.27
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "solo sesgo + hora",
+   "n": 414,
+   "R": -0.312,
+   "t": -2.91,
+   "aciertos": 36,
+   "mitad1": -0.366,
+   "mitad2": -0.262,
+   "por_semana": 3.34
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento",
+   "n": 174,
+   "R": -0.496,
+   "t": -2.14,
+   "aciertos": 23,
+   "mitad1": -0.59,
+   "mitad2": -0.417,
+   "por_semana": 1.4
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "+ SMT",
+   "n": 50,
+   "R": 0.119,
+   "t": 0.24,
+   "aciertos": 40,
+   "mitad1": -0.602,
+   "mitad2": 0.524,
+   "por_semana": 0.4
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "diario",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 34,
+   "R": 0.083,
+   "t": 0.12,
+   "aciertos": 29,
+   "mitad1": -0.993,
+   "mitad2": 0.597,
+   "por_semana": 0.27
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "solo sesgo + hora",
+   "n": 375,
+   "R": -0.172,
+   "t": -3.35,
+   "aciertos": 44,
+   "mitad1": -0.225,
+   "mitad2": -0.114,
+   "por_semana": 3.02
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento",
+   "n": 161,
+   "R": -0.262,
+   "t": -2.8,
+   "aciertos": 39,
+   "mitad1": -0.354,
+   "mitad2": -0.168,
+   "por_semana": 1.3
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "+ SMT",
+   "n": 38,
+   "R": -0.268,
+   "t": -1.57,
+   "aciertos": 37,
+   "mitad1": -0.312,
+   "mitad2": -0.228,
+   "por_semana": 0.31
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 27,
+   "R": -0.334,
+   "t": -1.65,
+   "aciertos": 37,
+   "mitad1": -0.469,
+   "mitad2": -0.225,
+   "por_semana": 0.22
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "solo sesgo + hora",
+   "n": 375,
+   "R": -0.2,
+   "t": -3.56,
+   "aciertos": 40,
+   "mitad1": -0.28,
+   "mitad2": -0.114,
+   "por_semana": 3.02
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento",
+   "n": 161,
+   "R": -0.339,
+   "t": -3.45,
+   "aciertos": 32,
+   "mitad1": -0.473,
+   "mitad2": -0.202,
+   "por_semana": 1.3
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "+ SMT",
+   "n": 38,
+   "R": -0.345,
+   "t": -1.93,
+   "aciertos": 34,
+   "mitad1": -0.304,
+   "mitad2": -0.381,
+   "por_semana": 0.31
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "2R",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 27,
+   "R": -0.444,
+   "t": -2.2,
+   "aciertos": 33,
+   "mitad1": -0.549,
+   "mitad2": -0.36,
+   "por_semana": 0.22
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "solo sesgo + hora",
+   "n": 294,
+   "R": -0.1,
+   "t": -1.06,
+   "aciertos": 45,
+   "mitad1": -0.26,
+   "mitad2": 0.068,
+   "por_semana": 2.37
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento",
+   "n": 161,
+   "R": -0.046,
+   "t": -0.28,
+   "aciertos": 38,
+   "mitad1": -0.359,
+   "mitad2": 0.27,
+   "por_semana": 1.3
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "+ SMT",
+   "n": 38,
+   "R": 0.099,
+   "t": 0.22,
+   "aciertos": 39,
+   "mitad1": -0.301,
+   "mitad2": 0.459,
+   "por_semana": 0.31
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "12:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 27,
+   "R": 0.188,
+   "t": 0.29,
+   "aciertos": 37,
+   "mitad1": -0.49,
+   "mitad2": 0.731,
+   "por_semana": 0.22
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "solo sesgo + hora",
+   "n": 294,
+   "R": -0.154,
+   "t": -1.4,
+   "aciertos": 40,
+   "mitad1": -0.387,
+   "mitad2": 0.091,
+   "por_semana": 2.37
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento",
+   "n": 161,
+   "R": -0.129,
+   "t": -0.68,
+   "aciertos": 31,
+   "mitad1": -0.513,
+   "mitad2": 0.26,
+   "por_semana": 1.3
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "+ SMT",
+   "n": 38,
+   "R": 0.118,
+   "t": 0.21,
+   "aciertos": 37,
+   "mitad1": -0.36,
+   "mitad2": 0.549,
+   "por_semana": 0.31
+  },
+  {
+   "indice": "NQ",
+   "sesgo": "semanal+mensual (bot)",
+   "objetivo": "liquidez del otro lado",
+   "salida": "16:00",
+   "filtro": "+ premium/descuento + SMT (marco completo)",
+   "n": 27,
+   "R": 0.205,
+   "t": 0.26,
+   "aciertos": 33,
+   "mitad1": -0.622,
+   "mitad2": 0.866,
+   "por_semana": 0.22
+  }
+ ],
+ "B_aperturas": {
+  "XAUUSD": {
+   "día en premium frente a la apertura semanal": {
+    "n": 2142,
+    "R": 0.018,
+    "t": 1.25,
+    "aciertos": 46,
+    "mitad1": 0.009,
+    "mitad2": 0.026
+   },
+   "día en descuento frente a la apertura semanal": {
+    "n": 2013,
+    "R": 0.004,
+    "t": 0.25,
+    "aciertos": 49,
+    "mitad1": -0.008,
+    "mitad2": 0.015
+   },
+   "día en premium frente a la apertura mensual": {
+    "n": 2821,
+    "R": 0.013,
+    "t": 0.97,
+    "aciertos": 46,
+    "mitad1": 0.0,
+    "mitad2": 0.023
+   },
+   "día en descuento frente a la apertura mensual": {
+    "n": 2176,
+    "R": -0.025,
+    "t": -1.7,
+    "aciertos": 46,
+    "mitad1": -0.029,
+    "mitad2": -0.021
+   },
+   "día en premium frente a la apertura anual": {
+    "n": 3863,
+    "R": 0.007,
+    "t": 0.65,
+    "aciertos": 47,
+    "mitad1": -0.003,
+    "mitad2": 0.017
+   },
+   "día en descuento frente a la apertura anual": {
+    "n": 1370,
+    "R": -0.019,
+    "t": -0.99,
+    "aciertos": 44,
+    "mitad1": -0.031,
+    "mitad2": -0.008
+   },
+   "decaimiento del gap de apertura": {
+    "1 días": {
+     "correlacion": 0.016,
+     "sigue_la_direccion_del_gap_pct": 43.7,
+     "n": 3413
+    },
+    "2 días": {
+     "correlacion": -0.025,
+     "sigue_la_direccion_del_gap_pct": 48.5,
+     "n": 3412
+    },
+    "5 días": {
+     "correlacion": -0.024,
+     "sigue_la_direccion_del_gap_pct": 49.7,
+     "n": 3410
+    },
+    "10 días": {
+     "correlacion": -0.004,
+     "sigue_la_direccion_del_gap_pct": 49.5,
+     "n": 3407
+    },
+    "20 días": {
+     "correlacion": 0.007,
+     "sigue_la_direccion_del_gap_pct": 51.6,
+     "n": 3403
+    }
+   }
+  },
+  "XAGUSD": {
+   "día en premium frente a la apertura semanal": {
+    "n": 2124,
+    "R": -0.001,
+    "t": -0.06,
+    "aciertos": 38,
+    "mitad1": 0.013,
+    "mitad2": -0.014
+   },
+   "día en descuento frente a la apertura semanal": {
+    "n": 2026,
+    "R": -0.028,
+    "t": -1.65,
+    "aciertos": 38,
+    "mitad1": -0.021,
+    "mitad2": -0.034
+   },
+   "día en premium frente a la apertura mensual": {
+    "n": 2646,
+    "R": 0.014,
+    "t": 1.02,
+    "aciertos": 38,
+    "mitad1": 0.03,
+    "mitad2": 0.0
+   },
+   "día en descuento frente a la apertura mensual": {
+    "n": 2355,
+    "R": -0.055,
+    "t": -3.8,
+    "aciertos": 36,
+    "mitad1": -0.053,
+    "mitad2": -0.056
+   },
+   "día en premium frente a la apertura anual": {
+    "n": 3136,
+    "R": -0.001,
+    "t": -0.08,
+    "aciertos": 38,
+    "mitad1": 0.006,
+    "mitad2": -0.009
+   },
+   "día en descuento frente a la apertura anual": {
+    "n": 2093,
+    "R": -0.034,
+    "t": -2.16,
+    "aciertos": 37,
+    "mitad1": -0.03,
+    "mitad2": -0.038
+   },
+   "decaimiento del gap de apertura": {
+    "1 días": {
+     "correlacion": 0.022,
+     "sigue_la_direccion_del_gap_pct": 36.1,
+     "n": 4274
+    },
+    "2 días": {
+     "correlacion": -0.016,
+     "sigue_la_direccion_del_gap_pct": 47.8,
+     "n": 4273
+    },
+    "5 días": {
+     "correlacion": -0.001,
+     "sigue_la_direccion_del_gap_pct": 49.4,
+     "n": 4271
+    },
+    "10 días": {
+     "correlacion": 0.001,
+     "sigue_la_direccion_del_gap_pct": 50.0,
+     "n": 4266
+    },
+    "20 días": {
+     "correlacion": 0.001,
+     "sigue_la_direccion_del_gap_pct": 50.3,
+     "n": 4256
+    }
+   }
+  },
+  "BTCUSD": {
+   "día en premium frente a la apertura semanal": {
+    "n": 2068,
+    "R": 0.097,
+    "t": 5.01,
+    "aciertos": 52,
+    "mitad1": 0.09,
+    "mitad2": 0.098
+   },
+   "día en descuento frente a la apertura semanal": {
+    "n": 1746,
+    "R": -0.026,
+    "t": -1.31,
+    "aciertos": 52,
+    "mitad1": -0.107,
+    "mitad2": -0.017
+   },
+   "día en premium frente a la apertura mensual": {
+    "n": 2471,
+    "R": 0.093,
+    "t": 5.09,
+    "aciertos": 53,
+    "mitad1": 0.123,
+    "mitad2": 0.089
+   },
+   "día en descuento frente a la apertura mensual": {
+    "n": 1832,
+    "R": -0.014,
+    "t": -0.76,
+    "aciertos": 51,
+    "mitad1": -0.088,
+    "mitad2": -0.006
+   },
+   "día en premium frente a la apertura anual": {
+    "n": 2713,
+    "R": 0.091,
+    "t": 5.27,
+    "aciertos": 53,
+    "mitad1": 0.116,
+    "mitad2": 0.09
+   },
+   "día en descuento frente a la apertura anual": {
+    "n": 1724,
+    "R": -0.014,
+    "t": -0.7,
+    "aciertos": 51,
+    "mitad1": 0.014,
+    "mitad2": -0.022
+   },
+   "decaimiento del gap de apertura": {
+    "1 días": {
+     "correlacion": 0.218,
+     "sigue_la_direccion_del_gap_pct": 56.1,
+     "n": 66
+    },
+    "2 días": {
+     "correlacion": 0.233,
+     "sigue_la_direccion_del_gap_pct": 51.5,
+     "n": 66
+    },
+    "5 días": {
+     "correlacion": 0.211,
+     "sigue_la_direccion_del_gap_pct": 53.0,
+     "n": 66
+    },
+    "10 días": {
+     "correlacion": 0.102,
+     "sigue_la_direccion_del_gap_pct": 60.6,
+     "n": 66
+    },
+    "20 días": {
+     "correlacion": 0.063,
+     "sigue_la_direccion_del_gap_pct": 59.1,
+     "n": 66
+    }
+   }
+  },
+  "US500": {
+   "día en premium frente a la apertura semanal": {
+    "n": 2351,
+    "R": 0.024,
+    "t": 1.79,
+    "aciertos": 56,
+    "mitad1": 0.023,
+    "mitad2": 0.024
+   },
+   "día en descuento frente a la apertura semanal": {
+    "n": 1812,
+    "R": 0.003,
+    "t": 0.18,
+    "aciertos": 52,
+    "mitad1": 0.037,
+    "mitad2": -0.031
+   },
+   "día en premium frente a la apertura mensual": {
+    "n": 3106,
+    "R": 0.012,
+    "t": 1.06,
+    "aciertos": 55,
+    "mitad1": 0.0,
+    "mitad2": 0.021
+   },
+   "día en descuento frente a la apertura mensual": {
+    "n": 1897,
+    "R": 0.011,
+    "t": 0.59,
+    "aciertos": 53,
+    "mitad1": 0.039,
+    "mitad2": -0.019
+   },
+   "día en premium frente a la apertura anual": {
+    "n": 3930,
+    "R": 0.009,
+    "t": 0.83,
+    "aciertos": 54,
+    "mitad1": 0.013,
+    "mitad2": 0.006
+   },
+   "día en descuento frente a la apertura anual": {
+    "n": 1304,
+    "R": 0.028,
+    "t": 1.37,
+    "aciertos": 55,
+    "mitad1": 0.034,
+    "mitad2": 0.022
+   },
+   "decaimiento del gap de apertura": {
+    "1 días": {
+     "correlacion": 0.236,
+     "sigue_la_direccion_del_gap_pct": 59.9,
+     "n": 2583
+    },
+    "2 días": {
+     "correlacion": 0.166,
+     "sigue_la_direccion_del_gap_pct": 57.6,
+     "n": 2582
+    },
+    "5 días": {
+     "correlacion": 0.109,
+     "sigue_la_direccion_del_gap_pct": 54.9,
+     "n": 2580
+    },
+    "10 días": {
+     "correlacion": 0.055,
+     "sigue_la_direccion_del_gap_pct": 54.9,
+     "n": 2575
+    },
+    "20 días": {
+     "correlacion": 0.047,
+     "sigue_la_direccion_del_gap_pct": 55.3,
+     "n": 2565
+    }
+   }
+  },
+  "NAS100": {
+   "día en premium frente a la apertura semanal": {
+    "n": 2416,
+    "R": 0.002,
+    "t": 0.18,
+    "aciertos": 55,
+    "mitad1": 0.013,
+    "mitad2": -0.007
+   },
+   "día en descuento frente a la apertura semanal": {
+    "n": 1748,
+    "R": 0.011,
+    "t": 0.64,
+    "aciertos": 53,
+    "mitad1": 0.011,
+    "mitad2": 0.01
+   },
+   "día en premium frente a la apertura mensual": {
+    "n": 3034,
+    "R": 0.008,
+    "t": 0.75,
+    "aciertos": 55,
+    "mitad1": 0.001,
+    "mitad2": 0.013
+   },
+   "día en descuento frente a la apertura mensual": {
+    "n": 1970,
+    "R": 0.021,
+    "t": 1.31,
+    "aciertos": 54,
+    "mitad1": 0.024,
+    "mitad2": 0.018
+   },
+   "día en premium frente a la apertura anual": {
+    "n": 4040,
+    "R": 0.007,
+    "t": 0.67,
+    "aciertos": 55,
+    "mitad1": 0.006,
+    "mitad2": 0.007
+   },
+   "día en descuento frente a la apertura anual": {
+    "n": 1194,
+    "R": 0.035,
+    "t": 1.78,
+    "aciertos": 53,
+    "mitad1": 0.02,
+    "mitad2": 0.052
+   },
+   "decaimiento del gap de apertura": {
+    "1 días": {
+     "correlacion": 0.006,
+     "sigue_la_direccion_del_gap_pct": 50.8,
+     "n": 4073
+    },
+    "2 días": {
+     "correlacion": 0.002,
+     "sigue_la_direccion_del_gap_pct": 51.6,
+     "n": 4072
+    },
+    "5 días": {
+     "correlacion": 0.005,
+     "sigue_la_direccion_del_gap_pct": 51.6,
+     "n": 4070
+    },
+    "10 días": {
+     "correlacion": -0.006,
+     "sigue_la_direccion_del_gap_pct": 52.1,
+     "n": 4066
+    },
+    "20 días": {
+     "correlacion": 0.008,
+     "sigue_la_direccion_del_gap_pct": 52.8,
+     "n": 4056
+    }
+   }
+  }
+ },
+ "B_filtro_V2": {
+  "entrada en descuento frente a la apertura semanal": {
+   "n": 42,
+   "R": 0.421,
+   "t": 1.53,
+   "aciertos": 60,
+   "mitad1": 0.361,
+   "mitad2": 0.48
+  },
+  "entrada en premium frente a la apertura semanal": {
+   "n": 28,
+   "R": 0.529,
+   "t": 1.44,
+   "aciertos": 64,
+   "mitad1": 0.567,
+   "mitad2": 0.47
+  },
+  "entrada en descuento frente a la apertura mensual": {
+   "n": 23,
+   "R": 0.858,
+   "t": 1.55,
+   "aciertos": 61,
+   "mitad1": 1.705,
+   "mitad2": 0.207
+  },
+  "entrada en premium frente a la apertura mensual": {
+   "n": 47,
+   "R": 0.271,
+   "t": 1.48,
+   "aciertos": 62,
+   "mitad1": 0.006,
+   "mitad2": 0.661
+  }
+ },
+ "C_bonos": {
+  "XAUUSD": {
+   "n_dias": 5235,
+   "rendimiento 10 años": {
+    "correlacion_mismo_dia": -0.16,
+    "mitad1": -0.065,
+    "mitad2": -0.276,
+    "predice_el_dia_siguiente": -0.041
+   },
+   "futuro del bono (ZN)": {
+    "correlacion_mismo_dia": 0.185,
+    "mitad1": 0.097,
+    "mitad2": 0.298,
+    "predice_el_dia_siguiente": 0.053
+   },
+   "dólar (DXY)": {
+    "correlacion_mismo_dia": -0.376,
+    "mitad1": -0.365,
+    "mitad2": -0.391,
+    "predice_el_dia_siguiente": -0.053
+   },
+   "meses con correlación negativa (60 días) pct": 79
+  },
+  "XAGUSD": {
+   "n_dias": 5237,
+   "rendimiento 10 años": {
+    "correlacion_mismo_dia": -0.042,
+    "mitad1": 0.047,
+    "mitad2": -0.139,
+    "predice_el_dia_siguiente": -0.012
+   },
+   "futuro del bono (ZN)": {
+    "correlacion_mismo_dia": 0.066,
+    "mitad1": -0.01,
+    "mitad2": 0.153,
+    "predice_el_dia_siguiente": 0.026
+   },
+   "dólar (DXY)": {
+    "correlacion_mismo_dia": -0.358,
+    "mitad1": -0.383,
+    "mitad2": -0.331,
+    "predice_el_dia_siguiente": -0.048
+   },
+   "meses con correlación negativa (60 días) pct": 65
+  },
+  "US500": {
+   "n_dias": 5239,
+   "rendimiento 10 años": {
+    "correlacion_mismo_dia": 0.273,
+    "mitad1": 0.393,
+    "mitad2": 0.129,
+    "predice_el_dia_siguiente": -0.047
+   },
+   "futuro del bono (ZN)": {
+    "correlacion_mismo_dia": -0.254,
+    "mitad1": -0.358,
+    "mitad2": -0.123,
+    "predice_el_dia_siguiente": 0.041
+   },
+   "dólar (DXY)": {
+    "correlacion_mismo_dia": -0.179,
+    "mitad1": -0.217,
+    "mitad2": -0.129,
+    "predice_el_dia_siguiente": 0.013
+   },
+   "meses con correlación negativa (60 días) pct": 23
+  },
+  "NAS100": {
+   "n_dias": 5239,
+   "rendimiento 10 años": {
+    "correlacion_mismo_dia": 0.226,
+    "mitad1": 0.369,
+    "mitad2": 0.081,
+    "predice_el_dia_siguiente": -0.039
+   },
+   "futuro del bono (ZN)": {
+    "correlacion_mismo_dia": -0.211,
+    "mitad1": -0.337,
+    "mitad2": -0.079,
+    "predice_el_dia_siguiente": 0.03
+   },
+   "dólar (DXY)": {
+    "correlacion_mismo_dia": -0.141,
+    "mitad1": -0.168,
+    "mitad2": -0.112,
+    "predice_el_dia_siguiente": 0.006
+   },
+   "meses con correlación negativa (60 días) pct": 26
+  },
+  "BTCUSD": {
+   "n_dias": 3060,
+   "rendimiento 10 años": {
+    "correlacion_mismo_dia": -0.002,
+    "mitad1": 0.043,
+    "mitad2": -0.008,
+    "predice_el_dia_siguiente": -0.021
+   },
+   "futuro del bono (ZN)": {
+    "correlacion_mismo_dia": 0.004,
+    "mitad1": -0.046,
+    "mitad2": 0.01,
+    "predice_el_dia_siguiente": 0.018
+   },
+   "dólar (DXY)": {
+    "correlacion_mismo_dia": -0.079,
+    "mitad1": 0.003,
+    "mitad2": -0.092,
+    "predice_el_dia_siguiente": 0.009
+   },
+   "meses con correlación negativa (60 días) pct": 49
+  }
+ },
+ "C_filtro_hold": {
+  "XAUUSD": {
+   "todas": {
+    "n": 190,
+    "R": 0.233,
+    "t": 1.99,
+    "aciertos": 36,
+    "mitad1": -0.05,
+    "mitad2": 0.467
+   },
+   "compras con rendimientos bajando (20 días)": {
+    "n": 64,
+    "R": 0.139,
+    "t": 0.67,
+    "aciertos": 31,
+    "mitad1": -0.521,
+    "mitad2": 0.721
+   },
+   "compras con rendimientos subiendo": {
+    "n": 66,
+    "R": 0.275,
+    "t": 1.25,
+    "aciertos": 33,
+    "mitad1": 0.035,
+    "mitad2": 0.372
+   },
+   "ventas con rendimientos subiendo": {
+    "n": 18,
+    "R": 0.629,
+    "t": 1.86,
+    "aciertos": 61,
+    "mitad1": 0.968,
+    "mitad2": -0.56
+   },
+   "ventas con rendimientos bajando": {
+    "n": 42,
+    "R": 0.141,
+    "t": 0.67,
+    "aciertos": 36,
+    "mitad1": -0.124,
+    "mitad2": 0.461
+   }
+  },
+  "XAGUSD": {
+   "todas": {
+    "n": 149,
+    "R": 0.219,
+    "t": 1.34,
+    "aciertos": 32,
+    "mitad1": 0.301,
+    "mitad2": 0.139
+   },
+   "compras con rendimientos bajando (20 días)": {
+    "n": 49,
+    "R": 0.605,
+    "t": 1.65,
+    "aciertos": 37,
+    "mitad1": -0.069,
+    "mitad2": 1.307
+   },
+   "compras con rendimientos subiendo": {
+    "n": 40,
+    "R": 0.196,
+    "t": 0.77,
+    "aciertos": 40,
+    "mitad1": 0.415,
+    "mitad2": 0.051
+   },
+   "ventas con rendimientos subiendo": {
+    "n": 31,
+    "R": 0.183,
+    "t": 0.5,
+    "aciertos": 26,
+    "mitad1": 0.934,
+    "mitad2": -0.618
+   },
+   "ventas con rendimientos bajando": {
+    "n": 29,
+    "R": -0.363,
+    "t": -1.87,
+    "aciertos": 21,
+    "mitad1": 0.141,
+    "mitad2": -1.077
+   }
+  }
+ }
+}

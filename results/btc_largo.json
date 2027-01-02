@@ -1,0 +1,330 @@
+{
+ "ultimo": {
+  "fecha": "2026-11-22",
+  "precio": 60679
+ },
+ "comprar_y_mantener": {
+  "2016": {
+   "precio_entrada": 434,
+   "multiplo": 139.7,
+   "anual_pct": 57.4,
+   "peor_caida_pct": -83.4
+  },
+  "2017": {
+   "precio_entrada": 998,
+   "multiplo": 60.78,
+   "anual_pct": 51.5,
+   "peor_caida_pct": -83.4
+  },
+  "2018": {
+   "precio_entrada": 13657,
+   "multiplo": 4.44,
+   "anual_pct": 18.3,
+   "peor_caida_pct": -81.5
+  },
+  "2019": {
+   "precio_entrada": 3844,
+   "multiplo": 15.79,
+   "anual_pct": 41.9,
+   "peor_caida_pct": -76.6
+  },
+  "2020": {
+   "precio_entrada": 7200,
+   "multiplo": 8.43,
+   "anual_pct": 36.2,
+   "peor_caida_pct": -76.6
+  },
+  "2021": {
+   "precio_entrada": 29374,
+   "multiplo": 2.07,
+   "anual_pct": 13.1,
+   "peor_caida_pct": -76.6
+  },
+  "2022": {
+   "precio_entrada": 47687,
+   "multiplo": 1.27,
+   "anual_pct": 5.1,
+   "peor_caida_pct": -66.9
+  },
+  "2023": {
+   "precio_entrada": 16625,
+   "multiplo": 3.65,
+   "anual_pct": 39.5,
+   "peor_caida_pct": -53.1
+  },
+  "2024": {
+   "precio_entrada": 44167,
+   "multiplo": 1.37,
+   "anual_pct": 11.6,
+   "peor_caida_pct": -53.1
+  },
+  "2025": {
+   "precio_entrada": 94420,
+   "multiplo": 0.64,
+   "anual_pct": -20.9,
+   "peor_caida_pct": -53.1
+  }
+ },
+ "bot_posiciones": {
+  "P2 chandelier | compras | swap 15 %": {
+   "n": 64,
+   "R_media": 0.218,
+   "R_total": 13.9,
+   "t": 1.09,
+   "gana_pct": 38,
+   "mitad1": 0.577,
+   "mitad2": -0.275,
+   "antes_2025_08_19": 0.135,
+   "despues": 1.459,
+   "pips_total": -56300,
+   "dias_medios": 11
+  },
+  "P2 chandelier | ventas | swap 15 %": {
+   "n": 25,
+   "R_media": -0.505,
+   "R_total": -12.6,
+   "t": -4.41,
+   "gana_pct": 24,
+   "mitad1": -0.473,
+   "mitad2": -0.54,
+   "antes_2025_08_19": -0.34,
+   "despues": -1.169,
+   "pips_total": -27554,
+   "dias_medios": 35
+  },
+  "P2 chandelier | compras | sin swap": {
+   "n": 64,
+   "R_media": 0.28,
+   "R_total": 17.9,
+   "t": 1.37,
+   "gana_pct": 38,
+   "mitad1": 0.643,
+   "mitad2": -0.217,
+   "antes_2025_08_19": 0.193,
+   "despues": 1.586,
+   "pips_total": -47274,
+   "dias_medios": 11
+  },
+  "P2 chandelier | ventas | sin swap": {
+   "n": 25,
+   "R_media": -0.37,
+   "R_total": -9.2,
+   "t": -3.19,
+   "gana_pct": 24,
+   "mitad1": -0.35,
+   "mitad2": -0.391,
+   "antes_2025_08_19": -0.21,
+   "despues": -1.01,
+   "pips_total": -20996,
+   "dias_medios": 35
+  },
+  "P1 run20 | compras | swap 15 %": {
+   "n": 53,
+   "R_media": 0.1,
+   "R_total": 5.3,
+   "t": 0.33,
+   "gana_pct": 21,
+   "mitad1": 0.646,
+   "mitad2": -0.669,
+   "antes_2025_08_19": 0.17,
+   "despues": -0.756,
+   "pips_total": -64561,
+   "dias_medios": 18
+  },
+  "P1 run20 | ventas | swap 15 %": {
+   "n": 21,
+   "R_media": -0.485,
+   "R_total": -10.2,
+   "t": -8.17,
+   "gana_pct": 0,
+   "mitad1": -0.539,
+   "mitad2": -0.435,
+   "antes_2025_08_19": -0.533,
+   "despues": -0.281,
+   "pips_total": -14802,
+   "dias_medios": 6
+  },
+  "P1 run20 | compras | sin swap": {
+   "n": 53,
+   "R_media": 0.183,
+   "R_total": 9.7,
+   "t": 0.6,
+   "gana_pct": 25,
+   "mitad1": 0.747,
+   "mitad2": -0.612,
+   "antes_2025_08_19": 0.249,
+   "despues": -0.628,
+   "pips_total": -56946,
+   "dias_medios": 18
+  },
+  "P1 run20 | ventas | sin swap": {
+   "n": 21,
+   "R_media": -0.448,
+   "R_total": -9.4,
+   "t": -7.32,
+   "gana_pct": 0,
+   "mitad1": -0.503,
+   "mitad2": -0.398,
+   "antes_2025_08_19": -0.496,
+   "despues": -0.244,
+   "pips_total": -13759,
+   "dias_medios": 6
+  },
+  "P3 monthly | compras | swap 15 %": {
+   "n": 39,
+   "R_media": 3.906,
+   "R_total": 152.4,
+   "t": 1.73,
+   "gana_pct": 21,
+   "mitad1": 14.611,
+   "mitad2": -0.851,
+   "antes_2025_08_19": 4.411,
+   "despues": -0.51,
+   "pips_total": -13895,
+   "dias_medios": 58
+  },
+  "P3 monthly | ventas | swap 15 %": {
+   "n": 21,
+   "R_media": 0.028,
+   "R_total": 0.6,
+   "t": 0.1,
+   "gana_pct": 48,
+   "mitad1": 0.255,
+   "mitad2": -0.142,
+   "antes_2025_08_19": 0.402,
+   "despues": -1.169,
+   "pips_total": -1497,
+   "dias_medios": 101
+  },
+  "P3 monthly | compras | sin swap": {
+   "n": 39,
+   "R_media": 4.154,
+   "R_total": 162.0,
+   "t": 1.78,
+   "gana_pct": 21,
+   "mitad1": 15.265,
+   "mitad2": -0.784,
+   "antes_2025_08_19": 4.674,
+   "despues": -0.394,
+   "pips_total": -1773,
+   "dias_medios": 58
+  },
+  "P3 monthly | ventas | sin swap": {
+   "n": 21,
+   "R_media": 0.319,
+   "R_total": 6.7,
+   "t": 0.92,
+   "gana_pct": 48,
+   "mitad1": 0.568,
+   "mitad2": 0.133,
+   "antes_2025_08_19": 0.734,
+   "despues": -1.01,
+   "pips_total": 11795,
+   "dias_medios": 101
+  },
+  "Y1 year | compras | swap 15 %": {
+   "n": 53,
+   "R_media": 0.964,
+   "R_total": 51.1,
+   "t": 0.89,
+   "gana_pct": 6,
+   "mitad1": 2.788,
+   "mitad2": -0.791,
+   "antes_2025_08_19": 1.116,
+   "despues": -0.886,
+   "pips_total": -54013,
+   "dias_medios": 42
+  },
+  "Y1 year | ventas | swap 15 %": {
+   "n": 23,
+   "R_media": -0.374,
+   "R_total": -8.6,
+   "t": -1.64,
+   "gana_pct": 17,
+   "mitad1": 0.46,
+   "mitad2": -0.911,
+   "antes_2025_08_19": -0.153,
+   "despues": -1.169,
+   "pips_total": -25531,
+   "dias_medios": 101
+  },
+  "Y1 year | compras | sin swap": {
+   "n": 53,
+   "R_media": 1.19,
+   "R_total": 63.1,
+   "t": 1.03,
+   "gana_pct": 6,
+   "mitad1": 3.187,
+   "mitad2": -0.733,
+   "antes_2025_08_19": 1.349,
+   "despues": -0.759,
+   "pips_total": -40846,
+   "dias_medios": 42
+  },
+  "Y1 year | ventas | sin swap": {
+   "n": 23,
+   "R_media": -0.073,
+   "R_total": -1.7,
+   "t": -0.27,
+   "gana_pct": 22,
+   "mitad1": 0.81,
+   "mitad2": -0.64,
+   "antes_2025_08_19": 0.188,
+   "despues": -1.01,
+   "pips_total": -10189,
+   "dias_medios": 101
+  },
+  "H mantener | compras | swap 15 %": {
+   "n": 53,
+   "R_media": 182.187,
+   "R_total": 9655.9,
+   "t": 4.16,
+   "gana_pct": 58,
+   "mitad1": 376.743,
+   "mitad2": -5.164,
+   "antes_2025_08_19": 198.373,
+   "despues": -16.101,
+   "pips_total": 470553,
+   "dias_medios": 2100
+  },
+  "H mantener | ventas | swap 15 %": {
+   "n": 23,
+   "R_media": -0.374,
+   "R_total": -8.6,
+   "t": -1.64,
+   "gana_pct": 17,
+   "mitad1": 0.46,
+   "mitad2": -0.911,
+   "antes_2025_08_19": -0.153,
+   "despues": -1.169,
+   "pips_total": -25531,
+   "dias_medios": 101
+  },
+  "H mantener | compras | sin swap": {
+   "n": 53,
+   "R_media": 192.054,
+   "R_total": 10178.8,
+   "t": 4.33,
+   "gana_pct": 74,
+   "mitad1": 390.751,
+   "mitad2": 0.715,
+   "antes_2025_08_19": 208.687,
+   "despues": -11.707,
+   "pips_total": 1210293,
+   "dias_medios": 2100
+  },
+  "H mantener | ventas | sin swap": {
+   "n": 23,
+   "R_media": -0.073,
+   "R_total": -1.7,
+   "t": -0.27,
+   "gana_pct": 22,
+   "mitad1": 0.81,
+   "mitad2": -0.64,
+   "antes_2025_08_19": 0.188,
+   "despues": -1.01,
+   "pips_total": -10189,
+   "dias_medios": 101
+  }
+ }
+}

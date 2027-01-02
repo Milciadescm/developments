@@ -1,0 +1,217 @@
+{
+ "operaciones_por_anio": {
+  "B24": 28.8,
+  "AMDnas": 53.9,
+  "BSLbtc": 14.0
+ },
+ "actual: Bot 24 h 0.5 %": {
+  "riesgos": {
+   "B24": 0.5,
+   "AMDnas": 0,
+   "BSLbtc": 0
+  },
+  "anual_pct": 8.0,
+  "caida_pct": 2.0,
+  "final": 3017,
+  "monte_carlo": {
+   "hitos": {
+    "mes 12": {
+     "peor_10": 2555,
+     "mediana": 2698,
+     "mejor_10": 2901,
+     "pierde_pct": 3.0
+    },
+    "mes 36": {
+     "peor_10": 2851,
+     "mediana": 3146,
+     "mejor_10": 3532,
+     "pierde_pct": 0.1
+    }
+   },
+   "caida_95_pct": 4.0,
+   "caida_mediana_pct": 2.2,
+   "anual_mediana_pct": 8.0
+  }
+ },
+ "Bot 24 h 2 %": {
+  "riesgos": {
+   "B24": 2.0,
+   "AMDnas": 0,
+   "BSLbtc": 0
+  },
+  "anual_pct": 26.7,
+  "caida_pct": 8.5,
+  "final": 4445,
+  "monte_carlo": {
+   "hitos": {
+    "mes 12": {
+     "peor_10": 2533,
+     "mediana": 3097,
+     "mejor_10": 4081,
+     "pierde_pct": 7.9
+    },
+    "mes 36": {
+     "peor_10": 3405,
+     "mediana": 4999,
+     "mejor_10": 7951,
+     "pierde_pct": 0.5
+    }
+   },
+   "caida_95_pct": 17.3,
+   "caida_mediana_pct": 9.7,
+   "anual_mediana_pct": 26.0
+  }
+ },
+ "mezclas_20pct": [
+  {
+   "riesgos": {
+    "B24": 1.0,
+    "AMDnas": 0.0,
+    "BSLbtc": 1.5
+   },
+   "anual_pct": 21.8,
+   "caida_pct": 5.1,
+   "mitad1_pct": 23.9,
+   "mitad2_pct": 20.5,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2654,
+      "mediana": 3038,
+      "mejor_10": 3566,
+      "pierde_pct": 2.1
+     },
+     "mes 36": {
+      "peor_10": 3550,
+      "mediana": 4528,
+      "mejor_10": 5988,
+      "pierde_pct": 0.1
+     }
+    },
+    "caida_95_pct": 10.4,
+    "caida_mediana_pct": 6.0,
+    "anual_mediana_pct": 21.9
+   }
+  },
+  {
+   "riesgos": {
+    "B24": 1.0,
+    "AMDnas": 0.5,
+    "BSLbtc": 1.0
+   },
+   "anual_pct": 21.1,
+   "caida_pct": 5.7,
+   "mitad1_pct": 25.9,
+   "mitad2_pct": 18.3,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2644,
+      "mediana": 3027,
+      "mejor_10": 3521,
+      "pierde_pct": 3.1
+     },
+     "mes 36": {
+      "peor_10": 3513,
+      "mediana": 4436,
+      "mejor_10": 5800,
+      "pierde_pct": 0.0
+     }
+    },
+    "caida_95_pct": 11.1,
+    "caida_mediana_pct": 6.6,
+    "anual_mediana_pct": 21.1
+   }
+  },
+  {
+   "riesgos": {
+    "B24": 0.75,
+    "AMDnas": 0.5,
+    "BSLbtc": 1.5
+   },
+   "anual_pct": 21.6,
+   "caida_pct": 5.1,
+   "mitad1_pct": 26.1,
+   "mitad2_pct": 18.2,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2651,
+      "mediana": 3040,
+      "mejor_10": 3491,
+      "pierde_pct": 2.7
+     },
+     "mes 36": {
+      "peor_10": 3554,
+      "mediana": 4446,
+      "mejor_10": 5722,
+      "pierde_pct": 0.0
+     }
+    },
+    "caida_95_pct": 11.5,
+    "caida_mediana_pct": 6.7,
+    "anual_mediana_pct": 21.2
+   }
+  },
+  {
+   "riesgos": {
+    "B24": 0.75,
+    "AMDnas": 0.0,
+    "BSLbtc": 2.0
+   },
+   "anual_pct": 22.2,
+   "caida_pct": 4.8,
+   "mitad1_pct": 24.3,
+   "mitad2_pct": 21.4,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2672,
+      "mediana": 3051,
+      "mejor_10": 3552,
+      "pierde_pct": 2.0
+     },
+     "mes 36": {
+      "peor_10": 3567,
+      "mediana": 4553,
+      "mejor_10": 5936,
+      "pierde_pct": 0.0
+     }
+    },
+    "caida_95_pct": 11.6,
+    "caida_mediana_pct": 6.6,
+    "anual_mediana_pct": 22.1
+   }
+  },
+  {
+   "riesgos": {
+    "B24": 1.0,
+    "AMDnas": 0.5,
+    "BSLbtc": 1.5
+   },
+   "anual_pct": 25.3,
+   "caida_pct": 5.8,
+   "mitad1_pct": 28.7,
+   "mitad2_pct": 21.6,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2670,
+      "mediana": 3114,
+      "mejor_10": 3674,
+      "pierde_pct": 2.7
+     },
+     "mes 36": {
+      "peor_10": 3724,
+      "mediana": 4808,
+      "mejor_10": 6472,
+      "pierde_pct": 0.0
+     }
+    },
+    "caida_95_pct": 12.4,
+    "caida_mediana_pct": 7.3,
+    "anual_mediana_pct": 24.4
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "max_operaciones_simultaneas_historicas": 3,
+ "peor_suma_de_perdidas_simultaneas_R": -2.04,
+ "perfiles": {
+  "Conservador (1 a la vez) | 5 % con freno": {
+   "saldo_5_años_mediana": 297362,
+   "peor_10pct": 125163,
+   "termina_en_perdida_pct": 3.9,
+   "caida_max_mediana_pct": 23.9,
+   "caida_max_p95_pct": 27.4,
+   "caida_max_peor_pct": 34.0,
+   "minimo_peor_caso_instantaneo_pct_del_deposito": 66.8,
+   "llega_a_la_linea_del_50pct": 0.0,
+   "cuenta_en_cero_pct": 0.0
+  },
+  "Conservador (1 a la vez) | 10 % con freno": {
+   "saldo_5_años_mediana": 379906,
+   "peor_10pct": 124343,
+   "termina_en_perdida_pct": 4.7,
+   "caida_max_mediana_pct": 30.6,
+   "caida_max_p95_pct": 36.5,
+   "caida_max_peor_pct": 48.1,
+   "minimo_peor_caso_instantaneo_pct_del_deposito": 55.5,
+   "llega_a_la_linea_del_50pct": 0.0,
+   "cuenta_en_cero_pct": 0.0
+  },
+  "Estándar (sin tope, como antes) | 5 % con freno": {
+   "saldo_5_años_mediana": 562423,
+   "peor_10pct": 167543,
+   "termina_en_perdida_pct": 1.8,
+   "caida_max_mediana_pct": 24.3,
+   "caida_max_p95_pct": 28.7,
+   "caida_max_peor_pct": 36.0,
+   "minimo_peor_caso_instantaneo_pct_del_deposito": 66.5,
+   "llega_a_la_linea_del_50pct": 0.0,
+   "cuenta_en_cero_pct": 0.0
+  },
+  "Estándar (sin tope, como antes) | 10 % con freno": {
+   "saldo_5_años_mediana": 836382,
+   "peor_10pct": 177085,
+   "termina_en_perdida_pct": 2.2,
+   "caida_max_mediana_pct": 31.4,
+   "caida_max_p95_pct": 38.5,
+   "caida_max_peor_pct": 51.4,
+   "minimo_peor_caso_instantaneo_pct_del_deposito": 53.7,
+   "llega_a_la_linea_del_50pct": 0.0,
+   "cuenta_en_cero_pct": 0.0
+  }
+ }
+}

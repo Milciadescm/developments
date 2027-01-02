@@ -1,0 +1,422 @@
+{
+ "A) préstamo 2 de $10,000: +1 GFT, $9,240 a la real": {
+  "salda_prestamo2_mes22_pct": 87.9,
+  "años": {
+   "año 1": {
+    "real_p5": 5341,
+    "real_medio": 10699,
+    "real_p95": 24865,
+    "efectivo_gft_medio": 1656,
+    "deuda_media": 0,
+    "deuda_p95": 2100,
+    "pagado_de_bolsillo": 3000,
+    "cuentas_gft_medio": 1,
+    "patrimonio_p5": 6269,
+    "patrimonio_medio": 12266,
+    "patrimonio_p95": 26760
+   },
+   "año 2": {
+    "real_p5": 16116,
+    "real_medio": 34752,
+    "real_p95": 94523,
+    "efectivo_gft_medio": 6643,
+    "deuda_media": 0,
+    "deuda_p95": 1430,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 2,
+    "patrimonio_p5": 20992,
+    "patrimonio_medio": 40884,
+    "patrimonio_p95": 101261
+   },
+   "año 3": {
+    "real_p5": 19518,
+    "real_medio": 57642,
+    "real_p95": 219069,
+    "efectivo_gft_medio": 19777,
+    "deuda_media": 0,
+    "deuda_p95": 0,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 2,
+    "patrimonio_p5": 37137,
+    "patrimonio_medio": 76694,
+    "patrimonio_p95": 239279
+   },
+   "año 4": {
+    "real_p5": 24727,
+    "real_medio": 96506,
+    "real_p95": 453515,
+    "efectivo_gft_medio": 32716,
+    "deuda_media": 0,
+    "deuda_p95": 0,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 2,
+    "patrimonio_p5": 56234,
+    "patrimonio_medio": 129419,
+    "patrimonio_p95": 485046
+   },
+   "año 5": {
+    "real_p5": 31990,
+    "real_medio": 158420,
+    "real_p95": 969496,
+    "efectivo_gft_medio": 45590,
+    "deuda_media": 0,
+    "deuda_p95": 0,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 2,
+    "patrimonio_p5": 76474,
+    "patrimonio_medio": 204528,
+    "patrimonio_p95": 1016203
+   }
+  }
+ },
+ "B) préstamo 2 de $10,000: +2 GFT, $8,480 a la real": {
+  "salda_prestamo2_mes22_pct": 97.1,
+  "años": {
+   "año 1": {
+    "real_p5": 5341,
+    "real_medio": 10699,
+    "real_p95": 24865,
+    "efectivo_gft_medio": 1656,
+    "deuda_media": 0,
+    "deuda_p95": 2100,
+    "pagado_de_bolsillo": 3000,
+    "cuentas_gft_medio": 1,
+    "patrimonio_p5": 6269,
+    "patrimonio_medio": 12266,
+    "patrimonio_p95": 26760
+   },
+   "año 2": {
+    "real_p5": 15392,
+    "real_medio": 33498,
+    "real_p95": 91575,
+    "efectivo_gft_medio": 13693,
+    "deuda_media": 0,
+    "deuda_p95": 0,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 25138,
+    "patrimonio_medio": 46418,
+    "patrimonio_p95": 104750
+   },
+   "año 3": {
+    "real_p5": 18725,
+    "real_medio": 55509,
+    "real_p95": 213023,
+    "efectivo_gft_medio": 33342,
+    "deuda_media": 0,
+    "deuda_p95": 0,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 47389,
+    "patrimonio_medio": 88023,
+    "patrimonio_p95": 246535
+   },
+   "año 4": {
+    "real_p5": 23655,
+    "real_medio": 93069,
+    "real_p95": 439880,
+    "efectivo_gft_medio": 52654,
+    "deuda_media": 0,
+    "deuda_p95": 0,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 72987,
+    "patrimonio_medio": 145142,
+    "patrimonio_p95": 489007
+   },
+   "año 5": {
+    "real_p5": 30557,
+    "real_medio": 152099,
+    "real_p95": 932130,
+    "efectivo_gft_medio": 71897,
+    "deuda_media": 0,
+    "deuda_p95": 0,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 100001,
+    "patrimonio_medio": 225369,
+    "patrimonio_p95": 1000581
+   }
+  }
+ },
+ "C) préstamo 2 de $7,900: +2 GFT, $6,380 a la real": {
+  "salda_prestamo2_mes22_pct": 99.3,
+  "años": {
+   "año 1": {
+    "real_p5": 5341,
+    "real_medio": 10699,
+    "real_p95": 24865,
+    "efectivo_gft_medio": 1656,
+    "deuda_media": 0,
+    "deuda_p95": 2100,
+    "pagado_de_bolsillo": 3000,
+    "cuentas_gft_medio": 1,
+    "patrimonio_p5": 6269,
+    "patrimonio_medio": 12266,
+    "patrimonio_p95": 26760
+   },
+   "año 2": {
+    "real_p5": 13391,
+    "real_medio": 29909,
+    "real_p95": 84314,
+    "efectivo_gft_medio": 16253,
+    "deuda_media": 0,
+    "deuda_p95": 0,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 25311,
+    "patrimonio_medio": 45511,
+    "patrimonio_p95": 99928
+   },
+   "año 3": {
+    "real_p5": 16372,
+    "real_medio": 49406,
+    "real_p95": 195409,
+    "efectivo_gft_medio": 35902,
+    "deuda_media": 0,
+    "deuda_p95": 0,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 47382,
+    "patrimonio_medio": 84727,
+    "patrimonio_p95": 229251
+   },
+   "año 4": {
+    "real_p5": 21095,
+    "real_medio": 82943,
+    "real_p95": 397761,
+    "efectivo_gft_medio": 55210,
+    "deuda_media": 0,
+    "deuda_p95": 0,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 72610,
+    "patrimonio_medio": 137171,
+    "patrimonio_p95": 450153
+   },
+   "año 5": {
+    "real_p5": 27550,
+    "real_medio": 136150,
+    "real_p95": 853943,
+    "efectivo_gft_medio": 74417,
+    "deuda_media": 0,
+    "deuda_p95": 0,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 98877,
+    "patrimonio_medio": 210880,
+    "patrimonio_p95": 922347
+   }
+  }
+ },
+ "A) préstamo 2 de $10,000: +1 GFT, $9,240 a la real | ESTRÉS 10 %/año de quemar todas": {
+  "salda_prestamo2_mes22_pct": 71.3,
+  "años": {
+   "año 1": {
+    "real_p5": 5285,
+    "real_medio": 10712,
+    "real_p95": 26115,
+    "efectivo_gft_medio": 1385,
+    "deuda_media": 0,
+    "deuda_p95": 4854,
+    "pagado_de_bolsillo": 3000,
+    "cuentas_gft_medio": 1,
+    "patrimonio_p5": 4289,
+    "patrimonio_medio": 11777,
+    "patrimonio_p95": 27090
+   },
+   "año 2": {
+    "real_p5": 16193,
+    "real_medio": 35334,
+    "real_p95": 94627,
+    "efectivo_gft_medio": 5685,
+    "deuda_media": 0,
+    "deuda_p95": 14815,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 2,
+    "patrimonio_p5": 14275,
+    "patrimonio_medio": 38794,
+    "patrimonio_p95": 98602
+   },
+   "año 3": {
+    "real_p5": 19648,
+    "real_medio": 59002,
+    "real_p95": 218302,
+    "efectivo_gft_medio": 16498,
+    "deuda_media": 0,
+    "deuda_p95": 14765,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 2,
+    "patrimonio_p5": 24925,
+    "patrimonio_medio": 72837,
+    "patrimonio_p95": 230429
+   },
+   "año 4": {
+    "real_p5": 24214,
+    "real_medio": 97461,
+    "real_p95": 494416,
+    "efectivo_gft_medio": 27530,
+    "deuda_media": 0,
+    "deuda_p95": 14702,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 2,
+    "patrimonio_p5": 37945,
+    "patrimonio_medio": 121302,
+    "patrimonio_p95": 514743
+   },
+   "año 5": {
+    "real_p5": 30263,
+    "real_medio": 162970,
+    "real_p95": 1008784,
+    "efectivo_gft_medio": 38340,
+    "deuda_media": 0,
+    "deuda_p95": 14622,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 2,
+    "patrimonio_p5": 53216,
+    "patrimonio_medio": 195420,
+    "patrimonio_p95": 1035346
+   }
+  }
+ },
+ "B) préstamo 2 de $10,000: +2 GFT, $8,480 a la real | ESTRÉS 10 %/año de quemar todas": {
+  "salda_prestamo2_mes22_pct": 78.6,
+  "años": {
+   "año 1": {
+    "real_p5": 5285,
+    "real_medio": 10712,
+    "real_p95": 26115,
+    "efectivo_gft_medio": 1385,
+    "deuda_media": 0,
+    "deuda_p95": 4854,
+    "pagado_de_bolsillo": 3000,
+    "cuentas_gft_medio": 1,
+    "patrimonio_p5": 4289,
+    "patrimonio_medio": 11777,
+    "patrimonio_p95": 27090
+   },
+   "año 2": {
+    "real_p5": 15573,
+    "real_medio": 34089,
+    "real_p95": 91919,
+    "efectivo_gft_medio": 12429,
+    "deuda_media": 0,
+    "deuda_p95": 14815,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 14696,
+    "patrimonio_medio": 43795,
+    "patrimonio_p95": 102138
+   },
+   "año 3": {
+    "real_p5": 18872,
+    "real_medio": 57061,
+    "real_p95": 211112,
+    "efectivo_gft_medio": 28644,
+    "deuda_media": 0,
+    "deuda_p95": 14765,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 26171,
+    "patrimonio_medio": 82721,
+    "patrimonio_p95": 237107
+   },
+   "año 4": {
+    "real_p5": 23087,
+    "real_medio": 94439,
+    "real_p95": 480315,
+    "efectivo_gft_medio": 44594,
+    "deuda_media": 0,
+    "deuda_p95": 14702,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 39848,
+    "patrimonio_medio": 134462,
+    "patrimonio_p95": 513011
+   },
+   "año 5": {
+    "real_p5": 28820,
+    "real_medio": 156904,
+    "real_p95": 985757,
+    "efectivo_gft_medio": 61053,
+    "deuda_media": 0,
+    "deuda_p95": 14622,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 57323,
+    "patrimonio_medio": 209439,
+    "patrimonio_p95": 1025826
+   }
+  }
+ },
+ "C) préstamo 2 de $7,900: +2 GFT, $6,380 a la real | ESTRÉS 10 %/año de quemar todas": {
+  "salda_prestamo2_mes22_pct": 80.5,
+  "años": {
+   "año 1": {
+    "real_p5": 5285,
+    "real_medio": 10712,
+    "real_p95": 26115,
+    "efectivo_gft_medio": 1385,
+    "deuda_media": 0,
+    "deuda_p95": 4854,
+    "pagado_de_bolsillo": 3000,
+    "cuentas_gft_medio": 1,
+    "patrimonio_p5": 4289,
+    "patrimonio_medio": 11777,
+    "patrimonio_p95": 27090
+   },
+   "año 2": {
+    "real_p5": 13509,
+    "real_medio": 30373,
+    "real_p95": 84993,
+    "efectivo_gft_medio": 14989,
+    "deuda_media": 0,
+    "deuda_p95": 12152,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 14272,
+    "patrimonio_medio": 42919,
+    "patrimonio_p95": 96320
+   },
+   "año 3": {
+    "real_p5": 16559,
+    "real_medio": 50993,
+    "real_p95": 192271,
+    "efectivo_gft_medio": 31182,
+    "deuda_media": 0,
+    "deuda_p95": 11388,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 25815,
+    "patrimonio_medio": 79301,
+    "patrimonio_p95": 219290
+   },
+   "año 4": {
+    "real_p5": 20501,
+    "real_medio": 84322,
+    "real_p95": 436509,
+    "efectivo_gft_medio": 47087,
+    "deuda_media": 0,
+    "deuda_p95": 10419,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 38690,
+    "patrimonio_medio": 127217,
+    "patrimonio_p95": 474169
+   },
+   "año 5": {
+    "real_p5": 25735,
+    "real_medio": 140453,
+    "real_p95": 885889,
+    "efectivo_gft_medio": 63484,
+    "deuda_media": 0,
+    "deuda_p95": 9190,
+    "pagado_de_bolsillo": 6000,
+    "cuentas_gft_medio": 3,
+    "patrimonio_p5": 54164,
+    "patrimonio_medio": 196111,
+    "patrimonio_p95": 939465
+   }
+  }
+ }
+}

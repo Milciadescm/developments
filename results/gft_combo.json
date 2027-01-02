@@ -1,0 +1,137 @@
+{
+ "nota": "hipotético; GFT Instant Premium $100K; 1 % flotante; 6 % trailing; pago cada 14 días con 5 días rentables; 80 %",
+ "pips_por_semana": {
+  "P24 BTCUSD": {
+   "operaciones": 24,
+   "por_semana": 0.16,
+   "stop_pips": 1219,
+   "pips_por_op": 938.6,
+   "pips_por_semana": 149,
+   "R_real": 0.351
+  },
+  "P24 US500": {
+   "operaciones": 26,
+   "por_semana": 0.17,
+   "stop_pips": 305,
+   "pips_por_op": 55.0,
+   "pips_por_semana": 9,
+   "R_real": 0.373
+  },
+  "P24 NAS100": {
+   "operaciones": 20,
+   "por_semana": 0.13,
+   "stop_pips": 1375,
+   "pips_por_op": 992.2,
+   "pips_por_semana": 132,
+   "R_real": 0.718
+  },
+  "F2F US500": {
+   "operaciones": 294,
+   "por_semana": 1.95,
+   "stop_pips": 36,
+   "pips_por_op": 16.3,
+   "pips_por_semana": 32,
+   "R_real": 0.562
+  },
+  "F2F NAS100": {
+   "operaciones": 235,
+   "por_semana": 1.56,
+   "stop_pips": 179,
+   "pips_por_op": 90.0,
+   "pips_por_semana": 140,
+   "R_real": 0.58
+  }
+ },
+ "gft": {
+  "Prop24 solo 0.9 % (actual)": {
+   "operaciones": 59,
+   "saltadas_1pct": 11,
+   "por_semana": 0.39,
+   "cobrado_total": 14402,
+   "por_mes": 415,
+   "pagos": 4,
+   "quemada": null,
+   "mediana_12m": 6654,
+   "peor_12m": 3973,
+   "quemadas_12m": 0,
+   "peor_caida_pct": 3.99,
+   "dias_rentables": 20,
+   "R100_por_semana": 2.17
+  },
+  "F2F solo 0.45 %": {
+   "operaciones": 527,
+   "saltadas_1pct": 2,
+   "por_semana": 3.49,
+   "cobrado_total": 9549,
+   "por_mes": 275,
+   "pagos": 4,
+   "quemada": "2024-08-21",
+   "mediana_12m": 29455,
+   "peor_12m": 0,
+   "quemadas_12m": 6,
+   "peor_caida_pct": 9.47,
+   "dias_rentables": 114,
+   "R100_por_semana": 1.74
+  },
+  "Prop24 0.45 % + F2F 0.45 %": {
+   "operaciones": 589,
+   "saltadas_1pct": 10,
+   "por_semana": 3.9,
+   "cobrado_total": 6543,
+   "por_mes": 189,
+   "pagos": 3,
+   "quemada": "2024-08-21",
+   "mediana_12m": 20956,
+   "peor_12m": 0,
+   "quemadas_12m": 12,
+   "peor_caida_pct": 9.29,
+   "dias_rentables": 117,
+   "R100_por_semana": 4.41
+  },
+  "Prop24 0.6 % + F2F 0.3 %": {
+   "operaciones": 587,
+   "saltadas_1pct": 12,
+   "por_semana": 3.89,
+   "cobrado_total": 75638,
+   "por_mes": 2180,
+   "pagos": 19,
+   "quemada": null,
+   "mediana_12m": 34602,
+   "peor_12m": 0,
+   "quemadas_12m": 1,
+   "peor_caida_pct": 6.23,
+   "dias_rentables": 101,
+   "R100_por_semana": 3.89
+  },
+  "Prop24 0.5 % + F2F 0.25 %": {
+   "operaciones": 587,
+   "saltadas_1pct": 12,
+   "por_semana": 3.89,
+   "cobrado_total": 69542,
+   "por_mes": 2005,
+   "pagos": 17,
+   "quemada": null,
+   "mediana_12m": 26920,
+   "peor_12m": 17151,
+   "quemadas_12m": 0,
+   "peor_caida_pct": 5.19,
+   "dias_rentables": 89,
+   "R100_por_semana": 3.89
+  },
+  "Prop24 0.75 % + F2F 0.2 %": {
+   "operaciones": 587,
+   "saltadas_1pct": 12,
+   "por_semana": 3.89,
+   "cobrado_total": 57951,
+   "por_mes": 1670,
+   "pagos": 16,
+   "quemada": null,
+   "mediana_12m": 26456,
+   "peor_12m": 15133,
+   "quemadas_12m": 0,
+   "peor_caida_pct": 4.27,
+   "dias_rentables": 85,
+   "R100_por_semana": 3.89
+  }
+ }
+}

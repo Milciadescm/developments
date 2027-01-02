@@ -1,0 +1,203 @@
+{
+ "nota": "hipotético; las piezas se eligieron con estos mismos datos (sesgo de selección)",
+ "cuenta": {
+  "completo | nov 2022-2026": {
+   "riesgos": {
+    "B24": 4,
+    "BSLbtc": 4.5,
+    "ORIoro": 1.0,
+    "AMDoro": 0.5,
+    "F2F": 1.0
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 262575,
+   "operaciones": 1199,
+   "anual_pct": 211.8,
+   "caida_pct": 20.8,
+   "mitad1_anual_pct": 114.6,
+   "mitad2_anual_pct": 497.4,
+   "t_meses": 4.18,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 3354,
+      "mediana": 6432,
+      "mejor_10": 13932,
+      "pierde_pct": 2.6
+     },
+     "mes 24": {
+      "peor_10": 6134,
+      "mediana": 18832,
+      "mejor_10": 56632,
+      "pierde_pct": 0.4
+     },
+     "mes 36": {
+      "peor_10": 13367,
+      "mediana": 53173,
+      "mejor_10": 203975,
+      "pierde_pct": 0.0
+     }
+    },
+    "caida_95_pct": 26.7,
+    "caida_mediana_pct": 23.0,
+    "toca_stop10_pct": 100.0
+   }
+  },
+  "solo aprobadas | nov 2022-2026": {
+   "riesgos": {
+    "BSLbtc": 4.5,
+    "AMDoro": 0.5,
+    "F2F": 1.0
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 89081,
+   "operaciones": 942,
+   "anual_pct": 139.4,
+   "caida_pct": 16.8,
+   "mitad1_anual_pct": 76.0,
+   "mitad2_anual_pct": 352.4,
+   "t_meses": 4.32,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 3264,
+      "mediana": 5660,
+      "mejor_10": 10439,
+      "pierde_pct": 3.0
+     },
+     "mes 24": {
+      "peor_10": 5636,
+      "mediana": 13154,
+      "mejor_10": 30817,
+      "pierde_pct": 0.5
+     },
+     "mes 36": {
+      "peor_10": 10958,
+      "mediana": 30946,
+      "mejor_10": 88554,
+      "pierde_pct": 0.0
+     }
+    },
+    "caida_95_pct": 24.7,
+    "caida_mediana_pct": 20.5,
+    "toca_stop10_pct": 100.0
+   }
+  },
+  "completo | 2018-2026": {
+   "riesgos": {
+    "B24": 4,
+    "BSLbtc": 4.5,
+    "ORIoro": 1.0,
+    "AMDoro": 0.5,
+    "F2F": 1.0
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 198817,
+   "operaciones": 1399,
+   "anual_pct": 63.3,
+   "caida_pct": 27.8,
+   "mitad1_anual_pct": 27.5,
+   "mitad2_anual_pct": 497.4,
+   "t_meses": 3.61,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2322,
+      "mediana": 3854,
+      "mejor_10": 6727,
+      "pierde_pct": 14.2
+     },
+     "mes 24": {
+      "peor_10": 2722,
+      "mediana": 5815,
+      "mejor_10": 13486,
+      "pierde_pct": 7.0
+     },
+     "mes 36": {
+      "peor_10": 3349,
+      "mediana": 8976,
+      "mejor_10": 25931,
+      "pierde_pct": 3.7
+     }
+    },
+    "caida_95_pct": 28.0,
+    "caida_mediana_pct": 23.5,
+    "toca_stop10_pct": 100.0
+   }
+  },
+  "solo aprobadas | 2018-2026": {
+   "riesgos": {
+    "BSLbtc": 4.5,
+    "AMDoro": 0.5,
+    "F2F": 1.0
+   },
+   "freno": true,
+   "tamano_por_contexto": false,
+   "final": 163191,
+   "operaciones": 1103,
+   "anual_pct": 59.7,
+   "caida_pct": 21.4,
+   "mitad1_anual_pct": 33.1,
+   "mitad2_anual_pct": 352.4,
+   "t_meses": 4.35,
+   "monte_carlo": {
+    "hitos": {
+     "mes 12": {
+      "peor_10": 2621,
+      "mediana": 3820,
+      "mejor_10": 5820,
+      "pierde_pct": 7.8
+     },
+     "mes 24": {
+      "peor_10": 3313,
+      "mediana": 5925,
+      "mejor_10": 11051,
+      "pierde_pct": 2.7
+     },
+     "mes 36": {
+      "peor_10": 4226,
+      "mediana": 9167,
+      "mejor_10": 20156,
+      "pierde_pct": 1.1
+     }
+    },
+    "caida_95_pct": 24.8,
+    "caida_mediana_pct": 19.3,
+    "toca_stop10_pct": 99.8
+   }
+  }
+ },
+ "controles": {
+  "completo | nov 2022-2026": {
+   "n": 1428,
+   "R": 0.356,
+   "t": 4.88,
+   "antes": 0.256,
+   "despues": 0.567
+  },
+  "solo aprobadas | nov 2022-2026": {
+   "n": 1004,
+   "R": 0.409,
+   "t": 4.5,
+   "antes": 0.267,
+   "despues": 0.702
+  },
+  "completo | 2018-2026": {
+   "n": 1659,
+   "R": 0.311,
+   "t": 4.84,
+   "antes": 0.213,
+   "despues": 0.567
+  },
+  "solo aprobadas | 2018-2026": {
+   "n": 1129,
+   "R": 0.384,
+   "t": 4.65,
+   "antes": 0.253,
+   "despues": 0.702
+  }
+ }
+}

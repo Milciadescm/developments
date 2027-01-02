@@ -1,0 +1,88 @@
+{
+ "simbolo": "XAUUSD",
+ "datos": "2022-09-13 a 2026-12-04",
+ "toque_pct": {
+  "ASIA": {
+   "alto": 82.0,
+   "bajo": 77.1
+  },
+  "LNDN": {
+   "alto": 84.0,
+   "bajo": 80.2
+  },
+  "NYAM": {
+   "alto": 74.5,
+   "bajo": 66.7
+  },
+  "NYPM": {
+   "alto": 77.0,
+   "bajo": 69.3
+  }
+ },
+ "judas_londres": {
+  "2R": {
+   "todas": {
+    "n": 647,
+    "R": -0.151,
+    "t": -2.95,
+    "gana": 0.32,
+    "mitad1": -0.146,
+    "mitad2": -0.164,
+    "caida_pct": 55.1,
+    "pips_media": -14.1
+   },
+   "con_sesgo": {
+    "n": 303,
+    "R": -0.159,
+    "t": -2.11,
+    "gana": 0.32,
+    "mitad1": -0.119,
+    "mitad2": -0.268,
+    "caida_pct": 32.0,
+    "pips_media": -23.4
+   },
+   "contra_sesgo": {
+    "n": 344,
+    "R": -0.145,
+    "t": -2.07,
+    "gana": 0.32,
+    "mitad1": -0.171,
+    "mitad2": -0.082,
+    "caida_pct": 34.7,
+    "pips_media": -5.9
+   }
+  },
+  "asia_opuesto": {
+   "todas": {
+    "n": 647,
+    "R": -0.12,
+    "t": -2.49,
+    "gana": 0.41,
+    "mitad1": -0.107,
+    "mitad2": -0.153,
+    "caida_pct": 47.2,
+    "pips_media": -10.7
+   },
+   "con_sesgo": {
+    "n": 303,
+    "R": -0.133,
+    "t": -1.9,
+    "gana": 0.41,
+    "mitad1": -0.072,
+    "mitad2": -0.301,
+    "caida_pct": 28.2,
+    "pips_media": -23.8
+   },
+   "contra_sesgo": {
+    "n": 344,
+    "R": -0.109,
+    "t": -1.63,
+    "gana": 0.41,
+    "mitad1": -0.14,
+    "mitad2": -0.035,
+    "caida_pct": 30.0,
+    "pips_media": 0.8
+   }
+  }
+ }
+}

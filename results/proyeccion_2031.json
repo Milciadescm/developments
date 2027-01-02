@@ -1,0 +1,708 @@
+{
+ "nota": "hipotético; ver encabezado de fibfvg/proyeccion_2031.py",
+ "caminos": 1000,
+ "percentiles": {
+  "2027": {
+   "retiros_gft": {
+    "5": 2038.5,
+    "50": 52534.9,
+    "95": 186855.5
+   },
+   "gastos_vida": {
+    "5": 407.7,
+    "50": 10507.0,
+    "95": 37371.1
+   },
+   "cuentas_fin": {
+    "5": 2.0,
+    "50": 10.0,
+    "95": 10.0
+   },
+   "compradas": {
+    "5": 1.0,
+    "50": 9.0,
+    "95": 9.0
+   },
+   "recompradas": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0
+   },
+   "quemadas": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 1.0
+   },
+   "inyeccion_neta": {
+    "5": 302.7,
+    "50": 34611.6,
+    "95": 142644.4
+   },
+   "saldo_inicio": {
+    "5": 2500.0,
+    "50": 2500.0,
+    "95": 2500.0
+   },
+   "ganancia_bot": {
+    "5": 1386.3,
+    "50": 10394.0,
+    "95": 81794.1
+   },
+   "saldo_fin": {
+    "5": 6214.8,
+    "50": 51522.0,
+    "95": 209863.6
+   },
+   "rend_bot_pct": {
+    "5": 40.2,
+    "50": 150.8,
+    "95": 408.6
+   },
+   "peor_caida_pct": {
+    "5": 0.7,
+    "50": 7.9,
+    "95": 17.0
+   }
+  },
+  "2028": {
+   "retiros_gft": {
+    "5": 20939.6,
+    "50": 135386.4,
+    "95": 275131.8
+   },
+   "gastos_vida": {
+    "5": 4187.9,
+    "50": 27077.3,
+    "95": 55026.4
+   },
+   "cuentas_fin": {
+    "5": 10.0,
+    "50": 10.0,
+    "95": 10.0
+   },
+   "compradas": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 7.0
+   },
+   "recompradas": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 10.0
+   },
+   "quemadas": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 10.0
+   },
+   "inyeccion_neta": {
+    "5": 11877.0,
+    "50": 107809.3,
+    "95": 219578.9
+   },
+   "saldo_inicio": {
+    "5": 6214.8,
+    "50": 51522.0,
+    "95": 209863.6
+   },
+   "ganancia_bot": {
+    "5": 11994.5,
+    "50": 136460.2,
+    "95": 629338.5
+   },
+   "saldo_fin": {
+    "5": 52606.3,
+    "50": 315650.8,
+    "95": 924596.1
+   },
+   "rend_bot_pct": {
+    "5": 36.4,
+    "50": 149.3,
+    "95": 391.3
+   },
+   "peor_caida_pct": {
+    "5": 0.7,
+    "50": 8.2,
+    "95": 17.3
+   }
+  },
+  "2029": {
+   "retiros_gft": {
+    "5": 24960.3,
+    "50": 144952.5,
+    "95": 287435.7
+   },
+   "gastos_vida": {
+    "5": 4992.1,
+    "50": 28990.5,
+    "95": 57487.1
+   },
+   "cuentas_fin": {
+    "5": 10.0,
+    "50": 10.0,
+    "95": 10.0
+   },
+   "compradas": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0
+   },
+   "recompradas": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 10.0
+   },
+   "quemadas": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 10.0
+   },
+   "inyeccion_neta": {
+    "5": 19281.4,
+    "50": 114330.7,
+    "95": 229948.6
+   },
+   "saldo_inicio": {
+    "5": 52606.3,
+    "50": 315650.8,
+    "95": 924596.1
+   },
+   "ganancia_bot": {
+    "5": 61305.3,
+    "50": 489446.5,
+    "95": 2306661.3
+   },
+   "saldo_fin": {
+    "5": 269194.1,
+    "50": 952480.8,
+    "95": 3124362.3
+   },
+   "rend_bot_pct": {
+    "5": 38.1,
+    "50": 146.9,
+    "95": 414.0
+   },
+   "peor_caida_pct": {
+    "5": 0.7,
+    "50": 8.0,
+    "95": 17.5
+   }
+  },
+  "2030": {
+   "retiros_gft": {
+    "5": 26584.8,
+    "50": 144803.7,
+    "95": 271881.2
+   },
+   "gastos_vida": {
+    "5": 5317.0,
+    "50": 28960.7,
+    "95": 54376.2
+   },
+   "cuentas_fin": {
+    "5": 10.0,
+    "50": 10.0,
+    "95": 10.0
+   },
+   "compradas": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0
+   },
+   "recompradas": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 10.0
+   },
+   "quemadas": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 10.0
+   },
+   "inyeccion_neta": {
+    "5": 18869.3,
+    "50": 115233.9,
+    "95": 217504.9
+   },
+   "saldo_inicio": {
+    "5": 269194.1,
+    "50": 952480.8,
+    "95": 3124362.3
+   },
+   "ganancia_bot": {
+    "5": 151681.5,
+    "50": 1443846.5,
+    "95": 6707346.0
+   },
+   "saldo_fin": {
+    "5": 672862.1,
+    "50": 2637781.5,
+    "95": 9507613.7
+   },
+   "rend_bot_pct": {
+    "5": 34.9,
+    "50": 141.9,
+    "95": 372.7
+   },
+   "peor_caida_pct": {
+    "5": 1.2,
+    "50": 8.2,
+    "95": 16.9
+   }
+  },
+  "2031": {
+   "retiros_gft": {
+    "5": 21111.7,
+    "50": 145358.8,
+    "95": 283822.2
+   },
+   "gastos_vida": {
+    "5": 4222.3,
+    "50": 29071.8,
+    "95": 56764.4
+   },
+   "cuentas_fin": {
+    "5": 10.0,
+    "50": 10.0,
+    "95": 10.0
+   },
+   "compradas": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0
+   },
+   "recompradas": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 10.0
+   },
+   "quemadas": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 10.0
+   },
+   "inyeccion_neta": {
+    "5": 12987.8,
+    "50": 115598.1,
+    "95": 226446.9
+   },
+   "saldo_inicio": {
+    "5": 672862.1,
+    "50": 2637781.5,
+    "95": 9507613.7
+   },
+   "ganancia_bot": {
+    "5": 345619.7,
+    "50": 3846771.7,
+    "95": 19787195.3
+   },
+   "saldo_fin": {
+    "5": 1554986.1,
+    "50": 6729706.6,
+    "95": 28520388.5
+   },
+   "rend_bot_pct": {
+    "5": 35.1,
+    "50": 151.5,
+    "95": 409.9
+   },
+   "peor_caida_pct": {
+    "5": 0.7,
+    "50": 8.2,
+    "95": 16.6
+   }
+  }
+ },
+ "caminos_elegidos": {
+  "peor de todos": {
+   "2027": {
+    "retiros_gft": 0.0,
+    "gastos_vida": 0.0,
+    "cuentas_fin": 0,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 1,
+    "inyeccion_neta": 0.0,
+    "saldo_inicio": 2500.0,
+    "ganancia_bot": 1300.8,
+    "saldo_fin": 3800.8,
+    "rend_bot_pct": 52.0,
+    "peor_caida_pct": 12.6
+   },
+   "2028": {
+    "retiros_gft": 0.0,
+    "gastos_vida": 0.0,
+    "cuentas_fin": 0,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 0.0,
+    "saldo_inicio": 3800.8,
+    "ganancia_bot": 6454.5,
+    "saldo_fin": 10255.4,
+    "rend_bot_pct": 169.8,
+    "peor_caida_pct": 14.1
+   },
+   "2029": {
+    "retiros_gft": 0.0,
+    "gastos_vida": 0.0,
+    "cuentas_fin": 0,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 0.0,
+    "saldo_inicio": 10255.4,
+    "ganancia_bot": -144.8,
+    "saldo_fin": 10110.6,
+    "rend_bot_pct": -1.4,
+    "peor_caida_pct": 13.3
+   },
+   "2030": {
+    "retiros_gft": 0.0,
+    "gastos_vida": 0.0,
+    "cuentas_fin": 0,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 0.0,
+    "saldo_inicio": 10110.6,
+    "ganancia_bot": 9265.2,
+    "saldo_fin": 19375.8,
+    "rend_bot_pct": 91.6,
+    "peor_caida_pct": 11.7
+   },
+   "2031": {
+    "retiros_gft": 0.0,
+    "gastos_vida": 0.0,
+    "cuentas_fin": 0,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 0.0,
+    "saldo_inicio": 19375.8,
+    "ganancia_bot": 17795.4,
+    "saldo_fin": 37171.1,
+    "rend_bot_pct": 91.8,
+    "peor_caida_pct": 16.5
+   }
+  },
+  "peor 5 %": {
+   "2027": {
+    "retiros_gft": 16995.3,
+    "gastos_vida": 3399.1,
+    "cuentas_fin": 10,
+    "compradas": 9,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 6756.2,
+    "saldo_inicio": 2500.0,
+    "ganancia_bot": 4473.4,
+    "saldo_fin": 13729.6,
+    "rend_bot_pct": 65.9,
+    "peor_caida_pct": 12.4
+   },
+   "2028": {
+    "retiros_gft": 52591.5,
+    "gastos_vida": 10518.3,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 42073.2,
+    "saldo_inicio": 13729.6,
+    "ganancia_bot": 13987.3,
+    "saldo_fin": 69790.1,
+    "rend_bot_pct": 42.0,
+    "peor_caida_pct": 10.0
+   },
+   "2029": {
+    "retiros_gft": 74606.5,
+    "gastos_vida": 14921.3,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 10,
+    "quemadas": 10,
+    "inyeccion_neta": 52085.2,
+    "saldo_inicio": 69790.1,
+    "ganancia_bot": 161817.6,
+    "saldo_fin": 283692.9,
+    "rend_bot_pct": 232.0,
+    "peor_caida_pct": 0.7
+   },
+   "2030": {
+    "retiros_gft": 142659.6,
+    "gastos_vida": 28531.9,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 114127.7,
+    "saldo_inicio": 283692.9,
+    "ganancia_bot": 791358.8,
+    "saldo_fin": 1189179.3,
+    "rend_bot_pct": 238.4,
+    "peor_caida_pct": 4.5
+   },
+   "2031": {
+    "retiros_gft": 132688.9,
+    "gastos_vida": 26537.8,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 106151.1,
+    "saldo_inicio": 1189179.3,
+    "ganancia_bot": 261867.5,
+    "saldo_fin": 1557197.9,
+    "rend_bot_pct": 21.0,
+    "peor_caida_pct": 14.9
+   }
+  },
+  "mediana": {
+   "2027": {
+    "retiros_gft": 86054.8,
+    "gastos_vida": 17211.0,
+    "cuentas_fin": 10,
+    "compradas": 9,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 62003.9,
+    "saldo_inicio": 2500.0,
+    "ganancia_bot": 18657.8,
+    "saldo_fin": 83161.7,
+    "rend_bot_pct": 45.5,
+    "peor_caida_pct": 9.7
+   },
+   "2028": {
+    "retiros_gft": 125843.5,
+    "gastos_vida": 25168.7,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 100674.8,
+    "saldo_inicio": 83161.7,
+    "ganancia_bot": -68.4,
+    "saldo_fin": 183768.0,
+    "rend_bot_pct": -3.4,
+    "peor_caida_pct": 14.2
+   },
+   "2029": {
+    "retiros_gft": 156215.0,
+    "gastos_vida": 31243.0,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 10,
+    "quemadas": 10,
+    "inyeccion_neta": 117372.0,
+    "saldo_inicio": 183768.0,
+    "ganancia_bot": 564126.4,
+    "saldo_fin": 865266.5,
+    "rend_bot_pct": 235.8,
+    "peor_caida_pct": 15.1
+   },
+   "2030": {
+    "retiros_gft": 125056.9,
+    "gastos_vida": 25011.4,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 100045.5,
+    "saldo_inicio": 865266.5,
+    "ganancia_bot": 1212597.4,
+    "saldo_fin": 2177909.3,
+    "rend_bot_pct": 137.5,
+    "peor_caida_pct": 4.5
+   },
+   "2031": {
+    "retiros_gft": 299936.6,
+    "gastos_vida": 59987.3,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 239949.3,
+    "saldo_inicio": 2177909.3,
+    "ganancia_bot": 4315283.3,
+    "saldo_fin": 6733142.0,
+    "rend_bot_pct": 191.7,
+    "peor_caida_pct": 5.7
+   }
+  },
+  "mejor 5 %": {
+   "2027": {
+    "retiros_gft": 82668.2,
+    "gastos_vida": 16533.6,
+    "cuentas_fin": 10,
+    "compradas": 9,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 59294.5,
+    "saldo_inicio": 2500.0,
+    "ganancia_bot": 15922.2,
+    "saldo_fin": 77716.7,
+    "rend_bot_pct": 108.2,
+    "peor_caida_pct": 7.3
+   },
+   "2028": {
+    "retiros_gft": 105161.3,
+    "gastos_vida": 21032.3,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 84129.0,
+    "saldo_inicio": 77716.7,
+    "ganancia_bot": 99803.0,
+    "saldo_fin": 261648.7,
+    "rend_bot_pct": 87.8,
+    "peor_caida_pct": 7.3
+   },
+   "2029": {
+    "retiros_gft": 105274.2,
+    "gastos_vida": 21054.8,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 84219.4,
+    "saldo_inicio": 261648.7,
+    "ganancia_bot": 1444464.4,
+    "saldo_fin": 1790332.4,
+    "rend_bot_pct": 447.1,
+    "peor_caida_pct": 5.7
+   },
+   "2030": {
+    "retiros_gft": 108905.1,
+    "gastos_vida": 21781.0,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 87124.1,
+    "saldo_inicio": 1790332.4,
+    "ganancia_bot": 4918497.6,
+    "saldo_fin": 6795954.1,
+    "rend_bot_pct": 262.0,
+    "peor_caida_pct": 0.4
+   },
+   "2031": {
+    "retiros_gft": 197410.0,
+    "gastos_vida": 39482.0,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 157928.0,
+    "saldo_inicio": 6795954.1,
+    "ganancia_bot": 21682100.8,
+    "saldo_fin": 28635982.9,
+    "rend_bot_pct": 317.8,
+    "peor_caida_pct": 2.4
+   }
+  },
+  "mejor de todos": {
+   "2027": {
+    "retiros_gft": 111007.5,
+    "gastos_vida": 22201.5,
+    "cuentas_fin": 10,
+    "compradas": 9,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 81966.0,
+    "saldo_inicio": 2500.0,
+    "ganancia_bot": 57686.2,
+    "saldo_fin": 142152.2,
+    "rend_bot_pct": 115.4,
+    "peor_caida_pct": 15.1
+   },
+   "2028": {
+    "retiros_gft": 113795.5,
+    "gastos_vida": 22759.1,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 91036.4,
+    "saldo_inicio": 142152.2,
+    "ganancia_bot": 626554.5,
+    "saldo_fin": 859743.2,
+    "rend_bot_pct": 320.6,
+    "peor_caida_pct": 0.4
+   },
+   "2029": {
+    "retiros_gft": 185850.7,
+    "gastos_vida": 37170.1,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 148680.5,
+    "saldo_inicio": 859743.2,
+    "ganancia_bot": 11027402.1,
+    "saldo_fin": 12035825.8,
+    "rend_bot_pct": 1232.4,
+    "peor_caida_pct": 7.2
+   },
+   "2030": {
+    "retiros_gft": 146565.8,
+    "gastos_vida": 29313.2,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 117252.6,
+    "saldo_inicio": 12035825.8,
+    "ganancia_bot": 38688428.8,
+    "saldo_fin": 50841507.3,
+    "rend_bot_pct": 320.9,
+    "peor_caida_pct": 0.0
+   },
+   "2031": {
+    "retiros_gft": 262336.4,
+    "gastos_vida": 52467.3,
+    "cuentas_fin": 10,
+    "compradas": 0,
+    "recompradas": 0,
+    "quemadas": 0,
+    "inyeccion_neta": 209869.2,
+    "saldo_inicio": 50841507.3,
+    "ganancia_bot": 158785717.4,
+    "saldo_fin": 209837093.9,
+    "rend_bot_pct": 312.0,
+    "peor_caida_pct": 0.0
+   }
+  }
+ },
+ "resumen": {
+  "retiros_gft_2027_2031": {
+   "0": 0,
+   "5": 367818,
+   "50": 670687,
+   "95": 922577,
+   "100": 1220599
+  },
+  "saldo_real_2031": {
+   "0": 37171,
+   "5": 1554986,
+   "50": 6729707,
+   "95": 28520388,
+   "100": 209837094
+  },
+  "sin_ningun_retiro_pct": 2.9,
+  "primer_retiro": {
+   "5": "2027-02-03",
+   "50": "2027-03-23",
+   "95": "2027-10-09"
+  },
+  "primer_retiro_monto_mediano": 2946,
+  "diez_cuentas": {
+   "5": "2027-04-03",
+   "50": "2027-08-20",
+   "95": "2028-06-07"
+  },
+  "llegan_a_10_pct": 97.0,
+  "real_bajo_100k_2031_pct": 0.3
+ }
+}
